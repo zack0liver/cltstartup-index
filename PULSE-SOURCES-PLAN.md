@@ -1,6 +1,6 @@
 # Plan: Pulse multi-source pipeline on GitHub Actions
 
-**Status:** Approved, not yet implemented
+**Status:** Piece 1 (Actions scaffold) shipped 2026-11-30 as `scripts/pulse/` + `.github/workflows/pulse.yml`, which also moved Google News off GAS — see SESSION-LOG Session 6. Pieces 0 and 2–5 not yet implemented; new sources should plug into `scripts/pulse/` and write to `data/pulse.json`.
 **Date:** 2026-07-07
 **Prerequisite:** Deploy the current gas-pulse.gs update first (see PULSE-EVALUATION.md deployment checklist)
 

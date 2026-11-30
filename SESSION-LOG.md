@@ -230,3 +230,44 @@
 ### Enhancements Logged
 - ENH-006 (title-similarity dedup) partially delivered — client-side display dedup done;
   server-side/cross-company tagging still open.
+
+---
+
+## Session 6 — 2026-11-30
+
+### What was actually wrong
+- The GAS fetcher **was** running (last write 2026-11-28) — the schedule was not the problem.
+- The directory has **75 approved companies**, not ~700.
+- Of 1,219 rows in the Pulse tab, **577 were filed under REBEL** (Rebel Wilson, Honda Rebel, rebel groups). RYSE, ekos, The Pearl, Path, Zinnia and Passport had the same disease. A hand-kept list of four "generic names" could never cover it: almost any name is shared with something.
+- Google News RSS returns only headline + publisher, and its links are opaque redirects, so the old domain-in-URL and snippet signals never fired.
+
+### Changes Made
+
+**New Pulse pipeline, independent of gas-pulse.gs (`scripts/pulse/`):**
+- `lib.js` (pure logic), `fetch.js` (runner), `config.json` (tunables), `test.js` + `fixtures/`, `README.md` (how it works, how to tune).
+- Scores a story by *which searches surfaced it* (name+domain, name+description terms, name+Charlotte phrases, `pulse_query`, bare name) plus how the name is used in the headline. Name confidence is measured per company per run instead of hand-listed; low-confidence names need proof of identity.
+- Built in: junk sources/headline patterns, `pulse_exclude_keywords`, `pulse_aliases`, tracking-parameter stripping, syndicated-copy dedup (prefers Charlotte outlet, then the wire original), one card per story tagged with every company it names, `data/pulse-overrides.json` for hand exclusions. Delivers ENH-006 and most of ENH-007.
+- Score now means relevance only; recency is the page's job.
+
+**GitHub Actions (`.github/workflows/pulse.yml`):** tests → build → commit `data/pulse.json` if changed, four times a day + manual run. Failures turn the run red and email the owner; the live feed is left untouched. Run summary lists per-company counts and near-misses.
+
+**pulse.html:** reads `data/pulse.json` instead of the Pulse sheet tab; multi-company tags; Startups feed re-enabled and made the default (`STARTUPS_FEED_LIVE` flag restores the notice).
+
+### Verification
+- `node --test scripts/pulse/test.js` — 16/16, including 83 real wrong-company headlines from the Pulse tab that must stay hidden.
+- Live searches against Google News for all 75 companies (results saved and reused across tuning passes; about 360 searches in total, none failed): 163 stories shown. REBEL 137 headlines named → 1 shown (the real one); Path 175 → 0; Polymer 176 → 0; Passport 153 → 8, all real.
+- pulse.html driven in headless Chromium at 1280px and 375px: both tabs, company filter, search, no JS errors, no overflow.
+
+### Not verified from the dev sandbox
+- The fetch of the published directory CSV (docs.google.com was unreachable there; the run used the same data exported through the Sheets connector).
+- Whether Google throttles GitHub's runners. Watch the first scheduled runs.
+
+### Known limits
+- A story must name the company in its headline.
+- Google returns a sample per search, so the first build has less history than a year of polling; the feed fills in as runs accumulate.
+- Companies with no domain and a thin description get few or no stories until `pulse_keywords` is filled in (Franzy, Zinnia, Path, RYSE).
+- Same story from several outlets with different headlines still shows as several cards.
+
+### After merging
+1. Actions tab → Pulse feed → Run workflow; check the summary.
+2. Once happy, remove the `runPulseFetch` trigger in the Apps Script editor — the page no longer reads the Pulse tab. `gas-pulse.gs` and `pulse-logic-test.js` are left in the repo for reference.

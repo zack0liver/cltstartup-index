@@ -1,0 +1,77 @@
+{
+  "directoryCsvUrl": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTNHcumKyuDJq7RH4oKSp-ANUo97oODMgmy3UBFKRISv-F5bnGawPcc_bTRyRm_Nqm0Oa44WzQl3Qcg/pub?gid=0&single=true&output=csv",
+
+  "windowDays": 365,
+  "showScore": 60,
+  "storeScore": 55,
+  "ambiguousBelow": 0.3,
+  "requestDelayMs": 1200,
+  "maxFailedRequestShare": 0.25,
+
+  "weights": {
+    "base": 25,
+    "distinctiveName": 35,
+    "domainQuery": 35,
+    "userQuery": 30,
+    "contextQuery": 25,
+    "localQuery": 20,
+    "provenanceCap": 60,
+    "titleTermFirst": 12,
+    "titleTermNext": 8,
+    "titleTermCap": 20,
+    "localityInTitle": 15,
+    "localPublisher": 10,
+    "ownSite": 30,
+    "distinctSpelling": 20,
+    "exactBrandCase": 10,
+    "nameIsSubject": 8,
+    "partOfOtherName": -30,
+    "commonNounUse": -40
+  },
+
+  "localPhrases": ["Charlotte, N.C.", "Charlotte, NC", "Charlotte-based", "North Carolina"],
+
+  "localPublishers": [
+    "charlotteobserver.com", "qcitymetro.com", "wfae.org", "wcnc.com", "wbtv.com", "wsoctv.com",
+    "charlotteledger.substack.com", "charlottemagazine.com", "grepbeat.com", "hypepotamus.com",
+    "builtincharlotte.com", "businessnc.com", "wraltechwire.com", "qcnews.com", "spectrumlocalnews.com",
+    "charlottestories.com", "wccbcharlotte.com", "ncbiotech.org"
+  ],
+
+  "junkSources": [
+    "facebook.com", "instagram.com", "tiktok.com", "youtube.com", "x.com", "twitter.com", "reddit.com",
+    "linkedin.com", "pinterest.com", "getlatka.com", "snkrdunk.com", "pluang.com", "ebay.com",
+    "amazon.com", "etsy.com", "marketscreener.com", "stocktitan.net", "tipranks.com", "simplywall.st",
+    "glassdoor.com", "indeed.com", "ziprecruiter.com", "crunchbase.com", "zoominfo.com", "legacy.com", "yespress.io", "realtor.com", "zillow.com"
+  ],
+
+  "junkTitlePatterns": [
+    "\\brevenue \\d{4}\\b",
+    "C O R R E C T I O N",
+    "\\bvs\\.? .*\\b(revenue|funding|team size)\\b",
+    "\\blatest news\\b",
+    "\\b(stock|share) (price|forecast|quote)\\b",
+    "\\bprice prediction\\b",
+    "\\bobituar(y|ies)\\b",
+    "\\b(coupon|promo code|online sale)\\b",
+    "\\bhoroscope\\b",
+    "\\b(number of employees|employee count|headcount data)\\b",
+    "\\breview( 20\\d\\d)?:",
+    "\\b(lawsuit|data breach) investigation\\b",
+    "\\bclass action\\b",
+    "\\bis .{1,30} down (today|right now)\\b",
+    "\\b(jobs|careers) (at|in)\\b"
+  ],
+
+  "companies": {
+    "NextGlass": { "aliases": ["Next Glass"] },
+    "Passport": { "keywords": ["parking"] },
+    "REBEL": { "keywords": ["open-box"] },
+    "Whip Around": { "keywords": ["fleet"] },
+    "The Hurt Hub@Davidson": { "aliases": ["Hurt Hub"] },
+    "gBETA Charlotte": { "keywords": ["gener8tor"] },
+    "Laundry2U/Laundrolabs": { "aliases": ["2ULaundry", "Laundrolabs"] },
+    "Topbins": { "aliases": ["TopBin90"] },
+    "UNC Charlotte Center for Entrepreneurship and Innovation": { "aliases": ["Center for Entrepreneurship and Innovation"] }
+  }
+}

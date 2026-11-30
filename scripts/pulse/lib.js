@@ -1,0 +1,655 @@
+// ============================================================
+// CLTStartups — Pulse feed, pure logic (no network, no disk).
+// Zero dependencies. Everything here is unit-tested in test.js.
+//
+// The idea in one paragraph: Google News only hands back a headline
+// and a publisher, which is not enough to tell the Charlotte startup
+// "REBEL" from Rebel Wilson. So instead of judging the headline alone,
+// each company is searched several ways — name + its own domain,
+// name + words from its description, name + Charlotte/N.C. phrases,
+// and the bare name — and an article is scored by WHICH searches
+// surfaced it. Google matches those extra words against the full
+// article text, so "found by the domain search" is evidence the
+// headline cannot give. The bare-name search earns trust only in
+// proportion to how often its results are confirmed by the others.
+// ============================================================
+'use strict';
+
+// ── Text helpers ─────────────────────────────────────────────
+
+function escapeRegex(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+function decodeEntities(s) {
+  return String(s || '')
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(parseInt(d, 10)))
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+}
+
+function normalizeTitle(t) {
+  return String(t || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function titleSimilarity(a, b) {
+  const sa = new Set(normalizeTitle(a).split(' ').filter(Boolean));
+  const sb = new Set(normalizeTitle(b).split(' ').filter(Boolean));
+  if (!sa.size || !sb.size) return 0;
+  let inter = 0;
+  sa.forEach(w => { if (sb.has(w)) inter++; });
+  return inter / (sa.size + sb.size - inter);
+}
+
+function hostOf(url) {
+  const m = String(url || '').trim().replace(/^[a-z]+:\/\//i, '').replace(/^www\./i, '').split(/[/?#]/)[0];
+  return m.toLowerCase();
+}
+
+// Same article, different tracking parameters ⇒ same key.
+function canonicalUrl(url) {
+  let u = String(url || '').trim();
+  if (!u) return '';
+  u = u.replace(/#.*$/, '');
+  const q = u.indexOf('?');
+  if (q !== -1) {
+    const keep = u.slice(q + 1).split('&').filter(p =>
+      p && !/^(utm_[a-z]+|oc|fbclid|gclid|mc_cid|mc_eid|ref|ref_src|cmpid|ncid|sref|igshid)=/i.test(p));
+    u = u.slice(0, q) + (keep.length ? '?' + keep.join('&') : '');
+  }
+  return u.replace(/\/$/, '');
+}
+
+// ── CSV (quoted fields, embedded commas and newlines) ────────
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [], field = '', inQuotes = false;
+  const s = String(text || '').replace(/^﻿/, '');
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (inQuotes) {
+      if (c === '"') {
+        if (s[i + 1] === '"') { field += '"'; i++; } else inQuotes = false;
+      } else field += c;
+    } else if (c === '"') inQuotes = true;
+    else if (c === ',') { row.push(field); field = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && s[i + 1] === '\n') i++;
+      row.push(field); field = '';
+      rows.push(row); row = [];
+    } else field += c;
+  }
+  if (field !== '' || row.length) { row.push(field); rows.push(row); }
+  if (!rows.length) return [];
+  const headers = rows[0].map(h => h.trim().toLowerCase());
+  return rows.slice(1)
+    .filter(r => r.some(v => v.trim() !== ''))
+    .map(r => {
+      const o = {};
+      headers.forEach((h, i) => { if (h) o[h] = (r[i] || '').trim(); });
+      return o;
+    });
+}
+
+// ── Google News RSS ──────────────────────────────────────────
+
+function parseRSS(xml) {
+  const items = [];
+  const re = /<item>([\s\S]*?)<\/item>/g;
+  let m;
+  while ((m = re.exec(String(xml || '')))) {
+    const block = m[1];
+    const tag = name => {
+      const t = new RegExp('<' + name + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + name + '>').exec(block);
+      return t ? decodeEntities(t[1]).trim() : '';
+    };
+    const rawTitle = tag('title');
+    const link = tag('link') || tag('guid');
+    if (!rawTitle || !link) continue;
+    const src = /<source(?:\s+url="([^"]*)")?[^>]*>([\s\S]*?)<\/source>/.exec(block);
+    const source = src ? decodeEntities(src[2]).trim() : '';
+    const sourceUrl = src && src[1] ? decodeEntities(src[1]).trim() : '';
+    const published = new Date(tag('pubDate'));
+    if (isNaN(published.getTime())) continue;
+    items.push({
+      title: cleanTitle(rawTitle, source),
+      url: canonicalUrl(link),
+      source: source,
+      sourceUrl: sourceUrl,
+      published: published.toISOString()
+    });
+  }
+  return items;
+}
+
+// Google appends " - Publisher" to every headline.
+function cleanTitle(rawTitle, source) {
+  const t = String(rawTitle || '').replace(/\s+/g, ' ').trim();
+  if (source && t.endsWith(' - ' + source)) return t.slice(0, -(' - ' + source).length).trim();
+  return t;
+}
+
+// ── Company profiles ─────────────────────────────────────────
+
+// Words that say nothing about what a specific company does.
+const STOPWORDS = new Set(('the a an and or but in on at to for of with by from as is are was were be been have has ' +
+  'had do does did will would could should may might can that this these those we you they it its our your their ' +
+  'who which what how when where why all any each every both few more most other some such not only own same so ' +
+  'than too very just about into never always across up out off over under less while through get gets make ' +
+  'makes build builds building built use uses used using help helps helping find new big small first next best ' +
+  'top one two three leading innovative seamless powerful world modern simple smart fast faster free time real ' +
+  'platform software solution solutions company companies startup startups tech technology technologies inc llc ' +
+  'corp app apps tool tools service services product products team teams work works business businesses firm ' +
+  'firms organization organizations customers customer clients client users people based driven focused powered ' +
+  'led backed committed dynamic stunning future experience experiences data digital online mobile cloud ai ' +
+  'management manage system systems process processes resource resources perfect great quality high heights ' +
+  'everyday entire including around between together anywhere anytime support supporting connecting connects ' +
+  'connect bringing brings giving gives think feel good made most-wanted finds prices price sales insights ' +
+  'local community program programs week monthly early stage growth growing hub hq charlotte clt carolina ' +
+  'carolinas north south region regional greater area surrounding').split(/\s+/));
+
+function tokenize(text) {
+  return String(text || '').toLowerCase().replace(/[’']/g, '').split(/[^a-z0-9+&]+/).filter(Boolean);
+}
+
+// "brewers" ≈ "brewery", "bank" ≈ "banking": shared stem, cheap and dependency-free.
+function stem(w) {
+  let s = w;
+  for (let pass = 0; pass < 2; pass++) {
+    // Short stems are left alone so "parking" never collapses into "park".
+    const m = /^(.{5,}?)(ies|ers|ery|ing|er|es|ed|y)$/.exec(s) || /^(.{4,}?)s$/.exec(s);
+    if (!m) break;
+    s = m[1];
+  }
+  return s;
+}
+function sameStem(a, b) { return a === b || (a.length >= 4 && b.length >= 4 && stem(a) === stem(b)); }
+
+function splitList(s) {
+  return String(s || '').split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
+}
+
+// Build the list of things an article could say that tie it to this company.
+// Phrases (two adjacent meaningful words, or a multi-word pulse_keywords entry)
+// are far more specific than single words, so they are preferred in searches.
+function contextTerms(description, category, keywords, nameTokens) {
+  const words = [], phrases = [], owner = [], seen = new Set();
+  const add = (list, t) => { if (!seen.has(t)) { seen.add(t); list.push(t); } };
+  const meaningful = w => w.length >= 4 && !STOPWORDS.has(w) && !nameTokens.has(w) && !/^\d+$/.test(w);
+
+  splitList(keywords).forEach(k => {
+    const kl = k.toLowerCase();
+    if (/[\s-]/.test(kl)) add(phrases, kl);
+    else if (kl.length >= 3 && !nameTokens.has(kl)) { add(words, kl); owner.push(kl); }
+  });
+
+  String(description || '').split(/[.!?;:()|—–\n]+/).forEach(sentence => {
+    const toks = tokenize(sentence);
+    for (let i = 0; i < toks.length; i++) {
+      if (meaningful(toks[i])) add(words, toks[i]);
+      if (i + 1 < toks.length && meaningful(toks[i]) && meaningful(toks[i + 1])) {
+        add(phrases, toks[i] + ' ' + toks[i + 1]);
+      }
+    }
+  });
+  tokenize(category).forEach(w => { if (meaningful(w)) add(words, w); });
+  return { words: words, phrases: phrases, owner: owner };
+}
+
+// "Lucid Bots" also appears as "LucidBots"; "FastBreak.ai" as "FastBreak AI".
+function nameForms(name) {
+  const forms = new Set();
+  String(name || '').split('/').map(s => s.trim()).filter(Boolean).forEach(n => {
+    forms.add(n);
+    if (/\s/.test(n)) forms.add(n.replace(/\s+/g, ''));
+    const dot = /^(.+)\.(ai|io|co|app)$/i.exec(n);
+    if (dot) forms.add(dot[1] + ' ' + dot[2].toUpperCase());
+  });
+  return Array.from(forms);
+}
+
+function buildProfiles(rows, config) {
+  const overrides = (config && config.companies) || {};
+  const profiles = [], seen = new Set();
+  rows.forEach(r => {
+    const name = (r.title || '').trim();
+    if (!name || (r.status || '').toUpperCase().trim() !== 'APPROVED') return;
+    if (seen.has(name.toLowerCase())) return;
+    seen.add(name.toLowerCase());
+    const o = overrides[name] || {};
+    if (o.skip) return;
+
+    const userQuery = (r.pulse_query || '').trim();
+    const aliases = [].concat(splitList(r.pulse_aliases), o.aliases || [])
+      .filter(a => a && a.toLowerCase() !== name.toLowerCase());
+    const forms = nameForms(name);
+    aliases.forEach(a => { if (!forms.some(f => f.toLowerCase() === a.toLowerCase())) forms.push(a); });
+
+    const nameTokens = new Set(tokenize(forms.join(' ')));
+    const keywords = [r.pulse_keywords || ''].concat(o.keywords || []).join(',');
+    const terms = contextTerms(r.description, r.category, keywords, nameTokens);
+
+    profiles.push({
+      name: name,
+      forms: forms,
+      domain: hostOf(o.domain || r.domain || r.link || ''),
+      category: (r.category || '').trim(),
+      isEcosystem: (r.category || '').trim().toLowerCase() === 'ecosystem',
+      nameHasCharlotte: /\b(charlotte|clt)\b/i.test(name),
+      words: terms.words,
+      phrases: terms.phrases,
+      ownerWords: terms.owner,       // single words the owner listed in pulse_keywords — trusted like phrases
+      excludeKeywords: [].concat(splitList(r.pulse_exclude_keywords), o.exclude_keywords || []).map(k => k.toLowerCase()),
+      userQuery: userQuery
+    });
+  });
+  return profiles;
+}
+
+// ── Searches ─────────────────────────────────────────────────
+
+function buildQueries(profile, config, now) {
+  const after = new Date((now || Date.now()) - config.windowDays * 86400000).toISOString().slice(0, 10);
+  const quoted = profile.forms.slice(0, 4).map(f => '"' + f + '"');
+  const who = quoted.length > 1 ? '(' + quoted.join(' OR ') + ')' : quoted[0];
+  const tail = ' after:' + after;
+  // Google returns a sample, and a different one with and without a date filter — ask both ways.
+  const queries = [{ type: 'bare', q: who }, { type: 'bare', q: who + tail }];
+  if (profile.domain) queries.push({ type: 'domain', q: who + ' "' + profile.domain + '"' + tail });
+  const ctx = profile.phrases.slice(0, 4).map(p => '"' + p + '"').concat(profile.words.slice(0, 5));
+  if (ctx.length) queries.push({ type: 'context', q: who + ' (' + ctx.join(' OR ') + ')' + tail });
+  if (!profile.nameHasCharlotte) {
+    queries.push({ type: 'local', q: who + ' (' + config.localPhrases.map(p => '"' + p + '"').join(' OR ') + ')' + tail });
+  }
+  if (profile.userQuery) queries.push({ type: 'user', q: profile.userQuery + tail });
+  return queries;
+}
+
+// ── How the name is used in a headline ───────────────────────
+
+// Words that can sit next to a company name without being part of a longer name.
+const FUNCTION_WORDS = new Set(('a an the and or but nor so yet in on at to for of with by from as into onto over ' +
+  'after before amid amidst during through via per vs versus is are was were be been being has have had will ' +
+  'would could should may might can not no its their his her our your this that these those it they we you he ' +
+  'she who which what how when where why than then now just also still again more most new up out off about ' +
+  'ahead behind between among against without within under near inside outside following despite because while ' +
+  'if once until since both either neither all any some each every other another such only own same too very ' +
+  'here there today tomorrow yesterday says said').split(/\s+/));
+
+const VERB_BASES = ('acquire add adopt advance aim announce appoint approve arrive ask award back bag bank beat ' +
+  'become begin bet boost break bring build buy call celebrate change charge chart choose claim close co-found ' +
+  'collaborate come complete confirm connect continue create cut debut deliver deploy detail double draw drive ' +
+  'drop earn eliminate emerge enable end enhance enter expand explain extend eye face fall file fill find finish ' +
+  'form found fuel gain get give go grab grow help highlight hire hit hold host improve include increase ' +
+  'integrate introduce invest join keep kick land launch lay lead leave let lift look lose make mark meet merge ' +
+  'move name near need net offer open operate partner pick pilot pivot plan post power prepare present promote ' +
+  'push put raise reach receive recognize redefine release rename report reveal roll run scale score secure ' +
+  'see seek select sell set share shift show shut sign simplify snag speed spin start stay step strengthen ' +
+  'surpass take tap target team tell top triple turn unveil upgrade use want welcome win work accelerate accuse ' +
+  'attend automate certify climb combine consider cost deepen demo embrace empower establish exceed expect ' +
+  'explore feature fine focus forecast forge generate handle harness hike honor inspire issue jump leverage ' +
+  'link list lower maintain manage map match measure miss modernize monitor mull navigate notch order outline ' +
+  'own pass pause pay perform pioneer place play pledge plot pour predict probe project prove provide publish ' +
+  'pull pursue quit ramp rank rate rebrand recall recruit reduce refine register reinvent reject relocate ' +
+  'remain renew reopen replace require reshape resolve respond restore restructure resume retain retire ' +
+  'return revamp review ride rise rush save say schedule send serve settle shape ship showcase shrink shutter ' +
+  'slash slide slip slow soar solve spark speak spend split sponsor spot spur stall stand stop streamline ' +
+  'strike struggle submit succeed sue supply surge survey suspend swap switch tackle talk test thrive tie ' +
+  'tighten tout track train transfer transform transition treat trim try tumble undergo unite unlock update ' +
+  'urge value visit vote vow wait warn watch weigh withdraw write').split(/\s+/);
+const VERBS = new Set();
+VERB_BASES.forEach(v => {
+  VERBS.add(v); VERBS.add(v + 's'); VERBS.add(v + 'es'); VERBS.add(v + 'ed'); VERBS.add(v + 'd'); VERBS.add(v + 'ing');
+  if (v.endsWith('e')) VERBS.add(v.slice(0, -1) + 'ing');
+  if (v.endsWith('y')) { VERBS.add(v.slice(0, -1) + 'ies'); VERBS.add(v.slice(0, -1) + 'ied'); }
+});
+('bought brought built came chose drew drove fell found gave gets got grew held kept led left lost made met ' +
+ 'paid ran rose saw sold sent took told went won wins').split(/\s+/).forEach(v => VERBS.add(v));
+
+// Descriptors that legitimately precede a company name ("fintech startup Finzly").
+const DESCRIPTORS = new Set(('startup company firm fintech platform provider maker giant unicorn developer vendor ' +
+  'venture brand app marketplace accelerator incubator fund investor nonprofit newsletter outlet operator ' +
+  'retailer manufacturer business group ceo founder co-founder cofounder president cto coo cfo by').split(/\s+/));
+
+function isCapitalized(tok) { return /^[^A-Za-z0-9]*[A-Z]/.test(tok); }
+function bareToken(tok) { return tok.toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, ''); }
+
+function isTitleCase(title) {
+  const toks = title.split(/\s+/).slice(1).filter(t => /[A-Za-z]/.test(t) && bareToken(t).length >= 4);
+  if (toks.length < 3) return false;
+  return toks.filter(isCapitalized).length / toks.length >= 0.6;
+}
+
+// Find the company's name in a headline and describe HOW it is used.
+// Returns null when the name is absent, else the most favourable occurrence:
+//   commonNoun     — written in lowercase ("a path to profitability")
+//   partOfOtherName— glued to another proper noun ("Rebel Wilson", "EKOS Dental Group", "Honda Rebel")
+//   subject        — opens the headline or is possessive ("Finzly appoints…", "Passport's sale…")
+//   exactBrandCase — matches a stylised brand spelling exactly ("LeanTaaS", "REBEL")
+function analyzeName(title, profile) {
+  const titleCase = isTitleCase(title);
+  const upperTitle = title === title.toUpperCase();
+  const known = new Set(tokenize(profile.words.join(' ') + ' ' + profile.phrases.join(' ')));
+  let best = null;
+
+  profile.forms.forEach(form => {
+    const pattern = escapeRegex(form).replace(/\s+/g, '[\\s-]+');
+    const re = new RegExp('(?<![A-Za-z0-9])' + pattern + '(?![A-Za-z0-9])', 'gi');
+    let m;
+    while ((m = re.exec(title))) {
+      const text = m[0];
+      const before = title.slice(0, m.index);
+      const after = title.slice(m.index + text.length);
+      // Compare capitals word by word: "Charlotte fund" is not "Charlotte Fund",
+      // and "PET screening" / "EKOS" are not "Pet Screening" / "ekos".
+      const formWords = form.split(/\s+/), textWords = text.split(/[\s-]+/);
+      let commonNoun = false, differentCapitals = false;
+      if (formWords.length === textWords.length) {
+        formWords.forEach((fw, i) => {
+          const tw = textWords[i];
+          if (FUNCTION_WORDS.has(fw.toLowerCase())) return;
+          if (/^[A-Z]/.test(fw) && /^[a-z]/.test(tw)) commonNoun = true;
+          if (!upperTitle && tw.length >= 3 && /[A-Z]/.test(tw) && tw === tw.toUpperCase() && fw !== fw.toUpperCase()) differentCapitals = true;
+        });
+      } else {
+        commonNoun = form !== form.toLowerCase() && text === text.toLowerCase();
+      }
+
+      const possessive = /^['’]s\b/.test(after);
+      const nextTok = (/^\s+(\S+)/.exec(after) || [])[1] || '';
+      const prevTok = (/(\S+)\s+$/.exec(before) || [])[1] || '';
+      const nb = bareToken(nextTok), pb = bareToken(prevTok);
+      const benign = (bare, extra) => !bare || FUNCTION_WORDS.has(bare) || VERBS.has(bare) ||
+        known.has(bare) || (extra && extra.has(bare)) || /^\d/.test(bare);
+      const numericModel = /^\d+[a-z]{0,2}$/i.test(nb);
+
+      // A capitalised neighbour with no punctuation between is another name's other half.
+      // In a Title Case Headline every word is capitalised, so there a neighbour that
+      // looks like a verb ("Certified", "Expands") is not taken as part of a name.
+      const verbish = titleCase && (VERBS.has(nb) || /ed$/.test(nb));
+      // "Star-Polymer", "tau-PET screening", "Passport-style" — hyphenated into another word.
+      const hyphenated = /[A-Za-z0-9][-‐‑]$/.test(before) ||
+        (/^[-‐‑][A-Za-z0-9]/.test(after) && !/^[-‐‑](backed|owned|led|based|powered|funded|built|acquired)\b/i.test(after));
+      const gluedNext = !!nextTok && !possessive && /^\s+[A-Za-z0-9]/.test(after) &&
+        (numericModel || (isCapitalized(nextTok) && !benign(nb, DESCRIPTORS) && !verbish));
+      const gluedPrev = !!prevTok && !/[,:;|)"”’\]—–-]$/.test(prevTok) && isCapitalized(prevTok) &&
+        !benign(pb, DESCRIPTORS) && !/['’]s$/.test(prevTok) && !/-based$/i.test(prevTok) &&
+        !(titleCase && (VERBS.has(pb) || /ed$/.test(pb)));
+      const certainOther = hyphenated || differentCapitals;
+      const partOfOtherName = gluedNext || gluedPrev || certainOther;
+      // In a Title Case Headline a capitalised neighbour proves much less.
+      const weakGlue = partOfOtherName && !certainOther && titleCase;
+
+      const lead = bareToken(before.replace(/[^A-Za-z0-9\s-]/g, ' ').trim().split(/\s+/).pop() || '');
+      const atStart = before.trim() === '' || (before.trim().split(/\s+/).length <= 3 &&
+        (DESCRIPTORS.has(lead) || /-based$/.test(lead)));
+      const subject = !partOfOtherName && !commonNoun && (possessive || atStart);
+
+      // "LeanTaaS", "FastBreak.ai", "Msg2ai" spelled exactly are unmistakable; "REBEL" in capitals less so.
+      const exact = !upperTitle && text.replace(/[\s-]+/g, ' ') === form;
+      const distinctSpelling = exact && /[a-z0-9.][A-Z]|\d|\./.test(form);
+      const exactBrandCase = exact && (distinctSpelling || /^[A-Z0-9]{3,}$/.test(form));
+
+      const rank = (commonNoun ? 0 : 4) + (partOfOtherName ? 0 : 2) + (subject ? 1 : 0) + (exactBrandCase ? 0.5 : 0);
+      if (!best || rank > best.rank) {
+        best = { rank, form, text, commonNoun, partOfOtherName, weakGlue, subject, exactBrandCase, distinctSpelling };
+      }
+    }
+  });
+  return best;
+}
+
+// ── Scoring ──────────────────────────────────────────────────
+
+function titleTermHits(title, profile) {
+  const low = ' ' + normalizeTitle(title) + ' ';
+  const toks = tokenize(title);
+  const hits = [];
+  profile.phrases.forEach(p => { if (low.indexOf(' ' + normalizeTitle(p) + ' ') !== -1) hits.push(p); });
+  profile.words.forEach(w => {
+    if (hits.some(h => h.split(' ').some(part => sameStem(part, w)))) return;
+    if (toks.some(t => sameStem(t, w))) hits.push(w);
+  });
+  return hits;
+}
+
+function localityInTitle(title) {
+  if (/\bcharlotte-based\b|\bcharlotte[’']s\b|\bcharlotte,? n\.?c\.?(?![a-z])|\bqueen city\b/i.test(title) || /\bCLT\b/.test(title)) return true;
+  // "Charlotte" followed by a capitalised word is usually a person ("Charlotte MacInnes").
+  const m = /\bCharlotte\b(\s+(\S+))?/.exec(title);
+  if (!m) return false;
+  const next = m[2] || '';
+  if (!next) return true;
+  const nb = bareToken(next);
+  return !isCapitalized(next) || FUNCTION_WORDS.has(nb) || VERBS.has(nb) || DESCRIPTORS.has(nb) ||
+    /^(tech|area|region|metro|market|office|hq|headquarters|firm|bank|hospital)$/.test(nb);
+}
+
+function sourceMatches(article, domains) {
+  const host = hostOf(article.sourceUrl);
+  return domains.some(d => {
+    const bare = d.split('/')[0];
+    return host === bare || host.endsWith('.' + bare);
+  });
+}
+
+function isJunk(article, profile, config) {
+  if (sourceMatches(article, config.junkSources)) return 'junk-source';
+  const t = article.title;
+  if (profile.forms.some(f => normalizeTitle(f) === normalizeTitle(t))) return 'junk-title';
+  if ((config.junkTitlePatterns || []).some(p => new RegExp(p, 'i').test(t))) return 'junk-title';
+  const low = t.toLowerCase();
+  const hit = profile.excludeKeywords.find(k => low.indexOf(k) !== -1);
+  if (hit) return 'exclude-keyword:' + hit;
+  return '';
+}
+
+// Proof of identity, as opposed to a merely related topic: the company's own
+// domain in the article, the owner's custom search, a Charlotte outlet or
+// "Charlotte" in the headline, a phrase from its description (or an owner
+// keyword) in the headline, an unmistakable brand spelling, or two independent
+// full-text searches agreeing.
+function hasProof(c, profile) {
+  const strongTerm = c.termHits.some(h => /[\s-]/.test(h) || profile.ownerWords.indexOf(h) !== -1);
+  return (c.name.distinctSpelling && !c.name.partOfOtherName) || c.queries.has('domain') || c.queries.has('user') ||
+    c.ownSite || c.localPublisher || strongTerm || (!profile.nameHasCharlotte && c.locality) ||
+    (c.queries.has('context') && c.queries.has('local'));
+}
+
+// Share of a company's bare-name results that anything at all corroborates —
+// another search, the headline's own wording, a Charlotte outlet. Deliberately
+// looser than hasProof: this asks "is the name usually ours?", not "is this one ours?".
+// 0 ⇒ the name is a common word or shared with others; 1 ⇒ it is unmistakable.
+// Smoothed toward a cautious 0.35 so two or three results do not swing it.
+// Only stories inside the window count: the confirming searches are date-limited,
+// so an older bare-name result could never be confirmed.
+function distinctiveness(candidates, profile, cutoff) {
+  const bare = candidates.filter(c => c.queries.has('bare') && c.name && (!cutoff || c.article.published >= cutoff));
+  const confirmed = bare.filter(c => !c.name.commonNoun && !c.name.partOfOtherName &&
+    (hasProof(c, profile) || c.queries.has('context') || c.queries.has('local') || c.termHits.length > 0));
+  const PRIOR = 0.35, PRIOR_WEIGHT = 4;
+  return (confirmed.length + PRIOR * PRIOR_WEIGHT) / (bare.length + PRIOR_WEIGHT);
+}
+
+function scoreCandidate(c, profile, d, config) {
+  const w = config.weights;
+  const why = [];
+  let score = w.base + Math.round(w.distinctiveName * d);
+  why.push('name:' + Math.round(d * 100) + '%');
+
+  let prov = 0;
+  if (c.queries.has('domain'))  { prov += w.domainQuery;  why.push('domain-search'); }
+  if (c.queries.has('user'))    { prov += w.userQuery;    why.push('custom-search'); }
+  if (c.queries.has('context')) { prov += w.contextQuery; why.push('context-search'); }
+  if (c.queries.has('local'))   { prov += w.localQuery;   why.push('local-search'); }
+  score += Math.min(prov, w.provenanceCap);
+
+  if (c.termHits.length) {
+    score += Math.min(w.titleTermFirst + (c.termHits.length - 1) * w.titleTermNext, w.titleTermCap);
+    why.push('about:' + c.termHits.slice(0, 3).join('+'));
+  }
+  if (c.ownSite) { score += w.ownSite; why.push('own-site'); }
+  if (!profile.nameHasCharlotte && c.locality) { score += w.localityInTitle; why.push('charlotte-in-title'); }
+  if (c.localPublisher) { score += w.localPublisher; why.push('local-publisher'); }
+  if (c.name.distinctSpelling) { score += w.distinctSpelling; why.push('brand-spelling'); }
+  else if (c.name.exactBrandCase) { score += w.exactBrandCase; why.push('brand-capitals'); }
+  if (c.name.subject) { score += w.nameIsSubject; why.push('headline-subject'); }
+  if (c.name.partOfOtherName) {
+    score += c.name.weakGlue ? Math.round(w.partOfOtherName / 2) : w.partOfOtherName;
+    why.push(c.name.weakGlue ? 'maybe-other-name' : 'part-of-other-name');
+  }
+  if (c.name.commonNoun) { score += w.commonNounUse; why.push('lowercase-word'); }
+
+  // A name shared with other things needs proof of identity, not just a related topic.
+  if (d < config.ambiguousBelow && !hasProof(c, profile) && score >= config.showScore) {
+    score = config.showScore - 1;
+    why.push('needs-proof');
+  }
+
+  return { score: Math.max(0, Math.min(100, score)), why: why };
+}
+
+// Score everything one company's searches returned.
+// results: [{ type: 'bare'|'domain'|'context'|'local'|'user', articles: [...] }]
+function scoreCompany(profile, results, config, now) {
+  const cutoff = new Date((now || Date.now()) - config.windowDays * 86400000).toISOString();
+  const byUrl = new Map();
+  results.forEach(r => r.articles.forEach(a => {
+    let c = byUrl.get(a.url);
+    if (!c) { c = { article: a, queries: new Set() }; byUrl.set(a.url, c); }
+    c.queries.add(r.type);
+  }));
+
+  const candidates = [], rejected = [];
+  byUrl.forEach(c => {
+    c.name = analyzeName(c.article.title, profile);
+    if (!c.name) return;                       // company not named in the headline
+    const junk = isJunk(c.article, profile, config);
+    if (junk) { rejected.push({ title: c.article.title, source: c.article.source, reason: junk }); return; }
+    c.termHits = titleTermHits(c.article.title, profile);
+    c.locality = localityInTitle(c.article.title);
+    c.localPublisher = sourceMatches(c.article, config.localPublishers);
+    c.ownSite = !!profile.domain && sourceMatches(c.article, [profile.domain]);
+    candidates.push(c);
+  });
+
+  const d = distinctiveness(candidates, profile, cutoff);
+  const scored = candidates.filter(c => c.article.published >= cutoff).map(c => {
+    const s = scoreCandidate(c, profile, d, config);
+    return Object.assign({ company: profile.name, score: s.score, why: s.why, localPublisher: c.localPublisher }, c.article);
+  });
+  return { distinctiveness: d, scored: scored, rejected: rejected };
+}
+
+// ── Merge, dedup, prune ──────────────────────────────────────
+
+const WIRE_HOSTS = ['prnewswire.com', 'businesswire.com', 'globenewswire.com', 'einpresswire.com', 'accesswire.com'];
+
+// Which copy of a syndicated story to keep: local outlet, then the original wire, then the earliest.
+function preferCopy(a, b) {
+  const rank = x => (x.localPublisher ? 2 : 0) + (WIRE_HOSTS.indexOf(hostOf(x.sourceUrl)) !== -1 ? 1 : 0);
+  if (rank(a) !== rank(b)) return rank(a) > rank(b) ? a : b;
+  if (a.score !== b.score) return a.score > b.score ? a : b;
+  return a.published <= b.published ? a : b;
+}
+
+// One card per story: fold the same URL scored for several companies into one
+// entry tagged with all of them, then collapse syndicated copies by headline.
+function mergeArticles(scored, config, opts) {
+  opts = opts || {};
+  const threshold = opts.titleThreshold != null ? opts.titleThreshold : 0.85;
+  const byUrl = new Map();
+  scored.filter(a => a.score >= config.storeScore).forEach(a => {
+    const cur = byUrl.get(a.url);
+    if (!cur) { byUrl.set(a.url, Object.assign({}, a, { companies: [a.company] })); return; }
+    if (cur.companies.indexOf(a.company) === -1 && a.score >= config.showScore) cur.companies.push(a.company);
+    if (a.score > cur.score) {
+      const companies = [a.company].concat(cur.companies.filter(c => c !== a.company));
+      byUrl.set(a.url, Object.assign({}, a, { companies: companies }));
+    }
+  });
+
+  const kept = [];
+  Array.from(byUrl.values())
+    .sort((a, b) => a.published < b.published ? -1 : a.published > b.published ? 1 : (a.url < b.url ? -1 : 1))
+    .forEach(a => {
+      const norm = normalizeTitle(a.title);
+      for (let i = 0; i < kept.length; i++) {
+        const k = kept[i];
+        const days = Math.abs(new Date(a.published) - new Date(k.published)) / 86400000;
+        if (days > 14) continue;
+        if (normalizeTitle(k.title) === norm || titleSimilarity(a.title, k.title) >= threshold) {
+          const win = preferCopy(k, a);
+          const companies = k.companies.slice();
+          a.companies.forEach(c => { if (companies.indexOf(c) === -1) companies.push(c); });
+          const primary = win.company;
+          kept[i] = Object.assign({}, win, {
+            score: Math.max(k.score, a.score),
+            companies: [primary].concat(companies.filter(c => c !== primary))
+          });
+          return;
+        }
+      }
+      kept.push(a);
+    });
+  return kept;
+}
+
+function applyOverrides(articles, overrides) {
+  const urls = new Set(((overrides && overrides.excludeUrls) || []).map(canonicalUrl));
+  const titles = ((overrides && overrides.excludeTitles) || []).map(normalizeTitle).filter(Boolean);
+  return articles.filter(a => {
+    if (urls.has(canonicalUrl(a.url))) return false;
+    const n = normalizeTitle(a.title);
+    return !titles.some(t => n === t || n.indexOf(t) !== -1);
+  });
+}
+
+// Combine this run with the stored feed. Stories that have scrolled out of
+// Google's results stay until they age out; companies no longer in the
+// directory drop out; first_seen survives.
+function mergeWithPrevious(fresh, previous, activeCompanies, config, now) {
+  const cutoff = new Date((now || Date.now()) - config.windowDays * 86400000).toISOString();
+  const active = new Set(activeCompanies);
+  const prevByUrl = new Map((previous || []).map(a => [a.url, a]));
+  const nowIso = new Date(now || Date.now()).toISOString();
+  const out = new Map();
+  fresh.forEach(a => {
+    const p = prevByUrl.get(a.url);
+    out.set(a.url, Object.assign({}, a, { first_seen: p && p.first_seen ? p.first_seen : nowIso }));
+  });
+  const freshTitles = fresh.map(a => normalizeTitle(a.title));
+  (previous || []).forEach(p => {
+    if (out.has(p.url) || !active.has(p.company)) return;
+    if (freshTitles.indexOf(normalizeTitle(p.title)) !== -1) return;
+    out.set(p.url, p);
+  });
+  return Array.from(out.values())
+    .filter(a => a.published >= cutoff)
+    .sort((a, b) => a.published > b.published ? -1 : a.published < b.published ? 1 : (a.url < b.url ? -1 : 1));
+}
+
+function toOutput(a) {
+  return {
+    company: a.company,
+    companies: a.companies || [a.company],
+    title: a.title,
+    url: a.url,
+    source: a.source,
+    source_url: a.sourceUrl !== undefined ? a.sourceUrl : a.source_url,
+    published: a.published,
+    score: a.score,
+    why: a.why,
+    first_seen: a.first_seen
+  };
+}
+
+module.exports = {
+  escapeRegex, decodeEntities, normalizeTitle, titleSimilarity, hostOf, canonicalUrl,
+  parseCSV, parseRSS, cleanTitle,
+  tokenize, stem, sameStem, contextTerms, nameForms, buildProfiles, buildQueries,
+  isTitleCase, analyzeName, titleTermHits, localityInTitle, isJunk,
+  hasProof, distinctiveness, scoreCandidate, scoreCompany,
+  mergeArticles, applyOverrides, mergeWithPrevious, toOutput
+};
