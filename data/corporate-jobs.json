@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T12:31:23.870Z",
+ "generated": "2026-11-30T13:07:52.612Z",
  "employers": [
   {
    "company": "Intuit / Credit Karma",
@@ -7,7 +7,8 @@
    "open": 13,
    "sources": [
     "radancy: 50 listed, 1 request(s)"
-   ]
+   ],
+   "last_ok": "2026-11-30T13:07:52.612Z"
   },
   {
    "company": "Scout Motors",
@@ -15,7 +16,8 @@
    "open": 16,
    "sources": [
     "greenhouse: 217 listed, 1 request(s)"
-   ]
+   ],
+   "last_ok": "2026-11-30T13:07:52.612Z"
   },
   {
    "company": "LendingTree",
@@ -24,7 +26,8 @@
    "sources": [
     "greenhouse: 20 listed, 1 request(s)",
     "smartrecruiters: 9 listed, 1 request(s)"
-   ]
+   ],
+   "last_ok": "2026-11-30T13:07:52.612Z"
   },
   {
    "company": "Lowe's",
@@ -32,18 +35,70 @@
    "open": 9,
    "sources": [
     "phenom: 16 listed, 2 request(s)"
-   ]
+   ],
+   "last_ok": "2026-11-30T13:07:52.612Z"
   },
   {
    "company": "Microsoft",
-   "status": "error",
+   "status": "ok",
    "open": 5,
    "sources": [
-    "eightfold: rate-limited (HTTP 429) after 1 request(s)"
-   ]
+    "eightfold: 10 listed, 1 request(s)"
+   ],
+   "last_ok": "2026-11-30T13:07:52.612Z"
   }
  ],
  "jobs": [
+  {
+   "key": "Microsoft:1970393556971484",
+   "company": "Microsoft",
+   "title": "Azure Advanced Cloud Engineer 2 - Customer Focused",
+   "url": "https://apply.careers.microsoft.com/careers/job/1970393556971484",
+   "location": "United States, North Carolina, Charlotte",
+   "role": "Software Engineering",
+   "posted": "2026-11-25T22:39:28.000Z",
+   "first_seen": "2026-11-30T13:07:52.612Z"
+  },
+  {
+   "key": "Microsoft:1970393556952700",
+   "company": "Microsoft",
+   "title": "Principal Data Scientist",
+   "url": "https://apply.careers.microsoft.com/careers/job/1970393556952700",
+   "location": "United States, North Carolina, Charlotte",
+   "role": "Data & AI",
+   "posted": "2026-08-06T05:08:14.000Z",
+   "first_seen": "2026-11-30T13:07:52.612Z"
+  },
+  {
+   "key": "Microsoft:1970393557027529",
+   "company": "Microsoft",
+   "title": "Senior Azure Advanced Cloud Engineer",
+   "url": "https://apply.careers.microsoft.com/careers/job/1970393557027529",
+   "location": "United States, North Carolina, Charlotte",
+   "role": "Software Engineering",
+   "posted": "2026-11-25T22:12:33.000Z",
+   "first_seen": "2026-11-30T13:07:52.612Z"
+  },
+  {
+   "key": "Microsoft:1970393556945411",
+   "company": "Microsoft",
+   "title": "Senior Customer Experience Program Manager",
+   "url": "https://apply.careers.microsoft.com/careers/job/1970393556945411",
+   "location": "United States, North Carolina, Charlotte",
+   "role": "Customer Success",
+   "posted": "2026-11-18T19:18:54.000Z",
+   "first_seen": "2026-11-30T13:07:52.612Z"
+  },
+  {
+   "key": "Microsoft:1970393557050141",
+   "company": "Microsoft",
+   "title": "Senior Technical Support Engineer",
+   "url": "https://apply.careers.microsoft.com/careers/job/1970393557050141",
+   "location": "United States, North Carolina, Charlotte",
+   "role": "Customer Success",
+   "posted": "2026-11-04T16:24:30.000Z",
+   "first_seen": "2026-11-30T13:07:52.612Z"
+  },
   {
    "key": "Lowe's:JR-02594333",
    "company": "Lowe's",
@@ -352,56 +407,6 @@
    "location": "Charlotte, NC, United States",
    "role": "Software Engineering",
    "posted": "2015-08-20T18:44:35.000Z",
-   "first_seen": "2026-11-30T05:57:07.595Z"
-  },
-  {
-   "key": "Microsoft:1970393557025713",
-   "company": "Microsoft",
-   "title": "Digital Solution Engineering",
-   "url": "https://apply.careers.microsoft.com/careers/job/1970393557025713",
-   "location": "United States, North Carolina, Charlotte",
-   "role": "Solutions & Forward-Deployed",
-   "posted": "2026-11-24T15:57:20.000Z",
-   "first_seen": "2026-11-30T05:57:07.595Z"
-  },
-  {
-   "key": "Microsoft:1970393556952699",
-   "company": "Microsoft",
-   "title": "Principal Data Scientist Lead",
-   "url": "https://apply.careers.microsoft.com/careers/job/1970393556952699",
-   "location": "United States, North Carolina, Charlotte",
-   "role": "Data & AI",
-   "posted": "2026-08-06T03:35:37.000Z",
-   "first_seen": "2026-11-30T05:57:07.595Z"
-  },
-  {
-   "key": "Microsoft:1970393557044689",
-   "company": "Microsoft",
-   "title": "Strategic Account Technologist",
-   "url": "https://apply.careers.microsoft.com/careers/job/1970393557044689",
-   "location": "United States, North Carolina, Charlotte",
-   "role": "Solutions & Forward-Deployed",
-   "posted": "2026-11-06T16:56:56.000Z",
-   "first_seen": "2026-11-30T05:57:07.595Z"
-  },
-  {
-   "key": "Microsoft:1970393557046194",
-   "company": "Microsoft",
-   "title": "Technical Support Engineer",
-   "url": "https://apply.careers.microsoft.com/careers/job/1970393557046194",
-   "location": "United States, North Carolina, Charlotte",
-   "role": "Customer Success",
-   "posted": "2026-11-17T20:27:09.000Z",
-   "first_seen": "2026-11-30T05:57:07.595Z"
-  },
-  {
-   "key": "Microsoft:1970393557046191",
-   "company": "Microsoft",
-   "title": "Technical Support Engineer",
-   "url": "https://apply.careers.microsoft.com/careers/job/1970393557046191",
-   "location": "United States, North Carolina, Charlotte",
-   "role": "Customer Success",
-   "posted": "2026-11-17T20:23:22.000Z",
    "first_seen": "2026-11-30T05:57:07.595Z"
   },
   {
