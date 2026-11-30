@@ -20,7 +20,10 @@ feed:
 | Lever | `api.lever.co/v0/postings/{board}` | yes |
 | Ashby | `api.ashbyhq.com/posting-api/job-board/{board}` | yes |
 | SmartRecruiters | `api.smartrecruiters.com/v1/companies/{board}/postings` | yes |
-| Workable, BambooHR, Breezy, Recruitee | their public job lists | not yet |
+| Rippling | the job list in the board page's own data | yes |
+| Workable, Breezy | their public job lists | yes (live boards in use) |
+| ADP Workforce Now | `…/careercenter/public/events/staffing/v1/job-requisitions` | empty board only |
+| BambooHR, Recruitee | their public job lists | not yet |
 
 The board for each company is found one of two ways:
 

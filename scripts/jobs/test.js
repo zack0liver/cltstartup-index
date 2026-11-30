@@ -33,6 +33,25 @@ test('each tested hiring system parses its real feed', () => {
   assert.equal(sr[0].type, 'Full-time');
 });
 
+test('Rippling boards carry their jobs in the page data (Pet Screening, live 2026-11-30)', () => {
+  const html = fs.readFileSync(path.join(__dirname, 'fixtures', 'rippling.html'), 'utf8');
+  const jobs = lib.normalizeJobs(lib.SYSTEMS.rippling.parse(html, 'pet-screening-job-board'), 'Pet Screening', 'rippling');
+  assert.deepEqual(jobs.map(j => j.title).sort(), ['Multimedia Designer', 'Short Term Rental Account Executive']);
+  const d = jobs.find(j => j.title === 'Multimedia Designer');
+  assert.equal(d.location, 'Mooresville, NC');
+  assert.equal(d.charlotte, true);          // Mooresville is in the Charlotte area
+  assert.equal(d.team, 'Marketing');
+  assert.match(d.url, /^https:\/\/ats\.rippling\.com\/pet-screening-job-board\/jobs\//);
+  assert.deepEqual(lib.findBoards('<a href="https://ats.rippling.com/pet-screening-job-board/jobs">Jobs</a>'),
+    [{ ats: 'rippling', slug: 'pet-screening-job-board' }]);
+});
+
+test('ADP boards are found from the careers link and an empty board reads as no jobs (Passport, live 2026-11-30)', () => {
+  const link = 'https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=d23cef2c-fce4-4674-b862-6dab50ccc850&ccId=19000101_000001&lang=en_US';
+  assert.deepEqual(lib.findBoards('<a href="' + link + '">Open roles</a>'), [{ ats: 'adp', slug: 'd23cef2c-fce4-4674-b862-6dab50ccc850' }]);
+  assert.deepEqual(lib.SYSTEMS.adp.parse(fx('adp-empty')), []);
+});
+
 test('normalizeJobs drops general applications and sorts place, type and team', () => {
   const jobs = lib.normalizeJobs(lib.SYSTEMS.ashby.parse(fx('ashby')), 'Old Well Labs', 'ashby');
   assert.deepEqual(jobs.map(j => j.title).sort(), ['Senior Software Engineer, Data', 'Senior Software Engineer, Product']);
@@ -89,12 +108,13 @@ test('findBoards recognises board links and embeds on a company site', () => {
     <a href="https://apply.workable.com/acme/">Workable</a>
     <a href="https://acme.bamboohr.com/careers">BambooHR</a>
     <a href="https://ats.rippling.com/acme/jobs">Rippling</a>
+    <a href="https://app.dover.com/jobs/acme">Dover</a>
     <a href="https://boards.greenhouse.io/embed/job_board">not a board</a>`;
   const found = lib.findBoards(html);
   const ids = found.map(b => b.ats + ':' + (b.slug || b.url));
-  ['greenhouse:acme', 'greenhouse:acmeco', 'ashby:acme-labs', 'lever:acme', 'workable:acme', 'bamboohr:acme']
+  ['greenhouse:acme', 'greenhouse:acmeco', 'ashby:acme-labs', 'lever:acme', 'workable:acme', 'bamboohr:acme', 'rippling:acme']
     .forEach(x => assert.ok(ids.includes(x), x + ' in ' + ids.join(', ')));
-  assert.ok(ids.includes('link:https://ats.rippling.com/acme'));
+  assert.ok(ids.includes('link:https://app.dover.com/jobs/acme'));   // recognised, not readable
   assert.ok(!ids.some(x => /:embed$|:job_board$/.test(x)));
 });
 
@@ -149,6 +169,20 @@ test('a job page with type and a bare country under the heading (Botsplash, live
     '<div>Candidates must be willing to work in the United States. This opportunity is for Full-time, onsite employment only.</div><h3>Job Description</h3>', 'u');
   assert.deepEqual(clt.locations, ['US - Charlotte']);
   assert.equal(lib.normalizeJobs([clt], 'Botsplash', 'site')[0].charlotte, true);
+});
+
+test('a header line holding workplace, type and pay at once (CLT Startup House, live 2026-11-30)', () => {
+  const html = '<h1>Community Engagement Manager.</h1><p>On-site Full-time · W-2 $50–70</p><h2>About the role</h2>';
+  const job = lib.normalizeJobs([lib.parseJobDetail(html, 'https://cltstartuphouse.com/careers/community-manager.html')], 'CLT Startup House', 'site')[0];
+  assert.equal(job.title, 'Community Engagement Manager');
+  assert.equal(job.location, 'Charlotte area (on-site)');
+  assert.equal(job.charlotte, true);
+  assert.equal(job.remote, false);
+  assert.equal(job.type, 'Full-time');
+
+  const remote = lib.normalizeJobs([lib.parseJobDetail('<h1>Engineer</h1><p>Remote · Contract</p><h2>x</h2>', 'u')], 'X', 'site')[0];
+  assert.equal(remote.remote, true);
+  assert.equal(remote.type, 'Contract');
 });
 
 test('findJobPageLinks also accepts /jobs/<role> paths but not navigation words', () => {

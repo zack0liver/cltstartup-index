@@ -52,10 +52,10 @@ async function get(url, accept) {
 
 async function readBoard(source) {
   const sys = lib.SYSTEMS[source.ats];
-  const r = await get(sys.feed(source.slug), 'application/json');
+  const r = await get(sys.feed(source.slug), sys.html ? 'text/html' : 'application/json');
   if (r.status === 404) return { missing: true, jobs: [] };
   if (r.status !== 200) throw new Error('HTTP ' + r.status);
-  return { jobs: sys.parse(JSON.parse(r.text), source.slug) };
+  return { jobs: sys.parse(sys.html ? r.text : JSON.parse(r.text), source.slug) };
 }
 
 // Look at the company's own site for a job board, or failing that, job listings in its careers page.
