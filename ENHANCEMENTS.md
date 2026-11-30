@@ -185,6 +185,9 @@ in `scripts/jobs/corporate.js`.
 - Microsoft's search ranks by location rather than filtering, and is read 50 results per request
   for at most 2 requests; Charlotte roles ranked beyond the first 100 would be missed (23 matched in
   the survey, so not yet).
+- Each employer shows at most 25 roles (`capPerEmployer`) and is read with at most 3 requests
+  (Phenom 10 roles per request, Workday 20). No employer hits either limit today; the run
+  summary says "stopped at the request limit" when one does.
 - Roles at sites just outside the Charlotte-area list (Blythewood SC for Scout Motors, Winston-Salem
   for Lowe's) are dropped on purpose.
 Mitigation: for multi-location roles, read the role's own page for its full location list when the
