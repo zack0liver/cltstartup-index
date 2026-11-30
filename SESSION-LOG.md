@@ -279,3 +279,10 @@
 - Logic changes from the tuning pass: names can be marked `unique` / `shared`; only hand-picked keywords count as proof (description-derived phrases such as "second life" or "short term" no longer do) and they weigh more; a keyword does not rescue a name glued to another name ("Honda Passport", "Hokie Passport"); Charlotte in the headline weighs more; `domainSearch: false` for word-like domains (polymer.co matched "Shin-Etsu Polymer Co."); more headline verbs; junk patterns for shareholder alerts and franchise-cost pages.
 - Result on the same saved searches: 165 → 201 stories shown, 37 → 42 companies. Gains are real coverage that sampling had hidden (Finzly, FastBreak AI, Frontier Growth, Skiptown, Stork Exchange's acquisition, Whip Around, The Pearl, Franzy, REBEL's app launch). All 19 stories shown for shared names outside The Pearl were checked by hand.
 - Worth knowing: DebtBook has rebranded as **Monetary** — a common word. Future coverage will need a `shared` entry with keywords (treasury, public finance) once the directory name changes.
+- Workflow actions updated to v7 (PR #8); pull requests that change the Pulse workflow now get a test run.
+
+### Careers page (new, same session)
+- `jobs.html` + `scripts/jobs/` + `.github/workflows/jobs.yml` (daily 10:43 UTC): current openings read from each company's own job board through the hiring system's public feed (Greenhouse, Lever, Ashby, SmartRecruiters tested; Workable, BambooHR, Breezy, Recruitee written to their published formats).
+- Boards are confirmed in `scripts/jobs/config.json` or discovered from a link on the company's own website, never guessed: a probe that guessed board names found a different "Zinnia" (insurance) and a different "Passport" (shipping).
+- Six boards confirmed by hand: Aiwyn, Field Materials, LeanTaaS, Lucid Bots, Old Well Labs, Siftwell Analytics. Initial `data/jobs.json` covers only these (16 roles, 5 companies); the first run on GitHub's servers discovers the rest.
+- Careers link added to the nav on the directory and Pulse pages.

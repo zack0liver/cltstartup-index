@@ -1,0 +1,134 @@
+// Run with:  node --test scripts/jobs/test.js
+// fixtures/*.json are trimmed real responses from each hiring system's public feed.
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+const lib = require('./lib.js');
+
+const fx = name => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', name + '.json'), 'utf8'));
+const NOW = Date.parse('2026-11-30T00:00:00Z');
+
+test('each tested hiring system parses its real feed', () => {
+  const gh = lib.SYSTEMS.greenhouse.parse(fx('greenhouse'), 'zinnia');
+  assert.equal(gh.length, 3);
+  assert.equal(gh[0].title, 'Associate II - Licensing');
+  assert.match(gh[0].url, /^https:\/\/job-boards\.greenhouse\.io\/zinnia\/jobs\/\d+$/);
+  assert.equal(gh[0].team, 'Insurance, Wealth, & Distribution');
+
+  const lv = lib.SYSTEMS.lever.parse(fx('lever'), 'leantaas');
+  assert.equal(lv.length, 2);
+  assert.equal(lv[0].type, 'Full Time');
+  assert.equal(lv[0].workplace, 'remote');
+  assert.match(lv[0].posted, /^2026-/);
+
+  const ab = lib.SYSTEMS.ashby.parse(fx('ashby'), 'old-well-labs');
+  assert.equal(ab.length, 3);
+  assert.ok(ab.some(j => j.title === 'General Interest'));
+
+  const sr = lib.SYSTEMS.smartrecruiters.parse(fx('smartrecruiters'), 'ServiceNow');
+  assert.equal(sr.length, 2);
+  assert.match(sr[0].url, /^https:\/\/jobs\.smartrecruiters\.com\/ServiceNow\/\d+$/);
+  assert.equal(sr[0].type, 'Full-time');
+});
+
+test('normalizeJobs drops general applications and sorts place, type and team', () => {
+  const jobs = lib.normalizeJobs(lib.SYSTEMS.ashby.parse(fx('ashby')), 'Old Well Labs', 'ashby');
+  assert.deepEqual(jobs.map(j => j.title).sort(), ['Senior Software Engineer, Data', 'Senior Software Engineer, Product']);
+  const data = jobs.find(j => j.title.endsWith('Data'));
+  assert.equal(data.charlotte, true);
+  assert.equal(data.team, 'Engineering');
+  assert.equal(data.type, 'Full-time');
+  assert.equal(data.key, 'ashby:' + fx('ashby').jobs.find(j => j.title.endsWith('Data')).id);
+
+  const remote = lib.normalizeJobs([{ id: 1, title: 'Account Executive', url: 'u', locations: ['United States'], workplace: 'Remote', team: 'Sales', type: 'FullTime' }], 'X', 'ashby')[0];
+  assert.equal(remote.location, 'Remote · United States');
+  assert.equal(remote.remote, true);
+  assert.equal(remote.charlotte, false);
+  assert.equal(remote.team, 'Sales');
+});
+
+test('general-application postings are recognised', () => {
+  ['General Interest', 'General Application', "Don't see a role? Apply here", 'Join our Talent Community', 'Future Opportunities']
+    .forEach(t => assert.ok(lib.GENERAL_APPLICATION.test(t), t));
+  ['General Manager', 'Talent Acquisition Partner', 'Senior Software Engineer']
+    .forEach(t => assert.ok(!lib.GENERAL_APPLICATION.test(t), t));
+});
+
+test('placeOf knows the Charlotte area and remote roles', () => {
+  assert.deepEqual(lib.placeOf({ locations: ['Fort Mill, SC'] }), { charlotte: true, remote: false });
+  assert.deepEqual(lib.placeOf({ locations: ['Charlotte, NC', 'Remote (US)'] }), { charlotte: true, remote: true });
+  assert.deepEqual(lib.placeOf({ locations: ['Atlanta, GA'], workplace: 'Hybrid' }), { charlotte: false, remote: false });
+  assert.deepEqual(lib.placeOf({ locations: ['Europe'], workplace: 'remote' }), { charlotte: false, remote: true });
+});
+
+test('typeOf and teamOf map the many spellings onto a few buckets', () => {
+  assert.equal(lib.typeOf('FullTime'), 'Full-time');
+  assert.equal(lib.typeOf('Full Time'), 'Full-time');
+  assert.equal(lib.typeOf('permanent'), 'Full-time');
+  assert.equal(lib.typeOf('Intern'), 'Internship');
+  assert.equal(lib.typeOf('Contractor'), 'Contract');
+  assert.equal(lib.teamOf({ team: 'Customer Success', title: 'Senior Process Optimization Specialist' }), 'Customer');
+  assert.equal(lib.teamOf({ team: '', title: 'Director of FP&A' }), 'Finance & People');
+  assert.equal(lib.teamOf({ team: '', title: 'Chief of Staff' }), 'Other');
+  assert.equal(lib.teamOf({ team: '', title: 'Staff Accountant' }), 'Finance & People');
+  assert.equal(lib.teamOf({ team: '', title: 'Dog Daycare Attendant' }), 'Operations');
+});
+
+test('findBoards recognises board links and embeds on a company site', () => {
+  const html = `
+    <a href="https://boards.greenhouse.io/acme">Jobs</a>
+    <script src="https://boards.greenhouse.io/embed/job_board/js?for=acmeco"></script>
+    <iframe src="https://jobs.ashbyhq.com/acme-labs/embed?version=2"></iframe>
+    <a href="https:\\/\\/jobs.lever.co\\/acme">escaped in JSON</a>
+    <a href="https://apply.workable.com/acme/">Workable</a>
+    <a href="https://acme.bamboohr.com/careers">BambooHR</a>
+    <a href="https://ats.rippling.com/acme/jobs">Rippling</a>
+    <a href="https://boards.greenhouse.io/embed/job_board">not a board</a>`;
+  const found = lib.findBoards(html);
+  const ids = found.map(b => b.ats + ':' + (b.slug || b.url));
+  ['greenhouse:acme', 'greenhouse:acmeco', 'ashby:acme-labs', 'lever:acme', 'workable:acme', 'bamboohr:acme']
+    .forEach(x => assert.ok(ids.includes(x), x + ' in ' + ids.join(', ')));
+  assert.ok(ids.includes('link:https://ats.rippling.com/acme'));
+  assert.ok(!ids.some(x => /:embed$|:job_board$/.test(x)));
+});
+
+test('findCareersLinks keeps same-site careers pages, best first', () => {
+  const html = `<a href="/about">About</a><a href="/join-us">Join us</a><a href="https://acme.com/careers">Careers</a>
+    <a href="https://twitter.com/acme/jobs">Twitter</a><a href="mailto:jobs@acme.com">Email</a>`;
+  assert.deepEqual(lib.findCareersLinks(html, 'https://acme.com/'), ['https://acme.com/careers', 'https://acme.com/join-us']);
+});
+
+test('parseJsonLdJobs reads schema.org job postings from a careers page', () => {
+  const html = `<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+    {"@type":"Organization","name":"Acme"},
+    {"@type":"JobPosting","title":"Kennel Attendant","url":"https://acme.com/careers/12","datePosted":"2026-11-01",
+     "employmentType":"PART_TIME","jobLocation":{"@type":"Place","address":{"addressLocality":"Charlotte","addressRegion":"NC"}}}]}
+  </script><script type="application/ld+json">not json</script>`;
+  const jobs = lib.normalizeJobs(lib.parseJsonLdJobs(html, 'https://acme.com/careers'), 'Acme', 'page');
+  assert.equal(jobs.length, 1);
+  assert.equal(jobs[0].title, 'Kennel Attendant');
+  assert.equal(jobs[0].location, 'Charlotte, NC');
+  assert.equal(jobs[0].type, 'Part-time');
+  assert.equal(jobs[0].charlotte, true);
+});
+
+test('mergeJobs keeps first_seen, drops filled roles, and holds a failed board', () => {
+  const day = d => new Date(NOW - d * 86400000).toISOString();
+  const previous = [
+    { key: 'a:1', company: 'A', title: 'Still open', first_seen: day(20) },
+    { key: 'a:2', company: 'A', title: 'Filled', first_seen: day(30) },
+    { key: 'b:1', company: 'B', title: 'Board down today', first_seen: day(5) }
+  ];
+  const fresh = [{ key: 'a:1', company: 'A', title: 'Still open' }, { key: 'a:3', company: 'A', title: 'New' }];
+  const out = lib.mergeJobs(fresh, previous, ['B'], NOW);
+  assert.deepEqual(out.map(j => j.key), ['a:3', 'b:1', 'a:1']);
+  assert.equal(out.find(j => j.key === 'a:1').first_seen, day(20));
+  assert.equal(out.find(j => j.key === 'a:3').first_seen, new Date(NOW).toISOString());
+});
+
+test('updateHistory records a daily count per company and trims old days', () => {
+  const h = lib.updateHistory({ '2026-01-01': { A: 1 }, '2026-11-29': { A: 2 } }, [{ company: 'A' }, { company: 'A' }, { company: 'B' }], NOW, 2);
+  assert.deepEqual(h, { '2026-11-29': { A: 2 }, '2026-11-30': { A: 2, B: 1 } });
+});

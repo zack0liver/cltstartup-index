@@ -1,0 +1,241 @@
+#!/usr/bin/env node
+// ============================================================
+// CLTStartups — Careers feed runner.
+// Reads the company directory, finds each company's job board (from
+// config.json, or from a link on the company's own website), reads the
+// board's public feed and writes data/jobs.json.
+//
+//   node scripts/jobs/fetch.js                    normal run
+//   node scripts/jobs/fetch.js --dry-run          build and report, write nothing
+//   node scripts/jobs/fetch.js --only "Aiwyn,Lucid Bots"
+//   node scripts/jobs/fetch.js --companies f.csv  read the directory from a file
+//   node scripts/jobs/fetch.js --rediscover       ignore cached discovery results
+//   node scripts/jobs/fetch.js --report f.md      also write the run report to a file
+//   node scripts/jobs/fetch.js --out f.json       write the feed somewhere else
+// ============================================================
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const pulse = require('../pulse/lib.js');
+const lib = require('./lib.js');
+
+const ROOT = path.resolve(__dirname, '..', '..');
+const ALGORITHM = 'jobs-1';
+const UA = 'Mozilla/5.0 (compatible; careers-feed/1.0)';
+
+function args() {
+  const a = process.argv.slice(2), o = {};
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] === '--dry-run') o.dryRun = true;
+    else if (a[i] === '--rediscover') o.rediscover = true;
+    else if (a[i].startsWith('--')) o[a[i].slice(2)] = a[++i];
+  }
+  return o;
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const readJson = (file, fallback) => { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { return fallback; } };
+
+let DELAY = 400;
+async function get(url, accept) {
+  await sleep(DELAY);
+  const res = await fetch(url, {
+    headers: { 'User-Agent': UA, 'Accept': accept || '*/*' },
+    redirect: 'follow',
+    signal: AbortSignal.timeout(20000)
+  });
+  const text = await res.text();
+  return { status: res.status, url: res.url || url, text: text };
+}
+
+async function readBoard(source) {
+  const sys = lib.SYSTEMS[source.ats];
+  const r = await get(sys.feed(source.slug), 'application/json');
+  if (r.status === 404) return { missing: true, jobs: [] };
+  if (r.status !== 200) throw new Error('HTTP ' + r.status);
+  return { jobs: sys.parse(JSON.parse(r.text), source.slug) };
+}
+
+// Look at the company's own site for a job board, or failing that, job listings in its careers page.
+async function discover(profile, cfg) {
+  const result = { checked: new Date().toISOString(), source: null, careers_url: '', link_only: '', others: [] };
+  if (!profile.domain) return Object.assign(result, { note: 'no website in the directory' });
+  const base = 'https://' + profile.domain.replace(/\/+$/, '') + '/';
+  const pages = [];
+  const visit = async (url) => {
+    if (pages.some(p => p.url === url) || pages.length >= 5) return null;
+    try {
+      const r = await get(url, 'text/html');
+      const page = { url: r.url, ok: r.status === 200, html: r.status === 200 ? r.text : '' };
+      pages.push(page);
+      return page;
+    } catch (e) { pages.push({ url: url, ok: false, html: '' }); return null; }
+  };
+
+  const home = await visit(cfg.careers || base);
+  const candidates = [];
+  if (home && home.ok) lib.findCareersLinks(home.html, home.url).slice(0, 2).forEach(u => candidates.push(u));
+  cfg.careersPaths.forEach(p => candidates.push(new URL(p, base).toString()));
+
+  const boardsIn = page => lib.findBoards(page.html);
+  let boards = home && home.ok ? boardsIn(home) : [];
+  for (const url of candidates) {
+    if (boards.some(b => b.ats !== 'link')) break;
+    const page = await visit(url);
+    if (!page || !page.ok) continue;
+    if (!result.careers_url && page.url.replace(/\/$/, '') !== base.replace(/\/$/, '')) result.careers_url = page.url;
+    boards = boards.concat(boardsIn(page));
+    const ld = lib.parseJsonLdJobs(page.html, page.url);
+    if (ld.length && !boards.some(b => b.ats !== 'link')) {
+      result.source = { ats: 'careers-page', url: page.url };
+      break;
+    }
+  }
+  const readable = boards.filter(b => b.ats !== 'link');
+  if (readable.length) result.source = { ats: readable[0].ats, slug: readable[0].slug };
+  result.others = readable.slice(1).map(b => b.ats + ':' + b.slug);
+  const linkOnly = boards.find(b => b.ats === 'link');
+  if (linkOnly) result.link_only = linkOnly.url;
+  if (!home || !home.ok) result.note = 'website did not load';
+  return result;
+}
+
+async function main() {
+  const opt = args();
+  const cfg = readJson(path.join(__dirname, 'config.json'), null);
+  const pulseCfg = readJson(path.join(ROOT, 'scripts', 'pulse', 'config.json'), null);
+  if (!cfg || !pulseCfg) throw new Error('scripts/jobs/config.json or scripts/pulse/config.json is missing or invalid');
+  DELAY = cfg.requestDelayMs;
+  const outFile = opt.out ? path.resolve(opt.out) : path.join(ROOT, 'data', 'jobs.json');
+  const now = Date.now();
+
+  const csv = opt.companies ? fs.readFileSync(opt.companies, 'utf8') : await (await fetch(pulseCfg.directoryCsvUrl, { signal: AbortSignal.timeout(30000) })).text();
+  let profiles = pulse.buildProfiles(pulse.parseCSV(csv), pulseCfg);
+  if (!profiles.length) throw new Error('No APPROVED companies found in the directory — refusing to overwrite the feed.');
+  if (opt.only) {
+    const only = opt.only.split(',').map(s => s.trim().toLowerCase());
+    profiles = profiles.filter(p => only.indexOf(p.name.toLowerCase()) !== -1);
+  }
+
+  const previous = readJson(outFile, { companies: [], jobs: [], history: {} });
+  const prevCompany = new Map((previous.companies || []).map(c => [c.company, c]));
+  const staleAfter = cfg.rediscoverDays * 86400000;
+
+  const fresh = [], failed = [], rows = [];
+  let boardsTried = 0, boardsFailed = 0;
+  for (const p of profiles) {
+    const conf = cfg.companies[p.name] || {};
+    const row = { company: p.name, ecosystem: p.isEcosystem, status: 'none', open: 0 };
+    if (conf.none) { rows.push(Object.assign(row, { note: 'skipped in config' })); continue; }
+
+    let disc;
+    if (conf.ats) {
+      disc = { source: { ats: conf.ats, slug: conf.slug }, careers_url: conf.careers || '', confirmed: true };
+    } else {
+      const prev = prevCompany.get(p.name);
+      const fresh_enough = prev && prev.discovery && !opt.rediscover &&
+        (now - Date.parse(prev.discovery.checked || 0)) < staleAfter;
+      disc = fresh_enough ? prev.discovery : await discover(p, Object.assign({ careers: conf.careers }, cfg));
+      row.discovery = disc;
+    }
+    if (disc.careers_url) row.careers_url = disc.careers_url;
+    if (disc.link_only) row.careers_url = row.careers_url || disc.link_only;
+
+    const src = disc.source;
+    try {
+      if (src && lib.SYSTEMS[src.ats]) {
+        boardsTried++;
+        row.ats = src.ats;
+        row.board_url = lib.SYSTEMS[src.ats].board(src.slug);
+        const r = await readBoard(src);
+        if (r.missing) {
+          row.status = 'board-missing';
+          if (!disc.confirmed && row.discovery) row.discovery.checked = new Date(0).toISOString(); // look again next run
+        } else {
+          const jobs = lib.normalizeJobs(r.jobs, p.name, src.ats);
+          jobs.forEach(j => fresh.push(j));
+          row.status = 'board';
+          row.open = jobs.length;
+        }
+      } else if (src && src.ats === 'careers-page') {
+        boardsTried++;
+        row.ats = 'careers-page';
+        row.board_url = src.url;
+        const page = await get(src.url, 'text/html');
+        if (page.status !== 200) throw new Error('HTTP ' + page.status);
+        const jobs = lib.normalizeJobs(lib.parseJsonLdJobs(page.text, page.url), p.name, 'page');
+        jobs.forEach(j => fresh.push(j));
+        row.status = 'board';
+        row.open = jobs.length;
+      } else if (row.careers_url) {
+        row.status = 'careers-page';
+      }
+    } catch (e) {
+      boardsFailed++;
+      failed.push(p.name);
+      row.status = 'error';
+      row.error = String(e && e.message || e).slice(0, 120);
+      row.open = (previous.jobs || []).filter(j => j.company === p.name).length;
+    }
+    rows.push(row);
+    console.log(p.name.padEnd(30).slice(0, 30) + ' ' + row.status.padEnd(13) + ' ' +
+      String(row.open).padStart(3) + '  ' + (row.ats ? row.ats + ' ' : '') + (row.board_url || row.careers_url || row.note || (disc && disc.note) || ''));
+  }
+
+  if (boardsTried && boardsFailed / boardsTried > cfg.maxFailedBoardShare) {
+    throw new Error(boardsFailed + ' of ' + boardsTried + ' job boards failed — feed left unchanged.');
+  }
+
+  // A partial run (--only) keeps everyone else's stored jobs and rows untouched.
+  const ran = new Set(profiles.map(p => p.name));
+  // Without --only, a company missing from the directory drops out.
+  const notRun = opt.only ? (previous.jobs || []).map(j => j.company).filter(c => !ran.has(c)) : [];
+  const merged = lib.mergeJobs(fresh, previous.jobs, failed.concat(notRun), now);
+  const allRows = rows.concat(opt.only ? (previous.companies || []).filter(c => !ran.has(c.company)) : [])
+    .sort((a, b) => b.open - a.open || a.company.localeCompare(b.company));
+
+  const report = buildReport(allRows, merged);
+  if (opt.report) fs.writeFileSync(opt.report, report);
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
+  const hiring = allRows.filter(r => r.open > 0).length;
+  console.log('\n' + merged.length + ' open roles at ' + hiring + ' companies; ' +
+    allRows.filter(r => r.status === 'careers-page').length + ' more link to a careers page only.');
+  if (opt.dryRun) { console.log('Dry run — nothing written.'); return; }
+
+  const out = {
+    generated: new Date(now).toISOString(),
+    algorithm: ALGORITHM,
+    companies: allRows,
+    jobs: merged,
+    history: lib.updateHistory(previous.history, merged, now, cfg.historyDays)
+  };
+  const comparable = o => JSON.stringify({ c: o.companies.map(c => Object.assign({}, c, { discovery: undefined })), j: o.jobs });
+  if (previous.generated && comparable(previous) === comparable(out) &&
+      Object.keys(previous.history || {}).indexOf(new Date(now).toISOString().slice(0, 10)) !== -1) {
+    console.log('No change to the feed — file left as is.');
+    return;
+  }
+  fs.mkdirSync(path.dirname(outFile), { recursive: true });
+  fs.writeFileSync(outFile, JSON.stringify(out, null, 1) + '\n');
+  console.log('Wrote ' + path.relative(ROOT, outFile));
+}
+
+function buildReport(rows, jobs) {
+  const L = ['## Careers run', ''];
+  L.push('- ' + jobs.length + ' open roles at ' + rows.filter(r => r.open > 0).length + ' companies');
+  const bySys = {};
+  rows.filter(r => r.ats).forEach(r => { bySys[r.ats] = (bySys[r.ats] || 0) + 1; });
+  L.push('- Boards read: ' + (Object.keys(bySys).map(k => k + ' ' + bySys[k]).join(', ') || 'none'));
+  const errs = rows.filter(r => r.status === 'error');
+  if (errs.length) L.push('- Could not read: ' + errs.map(r => r.company + ' (' + r.error + ')').join(', '));
+  const missing = rows.filter(r => r.status === 'board-missing');
+  if (missing.length) L.push('- Board no longer exists: ' + missing.map(r => r.company + ' ' + r.board_url).join(', '));
+  L.push('', '| Company | Status | Open roles | Where |', '|---|---|---|---|');
+  rows.forEach(r => {
+    const where = r.board_url || r.careers_url || (r.discovery && r.discovery.note) || r.note || '';
+    const extra = r.discovery && r.discovery.others && r.discovery.others.length ? ' (also linked: ' + r.discovery.others.join(', ') + ')' : '';
+    L.push('| ' + r.company + ' | ' + r.status + ' | ' + r.open + ' | ' + where + extra + ' |');
+  });
+  return L.join('\n') + '\n';
+}
+
+main().catch(e => { console.error('FAILED: ' + (e && e.message ? e.message : e)); process.exit(1); });

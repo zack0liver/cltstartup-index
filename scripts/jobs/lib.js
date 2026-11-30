@@ -1,0 +1,321 @@
+// ============================================================
+// CLTStartups — Careers feed, pure logic (no network, no disk).
+// Zero dependencies; unit-tested in test.js against real responses.
+//
+// Jobs come only from a company's own job board: one listed in
+// config.json, or one the company's own website links to. Board names
+// are never guessed — a guess for "Passport" finds a different Passport.
+// ============================================================
+'use strict';
+
+const pulse = require('../pulse/lib.js');
+
+// ── Hiring systems ───────────────────────────────────────────
+// Each: how to recognise a link to a board, where its public feed is,
+// and how to turn the feed into jobs. `tested` = shape checked against a
+// live response (fixtures/); the others follow the vendor's published format.
+
+const SYSTEMS = {
+  greenhouse: {
+    tested: true,
+    link: [/(?:job-)?boards(?:-api)?\.greenhouse\.io\/(?:embed\/job_board(?:\/js)?\?for=|v1\/boards\/)?([a-z0-9_-]+)/i],
+    feed: s => 'https://boards-api.greenhouse.io/v1/boards/' + s + '/jobs?content=true',
+    board: s => 'https://job-boards.greenhouse.io/' + s,
+    parse: (d) => (d.jobs || []).map(j => ({
+      id: String(j.id), title: j.title, url: j.absolute_url,
+      locations: [j.location && j.location.name],
+      team: (j.departments || []).map(x => x.name).filter(Boolean)[0] || '',
+      type: '', posted: j.first_published || j.updated_at || ''
+    }))
+  },
+  lever: {
+    tested: true,
+    link: [/jobs\.(?:eu\.)?lever\.co\/([a-z0-9_.-]+)/i],
+    feed: s => 'https://api.lever.co/v0/postings/' + s + '?mode=json',
+    board: s => 'https://jobs.lever.co/' + s,
+    parse: (d) => (Array.isArray(d) ? d : []).map(j => {
+      const c = j.categories || {};
+      return {
+        id: j.id, title: j.text, url: j.hostedUrl,
+        locations: (c.allLocations && c.allLocations.length ? c.allLocations : [c.location]),
+        team: c.department || c.team || '', type: c.commitment || '',
+        workplace: j.workplaceType || '',
+        posted: j.createdAt ? new Date(j.createdAt).toISOString() : ''
+      };
+    })
+  },
+  ashby: {
+    tested: true,
+    link: [/jobs\.ashbyhq\.com\/([a-z0-9_.%-]+)/i, /api\.ashbyhq\.com\/posting-api\/job-board\/([a-z0-9_.%-]+)/i],
+    feed: s => 'https://api.ashbyhq.com/posting-api/job-board/' + s,
+    board: s => 'https://jobs.ashbyhq.com/' + s,
+    parse: (d) => (d.jobs || []).filter(j => j.isListed !== false).map(j => ({
+      id: j.id, title: j.title, url: j.jobUrl,
+      locations: [j.location].concat((j.secondaryLocations || []).map(x => x.location)),
+      team: j.department || j.team || '', type: j.employmentType || '',
+      workplace: j.workplaceType || '', posted: j.publishedAt || ''
+    }))
+  },
+  smartrecruiters: {
+    tested: true,
+    link: [/(?:jobs|careers)\.smartrecruiters\.com\/([a-z0-9_-]+)/i],
+    feed: s => 'https://api.smartrecruiters.com/v1/companies/' + s + '/postings?limit=100',
+    board: s => 'https://jobs.smartrecruiters.com/' + s,
+    parse: (d, slug) => (d.content || []).map(j => {
+      const l = j.location || {};
+      return {
+        id: j.id, title: j.name, url: 'https://jobs.smartrecruiters.com/' + slug + '/' + j.id,
+        locations: [l.fullLocation || [l.city, l.region].filter(Boolean).join(', ')],
+        team: (j.department && j.department.label) || (j.function && j.function.label) || '',
+        type: (j.typeOfEmployment && j.typeOfEmployment.label) || '',
+        workplace: l.remote ? 'Remote' : l.hybrid ? 'Hybrid' : '',
+        posted: j.releasedDate || ''
+      };
+    })
+  },
+  workable: {
+    link: [/apply\.workable\.com\/(?!api\/)([a-z0-9_-]+)/i, /([a-z0-9-]+)\.workable\.com/i],
+    feed: s => 'https://apply.workable.com/api/v1/widget/accounts/' + s,
+    board: s => 'https://apply.workable.com/' + s,
+    parse: (d) => (d.jobs || []).map(j => ({
+      id: j.shortcode || j.url, title: j.title, url: j.url || j.shortlink,
+      locations: (j.locations && j.locations.length ? j.locations : [j])
+        .map(x => [x.city, x.region || x.state, x.country].filter(Boolean).join(', ')),
+      team: j.department || '', type: j.employment_type || '',
+      workplace: j.telecommuting ? 'Remote' : '', posted: j.published_on || j.created_at || ''
+    }))
+  },
+  bamboohr: {
+    link: [/([a-z0-9-]+)\.bamboohr\.com\/(?:careers|jobs)/i],
+    feed: s => 'https://' + s + '.bamboohr.com/careers/list',
+    board: s => 'https://' + s + '.bamboohr.com/careers',
+    parse: (d, slug) => (d.result || []).map(j => {
+      const l = j.location || j.atsLocation || {};
+      return {
+        id: String(j.id), title: j.jobOpeningName, url: 'https://' + slug + '.bamboohr.com/careers/' + j.id,
+        locations: [[l.city, l.state || l.province].filter(Boolean).join(', ')],
+        team: j.departmentLabel || '', type: j.employmentStatusLabel || '',
+        workplace: j.isRemote ? 'Remote' : '', posted: ''
+      };
+    })
+  },
+  breezy: {
+    link: [/([a-z0-9-]+)\.breezy\.hr/i],
+    feed: s => 'https://' + s + '.breezy.hr/json',
+    board: s => 'https://' + s + '.breezy.hr',
+    parse: (d) => (Array.isArray(d) ? d : []).map(j => ({
+      id: j.id || j.url, title: j.name, url: j.url,
+      locations: [(j.location && j.location.name) || ''],
+      team: j.department || '', type: (j.type && j.type.name) || '',
+      workplace: j.location && j.location.is_remote ? 'Remote' : '', posted: j.published_date || ''
+    }))
+  },
+  recruitee: {
+    link: [/([a-z0-9-]+)\.recruitee\.com/i],
+    feed: s => 'https://' + s + '.recruitee.com/api/offers/',
+    board: s => 'https://' + s + '.recruitee.com',
+    parse: (d) => (d.offers || []).map(j => ({
+      id: String(j.id), title: j.title, url: j.careers_url,
+      locations: [j.location || [j.city, j.country].filter(Boolean).join(', ')],
+      team: j.department || '', type: j.employment_type_code || '',
+      workplace: j.remote ? 'Remote' : '', posted: j.published_at || ''
+    }))
+  }
+};
+
+// Boards we can recognise but cannot read for free — the company is
+// still listed as hiring, with a link to its careers page.
+const LINK_ONLY = [
+  /ats\.rippling\.com\/[a-z0-9_-]+/i, /app\.dover\.com\/(?:jobs|apply)\/[a-z0-9_-]+/i,
+  /wellfound\.com\/company\/[a-z0-9_-]+/i, /angel\.co\/company\/[a-z0-9_-]+/i,
+  /[a-z0-9-]+\.applytojob\.com/i, /recruiting\.paylocity\.com\/[^"'\s<>]+/i,
+  /[a-z0-9-]+\.wd\d+\.myworkdayjobs\.com\/[^"'\s<>]+/i, /jobs\.jobvite\.com\/[a-z0-9_-]+/i,
+  /[a-z0-9-]+\.teamtailor\.com/i, /jobs\.gem\.com\/[a-z0-9_-]+/i, /[a-z0-9-]+\.pinpointhq\.com/i,
+  /recruiting\.ultipro\.com\/[^"'\s<>]+/i, /workforcenow\.adp\.com\/[^"'\s<>]+/i,
+  /careers-[a-z0-9-]+\.icims\.com/i
+];
+
+// Slugs that appear in board links but are not a company's board.
+const NOT_A_BOARD = /^(embed|jobs|v1|api|static|assets|js|css|images?|careers|www|apply|job_board|undefined|null)$/i;
+
+// ── Discovery from a company's own website ───────────────────
+
+// Every recognisable board link in a page, readable systems first.
+function findBoards(html) {
+  const text = pulse.decodeEntities(String(html || '')).replace(/\\\//g, '/');
+  const found = [], seen = new Set();
+  Object.keys(SYSTEMS).forEach(ats => {
+    SYSTEMS[ats].link.forEach(re => {
+      const g = new RegExp(re.source, 'gi');
+      let m;
+      while ((m = g.exec(text))) {
+        const slug = decodeURIComponent(m[1]).replace(/[.\/]+$/, '').toLowerCase();
+        if (!slug || NOT_A_BOARD.test(slug) || seen.has(ats + ':' + slug)) continue;
+        seen.add(ats + ':' + slug);
+        found.push({ ats: ats, slug: slug });
+      }
+    });
+  });
+  LINK_ONLY.forEach(re => {
+    const m = new RegExp(re.source, 'i').exec(text);
+    if (m && !seen.has(m[0])) { seen.add(m[0]); found.push({ ats: 'link', url: 'https://' + m[0].replace(/^https?:\/\//, '') }); }
+  });
+  return found;
+}
+
+// Same-site links that look like a careers page, best first.
+function findCareersLinks(html, baseUrl) {
+  const out = [];
+  const re = /<a\b[^>]*href\s*=\s*["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  const host = pulse.hostOf(baseUrl);
+  let m;
+  while ((m = re.exec(String(html || '')))) {
+    const href = m[1].trim();
+    const label = m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+    if (!/careers?|jobs?|join|hiring|work[- ]with[- ]us|open (roles|positions)/.test(href.toLowerCase() + ' ' + label)) continue;
+    let abs;
+    try { abs = new URL(href, baseUrl).toString(); } catch (e) { continue; }
+    if (!/^https?:/.test(abs)) continue;
+    const h = pulse.hostOf(abs);
+    if (h !== host && !h.endsWith('.' + host)) continue;            // board links are handled by findBoards
+    const rank = /careers?|jobs?/.test(label + href.toLowerCase()) ? 0 : 1;
+    if (!out.some(o => o.url === abs)) out.push({ url: abs, rank: rank });
+  }
+  return out.sort((a, b) => a.rank - b.rank).map(o => o.url);
+}
+
+// schema.org JobPosting entries embedded in a careers page.
+function parseJsonLdJobs(html, pageUrl) {
+  const jobs = [];
+  const re = /<script[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+  let m;
+  while ((m = re.exec(String(html || '')))) {
+    let data;
+    try { data = JSON.parse(m[1].trim()); } catch (e) { continue; }
+    const stack = [data];
+    while (stack.length) {
+      const x = stack.pop();
+      if (!x || typeof x !== 'object') continue;
+      if (Array.isArray(x)) { x.forEach(y => stack.push(y)); continue; }
+      if (x['@graph']) stack.push(x['@graph']);
+      if (x.itemListElement) stack.push(x.itemListElement);
+      if (x.item) stack.push(x.item);
+      const type = [].concat(x['@type'] || []);
+      if (type.indexOf('JobPosting') === -1 || !x.title) continue;
+      const locs = [].concat(x.jobLocation || []).map(l => {
+        const a = (l && l.address) || {};
+        return typeof a === 'string' ? a : [a.addressLocality, a.addressRegion].filter(Boolean).join(', ');
+      });
+      jobs.push({
+        id: x.identifier && (x.identifier.value || x.identifier) || x.url || x.title,
+        title: pulse.decodeEntities(String(x.title)).trim(),
+        url: x.url || pageUrl,
+        locations: locs,
+        team: '', type: [].concat(x.employmentType || [])[0] || '',
+        workplace: /TELECOMMUTE/i.test(String(x.jobLocationType || '')) ? 'Remote' : '',
+        posted: x.datePosted || ''
+      });
+    }
+  }
+  return jobs;
+}
+
+// ── Normalising jobs ─────────────────────────────────────────
+
+const CHARLOTTE_AREA = /\b(charlotte|clt|fort mill|rock hill|tega cay|mooresville|davidson|cornelius|huntersville|matthews|mint hill|concord|kannapolis|gastonia|pineville|indian trail|waxhaw|monroe|belmont|ballantyne|lake norman|lake wylie|harrisburg|stallings)\b/i;
+
+const GENERAL_APPLICATION = /\b(general (interest|application|applications|consideration)|open application|talent (pool|community|network)|future (opportunities|openings|roles)|don'?t see (a|the|your)|spontaneous|join our talent|expression of interest|always hiring)\b/i;
+
+function placeOf(job) {
+  const locs = (job.locations || []).filter(Boolean).map(String);
+  const all = locs.join(' | ');
+  const remote = /remote/i.test(job.workplace || '') || /\bremote\b|\banywhere\b/i.test(all);
+  const charlotte = CHARLOTTE_AREA.test(all);
+  return { charlotte: charlotte, remote: remote };
+}
+
+function typeOf(raw) {
+  const t = String(raw || '').toLowerCase().replace(/[^a-z]/g, '');
+  if (!t) return '';
+  if (/intern/.test(t)) return 'Internship';
+  if (/contract|freelance|consult/.test(t)) return 'Contract';
+  if (/parttime/.test(t)) return 'Part-time';
+  if (/temp|seasonal/.test(t)) return 'Temporary';
+  if (/fulltime|permanent|regular/.test(t)) return 'Full-time';
+  return '';
+}
+
+// Broad team buckets for the page's filter, from the board's department and the title.
+const TEAMS = [
+  ['Engineering', /engineer|developer|software|devops|sre\b|data scien|machine learning|\bml\b|\bai\b|architect|qa\b|quality assurance|it support|security|technical|firmware|robotics|hardware|mechanical|electrical/i],
+  ['Product & Design', /product|design|ux|ui\b|research/i],
+  ['Sales', /sales|account executive|business development|\bbdr\b|\bsdr\b|partnerships|account manager/i],
+  ['Marketing', /marketing|brand|content|communications|growth|social media|seo|demand gen/i],
+  ['Customer', /customer|support|success|implementation|onboarding|service|client|clinical/i],
+  ['Operations', /operations|ops\b|logistics|supply|field|technician|warehouse|manufacturing|production|pilot|driver|crew|groomer|care|daycare|kennel|attendant/i],
+  ['Finance & People', /financ|accountant|accounting|fp&a|bookkeep|controller|legal|counsel|people|hr\b|human resources|recruit|talent|payroll|admin|office/i]
+];
+function teamOf(job) {
+  const dept = String(job.team || ''), title = String(job.title || '');
+  for (const src of [dept, title]) {
+    for (const [name, re] of TEAMS) if (re.test(src)) return name;
+  }
+  return 'Other';
+}
+
+function normalizeJobs(raw, company, source) {
+  const out = [], seen = new Set();
+  raw.forEach(j => {
+    const title = String(j.title || '').replace(/\s+/g, ' ').trim();
+    const url = String(j.url || '').trim();
+    if (!title || !url || GENERAL_APPLICATION.test(title)) return;
+    const key = source + ':' + (j.id || url);
+    if (seen.has(key)) return;
+    seen.add(key);
+    const place = placeOf(j);
+    const locs = (j.locations || []).filter(Boolean).map(s => String(s).trim()).filter(Boolean);
+    const posted = j.posted && !isNaN(new Date(j.posted)) ? new Date(j.posted).toISOString() : '';
+    let location = Array.from(new Set(locs)).slice(0, 3).join(' · ');
+    if (place.remote && !/remote/i.test(location)) location = location ? 'Remote · ' + location : 'Remote';
+    out.push({
+      key: key, company: company, title: title, url: url,
+      location: location,
+      charlotte: place.charlotte, remote: place.remote,
+      team: teamOf(j), type: typeOf(j.type), posted: posted
+    });
+  });
+  return out;
+}
+
+// ── Merge with the stored feed ───────────────────────────────
+
+// Current openings only: a job that left the board is gone. first_seen
+// survives, and a company whose board could not be read this run keeps
+// its stored jobs rather than appearing to stop hiring.
+function mergeJobs(fresh, previous, failedCompanies, now) {
+  const prev = new Map((previous || []).map(j => [j.key, j]));
+  const failed = new Set(failedCompanies || []);
+  const iso = new Date(now || Date.now()).toISOString();
+  const out = fresh.map(j => Object.assign({}, j, { first_seen: (prev.get(j.key) || {}).first_seen || iso }));
+  (previous || []).forEach(j => { if (failed.has(j.company)) out.push(j); });
+  return out.sort((a, b) =>
+    (b.first_seen || '').localeCompare(a.first_seen || '') || a.company.localeCompare(b.company) || a.title.localeCompare(b.title));
+}
+
+// Daily open-role counts per company, for trends later. Kept to `days`.
+function updateHistory(history, jobs, now, days) {
+  const h = Object.assign({}, history || {});
+  const day = new Date(now || Date.now()).toISOString().slice(0, 10);
+  const counts = {};
+  jobs.forEach(j => { counts[j.company] = (counts[j.company] || 0) + 1; });
+  h[day] = counts;
+  const keep = Object.keys(h).sort().slice(-(days || 120));
+  const out = {};
+  keep.forEach(k => { out[k] = h[k]; });
+  return out;
+}
+
+module.exports = {
+  SYSTEMS, LINK_ONLY, findBoards, findCareersLinks, parseJsonLdJobs,
+  placeOf, typeOf, teamOf, normalizeJobs, mergeJobs, updateHistory, GENERAL_APPLICATION
+};

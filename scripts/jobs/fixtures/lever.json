@@ -1,0 +1,50 @@
+[
+ {
+  "categories": {
+   "commitment": "Full Time",
+   "department": "Customer Success",
+   "location": "Remote",
+   "team": "Clinical Customer Success",
+   "allLocations": [
+    "Remote"
+   ]
+  },
+  "createdAt": 1794435240713,
+  "id": "1b84c02f-5979-4a4b-b152-b31c47a02564",
+  "salaryRange": {
+   "min": 120000,
+   "max": 160000,
+   "currency": "USD",
+   "interval": "per-year-salary"
+  },
+  "text": "Senior Clinical Customer Success Manager, Inpatient Flow",
+  "country": "US",
+  "workplaceType": "remote",
+  "hostedUrl": "https://jobs.lever.co/leantaas/1b84c02f-5979-4a4b-b152-b31c47a02564",
+  "applyUrl": "https://jobs.lever.co/leantaas/1b84c02f-5979-4a4b-b152-b31c47a02564/apply"
+ },
+ {
+  "categories": {
+   "commitment": "Full Time",
+   "department": "Customer Success",
+   "location": "Remote",
+   "team": "Customer Success",
+   "allLocations": [
+    "Remote"
+   ]
+  },
+  "createdAt": 1793589368397,
+  "id": "bfe56c2e-e012-4bd1-b6a1-f29043c64679",
+  "salaryRange": {
+   "min": 95000,
+   "max": 130000,
+   "currency": "USD",
+   "interval": "per-year-salary"
+  },
+  "text": "Senior Process Optimization Specialist, iQueue for Infusion Centers",
+  "country": "US",
+  "workplaceType": "remote",
+  "hostedUrl": "https://jobs.lever.co/leantaas/bfe56c2e-e012-4bd1-b6a1-f29043c64679",
+  "applyUrl": "https://jobs.lever.co/leantaas/bfe56c2e-e012-4bd1-b6a1-f29043c64679/apply"
+ }
+]

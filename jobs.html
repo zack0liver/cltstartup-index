@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers | CLT Startups</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="assets/filters.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f5f2eb;
+            --dark: #0a0f1e;
+            --accent: #00e5a0;
+            --surface: #ffffff;
+            --border: #e8e4da;
+            --text: #0a0f1e;
+            --muted: #6b7280;
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .hero-grid {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+        }
+
+        @keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(0.85); } }
+        .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .spinner { animation: spin 1s linear infinite; }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .category-pill {
+            white-space: nowrap;
+            transition: all 0.2s;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(10, 15, 30, 0.04);
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--dark);
+        }
+        .category-pill.active,
+        .category-pill:not(.active):hover {
+            background: var(--dark);
+            color: white;
+            border-color: var(--dark);
+        }
+        .category-pill.active { box-shadow: 0 2px 8px rgba(10, 15, 30, 0.15); }
+
+        /* Job cards — same idiom as Pulse's .news-card */
+        .job-card {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .job-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px -8px rgba(10, 15, 30, 0.1);
+            border-color: rgba(10, 15, 30, 0.25);
+        }
+        .job-meta { color: var(--muted); font-size: 13px; font-weight: 500; }
+        .job-meta span + span::before { content: '·'; margin: 0 6px; color: var(--border); }
+        .apply-btn {
+            flex-shrink: 0;
+            background: var(--dark);
+            color: white;
+            border-radius: 100px;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 800;
+            white-space: nowrap;
+            transition: opacity 0.2s;
+        }
+        .apply-btn:hover { opacity: 0.85; }
+        .new-badge {
+            background: rgba(0, 229, 160, 0.14);
+            color: #047857;
+            border: 1px solid rgba(0, 229, 160, 0.35);
+            border-radius: 6px;
+            padding: 1px 7px;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+        @media (max-width: 520px) {
+            .job-card { flex-direction: column; align-items: stretch; padding: 16px 18px; }
+            .apply-btn { text-align: center; }
+        }
+
+        .also-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 100px;
+            padding: 7px 14px;
+            font-size: 13px; font-weight: 700;
+            color: var(--dark);
+            transition: border-color 0.2s;
+        }
+        .also-link:hover { border-color: var(--dark); }
+
+        /* Three options must fit a 375px phone inside the bar's padding. */
+        #placeToggle { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+        #placeToggle::-webkit-scrollbar { display: none; }
+        #placeToggle .pf-toggle-btn { padding: 6px 14px; }
+
+        #chipBar {
+            background: rgba(245, 242, 235, 0.92);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 4px 24px -4px rgba(10, 15, 30, 0.06);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Nav -->
+    <nav style="background: var(--dark);" class="px-6 py-4 relative z-10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-xl font-black tracking-tight">
+                <span class="text-white">CLT</span><span style="color: var(--accent);">Startups</span>
+            </a>
+            <div class="flex items-center gap-4">
+                <a href="index.html" class="text-sm font-bold transition-all hover:opacity-70"
+                   style="color: rgba(255,255,255,0.5);">Directory</a>
+                <a href="pulse.html" class="text-sm font-bold transition-all hover:opacity-70"
+                   style="color: rgba(255,255,255,0.5);">Pulse</a>
+                <a href="jobs.html" class="text-sm font-bold" style="color: var(--accent);">Careers</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section style="background: var(--dark);" class="relative overflow-hidden px-6 py-20">
+        <div class="hero-grid"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="inline-flex items-center gap-2 mb-6"
+                 style="background: rgba(0,229,160,0.1); border: 1px solid rgba(0,229,160,0.2); border-radius: 100px; padding: 6px 14px;">
+                <div class="pulse-dot" style="width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0;"></div>
+                <span style="color: var(--accent);" class="text-xs font-bold uppercase tracking-widest">Hiring now</span>
+            </div>
+            <h1 class="font-black text-white tracking-tighter leading-none mb-4"
+                style="font-size: clamp(2.5rem, 6vw, 4.5rem);">Careers</h1>
+            <p class="text-lg font-medium max-w-lg mb-8" style="color: rgba(255,255,255,0.45);">
+                Open roles at Charlotte startups, read daily from their own job boards.
+            </p>
+            <div class="flex flex-wrap gap-3">
+                <div style="border: 1px solid rgba(255,255,255,0.1); border-radius: 100px; padding: 6px 16px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.55);">
+                    <span id="heroRoles" class="text-white font-black">—</span> open roles
+                </div>
+                <div style="border: 1px solid rgba(255,255,255,0.1); border-radius: 100px; padding: 6px 16px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.55);">
+                    <span id="heroCompanies" class="text-white font-black">—</span> companies hiring
+                </div>
+                <div id="heroNewPill" class="hidden" style="border: 1px solid rgba(255,255,255,0.1); border-radius: 100px; padding: 6px 16px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.55);">
+                    <span id="heroNew" class="text-white font-black">—</span> new this week
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sticky filter bar -->
+    <div id="chipBar" class="sticky top-0 z-50 px-6 py-3">
+        <div class="max-w-3xl mx-auto flex flex-col gap-3">
+            <div id="placeToggle"></div>
+            <div class="pf-search-wrap">
+                <input type="text" id="jobSearch" class="pf-search" placeholder="Search roles, companies or teams...">
+                <svg class="pf-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
+            <div id="teamChips" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+            <div id="activeFilterBanner" class="pf-banner hidden">
+                <span id="activeFilterLabel" class="pf-banner-label"></span>
+                <button onclick="clearAllFilters()" class="pf-clear">Clear</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Jobs -->
+    <main class="flex-grow py-10 px-6">
+        <div class="max-w-3xl mx-auto">
+            <div id="loadingState" class="flex flex-col items-center py-24">
+                <div class="w-8 h-8 border-4 rounded-full spinner"
+                     style="border-color: var(--border); border-top-color: var(--dark);"></div>
+                <p class="mt-4 text-sm font-medium" style="color: var(--muted);">Checking job boards...</p>
+            </div>
+            <div id="emptyState" class="hidden text-center py-20 rounded-3xl border-2 border-dashed" style="border-color: var(--border);">
+                <p class="font-black text-lg" style="color: var(--dark);">No roles match</p>
+                <p class="text-sm mt-1" style="color: var(--muted);">Try another location or team, or clear the search.</p>
+            </div>
+            <div id="jobList" class="space-y-3 hidden"></div>
+
+            <section id="alsoHiring" class="hidden mt-14">
+                <h2 class="font-black text-xl tracking-tight mb-1" style="color: var(--dark);">More careers pages</h2>
+                <p class="text-sm font-medium mb-5" style="color: var(--muted);">
+                    Companies with a careers page but no roles we can list today. Worth checking directly.
+                </p>
+                <div id="alsoLinks" class="flex flex-wrap gap-2"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: var(--dark);" class="mt-20 relative overflow-hidden">
+        <div class="hero-grid opacity-40"></div>
+        <div class="max-w-7xl mx-auto px-6 py-16 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-12">
+                <div>
+                    <div class="text-2xl font-black tracking-tight mb-3">
+                        <span class="text-white">CLT</span><span style="color: var(--accent);">Startups</span>
+                    </div>
+                    <p class="font-medium max-w-xs text-sm" style="color: rgba(255,255,255,0.35);">
+                        A living index of startups building in Charlotte. Community-driven, always free.
+                    </p>
+                </div>
+                <div>
+                    <h2 class="text-xl font-black text-white mb-2">Hiring at a Charlotte startup?</h2>
+                    <p class="text-sm font-medium mb-5 max-w-sm" style="color: rgba(255,255,255,0.4);">
+                        Get listed in the directory and link your job board from your website. Your roles show up here within a week.
+                    </p>
+                    <a href="index.html" style="background: var(--accent); color: var(--dark);"
+                       class="px-6 py-3 rounded-full font-black text-sm hover:opacity-90 transition-all active:scale-95 inline-block">
+                        Browse Directory →
+                    </a>
+                </div>
+            </div>
+            <div class="mt-16 pt-8 border-t text-center text-xs font-bold uppercase tracking-widest"
+                 style="border-color: rgba(255,255,255,0.07); color: rgba(255,255,255,0.2);">
+                &copy; 2025 Charlotte Startup Index · Built in the Queen City
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/filters.js"></script>
+    <script>
+        // Built by scripts/jobs/fetch.js (run daily by .github/workflows/jobs.yml).
+        const JOBS_JSON_URL = 'data/jobs.json';
+        const NEW_DAYS = 7;
+
+        const CAT_PALETTE = ['#6366f1','#10b981','#f59e0b','#ec4899','#0ea5e9','#f97316','#8b5cf6','#14b8a6','#ef4444','#a855f7','#84cc16'];
+        function getCatColor(name) {
+            if (!name) return CAT_PALETTE[0];
+            let h = 0;
+            for (let c of name) h = ((h << 5) - h) + c.charCodeAt(0);
+            return CAT_PALETTE[Math.abs(h) % CAT_PALETTE.length];
+        }
+        const escHtml = PulseFilters.escHtml;
+
+        let allJobs = [], companies = [], feedStart = '';
+        let place = 'all', team = 'all', query = '', placeToggle = null;
+
+        window.onload = load;
+
+        async function load() {
+            try {
+                const r = await fetch(JOBS_JSON_URL + '?t=' + Date.now());
+                if (!r.ok) throw new Error('feed ' + r.status);
+                const feed = await r.json();
+                companies = feed.companies || [];
+                feedStart = Object.keys(feed.history || {}).sort()[0] || '';
+                allJobs = (feed.jobs || [])
+                    .map(j => Object.assign({}, j, { isNew: isNew(j), sortDate: j.posted || j.first_seen || '' }))
+                    .sort((a, b) => (b.sortDate || '').localeCompare(a.sortDate || '') || a.company.localeCompare(b.company));
+
+                placeToggle = PulseFilters.buildToggle('placeToggle', {
+                    active: place,
+                    options: [
+                        { value: 'all', label: 'All' },
+                        { value: 'charlotte', label: 'Charlotte area' },
+                        { value: 'remote', label: 'Remote' }
+                    ],
+                    onChange: v => { place = v; team = 'all'; renderAll(); }
+                });
+                document.getElementById('jobSearch').oninput = e => { query = e.target.value; renderAll(); };
+                renderHero();
+                renderAlso();
+                renderAll();
+            } catch (e) {
+                document.getElementById('loadingState').innerHTML =
+                    '<p class="font-bold text-sm" style="color: #ef4444;">Error loading roles. Please try again.</p>';
+            }
+        }
+
+        // "New" means posted in the last week; where a board gives no date, first seen in
+        // the last week — but not on the feed's first day, when everything is first seen.
+        function isNew(j) {
+            const cutoff = Date.now() - NEW_DAYS * 86400000;
+            if (j.posted) return Date.parse(j.posted) > cutoff;
+            return !!j.first_seen && Date.parse(j.first_seen) > cutoff && j.first_seen.slice(0, 10) > feedStart;
+        }
+
+        function placePool() {
+            if (place === 'charlotte') return allJobs.filter(j => j.charlotte);
+            if (place === 'remote') return allJobs.filter(j => j.remote);
+            return allJobs;
+        }
+
+        function visible() {
+            let list = placePool();
+            if (team !== 'all') list = list.filter(j => j.team === team);
+            const q = query.trim().toLowerCase();
+            if (q) list = list.filter(j => (j.title + ' ' + j.company + ' ' + j.team + ' ' + j.location).toLowerCase().includes(q));
+            return list;
+        }
+
+        function renderAll() {
+            renderTeams();
+            renderJobs();
+            renderBanner();
+        }
+
+        function renderHero() {
+            document.getElementById('heroRoles').textContent = allJobs.length;
+            document.getElementById('heroCompanies').textContent = new Set(allJobs.map(j => j.company)).size;
+            const fresh = allJobs.filter(j => j.isNew).length;
+            document.getElementById('heroNew').textContent = fresh;
+            document.getElementById('heroNewPill').classList.toggle('hidden', fresh === 0);   // "0 new" reads as broken
+        }
+
+        function renderTeams() {
+            const counts = {};
+            placePool().forEach(j => { counts[j.team] = (counts[j.team] || 0) + 1; });
+            const teams = Object.keys(counts).sort((a, b) => (a === 'Other') - (b === 'Other') || counts[b] - counts[a]);
+            const chip = (value, label) =>
+                `<button onclick="setTeam(this.dataset.team)" data-team="${escHtml(value)}"
+                    class="category-pill px-4 py-1.5 rounded-full uppercase ${team === value ? 'active' : ''}">${escHtml(label)}</button>`;
+            document.getElementById('teamChips').innerHTML =
+                chip('all', 'All teams') + teams.map(t => chip(t, t + ' ' + counts[t])).join('');
+        }
+
+        function setTeam(t) {
+            team = t;
+            renderAll();
+            window.scrollTo({ top: document.getElementById('chipBar').offsetTop, behavior: 'smooth' });
+        }
+
+        function renderJobs() {
+            document.getElementById('loadingState').classList.add('hidden');
+            const list = visible();
+            const el = document.getElementById('jobList');
+            const empty = document.getElementById('emptyState');
+            if (!list.length) { el.classList.add('hidden'); empty.classList.remove('hidden'); return; }
+            empty.classList.add('hidden');
+            el.classList.remove('hidden');
+            el.innerHTML = list.map(renderCard).join('');
+        }
+
+        function renderCard(j) {
+            const color = getCatColor(j.company);
+            const meta = [j.location, j.type, j.team !== 'Other' ? j.team : ''].filter(Boolean)
+                .map(x => `<span>${escHtml(x)}</span>`).join('');
+            return `
+            <div class="job-card">
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-2 mb-2 flex-wrap">
+                        <span class="text-[10px] font-black uppercase tracking-wide px-2 py-0.5 rounded-md"
+                              style="background: ${color}18; color: ${color}; border: 1px solid ${color}28;">${escHtml(j.company)}</span>
+                        ${j.isNew ? '<span class="new-badge">New</span>' : ''}
+                    </div>
+                    <a href="${escHtml(j.url)}" target="_blank" rel="noopener noreferrer"
+                       class="font-black text-base leading-snug hover:opacity-60 transition-opacity block mb-1"
+                       style="color: var(--dark);">${escHtml(j.title)}</a>
+                    <div class="job-meta">${meta}</div>
+                </div>
+                <a href="${escHtml(j.url)}" target="_blank" rel="noopener noreferrer" class="apply-btn">Apply →</a>
+            </div>`;
+        }
+
+        // Companies whose careers page we found but cannot read, plus readable boards with nothing open today.
+        function renderAlso() {
+            const listed = new Set(allJobs.map(j => j.company));
+            const also = companies
+                .filter(c => !listed.has(c.company) && (c.careers_url || (c.status === 'board' && c.board_url)))
+                .map(c => ({ company: c.company, url: c.careers_url || c.board_url }))
+                .sort((a, b) => a.company.localeCompare(b.company));
+            if (!also.length) return;
+            document.getElementById('alsoLinks').innerHTML = also.map(c =>
+                `<a class="also-link" href="${escHtml(c.url)}" target="_blank" rel="noopener noreferrer">${escHtml(c.company)} <span style="color: var(--muted);">↗</span></a>`
+            ).join('');
+            document.getElementById('alsoHiring').classList.remove('hidden');
+        }
+
+        function renderBanner() {
+            const parts = [];
+            if (place === 'charlotte') parts.push('Charlotte area');
+            if (place === 'remote') parts.push('Remote');
+            if (team !== 'all') parts.push(team);
+            if (query.trim()) parts.push('“' + query.trim() + '”');
+            const banner = document.getElementById('activeFilterBanner');
+            if (parts.length) {
+                document.getElementById('activeFilterLabel').textContent =
+                    'Filtering: ' + parts.join(' · ') + ' — ' + visible().length + ' of ' + allJobs.length + ' roles';
+                banner.classList.remove('hidden');
+            } else banner.classList.add('hidden');
+        }
+
+        function clearAllFilters() {
+            place = 'all'; team = 'all'; query = '';
+            document.getElementById('jobSearch').value = '';
+            if (placeToggle) placeToggle.set('all');
+            renderAll();
+            window.scrollTo({ top: document.getElementById('chipBar').offsetTop, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
