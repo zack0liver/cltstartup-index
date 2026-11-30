@@ -22,11 +22,25 @@ that query files directly (DuckDB, SQLite) handle millions of rows.
 - **A SQLite file committed to the repo:** a binary that changes daily adds its full size to git
   history every day. Text files only add the lines that changed.
 
+## Where it lives: detail private, summaries public
+
+The long-term aim is to tell stories about the region and possibly charge for access (decided
+2026-11-30). This repository is public, so anything committed here can be downloaded by anyone. The split:
+
+- **Private repository** (e.g. `cltstartup-data`, created by the owner): `postings.csv`, the
+  posting-level history that is the valuable, potentially paid asset. Its own daily workflow reads the
+  public feeds (`data/jobs.json`, `data/corporate-jobs.json`, already published by this site) and updates
+  the history. **No secrets or tokens needed:** it only reads public files and writes to itself. Private
+  repositories get 2,000 free Actions minutes a month; this needs about 30.
+- **This public repository:** `daily.csv`, the per-company counts the site's trend charts need. These are
+  summary numbers like the 120-day `history` already published, and are what the public stories quote.
+
+Start collecting now even if paid access is years away: **the value is the length of the history**, and
+it can't be backfilled later.
+
 ## What gets stored
 
-Two CSV files in `data/history/`, written by the daily run after both feeds update.
-
-**`postings.csv`: one row per posting, ever**
+**`postings.csv` (private repository): one row per posting, ever**
 
 | Column | Example | Notes |
 |---|---|---|
@@ -43,9 +57,10 @@ Two CSV files in `data/history/`, written by the daily run after both feeds upda
 | `closed_on` | `2026-12-15` or empty | empty = still open |
 | `reopened` | `0` | times it came back after closing |
 
-**`daily.csv`: one row per company per day**
+**`daily.csv` (this repository, public): one row per company per day**
 
-`date, view, company, open, new, closed`. This is what charts and trends read.
+`date, view, company, open, new, closed, median_age_days`. This is what charts and trends read. The
+public run computes it from today's feed and yesterday's committed feed, with no posting-level store.
 
 ## Rules that keep the numbers honest
 
@@ -63,30 +78,50 @@ Two CSV files in `data/history/`, written by the daily run after both feeds upda
 
 ## Indexing: how it gets searched and used
 
-1. **Ad hoc queries (no setup):** DuckDB reads the CSVs directly, locally or straight from the GitHub URL:
-   `SELECT company, count(*) FROM 'data/history/postings.csv' WHERE first_seen >= '2027-01-01' GROUP BY 1`.
-   A short `scripts/history/QUERIES.md` keeps ready-made queries: openings per month, median days open,
+1. **Ad hoc queries (no setup):** DuckDB reads the CSVs directly from a local clone of the private
+   repository: `SELECT company, count(*) FROM 'postings.csv' WHERE first_seen >= '2027-01-01' GROUP BY 1`.
+   A short `QUERIES.md` there keeps ready-made queries: openings per month, median days open,
    most active hirers, roles by team.
 2. **On the site (Phase 2):** a **Hiring trends** strip on the Careers page:
    - open roles over time and new vs. closed per week;
-   - median days a role stays open;
+   - median age of open roles (from each role's `first_seen`, already in the public feed);
    - most active companies this month.
-   The page loads `daily.csv` (small) the way it loads the job feeds now. A **Past roles** search over
-   `postings.csv` lets people see what a company has hired for.
+   The page loads `daily.csv` (small) the way it loads the job feeds now. A **Past roles** search would
+   need `postings.csv`, which is private: see "Decisions for later".
 3. **Directory cards (Phase 2):** the existing "Hiring · N roles" badge gains a tiny 90-day sparkline from
    `daily.csv`.
 4. **A headline Charlotte hiring index (optional, Phase 3):** one weekly number, such as open roles across
    startups relative to the first full month, shown on Careers and fed to Pulse as a story when it moves
    sharply. Decide after a few months of data show how noisy it is.
 
+## Long-term use
+
+**Stories about the region (free, on the site and Pulse).** Examples the data supports after a few months:
+- Charlotte startups opened N roles this quarter, up or down from last.
+- Which teams are growing: engineering vs. sales vs. operations; the share of AI and data roles.
+- How long roles stay open, by company size and team (a proxy for how hard hiring is).
+- Corporate tech: Charlotte's share of an employer's openings (e.g. Vanguard Charlotte vs. Malvern).
+- After funding rounds or acquisitions (from Pulse): did hiring follow?
+A monthly "Charlotte hiring report" post on Pulse, quoting `daily.csv` numbers, is the simplest format.
+
+**Paid access, later.** Options in rising order of effort:
+1. Sponsored monthly report or newsletter (the free stories build the audience).
+2. Paid reports or custom pulls for investors, recruiters and economic development groups.
+3. Subscriber access to the posting-level history (search, exports, alerts).
+Before charging, check the job boards' terms on commercial reuse and get a short legal review. The
+history stores facts and links (title, company, location, dates, URL), not job descriptions, and selling
+analysis and aggregates is lower risk than selling raw listings.
+
 ## Build
 
 **Phase 1: store (about half a session)**
-- `scripts/history/update.js`: pure functions (merge today's roles into `postings.csv`, compute
+- The owner creates the private repository; it holds `update.js`'s runner and a daily workflow.
+- `scripts/history/update.js` (shared code, kept in this repository and copied or fetched by the private
+  one): pure functions (merge today's roles into `postings.csv`, compute
   `daily.csv` rows, apply the rules above) plus a small runner. Zero dependencies, like the feeds.
 - Tests with fixtures covering a close, a failed read, a one-day flap, a reopen and a repost.
-- A step in `.github/workflows/jobs.yml` after both feeds, committing `data/history/` with them. The pull
-  request dry run checks it without writing.
+- In this repository, a step in `.github/workflows/jobs.yml` after both feeds writes `daily.csv`. The
+  pull request dry run checks it without writing.
 - First run seeds `postings.csv` from today's open roles (`first_seen` as recorded) and `daily.csv` from
   the 120-day `history` counts already in `data/jobs.json`.
 
@@ -104,5 +139,6 @@ sparklines.
 
 ## Decisions for later
 
-- Whether to show Past roles publicly or only use them for trends.
+- Past roles search: public, subscriber-only, or internal (it reads the private `postings.csv`).
+- When to start charging, and for what (after several months of history and stories).
 - The definition of the headline index (Phase 3).
