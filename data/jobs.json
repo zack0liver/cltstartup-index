@@ -1,7 +1,45 @@
 {
- "generated": "2026-11-30T04:29:43.646Z",
+ "generated": "2026-11-30T04:39:08.592Z",
  "algorithm": "jobs-1",
  "companies": [
+  {
+   "company": "AvidXchange",
+   "ecosystem": false,
+   "status": "board",
+   "open": 23,
+   "discovery": {
+    "checked": "2026-11-30T04:40:47.954Z",
+    "source": {
+     "ats": "greenhouse",
+     "slug": "avidxchangeinc"
+    },
+    "careers_url": "https://www.avidxchange.com/about/careers/",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://www.avidxchange.com/about/careers/",
+   "ats": "greenhouse",
+   "board_url": "https://job-boards.greenhouse.io/avidxchangeinc"
+  },
+  {
+   "company": "Skiptown",
+   "ecosystem": false,
+   "status": "board",
+   "open": 10,
+   "discovery": {
+    "checked": "2026-11-30T04:41:07.499Z",
+    "source": {
+     "ats": "breezy",
+     "slug": "skipper"
+    },
+    "careers_url": "https://skiptown.io/join-our-team/",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://skiptown.io/join-our-team/",
+   "ats": "breezy",
+   "board_url": "https://skipper.breezy.hr"
+  },
   {
    "company": "Field Materials",
    "ecosystem": false,
@@ -9,6 +47,43 @@
    "open": 7,
    "ats": "ashby",
    "board_url": "https://jobs.ashbyhq.com/fieldmaterials"
+  },
+  {
+   "company": "FastBreak.ai",
+   "ecosystem": false,
+   "status": "board",
+   "open": 6,
+   "discovery": {
+    "checked": "2026-11-30T04:39:09.897Z",
+    "source": {
+     "ats": "workable",
+     "slug": "fastbreak-ai"
+    },
+    "careers_url": "https://www.fastbreak.ai/careers",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://www.fastbreak.ai/careers",
+   "ats": "workable",
+   "board_url": "https://apply.workable.com/fastbreak-ai"
+  },
+  {
+   "company": "Laundry2U/Laundrolabs",
+   "ecosystem": false,
+   "status": "board",
+   "open": 6,
+   "discovery": {
+    "checked": "2026-11-30T04:39:47.055Z",
+    "source": {
+     "ats": "breezy",
+     "slug": "2ulaundry"
+    },
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   },
+   "ats": "breezy",
+   "board_url": "https://2ulaundry.breezy.hr"
   },
   {
    "company": "Aiwyn",
@@ -43,15 +118,1492 @@
    "board_url": "https://jobs.ashbyhq.com/siftwell-analytics"
   },
   {
+   "company": "BarTopTV",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:39:36.464Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "BatteryXchange",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:39:50.979Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "Botsi",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:40:56.285Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "Botsplash",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:39:39.042Z",
+    "source": null,
+    "careers_url": "https://www.botsplash.com/careers",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://www.botsplash.com/careers"
+  },
+  {
+   "company": "Carolina Fintech Hub",
+   "ecosystem": true,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:41:46.020Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": [],
+    "note": "website did not load"
+   }
+  },
+  {
+   "company": "Charlotte Angel Fund",
+   "ecosystem": true,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:41:40.088Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "Charlotte Fintech Week",
+   "ecosystem": true,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:41:48.966Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "Charlotte Fund",
+   "ecosystem": true,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:41:32.415Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "CivicEye",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:40:23.175Z",
+    "source": null,
+    "careers_url": "https://www.civiceye.com/about-us/career/",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://www.civiceye.com/about-us/career/"
+  },
+  {
+   "company": "CLT Startup House",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:41:04.674Z",
+    "source": null,
+    "careers_url": "https://cltstartuphouse.com/careers/",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://cltstartuphouse.com/careers/"
+  },
+  {
+   "company": "Craftwork",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:39:17.477Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "CreativeCo Capital",
+   "ecosystem": true,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:41:29.801Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "DebtBook",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:39:19.979Z",
+    "source": null,
+    "careers_url": "https://monetaryhq.com/careers/",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://monetaryhq.com/careers/"
+  },
+  {
+   "company": "Defiance Ventures",
+   "ecosystem": true,
+   "status": "board-missing",
+   "open": 0,
+   "discovery": {
+    "checked": "1970-01-01T00:00:00.000Z",
+    "source": {
+     "ats": "breezy",
+     "slug": "defiance"
+    },
+    "careers_url": "https://defianceventures.com/careers/",
+    "link_only": "",
+    "others": [
+     "breezy:tavve"
+    ]
+   },
+   "careers_url": "https://defianceventures.com/careers/",
+   "ats": "breezy",
+   "board_url": "https://defiance.breezy.hr"
+  },
+  {
+   "company": "Digitize.AI",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:41:04.674Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": [],
+    "note": "no website in the directory"
+   }
+  },
+  {
+   "company": "Dinkr",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:39:11.510Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "Dualboot Partners",
+   "ecosystem": true,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:41:34.751Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "ekos",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:41:18.692Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": [],
+    "note": "website did not load"
+   }
+  },
+  {
+   "company": "Finzly",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:39:59.918Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": [],
+    "note": "website did not load"
+   }
+  },
+  {
+   "company": "FlightSuite.ai",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:40:35.310Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "Franzy",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:39:14.616Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "Frontier Growth",
+   "ecosystem": true,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:42:14.022Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "gBETA Charlotte",
+   "ecosystem": true,
+   "status": "none",
+   "open": 0,
+   "note": "skipped in config"
+  },
+  {
+   "company": "Graphene Integrations",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:42:27.087Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "GrepBeat",
+   "ecosystem": true,
+   "status": "none",
+   "open": 0,
+   "note": "skipped in config"
+  },
+  {
+   "company": "Innovate Charlotte",
+   "ecosystem": true,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:41:26.795Z",
+    "source": null,
+    "careers_url": "https://www.innovatecharlotte.org/subscribe",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://www.innovatecharlotte.org/subscribe"
+  },
+  {
+   "company": "Joules Accelerator",
+   "ecosystem": true,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:41:52.170Z",
+    "source": null,
+    "careers_url": "https://www.joulesaccelerator.com/work-with-us",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://www.joulesaccelerator.com/work-with-us"
+  },
+  {
+   "company": "LaunchCLT",
+   "ecosystem": true,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:41:37.788Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "Linxy",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:39:41.696Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "LS Adaptive",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:41:15.038Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
    "company": "Lucid Bots",
    "ecosystem": false,
    "status": "board",
    "open": 0,
    "ats": "greenhouse",
    "board_url": "https://job-boards.greenhouse.io/lucidbots"
+  },
+  {
+   "company": "Msg2ai",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:40:58.830Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "NC IDEA",
+   "ecosystem": true,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:42:10.072Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": [],
+    "note": "website did not load"
+   }
+  },
+  {
+   "company": "NextGlass",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:40:37.784Z",
+    "source": null,
+    "careers_url": "https://www.nextglass.co/careers/",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://www.nextglass.co/careers/"
+  },
+  {
+   "company": "PairPEO",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:42:16.558Z",
+    "source": null,
+    "careers_url": "https://www.pairpeo.com/jobs",
+    "link_only": "",
+    "others": [],
+    "note": "website did not load"
+   },
+   "careers_url": "https://www.pairpeo.com/jobs"
+  },
+  {
+   "company": "Passport",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:40:44.089Z",
+    "source": null,
+    "careers_url": "https://www.passportinc.com/company/careers/",
+    "link_only": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=d23cef2c-fce4-4674-b862-6dab50ccc850&ccId=19000101_000001&lang=en_US",
+    "others": []
+   },
+   "careers_url": "https://www.passportinc.com/company/careers/"
+  },
+  {
+   "company": "Path",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:40:19.838Z",
+    "source": null,
+    "careers_url": "https://www.trypath.io/articles/path-joins-nvidia-inception",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://www.trypath.io/articles/path-joins-nvidia-inception"
+  },
+  {
+   "company": "Pet Screening",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:40:03.435Z",
+    "source": null,
+    "careers_url": "https://www.petscreening.com/careers",
+    "link_only": "https://ats.rippling.com/pet-screening-job-board",
+    "others": []
+   },
+   "careers_url": "https://www.petscreening.com/careers"
+  },
+  {
+   "company": "Phoozy",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:41:01.528Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "PitchBreakfast",
+   "ecosystem": true,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:41:20.892Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "Polymer",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:39:48.447Z",
+    "source": null,
+    "careers_url": "https://www.polymer.co/features/jobboard",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://www.polymer.co/features/jobboard"
+  },
+  {
+   "company": "Rabbu",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:40:12.092Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": [],
+    "note": "website did not load"
+   }
+  },
+  {
+   "company": "REBEL",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:42:19.155Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "RentReady",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:39:54.344Z",
+    "source": null,
+    "careers_url": "https://www.rentready.com/vendors/apply",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://www.rentready.com/vendors/apply"
+  },
+  {
+   "company": "RevTech Labs",
+   "ecosystem": true,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:41:43.006Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "Roam AI",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:40:50.655Z",
+    "source": null,
+    "careers_url": "https://roam.shopping/careers",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://roam.shopping/careers"
+  },
+  {
+   "company": "RoboLeanX",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:42:22.231Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "ROLARA",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:39:33.330Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "RYSE",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:42:24.454Z",
+    "source": null,
+    "careers_url": "https://www.rysekids.com/careers",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://www.rysekids.com/careers"
+  },
+  {
+   "company": "Skillpop",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:40:14.215Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "Spidr",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:41:09.478Z",
+    "source": null,
+    "careers_url": "https://www.gospidr.com/careers",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://www.gospidr.com/careers"
+  },
+  {
+   "company": "Stork Exchange",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:40:27.207Z",
+    "source": null,
+    "careers_url": "https://goodbuygear.com/pages/careers",
+    "link_only": "https://recruiting.paylocity.com/recruiting/jobs/All/84800a9b-7ffe-46ff-8c2d-48b7adfff621/GoodBuy-Gear-Inc",
+    "others": []
+   },
+   "careers_url": "https://goodbuygear.com/pages/careers"
+  },
+  {
+   "company": "Storybutton",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:39:25.608Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "StreetFair",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:39:30.977Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": [],
+    "note": "website did not load"
+   }
+  },
+  {
+   "company": "Subsalt",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:39:28.734Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": [],
+    "note": "website did not load"
+   }
+  },
+  {
+   "company": "Tada AI",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:41:12.227Z",
+    "source": null,
+    "careers_url": "https://tadatoday.ai/careers",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://tadatoday.ai/careers"
+  },
+  {
+   "company": "The Hurt Hub@Davidson",
+   "ecosystem": true,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:42:00.704Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "The Pearl",
+   "ecosystem": true,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:41:55.213Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "TinyMoney",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:40:16.705Z",
+    "source": null,
+    "careers_url": "https://tinymoney.com/jobs/",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://tinymoney.com/jobs/"
+  },
+  {
+   "company": "Topbins",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:40:08.505Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "Tradier",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:39:57.533Z",
+    "source": null,
+    "careers_url": "https://tradier.com/company/careers",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://tradier.com/company/careers"
+  },
+  {
+   "company": "Ubora Thrive AI",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:42:29.443Z",
+    "source": null,
+    "careers_url": "https://uborathrive.ai/careers",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://uborathrive.ai/careers"
+  },
+  {
+   "company": "UNC Charlotte Center for Entrepreneurship and Innovation",
+   "ecosystem": true,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:41:58.347Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "VRV Athletics",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:40:53.797Z",
+    "source": null,
+    "careers_url": "https://vrvathletics.com/jobs",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://vrvathletics.com/jobs"
+  },
+  {
+   "company": "Wayhaven",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:40:31.991Z",
+    "source": null,
+    "careers_url": "https://wayhaven.com/company/careers",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://wayhaven.com/company/careers"
+  },
+  {
+   "company": "Whip Around",
+   "ecosystem": false,
+   "status": "board",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:40:34.282Z",
+    "source": {
+     "ats": "workable",
+     "slug": "whiparound"
+    },
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   },
+   "ats": "workable",
+   "board_url": "https://apply.workable.com/whiparound"
+  },
+  {
+   "company": "Zinnia",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "checked": "2026-11-30T04:40:06.271Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": [],
+    "note": "website did not load"
+   }
   }
  ],
  "jobs": [
+  {
+   "key": "greenhouse:5059324007",
+   "company": "AvidXchange",
+   "title": "Business Development Representative",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5059324007",
+   "location": "United States",
+   "charlotte": false,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "2026-02-23T18:55:05.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5251201007",
+   "company": "AvidXchange",
+   "title": "Channel Account Executive",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5251201007",
+   "location": "Virtual",
+   "charlotte": false,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "2026-10-02T01:05:19.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5226500007",
+   "company": "AvidXchange",
+   "title": "Collections Representative I",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5226500007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "2026-09-01T19:35:24.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5293378007",
+   "company": "AvidXchange",
+   "title": "Customer Experience Enablement Manager II",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5293378007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Customer",
+   "type": "",
+   "posted": "2026-11-13T18:00:24.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5299146007",
+   "company": "AvidXchange",
+   "title": "Customer Success Manager II",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5299146007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Customer",
+   "type": "",
+   "posted": "2026-11-18T17:11:44.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5260187007",
+   "company": "AvidXchange",
+   "title": "Director of Campaign Marketing",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5260187007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Marketing",
+   "type": "",
+   "posted": "2026-10-08T19:20:30.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5262109007",
+   "company": "AvidXchange",
+   "title": "Manager of Business Development",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5262109007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "2026-10-15T17:17:40.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5281414007",
+   "company": "AvidXchange",
+   "title": "PA (Payment Accelerator) Account Manager",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5281414007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "2026-11-16T20:25:02.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5289262007",
+   "company": "AvidXchange",
+   "title": "Principal Product Manager",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5289262007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Product & Design",
+   "type": "",
+   "posted": "2026-11-16T20:53:47.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5249653007",
+   "company": "AvidXchange",
+   "title": "Principal Software Engineer",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5249653007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Engineering",
+   "type": "",
+   "posted": "2026-10-01T03:10:20.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5207839007",
+   "company": "AvidXchange",
+   "title": "Sales Development Representative",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5207839007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "2026-08-12T14:41:17.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5262526007",
+   "company": "AvidXchange",
+   "title": "Senior Capacity Planning Analyst",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5262526007",
+   "location": "Charlotte, North Carolina, United States; Virtual",
+   "charlotte": true,
+   "remote": false,
+   "team": "Customer",
+   "type": "",
+   "posted": "2026-10-09T19:17:41.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5280204007",
+   "company": "AvidXchange",
+   "title": "Senior Manager of Sales Enablement",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5280204007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "2026-11-02T20:59:43.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5261464007",
+   "company": "AvidXchange",
+   "title": "Senior Pricing and Packaging Manager",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5261464007",
+   "location": "Charlotte, North Carolina, United States; Virtual",
+   "charlotte": true,
+   "remote": false,
+   "team": "Marketing",
+   "type": "",
+   "posted": "2026-10-12T14:15:01.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5293361007",
+   "company": "AvidXchange",
+   "title": "Senior Product Marketing Manager (Integrations)",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5293361007",
+   "location": "Virtual",
+   "charlotte": false,
+   "remote": false,
+   "team": "Marketing",
+   "type": "",
+   "posted": "2026-11-18T16:00:06.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5293359007",
+   "company": "AvidXchange",
+   "title": "Senior Product Marketing Manager (Verticals)",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5293359007",
+   "location": "Virtual",
+   "charlotte": false,
+   "remote": false,
+   "team": "Marketing",
+   "type": "",
+   "posted": "2026-11-16T20:25:53.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5264558007",
+   "company": "AvidXchange",
+   "title": "Senior Software Engineer",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5264558007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Engineering",
+   "type": "",
+   "posted": "2026-11-17T15:37:21.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5289259007",
+   "company": "AvidXchange",
+   "title": "Senior Software Engineer",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5289259007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Engineering",
+   "type": "",
+   "posted": "2026-11-17T15:45:58.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5100990007",
+   "company": "AvidXchange",
+   "title": "Senior Technical Product Manager (Multiple Positions)",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5100990007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Engineering",
+   "type": "",
+   "posted": "2026-04-07T13:46:14.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5109361007",
+   "company": "AvidXchange",
+   "title": "Software Engineer (Multiple Positions)",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5109361007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Engineering",
+   "type": "",
+   "posted": "2026-04-15T19:16:40.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5256900007",
+   "company": "AvidXchange",
+   "title": "Strategic Partnerships Director",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5256900007",
+   "location": "Charlotte, North Carolina, United States; Virtual",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "2026-10-07T15:13:03.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5263407007",
+   "company": "AvidXchange",
+   "title": "Supplier Retention Representative",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5263407007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "2026-10-20T15:54:52.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5059334007",
+   "company": "AvidXchange",
+   "title": "Supplier Sales Representative",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5059334007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "2026-02-24T14:50:30.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "workable:F0F7923BCD",
+   "company": "FastBreak.ai",
+   "title": "Corporate Controller",
+   "url": "https://apply.workable.com/j/F0F7923BCD",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Finance & People",
+   "type": "",
+   "posted": "2026-11-02T00:00:00.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "workable:E0EA69689D",
+   "company": "FastBreak.ai",
+   "title": "Hotel Procurement Specialist",
+   "url": "https://apply.workable.com/j/E0EA69689D",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Operations",
+   "type": "",
+   "posted": "2026-10-26T00:00:00.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "workable:FF36636286",
+   "company": "FastBreak.ai",
+   "title": "QA Engineer",
+   "url": "https://apply.workable.com/j/FF36636286",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Engineering",
+   "type": "Full-time",
+   "posted": "2026-11-17T00:00:00.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "workable:CE0E13D2F1",
+   "company": "FastBreak.ai",
+   "title": "Senior Graphic Designer: Digital Marketing",
+   "url": "https://apply.workable.com/j/CE0E13D2F1",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Marketing",
+   "type": "Full-time",
+   "posted": "2026-10-05T00:00:00.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "workable:6946073531",
+   "company": "FastBreak.ai",
+   "title": "Senior Product Designer UX/UI",
+   "url": "https://apply.workable.com/j/6946073531",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Product & Design",
+   "type": "Full-time",
+   "posted": "2026-11-06T00:00:00.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "workable:69DF1CC34F",
+   "company": "FastBreak.ai",
+   "title": "Vice President, Marketing",
+   "url": "https://apply.workable.com/j/69DF1CC34F",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Marketing",
+   "type": "",
+   "posted": "2026-11-17T00:00:00.000Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "breezy:33df9c98cb43",
+   "company": "Laundry2U/Laundrolabs",
+   "title": "Clothing Care Associate (Mon-Thurs) 4:00p-12:00p",
+   "url": "https://2ulaundry.breezy.hr/p/33df9c98cb43-clothing-care-associate-mon-thurs-4-00p-12-00p",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Operations",
+   "type": "Full-time",
+   "posted": "2026-11-03T22:35:34.099Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "breezy:db034b372ade",
+   "company": "Laundry2U/Laundrolabs",
+   "title": "Commercial Sales Representative",
+   "url": "https://2ulaundry.breezy.hr/p/db034b372ade-commercial-sales-representative",
+   "location": "Austin, TX",
+   "charlotte": false,
+   "remote": false,
+   "team": "Sales",
+   "type": "Contract",
+   "posted": "2026-11-14T02:35:57.916Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "breezy:241ed74b5de1",
+   "company": "Laundry2U/Laundrolabs",
+   "title": "Customer Service Attendant (South Charlotte)",
+   "url": "https://2ulaundry.breezy.hr/p/241ed74b5de1-customer-service-attendant-south-charlotte",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Customer",
+   "type": "Part-time",
+   "posted": "2026-06-06T00:00:00.011Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "breezy:5b43914113e2",
+   "company": "Laundry2U/Laundrolabs",
+   "title": "Full Time Route Delivery Driver",
+   "url": "https://2ulaundry.breezy.hr/p/5b43914113e2-full-time-route-delivery-driver",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Operations",
+   "type": "Full-time",
+   "posted": "2026-11-05T15:24:57.930Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "breezy:b6e770a9dc4a",
+   "company": "Laundry2U/Laundrolabs",
+   "title": "Full-Time Customer Service / Laundry Attendant - East Charlotte",
+   "url": "https://2ulaundry.breezy.hr/p/b6e770a9dc4a-full-time-customer-service-laundry-attendant-east-charlotte",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Customer",
+   "type": "Full-time",
+   "posted": "2026-11-04T00:00:04.561Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "breezy:c25899de6356",
+   "company": "Laundry2U/Laundrolabs",
+   "title": "LaundroLab Store Manager - South Charlotte",
+   "url": "https://2ulaundry.breezy.hr/p/c25899de6356-laundrolab-store-manager-south-charlotte",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Other",
+   "type": "Full-time",
+   "posted": "2026-10-20T15:50:21.837Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "breezy:ea31cb4ad544",
+   "company": "Skiptown",
+   "title": "Dog Bather",
+   "url": "https://skipper.breezy.hr/p/ea31cb4ad544-dog-bather",
+   "location": "Charlotte, US",
+   "charlotte": true,
+   "remote": false,
+   "team": "Other",
+   "type": "Full-time",
+   "posted": "2026-11-24T15:58:24.552Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "breezy:8c36172e1472",
+   "company": "Skiptown",
+   "title": "Dog Daycare Attendant",
+   "url": "https://skipper.breezy.hr/p/8c36172e1472-dog-daycare-attendant",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Operations",
+   "type": "Full-time",
+   "posted": "2026-11-05T16:21:32.204Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "breezy:ef8ffd3039eb",
+   "company": "Skiptown",
+   "title": "Dog Daycare Attendant",
+   "url": "https://skipper.breezy.hr/p/ef8ffd3039eb-dog-daycare-attendant",
+   "location": "Atlanta, GA",
+   "charlotte": false,
+   "remote": false,
+   "team": "Operations",
+   "type": "Full-time",
+   "posted": "2026-07-21T13:53:52.151Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "breezy:90eeb94db3a3",
+   "company": "Skiptown",
+   "title": "Dog Daycare Attendant",
+   "url": "https://skipper.breezy.hr/p/90eeb94db3a3-dog-daycare-attendant",
+   "location": "Denver, CO",
+   "charlotte": false,
+   "remote": false,
+   "team": "Operations",
+   "type": "Part-time",
+   "posted": "2026-11-19T20:44:07.285Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "breezy:ec57d68974b6",
+   "company": "Skiptown",
+   "title": "Dog Park Attendant",
+   "url": "https://skipper.breezy.hr/p/ec57d68974b6-dog-park-attendant",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Operations",
+   "type": "Part-time",
+   "posted": "2026-08-11T21:14:34.291Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "breezy:14ed4f4d9dbe",
+   "company": "Skiptown",
+   "title": "Field Marketing Manager",
+   "url": "https://skipper.breezy.hr/p/14ed4f4d9dbe-field-marketing-manager",
+   "location": "Remote · Charlotte (South End & Pineville), NC",
+   "charlotte": true,
+   "remote": true,
+   "team": "Marketing",
+   "type": "Contract",
+   "posted": "2026-11-05T20:33:49.020Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "breezy:5decfaf73b07",
+   "company": "Skiptown",
+   "title": "Full Time Groomer",
+   "url": "https://skipper.breezy.hr/p/5decfaf73b07-full-time-groomer",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Operations",
+   "type": "Full-time",
+   "posted": "2026-11-24T15:03:06.429Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "breezy:5be365fa26f6",
+   "company": "Skiptown",
+   "title": "Overnight Cleaning Position",
+   "url": "https://skipper.breezy.hr/p/5be365fa26f6-overnight-cleaning-position",
+   "location": "ATLANTA, GA",
+   "charlotte": false,
+   "remote": false,
+   "team": "Other",
+   "type": "Part-time",
+   "posted": "2026-10-16T13:43:46.339Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "breezy:5cfffa9c9e73",
+   "company": "Skiptown",
+   "title": "Support Desk Position",
+   "url": "https://skipper.breezy.hr/p/5cfffa9c9e73-support-desk-position",
+   "location": "ATLANTA, GA",
+   "charlotte": false,
+   "remote": false,
+   "team": "Customer",
+   "type": "Full-time",
+   "posted": "2026-06-08T22:38:20.380Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "breezy:68f120223585",
+   "company": "Skiptown",
+   "title": "Support Skipper",
+   "url": "https://skipper.breezy.hr/p/68f120223585-support-skipper",
+   "location": "Charlotte, US",
+   "charlotte": true,
+   "remote": false,
+   "team": "Customer",
+   "type": "Part-time",
+   "posted": "2026-11-16T15:48:58.936Z",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
   {
    "key": "ashby:355393bb-81cd-4854-ba29-4ce80cc889fa",
    "company": "Aiwyn",
@@ -263,6 +1815,10 @@
  ],
  "history": {
   "2026-11-30": {
+   "AvidXchange": 23,
+   "FastBreak.ai": 6,
+   "Laundry2U/Laundrolabs": 6,
+   "Skiptown": 10,
    "Aiwyn": 4,
    "Field Materials": 7,
    "LeanTaaS": 2,
