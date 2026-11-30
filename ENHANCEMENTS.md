@@ -1,13 +1,13 @@
 # CLT Startup Index — Enhancements
 
-## Careers page — closing gaps in coverage (ENH-008 to ENH-019)
+## Careers page — closing gaps in coverage (ENH-008 to ENH-025)
 
 Filed 2026-11-30 after the Careers page (Startups + Corporate tech) went live. Each entry is
 a known way the feed misses real openings, with the fix. How the feed works:
 `scripts/jobs/README.md` and `CORPORATE-JOBS-PLAN.md`.
 
 **Suggested first:** ENH-008, ENH-009, ENH-011, ENH-013 (all small), plus ENH-010's
-one-time lookup.
+one-time lookup. Biggest long-term lever: ENH-020.
 
 ---
 
@@ -115,6 +115,80 @@ keeps failing: try its request at a different time of day, add one delayed retry
   If they stay unreliable, add a second schedule or an external trigger.
 - Add a "roles dropped sharply since yesterday" line to the run summary, so a company whose board
   quietly moved is noticed instead of silently disappearing.
+
+---
+
+## ENH-020: Startups not in the directory (the biggest limit)
+
+The Careers page only covers approved directory companies, so the directory's coverage is the
+ceiling on the startup view. Growing the directory (outreach, the submit form, sweeping ecosystem
+lists such as NC IDEA grant recipients, accelerator cohorts and GrepBeat's coverage for Charlotte
+companies not yet listed) grows the Careers page automatically.
+
+---
+
+## ENH-021: Limits of the plain careers-page reader
+
+For companies without a hiring system (Tradier, Botsplash, CLT Startup House), the reader takes
+links to job pages under the careers page, then each job page's heading and location line. It
+misses:
+- listings built in the browser by JavaScript (the page source has no job links);
+- roles with no page of their own: pop-ups, accordions, PDFs, Notion or Google Docs postings;
+- roles beyond 30 job pages per company (`MAX_JOB_PAGES` in `scripts/jobs/fetch.js`).
+Mitigation: per-company config pointing at the right source; list companies whose careers page
+looks like it has openings ("Open positions" heading, "Apply" buttons) but yields none, in the run
+summary, for a manual look.
+
+---
+
+## ENH-022: Limits of the website check (discovery)
+
+- Runs once a week per company (`rediscoverDays: 7`), so a company that adds a job board waits up to
+  a week; a newly approved company is checked on the next run.
+- Visits at most 5 pages per company and follows only 2 careers links from the home page.
+- Treats the first readable board found as the company's; other boards linked from the site are
+  only listed in the run summary.
+Mitigation: re-check immediately when a company is newly approved or its website changes in the
+sheet; raise the page limit modestly; review the "also linked" boards in the run summary.
+
+---
+
+## ENH-023: Acquired companies whose buyer's board can't be read
+
+Acquired companies show only Charlotte-area roles from their own or the buyer's board (`localOnly`).
+Two show nothing because the buyer's board can't be read: Stork Exchange (Good Buy Gear's site
+blocks automated visits) and ekos (Next Glass's Paycom page renders in the browser). StreetFair reads
+Thumbtack's board, which has no Charlotte roles today. Fix with ENH-010's manual lookup and ENH-014's
+Paycom reader.
+
+---
+
+## ENH-024: Role types left out of Corporate tech on purpose
+
+The corporate role filter keeps seven role types. Out by design (decided 2026-11-30):
+- design and UX roles (product designer, UX researcher);
+- leadership at director and above;
+- vehicle and hardware engineering (Scout Motors);
+- IT business-systems roles (Salesforce, SAP, ServiceNow);
+- internships whose title names no role type ("Intern, Digital Products", "Intern, IT") — 10 at
+  Scout Motors today.
+Revisit as a policy question; adding Design & UX or tech internships is a one-line change each
+in `scripts/jobs/corporate.js`.
+
+---
+
+## ENH-025: Location edge cases in Corporate tech
+
+- Roles whose location reads "Multiple Locations" or "2 Locations" without naming Charlotte are
+  dropped, except at Intuit (whose search is by Charlotte location id) and where a Workday location
+  facet is applied.
+- Microsoft's search ranks by location rather than filtering, and is read 50 results per request
+  for at most 2 requests; Charlotte roles ranked beyond the first 100 would be missed (23 matched in
+  the survey, so not yet).
+- Roles at sites just outside the Charlotte-area list (Blythewood SC for Scout Motors, Winston-Salem
+  for Lowe's) are dropped on purpose.
+Mitigation: for multi-location roles, read the role's own page for its full location list when the
+summary line doesn't name a city.
 
 ---
 
