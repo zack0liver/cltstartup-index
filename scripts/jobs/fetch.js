@@ -134,6 +134,8 @@ async function main() {
     const conf = cfg.companies[p.name] || {};
     const row = { company: p.name, ecosystem: p.isEcosystem, status: 'none', open: 0 };
     if (conf.none) { rows.push(Object.assign(row, { note: 'skipped in config' })); continue; }
+    // Sites that refuse automated visits: link to their careers page without reading it.
+    if (conf.link) { rows.push(Object.assign(row, { status: 'careers-page', careers_url: conf.link, note: 'link only (site refuses automated visits)' })); continue; }
     // Acquired companies: only roles in the Charlotte area count, and no careers link
     // is shown for them (the buyer's careers page is not this company's).
     const local = jobs => conf.localOnly ? jobs.filter(j => j.charlotte) : jobs;

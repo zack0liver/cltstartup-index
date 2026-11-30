@@ -36,6 +36,11 @@ Seven company sites refuse the feed: Finzly, Zinnia, Rabbu, Subsalt, NC IDEA, Pa
 Fintech Hub. One-time manual fix: look up each careers page in a browser, note the job board link,
 and confirm it in `scripts/jobs/config.json`. About 10 minutes; permanent.
 
+Progress (2026-11-30): Zinnia has shut down (skipped). Finzly lists roles on its own pages, not a
+hiring system, so it is linked under "More careers pages" with `{link: url}` instead of read.
+Where a site has no hiring system, use `link`; reading the site anyway would get around its block.
+Left: Rabbu, Subsalt, PairPEO, NC IDEA, Carolina Fintech Hub.
+
 ---
 
 ## ENH-011: Widen the website check and the Charlotte-area town list

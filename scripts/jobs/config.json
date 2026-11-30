@@ -1,5 +1,5 @@
 {
-  "_help": "Careers feed settings. companies: a confirmed job board per company ({ats, slug}), or {none: true} to skip a company, or {careers: url} to point discovery at a specific careers page, or localOnly: true (acquired companies) to keep only Charlotte-area roles. Companies not listed are discovered from their own website once a week. ats is one of: greenhouse, lever, ashby, smartrecruiters, workable, rippling, yc, adp, bamboohr, breezy, recruitee.",
+  "_help": "Careers feed settings. companies: a confirmed job board per company ({ats, slug}), or {none: true} to skip a company, or {link: url} to list a careers page under \"More careers pages\" without reading it (sites that refuse automated visits), or {careers: url} to point discovery at a specific careers page, or localOnly: true (acquired companies) to keep only Charlotte-area roles. Companies not listed are discovered from their own website once a week. ats is one of: greenhouse, lever, ashby, smartrecruiters, workable, rippling, yc, adp, bamboohr, breezy, recruitee.",
 
   "requestDelayMs": 400,
   "rediscoverDays": 7,
@@ -25,8 +25,10 @@
     "Whip Around": { "ats": "workable", "slug": "whiparound" },
     "Tradier": { "careers": "https://tradier.com/company/careers" },
     "Botsplash": { "careers": "https://www.botsplash.com/careers" },
+    "Finzly": { "link": "https://finzly.com/careers/#openroles", "_why": "roles on its own pages; the site drops automated requests, so it is linked, not read (2026-11-30)" },
 
     "gBETA Charlotte": { "none": true, "_why": "its site is gener8tor's, whose board lists national roles" },
+    "Zinnia": { "none": true, "_why": "shut down (owner, 2026-11-30)" },
     "Defiance Ventures": { "none": true, "_why": "venture firm; its site links to portfolio companies' job boards" },
     "StreetFair": { "ats": "ashby", "slug": "thumbtack", "localOnly": true, "_why": "acquired by Thumbtack; only its Charlotte-area roles" },
     "Stork Exchange": { "localOnly": true, "_why": "acquired by Good Buy Gear, whose site blocks automated visits; only Charlotte-area roles" },
