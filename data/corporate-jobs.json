@@ -1,24 +1,6 @@
 {
- "generated": "2026-11-30T13:56:07.457Z",
+ "generated": "2026-11-30T14:10:23.924Z",
  "employers": [
-  {
-   "company": "Lowe's",
-   "status": "ok",
-   "open": 15,
-   "sources": [
-    "phenomsearch: 166 listed, 2 request(s)"
-   ],
-   "last_ok": "2026-11-30T13:56:07.457Z"
-  },
-  {
-   "company": "Vanguard",
-   "status": "ok",
-   "open": 25,
-   "sources": [
-    "mcloud: 311 listed, 4 request(s)"
-   ],
-   "last_ok": "2026-11-30T13:56:07.457Z"
-  },
   {
    "company": "Intuit / Credit Karma",
    "status": "ok",
@@ -26,16 +8,16 @@
    "sources": [
     "radancy: 50 listed, 1 request(s)"
    ],
-   "last_ok": "2026-11-30T13:07:52.612Z"
+   "last_ok": "2026-11-30T14:10:23.924Z"
   },
   {
    "company": "Scout Motors",
    "status": "ok",
    "open": 16,
    "sources": [
-    "greenhouse: 217 listed, 1 request(s)"
+    "greenhouse: 215 listed, 1 request(s)"
    ],
-   "last_ok": "2026-11-30T13:07:52.612Z"
+   "last_ok": "2026-11-30T14:10:23.924Z"
   },
   {
    "company": "LendingTree",
@@ -45,14 +27,32 @@
     "greenhouse: 20 listed, 1 request(s)",
     "smartrecruiters: 9 listed, 1 request(s)"
    ],
-   "last_ok": "2026-11-30T13:07:52.612Z"
+   "last_ok": "2026-11-30T14:10:23.924Z"
+  },
+  {
+   "company": "Lowe's",
+   "status": "ok",
+   "open": 15,
+   "sources": [
+    "phenomsearch: 166 listed, 2 request(s)"
+   ],
+   "last_ok": "2026-11-30T14:10:23.924Z"
+  },
+  {
+   "company": "Vanguard",
+   "status": "ok",
+   "open": 25,
+   "sources": [
+    "mcloud: 311 listed, 4 request(s)"
+   ],
+   "last_ok": "2026-11-30T14:10:23.924Z"
   },
   {
    "company": "Microsoft",
-   "status": "ok",
+   "status": "error",
    "open": 5,
    "sources": [
-    "eightfold: 10 listed, 1 request(s)"
+    "eightfold: rate-limited (HTTP 429) after 1 request(s)"
    ],
    "last_ok": "2026-11-30T13:07:52.612Z"
   }
