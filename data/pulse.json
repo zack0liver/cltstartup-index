@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T05:06:23.869Z",
+ "generated": "2026-11-30T05:32:04.528Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "articles": [
@@ -207,14 +207,34 @@
    "source": "Uprise RI",
    "source_url": "https://upriseri.com",
    "published": "2026-11-20T08:00:00.000Z",
-   "score": 100,
+   "score": 85,
    "why": [
     "name:1%",
     "context-search",
-    "local-search",
     "keyword:parking"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "AvidXchange Research Identifies Seven Trends That Will Shape Finance in 2027",
+   "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOMzZiTWo5SUpaamNTX2VJbVZ5ZnZRTWlTMC16SEE4Zk9PczhkV3IwTDlrNmZOOVMzeFpVUEc5SXZheVBkRnd5OURqcDNKWGRsNFdqbWFyNXdnMnY5WHNaVXNjbk1VVldsRk91ZXdYVHlJRW5LR05qdWQ4Wk1mQVdoN241M1lUSnpzdGRhNmhuZTAtUlZ0N2Y5am9VVU00d2pCUnVBQTdiRGdlVUtmU25FMkpwNkx6NVByNWcwaFZ0WnE0aVlRUFp5dFEzRUZoVG1VaDZBbmZjOW5Ia3E4Z1d3NTJOdW9xUU1wSU9JeGE0MmhrdEVpdXBiRlFLOFd2NEdKRkM4TU9VdzUyUQ",
+   "source": "WBOC TV",
+   "source_url": "https://www.wboc.com",
+   "published": "2026-11-19T22:42:18.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
+    "brand-spelling",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-11-30T05:32:04.528Z"
   },
   {
    "company": "ekos",
@@ -236,24 +256,6 @@
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
-  },
-  {
-   "company": "AvidXchange",
-   "companies": [
-    "AvidXchange"
-   ],
-   "title": "AvidXchange Research Identifies Seven Trends That Will Shape Finance in 2027",
-   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNMzNlbUE0ZDZYakdBSlJiVGgtZ0htZi1zZDBERmZxVlQzdDZPT1AxalZCR3dya216X0JSQnZKOEpfTldQbW52djctME9QV1kxLVkwWHhGV3FvRjRJMzBvdFNrTFNUQTdYM3JCUDVfRGc4UmFDTVY2VnR6Z1FRdExqUWZsS216RDAyc0JMRllmRFpQekt1UWNoRmV1bU51bFRORmtoeXpPVENTOXY2Z3phUkhtUkVodHlNTkhhLUR5cHBVb284X3dYTFhfNW5FbVc5eV9DQWdOMjhKbk1CZFBuZFlkbnk0TWM",
-   "source": "GlobeNewswire",
-   "source_url": "https://www.globenewswire.com",
-   "published": "2026-11-19T08:00:00.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "brand-spelling",
-    "maybe-other-name"
-   ],
-   "first_seen": "2026-11-30T04:11:57.149Z"
   },
   {
    "company": "AvidXchange",
@@ -363,6 +365,7 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "keyword:privacy",
     "headline-subject"
    ],
@@ -919,9 +922,9 @@
    "source": "South Florida Reporter",
    "source_url": "https://southfloridareporter.com",
    "published": "2026-10-24T07:00:00.000Z",
-   "score": 89,
+   "score": 92,
    "why": [
-    "name:55%",
+    "name:63%",
     "context-search",
     "about:rental",
     "headline-subject"
@@ -938,9 +941,9 @@
    "source": "citybiz",
    "source_url": "https://www.citybiz.co",
    "published": "2026-10-21T07:00:00.000Z",
-   "score": 97,
+   "score": 100,
    "why": [
-    "name:55%",
+    "name:63%",
     "keyword:short-term rental+short term+term rental",
     "headline-subject"
    ],
@@ -1059,29 +1062,49 @@
    "first_seen": "2026-11-30T03:48:50.180Z"
   },
   {
-   "company": "DebtBook",
+   "company": "Monetary",
    "companies": [
-    "DebtBook"
+    "Monetary"
+   ],
+   "title": "Monetary Announces Capital Markets Platform: AI Native Platform for Bankers and Municipal Advisors",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPSHJEYUFoRjlUQjJMUW9scGRLRGlFdmFUbWhYSTQ2dHI0SHdYX0hoSk1RUGhJWVNjVEZOM0hRNk14cmJwd1VTaWRaS3daVEhtV0VIMHNSVm9BT1gyQ0JVUFJiQl9nbUZ2WXMtWVpJNGY0YlYyZ3NwT09SMkVnTW55Q3VBWnotRk1rVUhmYW4ya0tISS1HeVBHMXp4OUdIbWxWd2d3WGtTZG43SGhMZmlNYUN0RTZQTXZNeW55YWRld0lzYnNrX0t5YndxYS1XaklmUFFwY2NnelhuRklndDlod2xGaW1MZUZsb2c",
+   "source": "Business Wire",
+   "source_url": "https://www.businesswire.com",
+   "published": "2026-10-14T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:4%",
+    "domain-search",
+    "context-search",
+    "local-search",
+    "keyword:municipal",
+    "headline-subject"
+   ],
+   "first_seen": "2026-11-30T05:32:04.528Z"
+  },
+  {
+   "company": "Monetary",
+   "companies": [
+    "Monetary"
    ],
    "title": "DebtBook rebrands as Monetary, releases AI platform",
    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxONFc0U0ZfQXV0NU5wcXVkcTVuUEdqamllVk52T3Jjc0pUM0RGVmxLMVJ5WVJXMElHV0E5UnhRYUlENE5YZl9NbmVXcW5HQ0c4dHB3cmU4TnkzRk1OY3ZZeGdFcW5mbnhkTDJjbUJYa0ZiUGZoWXhHQjBhNi1WdEVlbUsxaWN1UUpa",
    "source": "Bond Buyer",
    "source_url": "https://www.bondbuyer.com",
    "published": "2026-10-14T07:00:00.000Z",
-   "score": 100,
+   "score": 79,
    "why": [
-    "name:100%",
+    "name:4%",
     "context-search",
-    "keyword:monetary",
     "brand-spelling",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
-   "company": "DebtBook",
+   "company": "Monetary",
    "companies": [
-    "DebtBook"
+    "Monetary"
    ],
    "title": "DebtBook Rebrands to Monetary: Launching AI-Powered Unified Treasury for Public Finance",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNSEhlRE9OVHd5X3FKTWh4amRIc3RRMzB5c01jb0JLNGQxb29IdzRfa28zUmcxaDVTY3JuenVQQzdFdEV1ZnVDci1iVGVxR1lIUUQ0cGoyZ1RGVjY1a29XMHVDdVViS3pCenFJeUl2TkthUDdqY192SndDbkJvSzNnWFRWdGNMRGNjOHVNMERnbFUwZnF4Q0d1dDlfQjVZaU1QR1BZU2czVUtzRndTX1UzWWEtcw",
@@ -1135,9 +1158,9 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
-   "company": "DebtBook",
+   "company": "Monetary",
    "companies": [
-    "DebtBook"
+    "Monetary"
    ],
    "title": "DebtBook Rebrands as Monetary, the Treasury Platform and Intelligence Layer Built for Public Finance",
    "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQbHRIdHJNOVVzc21fcGhPb20tV19odTlKX1ZORVN4cUUtSnN2Rm1tSG1aVThORkNBSlRfRmt2OUt5VnVhdlNvczAwLUhLdi14OEYzWUlBVU1vZWFVaTJCZkV3Um9ieWNrQWhsNHpkZUJ1VlpLNlBGZ3ZqVm1Ra2xLSWZRMzhjbG9kYUVQcTloUkdzdlZnMGYwOFVuVlV1b0k0aWZITW1seTkxQUs5QzJ2bkNiZzR1YTktbjhsOUJ3M2NiMHBFZ09ycFI0clNLZVlkbWI3RXhnMy1LcXpiZ05rY1JISmVHZ3lxTnRvYQ",
@@ -1146,10 +1169,11 @@
    "published": "2026-10-12T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:100%",
+    "name:4%",
+    "domain-search",
     "context-search",
     "local-search",
-    "keyword:public finance+treasury+monetary",
+    "keyword:public finance+treasury",
     "brand-spelling",
     "headline-subject"
    ],
@@ -1260,7 +1284,7 @@
    "published": "2026-10-06T07:00:00.000Z",
    "score": 88,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "keyword:fleet"
    ],
@@ -1296,7 +1320,7 @@
    "published": "2026-10-06T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "local-search",
     "keyword:fleet+inspections+maintenance",
@@ -1316,7 +1340,7 @@
    "published": "2026-10-06T07:00:00.000Z",
    "score": 96,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "keyword:maintenance",
     "headline-subject"
@@ -1446,7 +1470,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
     "keyword:dog+franchise+care",
     "headline-subject"
    ],
@@ -1530,7 +1553,6 @@
     "name:1%",
     "domain-search",
     "context-search",
-    "local-search",
     "keyword:parking+curb",
     "headline-subject"
    ],
@@ -1713,7 +1735,7 @@
    "published": "2026-09-22T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:55%",
+    "name:63%",
     "domain-search",
     "context-search",
     "local-search",
@@ -1886,6 +1908,7 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "keyword:privacy+secure",
     "headline-subject"
    ],
@@ -2369,6 +2392,24 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
+   "company": "Monetary",
+   "companies": [
+    "Monetary"
+   ],
+   "title": "Monetary, fiscal policies out of sync as BOK hikes rates, gov't boosts spending",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPMDRVQzRvaEZYNm1leXdjSGNDNmpHSk44LXdnZ1ZpbDJnSzZDLXRPam53Mm5hLXNsSm42MFhJUEZGeWpmenlfX01PZi1hZkhYeXJzdlBWMjhYTlJzVVVyNG5fT0o1bnJlb0VOMUU4a3U2dENQeUhQMjFTMURqNURiUFE4OVRhNGVfa3FIakNyU2YxbHRVcG54LVJDTk95NGx0UkVxaWhORHNiWGc5bVVOS1NDRTBTRG43TTBtYXRVRVNQSGRDNllLc9IBzgFBVV95cUxOdHNycEdIa3JVNVdZbWkyV2RvVUt0N1FXV2I2TmxydmVHR0Y5LUZiSmpOWkJ0d0ZvUm1ZakQyVTFmdFpHRzNDNDhJcVQ3YVBFczZBdjJ6M29GbWRUV1hvbGZ1WGhkTFpIYVpEbUN0cEhXV3lIUGJKZjFNMml2Vkc5TTdGWjRrNVROSHphZG4zZkxyem5aSlczR1ZFazduR2ljbGtZYUY5SjRpV3dlT2Q2YWR2aWgwbkZ1WTVMVHEzMWc2aTV5dnBNMDJZS3pRdw",
+   "source": "The Korea Times",
+   "source_url": "https://www.koreatimes.co.kr",
+   "published": "2026-08-28T07:00:00.000Z",
+   "score": 59,
+   "why": [
+    "name:4%",
+    "context-search",
+    "headline-subject"
+   ],
+   "first_seen": "2026-11-30T05:32:04.528Z"
+  },
+  {
    "company": "Skiptown",
    "companies": [
     "Skiptown"
@@ -2766,6 +2807,24 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
+   "company": "Skiptown",
+   "companies": [
+    "Skiptown"
+   ],
+   "title": "Skiptown Unleashes Five New Dog Hotspots Across Denver Metro",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPZzZIX3RROEw2NjUtSm1kd3gxeU55OVZ5dmpORUhGS0tXUHlKSWRqQ1RxamVqSWtsZkJ0NEN6R3NSWjlRQWZ4Y0QwTGg5NUZ0TlBPSWlLUENQTTZ4VzlZcU1lNkFaTjZQWHR0ZHFHTUk0czJVTGctWmFsUFRZTElLZ2lwaTFaaDhZS0VDMThxbmZxNE9W",
+   "source": "Hoodline",
+   "source_url": "https://hoodline.com",
+   "published": "2026-07-22T07:00:00.000Z",
+   "score": 80,
+   "why": [
+    "name:100%",
+    "keyword:dog",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-11-30T05:32:04.528Z"
+  },
+  {
    "company": "Innovate Charlotte",
    "companies": [
     "Innovate Charlotte"
@@ -2997,9 +3056,9 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
-   "company": "DebtBook",
+   "company": "Monetary",
    "companies": [
-    "DebtBook"
+    "Monetary"
    ],
    "title": "DebtBook Unveils Insights: AI-Powered Intelligence for Public Finance Treasury Teams",
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNUTk1UzliY2FOeGFZRF93TXZRT2RxMTJmdTV2azYxMHZjT2ZRb0RBMnJvYnNHVXlHN0Z4VFpwYUo5V0ZvSndYcjd5Sk1CM2loRkZ3R1lCWUttc24wV2l0RHgteGJ4S0Y3a0tLQmt3Z19DRmN2T2JscXZyMUVhMGs5bXBJMGJ2aUJqeDZUbV8wcDg0TEZaSGpJQTJvWEx6b0swX25WY2gzRkVLMkE",
@@ -3036,9 +3095,9 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
-   "company": "DebtBook",
+   "company": "Monetary",
    "companies": [
-    "DebtBook"
+    "Monetary"
    ],
    "title": "DebtBook Launches Insights, Bringing Purpose-Built AI to Public Finance Treasury Teams",
    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPdWx1aDdGLXYwYjAyeHZZU21rRFNPSEZkem93V1hDS2V4TXI4NXpFY0pFYVBIWVhOMlZ1RFRuOWJmUy1kOUE5UThLa21nTUg1OGVDS0JkWU5zY1N4ekcyUzNGQ09qTEtRVkcwVnBDOVg2NTVoVWg5dEJBLXFreUJCMFZhREVVOUhjOUJVLXpoVFhwZ1B0VDRIeUJSWVd5Z3R4R2NrQkx4RUYzVHRTbUNvaU1pbEt3eUZqVV9FZVQzTXBwdGNyRHNPYXdFeU40cjBNMUdCRmJNb2dZQQ",
@@ -3047,8 +3106,7 @@
    "published": "2026-06-25T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:100%",
-    "domain-search",
+    "name:4%",
     "context-search",
     "local-search",
     "keyword:public finance+treasury",
@@ -3435,7 +3493,6 @@
    "why": [
     "name:100%",
     "context-search",
-    "local-search",
     "about:statewide",
     "charlotte-in-title"
    ],
@@ -3842,7 +3899,7 @@
    "published": "2026-04-07T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:7%",
+    "name:6%",
     "context-search",
     "brand-capitals",
     "needs-proof"
@@ -4104,7 +4161,7 @@
    "source": "Australasian Lawyer",
    "source_url": "https://www.thelawyermag.com",
    "published": "2026-03-20T07:00:00.000Z",
-   "score": 64,
+   "score": 63,
    "why": [
     "name:10%",
     "keyword:accel-kkr"
@@ -4324,7 +4381,7 @@
    "published": "2026-03-03T08:00:00.000Z",
    "score": 71,
    "why": [
-    "name:8%",
+    "name:10%",
     "keyword:fleet maintenance+accel-kkr"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -4341,7 +4398,7 @@
    "published": "2026-03-03T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:8%",
+    "name:10%",
     "domain-search",
     "context-search",
     "keyword:accel-kkr",
@@ -4584,11 +4641,10 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-01-26T08:00:00.000Z",
-   "score": 100,
+   "score": 89,
    "why": [
     "name:10%",
     "context-search",
-    "local-search",
     "keyword:midtown"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
