@@ -196,16 +196,16 @@
     <!-- Nav -->
     <nav style="background: var(--dark);" class="px-6 py-4 relative z-10">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <div class="text-xl font-black tracking-tight">
+            <div class="text-lg sm:text-xl font-black tracking-tight whitespace-nowrap">
                 <span class="text-white">CLT</span><span style="color: var(--accent);">Startups</span>
             </div>
-            <div class="flex items-center gap-4">
+            <div class="flex items-center gap-3 sm:gap-4">
                 <a href="pulse.html" class="flex items-center gap-1.5 text-sm font-bold transition-all hover:opacity-70" style="color: rgba(255,255,255,0.65);">
                     <div class="pulse-dot" style="width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0;"></div>
                     Pulse
                 </a>
                 <a href="jobs.html" class="text-sm font-bold transition-all hover:opacity-70" style="color: rgba(255,255,255,0.65);">Careers</a>
-                <button onclick="openAddModal()" style="background: var(--accent); color: var(--dark);" class="px-5 py-2 rounded-full text-sm font-black hover:opacity-90 transition-all active:scale-95">
+                <button onclick="openAddModal()" style="background: var(--accent); color: var(--dark);" class="px-3.5 sm:px-5 py-2 rounded-full text-sm font-black whitespace-nowrap hover:opacity-90 transition-all active:scale-95">
                     + Submit
                 </button>
             </div>
@@ -677,11 +677,12 @@
                              style="background: var(--bg); border: 1.5px solid var(--border);"
                              onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(r.title)}&background=random&size=56'">
                         <div class="flex-1 min-w-0">
-                            <div class="flex items-start justify-between gap-2 mb-1">
+                            <div class="flex flex-wrap items-start justify-between gap-x-2 gap-y-1.5 mb-1">
                                 <a href="${r.link}" target="_blank"
                                    class="font-black text-base leading-tight hover:opacity-60 transition-opacity"
                                    style="color: var(--dark);">${r.title}</a>
-                                <span class="text-[10px] font-black uppercase tracking-wide px-2 py-0.5 rounded-md flex-shrink-0"
+                                <span class="text-[10px] font-black uppercase tracking-wide px-2 py-0.5 rounded-md max-w-full truncate"
+                                      title="${r.category}"
                                       style="color: var(--muted); background: var(--bg); border: 1px solid var(--border);">${r.category}</span>
                             </div>
                             ${r.lastfunding || hiring[r.title.toLowerCase()] ? `<div class="flex flex-wrap gap-1.5 mb-1">` : ''}
