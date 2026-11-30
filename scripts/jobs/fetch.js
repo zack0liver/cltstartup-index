@@ -85,14 +85,17 @@ async function discover(profile, cfg) {
     if (boards.some(b => b.ats !== 'link')) break;
     const page = await visit(url);
     if (!page || !page.ok) continue;
-    if (!result.careers_url && page.url.replace(/\/$/, '') !== base.replace(/\/$/, '') &&
-        lib.looksLikeCareersPage(page.html, home && home.html)) result.careers_url = page.url;
+    // A careers page named in config is trusted even when it doesn't look like one
+    // (e.g. openings at the bottom of an About page).
+    const named = cfg.careers && url === cfg.careers;
+    const careersLike = named || lib.looksLikeCareersPage(page.html, home && home.html);
+    if (!result.careers_url && page.url.replace(/\/$/, '') !== base.replace(/\/$/, '') && careersLike) result.careers_url = page.url;
     boards = boards.concat(boardsIn(page));
     if (boards.some(b => b.ats !== 'link')) break;
     const ld = lib.parseJsonLdJobs(page.html, page.url);
     if (ld.length) { result.source = { ats: 'careers-page', url: page.url }; break; }
     // A plain careers page whose openings link to pages of their own.
-    if (lib.looksLikeCareersPage(page.html, home && home.html) && lib.findJobPageLinks(page.html, page.url).length) {
+    if (careersLike && lib.findJobPageLinks(page.html, page.url).length) {
       result.source = { ats: 'site', url: page.url };
       result.careers_url = page.url;
       break;
@@ -134,13 +137,17 @@ async function main() {
     const conf = cfg.companies[p.name] || {};
     const row = { company: p.name, ecosystem: p.isEcosystem, status: 'none', open: 0 };
     if (conf.none) { rows.push(Object.assign(row, { note: 'skipped in config' })); continue; }
+    // Sites that refuse automated visits or list roles only in the browser: link, don't read.
+    if (conf.link) { rows.push(Object.assign(row, { status: 'careers-page', careers_url: conf.link, note: 'link only (set in config)' })); continue; }
     // Acquired companies: only roles in the Charlotte area count, and no careers link
     // is shown for them (the buyer's careers page is not this company's).
     const local = jobs => conf.localOnly ? jobs.filter(j => j.charlotte) : jobs;
     if (conf.localOnly) row.local_only = true;
 
     let disc;
-    if (conf.ats) {
+    if (conf.jobPage) {
+      disc = { source: { ats: 'jobpage', url: conf.jobPage }, careers_url: conf.jobPage, confirmed: true };
+    } else if (conf.ats) {
       disc = { source: { ats: conf.ats, slug: conf.slug }, careers_url: conf.careers || '', confirmed: true };
     } else {
       const prev = prevCompany.get(p.name);
@@ -175,6 +182,16 @@ async function main() {
         const page = await get(src.url, 'text/html');
         if (page.status !== 200) throw new Error('HTTP ' + page.status);
         const jobs = local(lib.normalizeJobs(lib.parseJsonLdJobs(page.text, page.url), p.name, 'page'));
+        jobs.forEach(j => fresh.push(j));
+        row.status = 'board';
+        row.open = jobs.length;
+      } else if (src && src.ats === 'jobpage') {
+        boardsTried++;
+        row.ats = 'jobpage';
+        row.board_url = src.url;
+        const page = await get(src.url, 'text/html');
+        if (page.status !== 200) throw new Error('HTTP ' + page.status);
+        const jobs = local(lib.normalizeJobs(lib.parseSingleJobPage(page.text, page.url), p.name, 'site'));
         jobs.forEach(j => fresh.push(j));
         row.status = 'board';
         row.open = jobs.length;

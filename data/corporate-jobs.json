@@ -1,6 +1,24 @@
 {
- "generated": "2026-11-30T13:07:52.612Z",
+ "generated": "2026-11-30T13:56:07.457Z",
  "employers": [
+  {
+   "company": "Lowe's",
+   "status": "ok",
+   "open": 15,
+   "sources": [
+    "phenomsearch: 166 listed, 2 request(s)"
+   ],
+   "last_ok": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "company": "Vanguard",
+   "status": "ok",
+   "open": 25,
+   "sources": [
+    "mcloud: 311 listed, 4 request(s)"
+   ],
+   "last_ok": "2026-11-30T13:56:07.457Z"
+  },
   {
    "company": "Intuit / Credit Karma",
    "status": "ok",
@@ -30,15 +48,6 @@
    "last_ok": "2026-11-30T13:07:52.612Z"
   },
   {
-   "company": "Lowe's",
-   "status": "ok",
-   "open": 9,
-   "sources": [
-    "phenom: 16 listed, 2 request(s)"
-   ],
-   "last_ok": "2026-11-30T13:07:52.612Z"
-  },
-  {
    "company": "Microsoft",
    "status": "ok",
    "open": 5,
@@ -49,6 +58,316 @@
   }
  ],
  "jobs": [
+  {
+   "key": "Lowe's:JR-02645845",
+   "company": "Lowe's",
+   "title": "Digital Product Management - Undergrad Internship - Summer 2027",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Digital-Product-Management---Undergrad-Internship---Summer-2027_JR-02645845",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Product",
+   "posted": "2026-09-14T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Lowe's:JR-02623542",
+   "company": "Lowe's",
+   "title": "Exploratory Software Engineering - Undergrad Internship - Summer 2027",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Exploratory-Software-Engineering---Undergrad-Internship---Summer-2027_JR-02623542",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Software Engineering",
+   "posted": "2026-09-14T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Lowe's:JR-02656088",
+   "company": "Lowe's",
+   "title": "Lead Analyst, Cybersecurity Operations Incident Response",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Lead-Analyst--Information-Security_JR-02656088-1",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Security",
+   "posted": "2026-11-09T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Lowe's:JR-02687987",
+   "company": "Lowe's",
+   "title": "Legal Operations - Data Analyst",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Legal-Operations---Data-Analyst_JR-02687987-1",
+   "location": "Mooresville, North Carolina, United States of America",
+   "role": "Data & AI",
+   "posted": "2026-11-17T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Lowe's:JR-02623576",
+   "company": "Lowe's",
+   "title": "Software Engineer – Undergrad Internship – Summer 2027",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Software-Engineer---Undergrad-Internship---Summer-2027_JR-02623576",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Software Engineering",
+   "posted": "2026-09-14T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Lowe's:JR-02698324",
+   "company": "Lowe's",
+   "title": "Sr Manager, Cybersecurity Incident Management",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Sr-Manager--Security-Incident-Response_JR-02698324",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Security",
+   "posted": "2026-11-09T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:23341904",
+   "company": "Vanguard",
+   "title": "AI/ML Engineer",
+   "url": "https://www.vanguardjobs.com/job/23341904/ai-ml-engineer-philadelphia-pa/",
+   "location": "Charlotte, NC",
+   "role": "Data & AI",
+   "posted": "2026-09-25T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:23913605",
+   "company": "Vanguard",
+   "title": "Application Security, Specialist",
+   "url": "https://www.vanguardjobs.com/job/23913605/application-security-specialist-malvern-pa/",
+   "location": "Charlotte, NC",
+   "role": "Security",
+   "posted": "2026-09-24T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:23892358",
+   "company": "Vanguard",
+   "title": "AppSec - Secrets Management Specialist",
+   "url": "https://www.vanguardjobs.com/job/23892358/appsec-secrets-management-specialist-malvern-pa/",
+   "location": "Charlotte, NC",
+   "role": "Security",
+   "posted": "2026-09-18T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:24243506",
+   "company": "Vanguard",
+   "title": "AppSec AI Lead",
+   "url": "https://www.vanguardjobs.com/job/24243506/appsec-ai-lead-malvern-pa/",
+   "location": "Charlotte, NC",
+   "role": "Data & AI",
+   "posted": "2026-11-22T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:24120574",
+   "company": "Vanguard",
+   "title": "Cloud Security Penetration Tester",
+   "url": "https://www.vanguardjobs.com/job/24120574/cloud-security-penetration-tester-malvern-pa/",
+   "location": "Charlotte, NC",
+   "role": "Security",
+   "posted": "2026-11-06T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:24244791",
+   "company": "Vanguard",
+   "title": "Cloud Support Engineer (AWS/Azure)",
+   "url": "https://www.vanguardjobs.com/job/24244791/cloud-support-engineer-aws-azure-charlotte-nc/",
+   "location": "Charlotte, NC",
+   "role": "Customer Success",
+   "posted": "2026-11-23T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:23742989",
+   "company": "Vanguard",
+   "title": "College to Corporate IT Internship - Risk & Security - Analyst (NC)",
+   "url": "https://www.vanguardjobs.com/job/23742989/college-to-corporate-it-internship-risk-security-analyst-nc-charlotte-nc/",
+   "location": "Charlotte, NC",
+   "role": "Security",
+   "posted": "2026-09-11T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:23948133",
+   "company": "Vanguard",
+   "title": "College to Corporate IT Internship-Application Development (NC)",
+   "url": "https://www.vanguardjobs.com/job/23948133/college-to-corporate-it-internship-application-development-nc-charlotte-nc/",
+   "location": "Charlotte, NC",
+   "role": "Software Engineering",
+   "posted": "2026-10-02T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:23948136",
+   "company": "Vanguard",
+   "title": "College to Corporate IT Internship-Risk & Security-Engineer (NC)",
+   "url": "https://www.vanguardjobs.com/job/23948136/college-to-corporate-it-internship-risk-security-engineer-nc-charlotte-nc/",
+   "location": "Charlotte, NC",
+   "role": "Security",
+   "posted": "2026-10-02T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:24219153",
+   "company": "Vanguard",
+   "title": "Data Scientist",
+   "url": "https://www.vanguardjobs.com/job/24219153/data-scientist-dallas-tx/",
+   "location": "Charlotte, NC",
+   "role": "Data & AI",
+   "posted": "2026-11-16T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:24083254",
+   "company": "Vanguard",
+   "title": "Data Scientist, Senior Specialist",
+   "url": "https://www.vanguardjobs.com/job/24083254/data-scientist-senior-specialist-dallas-tx/",
+   "location": "Charlotte, NC",
+   "role": "Data & AI",
+   "posted": "2026-10-28T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:24131965",
+   "company": "Vanguard",
+   "title": "Digital Product Manager, Advisor Experience",
+   "url": "https://www.vanguardjobs.com/job/24131965/digital-product-manager-advisor-experience-charlotte-nc/",
+   "location": "Charlotte, NC",
+   "role": "Product",
+   "posted": "2026-11-10T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:24035720",
+   "company": "Vanguard",
+   "title": "Full-Stack Engineer, Angular, Java, Node.js, AWS",
+   "url": "https://www.vanguardjobs.com/job/24035720/full-stack-engineer-angular-java-node-js-aws-malvern-pa/",
+   "location": "Charlotte, NC",
+   "role": "Software Engineering",
+   "posted": "2026-10-20T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:24008625",
+   "company": "Vanguard",
+   "title": "IT Delivery Manager - AI Platforms",
+   "url": "https://www.vanguardjobs.com/job/24008625/it-delivery-manager-ai-platforms-charlotte-nc/",
+   "location": "Charlotte, NC",
+   "role": "Data & AI",
+   "posted": "2026-10-14T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:24019237",
+   "company": "Vanguard",
+   "title": "Lead Cloud Security Engineer",
+   "url": "https://www.vanguardjobs.com/job/24019237/lead-cloud-security-engineer-malvern-pa/",
+   "location": "Charlotte, NC",
+   "role": "Security",
+   "posted": "2026-10-16T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:23345299",
+   "company": "Vanguard",
+   "title": "Manager, Data Science",
+   "url": "https://www.vanguardjobs.com/job/23345299/manager-data-science-dallas-tx/",
+   "location": "Charlotte, NC",
+   "role": "Data & AI",
+   "posted": "2026-10-28T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:24106214",
+   "company": "Vanguard",
+   "title": "Mobile Product Architect – Digital Payments & Debit Cards",
+   "url": "https://www.vanguardjobs.com/job/24106214/mobile-product-architect-digital-payments-debit-cards-charlotte-nc/",
+   "location": "Charlotte, NC",
+   "role": "Software Engineering",
+   "posted": "2026-11-06T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:23900055",
+   "company": "Vanguard",
+   "title": "OCI Identity Security Engineer",
+   "url": "https://www.vanguardjobs.com/job/23900055/oci-identity-security-engineer-malvern-pa/",
+   "location": "Charlotte, NC",
+   "role": "Security",
+   "posted": "2026-11-17T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:24125538",
+   "company": "Vanguard",
+   "title": "Offensive Security Engineer, Specialist",
+   "url": "https://www.vanguardjobs.com/job/24125538/offensive-security-engineer-specialist-malvern-pa/",
+   "location": "Charlotte, NC",
+   "role": "Security",
+   "posted": "2026-11-09T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:24078261",
+   "company": "Vanguard",
+   "title": "Sr Security Platform Engineer, AI and Automation",
+   "url": "https://www.vanguardjobs.com/job/24078261/sr-security-platform-engineer-ai-and-automation-malvern-pa/",
+   "location": "Charlotte, NC",
+   "role": "Data & AI",
+   "posted": "2026-10-27T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:23123936",
+   "company": "Vanguard",
+   "title": "Sr. Network Infrastructure Architect",
+   "url": "https://www.vanguardjobs.com/job/23123936/sr-network-infrastructure-architect-dallas-tx/",
+   "location": "Charlotte, NC",
+   "role": "Software Engineering",
+   "posted": "2026-09-23T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:23852171",
+   "company": "Vanguard",
+   "title": "Technical Product Manager, Specialist",
+   "url": "https://www.vanguardjobs.com/job/23852171/technical-product-manager-specialist-malvern-pa/",
+   "location": "Charlotte, NC",
+   "role": "Product",
+   "posted": "2026-09-09T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:23726830",
+   "company": "Vanguard",
+   "title": "Technology Leadership Program - Application Development (NC)",
+   "url": "https://www.vanguardjobs.com/job/23726830/technology-leadership-program-application-development-nc-charlotte-nc/",
+   "location": "Charlotte, NC",
+   "role": "Software Engineering",
+   "posted": "2026-09-10T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:23726832",
+   "company": "Vanguard",
+   "title": "Technology Leadership Program – Data Analyst - NC",
+   "url": "https://www.vanguardjobs.com/job/23726832/technology-leadership-program-data-analyst-nc-charlotte-nc/",
+   "location": "Charlotte, NC",
+   "role": "Data & AI",
+   "posted": "2026-08-28T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:23726834",
+   "company": "Vanguard",
+   "title": "Technology Leadership Program –Data Science and AI (Scientist) - NC",
+   "url": "https://www.vanguardjobs.com/job/23726834/technology-leadership-program-data-science-and-ai-scientist-nc-charlotte-nc/",
+   "location": "Charlotte, NC",
+   "role": "Data & AI",
+   "posted": "2026-08-27T00:00:00.000Z",
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
   {
    "key": "Microsoft:1970393556971484",
    "company": "Microsoft",

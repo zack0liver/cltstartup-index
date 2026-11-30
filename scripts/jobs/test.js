@@ -234,3 +234,15 @@ test('updateHistory records a daily count per company and trims old days', () =>
   const h = lib.updateHistory({ '2026-01-01': { A: 1 }, '2026-11-29': { A: 2 } }, [{ company: 'A' }, { company: 'A' }, { company: 'B' }], NOW, 2);
   assert.deepEqual(h, { '2026-11-29': { A: 2 }, '2026-11-30': { A: 2, B: 1 } });
 });
+
+test('single-role careers page (PairPEO): badges above the title, and nothing once the role is gone', () => {
+  const html = fs.readFileSync(path.join(__dirname, 'fixtures', 'single-job-page.html'), 'utf8');
+  const jobs = lib.normalizeJobs(lib.parseSingleJobPage(html, 'https://careers.pairpeo.com/'), 'PairPEO', 'site');
+  assert.equal(jobs.length, 1);
+  assert.equal(jobs[0].title, 'Sales / Growth Representative');
+  assert.equal(jobs[0].location, 'Charlotte, NC');
+  assert.equal(jobs[0].type, 'Full-time');
+  assert.equal(jobs[0].charlotte, true);
+  assert.deepEqual(lib.parseSingleJobPage('<h1>Careers</h1><p>No openings right now.</p>', 'u'), []);
+  assert.deepEqual(lib.parseSingleJobPage('<h1>Sales Representative</h1><p>Position filled.</p>', 'u'), []);
+});

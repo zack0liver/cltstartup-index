@@ -1,0 +1,117 @@
+{
+ "totalHits": 311,
+ "searchResults": [
+  {
+   "job": {
+    "id": 24219153,
+    "title": "Data Scientist",
+    "url": "http://www.vanguardjobs.com/job/24219153/data-scientist-dallas-tx/",
+    "primary_city": "Dallas",
+    "primary_state": "TX",
+    "addtnl_locations": [
+     {
+      "addtnl_city": "Scottsdale",
+      "addtnl_state": "AZ",
+      "addtnl_zip": null,
+      "addtnl_country": "US",
+      "addtnl_address": "14321 N. Northsight Boulevard",
+      "addtnl_location": [
+       -111.926,
+       33.4942
+      ]
+     },
+     {
+      "addtnl_city": "Charlotte",
+      "addtnl_state": "NC",
+      "addtnl_zip": null,
+      "addtnl_country": "US",
+      "addtnl_address": "1030 Admiral Nelson Court",
+      "addtnl_location": [
+       -80.8431,
+       35.2271
+      ]
+     },
+     {
+      "addtnl_city": "Malvern",
+      "addtnl_state": "PA",
+      "addtnl_zip": null,
+      "addtnl_country": "US",
+      "addtnl_address": null,
+      "addtnl_location": [
+       -75.5138,
+       40.0362
+      ]
+     },
+     {
+      "addtnl_city": "Malvern",
+      "addtnl_state": "PA",
+      "addtnl_zip": null,
+      "addtnl_country": "US",
+      "addtnl_address": "425 Old Morehall Road",
+      "addtnl_location": [
+       -75.5138,
+       40.0362
+      ]
+     }
+    ],
+    "open_date": "2026-11-16T00:00:00"
+   }
+  },
+  {
+   "job": {
+    "id": 24035720,
+    "title": "Full-Stack Engineer, Angular, Java, Node.js, AWS",
+    "url": "http://www.vanguardjobs.com/job/24035720/full-stack-engineer-angular-java-node-js-aws-malvern-pa/",
+    "primary_city": "Malvern",
+    "primary_state": "PA",
+    "addtnl_locations": [
+     {
+      "addtnl_city": "Charlotte",
+      "addtnl_state": "NC",
+      "addtnl_zip": null,
+      "addtnl_country": "US",
+      "addtnl_address": "1030 Admiral Nelson Court",
+      "addtnl_location": [
+       -80.8431,
+       35.2271
+      ]
+     }
+    ],
+    "open_date": "2026-10-20T00:00:00"
+   }
+  },
+  {
+   "job": {
+    "id": 24112980,
+    "title": "Client Service Excellence Representative (FINRA Licensed)",
+    "url": "http://www.vanguardjobs.com/job/24112980/client-service-excellence-representative-finra-licensed-remote/",
+    "primary_city": "Salt Lake City",
+    "primary_state": "UT",
+    "addtnl_locations": [],
+    "open_date": "2026-11-05T00:00:00"
+   }
+  },
+  {
+   "job": {
+    "id": 24098576,
+    "title": "Certified Financial Advisor",
+    "url": "http://www.vanguardjobs.com/job/24098576/certified-financial-advisor-malvern-pa/",
+    "primary_city": "Malvern",
+    "primary_state": "PA",
+    "addtnl_locations": [],
+    "open_date": "2026-11-02T00:00:00"
+   }
+  },
+  {
+   "job": {
+    "id": 23921259,
+    "title": "Application Engineer III",
+    "url": "http://www.vanguardjobs.com/job/23921259/application-engineer-iii-hyderabad-in/",
+    "primary_city": "Hyderabad",
+    "primary_state": "Telangana",
+    "addtnl_locations": [],
+    "open_date": "2026-11-27T00:00:00"
+   }
+  }
+ ]
+}

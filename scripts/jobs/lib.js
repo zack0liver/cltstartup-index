@@ -329,12 +329,18 @@ function parseJobDetail(html, url) {
   if (ld.length) return ld[0];
   const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>([\s\S]{0,1500})/i.exec(h);
   if (!h1) return null;
-  // Only the short lines between the heading and the description: "Full time · Nepal".
+  // Only the short lines between the heading and the description: "Full time · Nepal",
+  // then badges just above the heading ("Charlotte, NC · Full-time" over the title), after any nav.
   const header = h1[2].split(/<h[2-6]\b/i)[0];
+  let above = h.slice(Math.max(0, h1.index - 3000), h1.index);
+  above = above.slice(Math.max(above.lastIndexOf('</nav>'), above.lastIndexOf('</h1>'), above.lastIndexOf('</h2>'), 0));
   let location = '', type = '', workplace = '';
   const re = /<(p|span|div|li)[^>]*>([\s\S]*?)<\/\1>/gi;
   let m;
-  while ((m = re.exec(header))) {
+  // Above the heading, only innermost elements: a badge row's wrapper would run them together.
+  const leaf = /<(p|span|div|li)[^>]*>((?:(?!<(?:p|span|div|li)\b)[\s\S])*?)<\/\1>/gi;
+  for (const [part_, rx] of [[header, re], [above, leaf]]) { rx.lastIndex = 0;
+  while ((m = rx.exec(part_))) {
     const line = cleanText(m[2]);
     if (!line || line.length > 80) continue;
     // One line can hold several facts: "On-site Full-time · W-2 $50–70".
@@ -348,9 +354,19 @@ function parseJobDetail(html, url) {
       if (!location && place && (LOOKS_LIKE_PLACE.test(place) || COUNTRY_CITY.test(place) || (place.length <= 40 && CHARLOTTE_AREA.test(place)))) location = place;
     }
   }
+  }
   // A directory company's on-site or hybrid role with no city named is in Charlotte.
   if (!location && (workplace === 'On-site' || workplace === 'Hybrid')) location = 'Charlotte area (' + workplace.toLowerCase() + ')';
-  return { id: url, title: cleanText(h1[1]), url: url, locations: [location], team: '', type: type, workplace: workplace === 'Remote' ? 'Remote' : '', posted: '' };
+  return { id: url, title: cleanText(h1[1].replace(/<br\s*\/?>/gi, ' ')), url: url, locations: [location], team: '', type: type, workplace: workplace === 'Remote' ? 'Remote' : '', posted: '' };
+}
+
+// A careers site that is one role's page (config `jobPage`): the role counts only while the
+// page has a real role title and an apply button, so a page that drops the role shows nothing.
+function parseSingleJobPage(html, url) {
+  const d = parseJobDetail(html, url);
+  if (!d || !d.title || d.title.length > 120 || NOT_A_JOB.test(d.title)) return [];
+  if (!/>\s*apply\b/i.test(String(html || ''))) return [];
+  return [d];
 }
 
 // schema.org JobPosting entries embedded in a careers page.
@@ -399,8 +415,28 @@ function placeOf(job) {
   const locs = (job.locations || []).filter(Boolean).map(String);
   const all = locs.join(' | ');
   const remote = /remote/i.test(job.workplace || '') || /\bremote\b|\banywhere\b|\bvirtual\b/i.test(all);
-  const charlotte = CHARLOTTE_AREA.test(all);
+  const charlotte = locs.some(inCharlotteArea);
   return { charlotte: charlotte, remote: remote };
+}
+
+// A Charlotte-area town name, unless a state other than NC/SC follows it ("Concord, NH",
+// "Monroe, LA", "Charlotte, MI"). Locations may hold several places ("A; B | C").
+const OTHER_STATE = new RegExp('^\\s*,\\s*(?!(NC|SC|North Carolina|South Carolina)\\b)(' +
+  'A[LKZR]|C[AOT]|D[EC]|FL|GA|HI|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[DEHJMVY]|O[HKR]|PA|RI|S[D]|T[NX]|UT|V[AT]|W[AIVY]|' +
+  'Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|' +
+  'Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|' +
+  'Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Dakota|Ohio|Oklahoma|Oregon|' +
+  'Pennsylvania|Rhode Island|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|' +
+  'Wisconsin|Wyoming)\\b');
+function inCharlotteArea(loc) {
+  return String(loc || '').split(/\s*[;|]\s*/).some(part => {
+    const re = new RegExp(CHARLOTTE_AREA.source, 'gi');
+    let m;
+    while ((m = re.exec(part))) {
+      if (!OTHER_STATE.test(part.slice(m.index + m[0].length))) return true;
+    }
+    return false;
+  });
 }
 
 function typeOf(raw) {
@@ -486,5 +522,5 @@ function updateHistory(history, jobs, now, days) {
 
 module.exports = {
   SYSTEMS, LINK_ONLY, findBoards, findCareersLinks, parseJsonLdJobs,
-  looksLikeCareersPage, findJobPageLinks, parseJobDetail, placeOf, typeOf, teamOf, normalizeJobs, mergeJobs, updateHistory, GENERAL_APPLICATION
+  looksLikeCareersPage, findJobPageLinks, parseJobDetail, parseSingleJobPage, inCharlotteArea, placeOf, typeOf, teamOf, normalizeJobs, mergeJobs, updateHistory, GENERAL_APPLICATION
 };

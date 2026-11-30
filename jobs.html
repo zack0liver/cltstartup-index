@@ -64,15 +64,15 @@
         }
         .category-pill.active { box-shadow: 0 2px 8px rgba(10, 15, 30, 0.15); }
 
-        /* Job cards — same idiom as Pulse's .news-card */
+        /* Job cards — same idiom as Pulse's .news-card, laid out as tiles */
         .job-card {
             background: var(--surface);
             border: 1.5px solid var(--border);
-            border-radius: 16px;
-            padding: 18px 22px;
+            border-radius: 18px;
+            padding: 20px;
             display: flex;
-            align-items: center;
-            gap: 16px;
+            flex-direction: column;
+            gap: 12px;
             transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .job-card:hover {
@@ -80,15 +80,39 @@
             box-shadow: 0 12px 32px -8px rgba(10, 15, 30, 0.1);
             border-color: rgba(10, 15, 30, 0.25);
         }
-        .job-meta { color: var(--muted); font-size: 13px; font-weight: 500; }
-        .job-meta span + span::before { content: '·'; margin: 0 6px; color: var(--border); }
+        .jc-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .jc-logo {
+            position: relative; flex-shrink: 0;
+            width: 44px; height: 44px; border-radius: 12px; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+            background: color-mix(in srgb, var(--c) 14%, white);
+            color: var(--c); font-weight: 900; font-size: 18px;
+            border: 1.5px solid var(--border);
+        }
+        .jc-logo img {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            object-fit: contain; padding: 5px; background: white;
+        }
+        .jc-company { font-weight: 800; font-size: 15px; color: var(--dark); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .jc-title { font-weight: 900; font-size: 18px; line-height: 1.3; color: var(--dark); letter-spacing: -0.01em; }
+        .jc-title:hover { opacity: 0.6; }
+        .jc-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 13px; font-weight: 600; }
+        .jc-meta span { display: inline-flex; align-items: center; gap: 5px; }
+        .jc-meta svg { width: 15px; height: 15px; flex-shrink: 0; }
+        .jc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .jc-chip {
+            font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 100px;
+            background: color-mix(in srgb, var(--c) 13%, white); color: color-mix(in srgb, var(--c) 75%, black);
+        }
+        .jc-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 4px; }
+        .jc-when { color: var(--muted); font-size: 13px; font-weight: 600; }
         .apply-btn {
             flex-shrink: 0;
             background: var(--dark);
             color: white;
-            border-radius: 100px;
-            padding: 8px 16px;
-            font-size: 13px;
+            border-radius: 12px;
+            padding: 9px 18px;
+            font-size: 14px;
             font-weight: 800;
             white-space: nowrap;
             transition: opacity 0.2s;
@@ -106,8 +130,7 @@
             text-transform: uppercase;
         }
         @media (max-width: 520px) {
-            .job-card { flex-direction: column; align-items: stretch; padding: 16px 18px; }
-            .apply-btn { text-align: center; }
+            .job-card { padding: 16px 18px; }
         }
 
         .also-link {
@@ -184,7 +207,7 @@
 
     <!-- Sticky filter bar -->
     <div id="chipBar" class="sticky top-0 z-50 px-6 py-3">
-        <div class="max-w-3xl mx-auto flex flex-col gap-3">
+        <div class="max-w-5xl mx-auto flex flex-col gap-3">
             <div class="flex flex-wrap items-center gap-3">
                 <div id="viewToggle"></div>
                 <div id="placeToggle"></div>
@@ -205,7 +228,7 @@
 
     <!-- Jobs -->
     <main class="flex-grow py-10 px-6">
-        <div class="max-w-3xl mx-auto">
+        <div class="max-w-5xl mx-auto">
             <div id="loadingState" class="flex flex-col items-center py-24">
                 <div class="w-8 h-8 border-4 rounded-full spinner"
                      style="border-color: var(--border); border-top-color: var(--dark);"></div>
@@ -215,7 +238,7 @@
                 <p class="font-black text-lg" style="color: var(--dark);">No roles match</p>
                 <p class="text-sm mt-1" style="color: var(--muted);">Try another filter, or clear the search.</p>
             </div>
-            <div id="jobList" class="space-y-3 hidden"></div>
+            <div id="jobList" class="grid grid-cols-1 md:grid-cols-2 gap-4 hidden"></div>
 
             <section id="alsoHiring" class="hidden mt-14">
                 <h2 class="font-black text-xl tracking-tight mb-1" style="color: var(--dark);">More careers pages</h2>
@@ -275,6 +298,9 @@
             }
         };
         const NEW_DAYS = 7;
+        // The directory sheet (same CSV as the home page), only for company logos.
+        const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTNHcumKyuDJq7RH4oKSp-ANUo97oODMgmy3UBFKRISv-F5bnGawPcc_bTRyRm_Nqm0Oa44WzQl3Qcg/pub?gid=0&single=true&output=csv';
+        let logos = {};   // lowercased company name → logo URL
 
         const CAT_PALETTE = ['#6366f1','#10b981','#f59e0b','#ec4899','#0ea5e9','#f97316','#8b5cf6','#14b8a6','#ef4444','#a855f7','#84cc16'];
         function getCatColor(name) {
@@ -332,10 +358,27 @@
                 if (company) { query = company; document.getElementById('jobSearch').value = company; view = 'startups'; }
                 renderAlso();
                 setView(view, true);
+                loadLogos();
             } catch (e) {
                 document.getElementById('loadingState').innerHTML =
                     '<p class="font-bold text-sm" style="color: #ef4444;">Error loading roles. Please try again.</p>';
             }
+        }
+
+        // Logos arrive after the roles; cards show a lettered tile until then, or if a logo fails.
+        async function loadLogos() {
+            try {
+                const text = await (await fetch(SHEET_CSV_URL)).text();
+                const lines = text.trim().split('\n');
+                const head = lines[0].split(',').map(h => h.trim().toLowerCase());
+                const ti = head.indexOf('title'), li = head.indexOf('logo');
+                if (ti < 0 || li < 0) return;
+                lines.slice(1).forEach(line => {
+                    const v = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(x => x.replace(/"/g, '').trim());
+                    if (v[ti] && /^https:\/\//.test(v[li] || '')) logos[v[ti].toLowerCase()] = v[li];
+                });
+                renderJobs();
+            } catch (e) { /* lettered tiles stay */ }
         }
 
         function prepare(jobs, start) {
@@ -458,26 +501,39 @@
             el.innerHTML = list.map(renderCard).join('');
         }
 
+        const ICON = {
+            pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+            case: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>'
+        };
+
         function renderCard(j) {
             const color = getCatColor(j.company);
             const group = j.role || (j.team !== 'Other' ? j.team : '');
-            const meta = [j.location, j.type, group, j.when].filter(Boolean)
-                .map(x => `<span>${escHtml(x)}</span>`).join('');
+            const logo = logos[j.company.toLowerCase()];
+            const meta = [
+                j.location ? `<span>${ICON.pin}${escHtml(j.location)}</span>` : '',
+                j.type ? `<span>${ICON.case}${escHtml(j.type)}</span>` : ''
+            ].join('');
+            const chips = [
+                group ? `<span class="jc-chip" style="--c: ${getCatColor(group)};">${escHtml(group)}</span>` : '',
+                j.remote && !/remote/i.test(j.location || '') ? '<span class="jc-chip" style="--c: #0ea5e9;">Remote</span>' : ''
+            ].join('');
             return `
-            <div class="job-card">
-                <div class="min-w-0 flex-1">
-                    <div class="flex items-center gap-2 mb-2 flex-wrap">
-                        <span class="text-[10px] font-black uppercase tracking-wide px-2 py-0.5 rounded-md"
-                              style="background: ${color}18; color: ${color}; border: 1px solid ${color}28;">${escHtml(j.company)}</span>
-                        ${j.isNew ? '<span class="new-badge">New</span>' : ''}
-                    </div>
-                    <a href="${escHtml(j.url)}" target="_blank" rel="noopener noreferrer"
-                       class="font-black text-base leading-snug hover:opacity-60 transition-opacity block mb-1"
-                       style="color: var(--dark);">${escHtml(j.title)}</a>
-                    <div class="job-meta">${meta}</div>
+            <article class="job-card">
+                <div class="jc-head">
+                    <div class="jc-logo" style="--c: ${color};">${escHtml(j.company.charAt(0).toUpperCase())}${logo ?
+                        `<img src="${escHtml(logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
+                    <div class="jc-company flex-1">${escHtml(j.company)}</div>
+                    ${j.isNew ? '<span class="new-badge">New</span>' : ''}
                 </div>
-                <a href="${escHtml(j.url)}" target="_blank" rel="noopener noreferrer" class="apply-btn">Apply →</a>
-            </div>`;
+                <a href="${escHtml(j.url)}" target="_blank" rel="noopener noreferrer" class="jc-title">${escHtml(j.title)}</a>
+                ${meta ? `<div class="jc-meta">${meta}</div>` : ''}
+                ${chips ? `<div class="jc-chips">${chips}</div>` : ''}
+                <div class="jc-foot">
+                    <span class="jc-when">${escHtml(j.when || '')}</span>
+                    <a href="${escHtml(j.url)}" target="_blank" rel="noopener noreferrer" class="apply-btn">Apply →</a>
+                </div>
+            </article>`;
         }
 
         // Companies whose careers page we found but cannot read, plus readable boards with nothing open today.
