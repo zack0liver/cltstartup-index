@@ -1,0 +1,175 @@
+#!/usr/bin/env node
+// ============================================================
+// CLTStartups — Pulse feed runner.
+// Reads the company directory, searches Google News several ways
+// per company, scores the results (lib.js) and writes data/pulse.json.
+//
+//   node scripts/pulse/fetch.js                 normal run
+//   node scripts/pulse/fetch.js --dry-run       score and report, write nothing
+//   node scripts/pulse/fetch.js --only "Ekos,Passport"
+//   node scripts/pulse/fetch.js --companies f.csv   read the directory from a file
+//   node scripts/pulse/fetch.js --cache-dir d   reuse saved search results (development)
+//   node scripts/pulse/fetch.js --report f.md   also write the run report to a file
+//   node scripts/pulse/fetch.js --out f.json    write the feed somewhere else
+// ============================================================
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const lib = require('./lib.js');
+
+const ROOT = path.resolve(__dirname, '..', '..');
+let OUT_FILE = path.join(ROOT, 'data', 'pulse.json');
+const OVERRIDES_FILE = path.join(ROOT, 'data', 'pulse-overrides.json');
+const ALGORITHM = 'evidence-1';
+
+function args() {
+  const a = process.argv.slice(2), o = {};
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] === '--dry-run') o.dryRun = true;
+    else if (a[i].startsWith('--')) o[a[i].slice(2)] = a[++i];
+  }
+  return o;
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const readJson = (file, fallback) => { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { return fallback; } };
+
+async function fetchText(url, tries) {
+  let lastErr;
+  for (let i = 0; i < (tries || 3); i++) {
+    try {
+      const res = await fetch(url, {
+        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; pulse-feed/1.0)', 'Accept': 'application/rss+xml, text/xml, text/csv, */*' },
+        signal: AbortSignal.timeout(30000)
+      });
+      if (res.ok) return await res.text();
+      lastErr = new Error('HTTP ' + res.status);
+      if (res.status !== 429 && res.status < 500) break;
+    } catch (e) { lastErr = e; }
+    await sleep(4000 * (i + 1));
+  }
+  throw lastErr;
+}
+
+async function main() {
+  const opt = args();
+  if (opt.out) OUT_FILE = path.resolve(opt.out);
+  const config = readJson(path.join(__dirname, 'config.json'), null);
+  if (!config) throw new Error('scripts/pulse/config.json is missing or invalid');
+  const overrides = readJson(OVERRIDES_FILE, {});
+  const now = Date.now();
+
+  const csv = opt.companies ? fs.readFileSync(opt.companies, 'utf8') : await fetchText(config.directoryCsvUrl);
+  let profiles = lib.buildProfiles(lib.parseCSV(csv), config);
+  if (!profiles.length) throw new Error('No APPROVED companies found in the directory — refusing to overwrite the feed.');
+  const allProfiles = profiles;
+  const allNames = profiles.map(p => p.name);
+  if (opt.only) {
+    const only = opt.only.split(',').map(s => s.trim().toLowerCase());
+    profiles = profiles.filter(p => only.indexOf(p.name.toLowerCase()) !== -1);
+  }
+
+  let requests = 0, failed = 0;
+  async function search(q) {
+    const url = 'https://news.google.com/rss/search?q=' + encodeURIComponent(q) + '&hl=en-US&gl=US&ceid=US:en';
+    const cacheFile = opt['cache-dir'] && path.join(opt['cache-dir'], crypto.createHash('sha1').update(q).digest('hex') + '.xml');
+    if (cacheFile && fs.existsSync(cacheFile)) return lib.parseRSS(fs.readFileSync(cacheFile, 'utf8'));
+    requests++;
+    await sleep(config.requestDelayMs);
+    try {
+      const xml = await fetchText(url);
+      if (cacheFile) { fs.mkdirSync(opt['cache-dir'], { recursive: true }); fs.writeFileSync(cacheFile, xml); }
+      return lib.parseRSS(xml);
+    } catch (e) {
+      failed++;
+      console.error('  search failed (' + e.message + '): ' + q);
+      return null;
+    }
+  }
+
+  const scored = [], stats = [], incomplete = new Set();
+  for (const profile of profiles) {
+    const results = [];
+    for (const query of lib.buildQueries(profile, config, now)) {
+      const articles = await search(query.q);
+      if (articles === null) { incomplete.add(profile.name); continue; }
+      results.push({ type: query.type, articles: articles });
+    }
+    const r = lib.scoreCompany(profile, results, config, now, allProfiles);
+    r.scored.forEach(a => scored.push(a));
+    const shown = r.scored.filter(a => a.score >= config.showScore);
+    stats.push({
+      name: profile.name, distinctiveness: r.distinctiveness,
+      named: r.scored.length, shown: shown.length, junk: r.rejected.length,
+      weakProfile: profile.nameKind !== 'unique' && profile.ownerTerms.length === 0 && r.distinctiveness < config.ambiguousBelow,
+      near: r.scored.filter(a => a.score < config.showScore && a.score >= config.showScore - 15)
+        .sort((a, b) => b.score - a.score).slice(0, 3)
+    });
+    console.log(profile.name.padEnd(28) + ' name ' + String(Math.round(r.distinctiveness * 100)).padStart(3) + '%  ' +
+      'named ' + String(r.scored.length).padStart(3) + '  shown ' + String(shown.length).padStart(3));
+  }
+
+  if (requests && failed / requests > config.maxFailedRequestShare) {
+    throw new Error(failed + ' of ' + requests + ' searches failed — Google may be throttling. Feed left unchanged.');
+  }
+
+  const fresh = lib.applyOverrides(lib.mergeArticles(scored, config), overrides);
+  const previousFile = readJson(OUT_FILE, null);
+  // A change of algorithm re-judges everything; otherwise keep stories Google no longer returns.
+  let previous = previousFile && previousFile.algorithm === ALGORITHM ? previousFile.articles : [];
+  previous = lib.applyOverrides(previous, overrides);
+  // Stored stories survive a run that did not return them (Google samples its
+  // results, and a company's searches can fail), until they age out.
+  const merged = lib.mergeWithPrevious(fresh, previous, allNames, config, now).map(lib.toOutput);
+
+  const report = buildReport(stats, merged, config, { requests, failed, incomplete: Array.from(incomplete) });
+  if (opt.report) fs.writeFileSync(opt.report, report);
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
+
+  const visible = merged.filter(a => a.score >= config.showScore).length;
+  console.log('\n' + merged.length + ' stories stored, ' + visible + ' at or above the display score (' +
+    requests + ' searches, ' + failed + ' failed).');
+
+  if (opt.dryRun) { console.log('Dry run — nothing written.'); return; }
+
+  const before = previousFile ? JSON.stringify(previousFile.articles) : '';
+  if (previousFile && previousFile.algorithm === ALGORITHM && JSON.stringify(merged) === before) {
+    console.log('No change to the feed — file left as is.');
+    return;
+  }
+  fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
+  fs.writeFileSync(OUT_FILE, JSON.stringify({
+    generated: new Date(now).toISOString(),
+    algorithm: ALGORITHM,
+    show_score: config.showScore,
+    articles: merged
+  }, null, 1) + '\n');
+  console.log('Wrote ' + path.relative(ROOT, OUT_FILE));
+}
+
+function buildReport(stats, merged, config, run) {
+  const L = [];
+  const visible = merged.filter(a => a.score >= config.showScore);
+  L.push('## Pulse run', '');
+  L.push('- ' + visible.length + ' stories shown, ' + (merged.length - visible.length) + ' stored below the display score');
+  L.push('- ' + run.requests + ' searches, ' + run.failed + ' failed');
+  if (run.incomplete.length) L.push('- Searches failed for: ' + run.incomplete.join(', '));
+  const weak = stats.filter(s => s.weakProfile).map(s => s.name);
+  if (weak.length) L.push('- Shared-looking names with no hand-picked keywords (add `keywords` in scripts/pulse/config.json): ' + weak.join(', '));
+  L.push('', '| Company | Name confidence | Headlines naming it | Shown |', '|---|---|---|---|');
+  stats.slice().sort((a, b) => b.named - a.named).forEach(s => {
+    L.push('| ' + s.name + ' | ' + Math.round(s.distinctiveness * 100) + '% | ' + s.named + ' | ' + s.shown + ' |');
+  });
+  const near = [];
+  stats.forEach(s => s.near.forEach(a => near.push(a)));
+  if (near.length) {
+    L.push('', '### Just below the display score', '');
+    near.sort((a, b) => b.score - a.score).slice(0, 40).forEach(a => {
+      L.push('- ' + a.score + ' · **' + a.company + '** · ' + a.title + ' _(' + a.source + '; ' + a.why.join(', ') + ')_');
+    });
+  }
+  return L.join('\n') + '\n';
+}
+
+main().catch(e => { console.error('FAILED: ' + (e && e.message ? e.message : e)); process.exit(1); });

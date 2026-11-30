@@ -1,0 +1,5 @@
+{
+  "_help": "Hand corrections applied every time the feed is built. excludeUrls: exact story links to drop. excludeTitles: a headline, or a distinctive part of one, to drop wherever it appears.",
+  "excludeUrls": [],
+  "excludeTitles": []
+}

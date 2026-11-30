@@ -1,0 +1,263 @@
+// Run with:  node --test scripts/pulse/
+// Fixtures are real: fixtures/directory.csv is a slice of the live directory and
+// fixtures/noise.json holds headlines the old fetcher stored for the wrong company
+// (most were marked `exclude` by hand in the Pulse sheet).
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+const lib = require('./lib.js');
+
+const config = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
+const csv = fs.readFileSync(path.join(__dirname, 'fixtures', 'directory.csv'), 'utf8');
+const noise = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'noise.json'), 'utf8'));
+const profiles = lib.buildProfiles(lib.parseCSV(csv), config);
+const P = name => profiles.find(p => p.name === name);
+const NOW = Date.parse('2026-11-30T00:00:00Z');
+
+let seq = 0;
+function art(title, source, sourceUrl, daysAgo) {
+  return {
+    title: title, url: 'https://news.google.com/rss/articles/' + (++seq), source: source || 'Example News',
+    sourceUrl: sourceUrl || 'https://example.com', published: new Date(NOW - (daysAgo || 5) * 86400000).toISOString()
+  };
+}
+// Score one headline as if the named searches had returned it, alongside filler
+// bare-name results that set how distinctive the name looks.
+function scoreOne(company, article, types, filler) {
+  const results = types.map(t => ({ type: t, articles: [article] }));
+  if (filler) results.push({ type: 'bare', articles: filler });
+  const r = lib.scoreCompany(P(company), results, config, NOW);
+  return r.scored.find(a => a.url === article.url);
+}
+
+test('parseCSV handles quotes, commas and line breaks inside fields', () => {
+  const rows = lib.parseCSV('Title,Description\r\n"A, Inc","says ""hi""\nline two"\r\nB,plain\r\n');
+  assert.equal(rows.length, 2);
+  assert.deepEqual(rows[0], { title: 'A, Inc', description: 'says "hi"\nline two' });
+  assert.equal(rows[1].title, 'B');
+});
+
+test('parseRSS reads Google News items and strips the publisher suffix', () => {
+  const xml = '<rss><channel><item><title>Finzly Appoints Paul Finch &amp; Co - citybiz</title>' +
+    '<link>https://news.google.com/rss/articles/ABC?oc=5</link><pubDate>Mon, 16 Nov 2026 08:00:00 GMT</pubDate>' +
+    '<source url="https://www.citybiz.co">citybiz</source></item><item><title>No link</title></item></channel></rss>';
+  const items = lib.parseRSS(xml);
+  assert.equal(items.length, 1);
+  assert.equal(items[0].title, 'Finzly Appoints Paul Finch & Co');
+  assert.equal(items[0].url, 'https://news.google.com/rss/articles/ABC');
+  assert.equal(items[0].sourceUrl, 'https://www.citybiz.co');
+  assert.equal(items[0].published, '2026-11-16T08:00:00.000Z');
+});
+
+test('canonicalUrl drops tracking parameters but keeps real ones', () => {
+  assert.equal(lib.canonicalUrl('https://a.com/story/?utm_source=x&id=7&fbclid=9#top'), 'https://a.com/story/?id=7');
+  assert.equal(lib.canonicalUrl('https://a.com/story?utm_medium=email'), 'https://a.com/story');
+});
+
+test('buildProfiles keeps APPROVED companies only and derives domain, name forms and terms', () => {
+  assert.equal(P('Not Approved Co'), undefined);
+  assert.equal(P('Passport').domain, 'passportinc.com');          // from the link column
+  assert.equal(P('Lucid Bots').domain, 'lucidbots.com');          // full URL in the domain column
+  assert.ok(P('Lucid Bots').forms.includes('LucidBots'));
+  assert.ok(P('FastBreak.ai').forms.includes('FastBreak AI'));
+  assert.ok(P('ekos').words.includes('breweries'));
+  assert.ok(P('Passport').phrases.includes('parking compliance')); // lifted from the description: steers searches only
+  assert.ok(!P('Passport').ownerTerms.includes('parking compliance'));
+  assert.ok(P('Passport').ownerTerms.includes('parking'));        // hand-picked in config.json: counts as proof
+  assert.ok(P('REBEL').ownerTerms.includes('open-box'));
+  assert.equal(P('LeanTaaS').nameKind, 'unique');
+  assert.equal(P('Path').nameKind, 'shared');
+  assert.ok(P('Path').forms.includes('TryPath'));
+  // config.json replaces the sheet's pulse_query / pulse_keywords for a company it lists
+  assert.deepEqual(P('StreetFair').searches, ['"StreetFair" Thumbtack']);
+  assert.deepEqual(P('Path').searches, []);
+  assert.equal(P('Polymer').domainSearch, false);
+});
+
+test('buildQueries asks for the name alone, with its domain, with context, and locally', () => {
+  const q = lib.buildQueries(P('ekos'), config, NOW);
+  assert.deepEqual(q.map(x => x.type), ['bare', 'bare', 'domain', 'context', 'local']);
+  assert.equal(q[0].q, '"ekos"');
+  assert.equal(q[2].q, '"ekos" "goekos.com" after:2025-11-30');
+  assert.match(q[3].q, /^"ekos" \(.*breweries.*\) after:2025-11-30$/);
+  assert.ok(lib.buildQueries(P('StreetFair'), config, NOW).some(x => x.type === 'user' && x.q.startsWith('"StreetFair" Thumbtack')));
+  assert.ok(!lib.buildQueries(P('Polymer'), config, NOW).some(x => x.type === 'domain'));
+  assert.ok(!lib.buildQueries(P('Charlotte Fund'), config, NOW).some(x => x.type === 'local'));
+});
+
+test('analyzeName tells a company from the same word used another way', () => {
+  const n = (company, title) => lib.analyzeName(title, P(company));
+  assert.equal(n('Finzly', 'Bank picks a new payments vendor'), null);
+  assert.ok(n('REBEL', 'Rebel Wilson cleared of defaming an actor').partOfOtherName);
+  assert.ok(n('REBEL', 'Honda Rebel 300 launched at Rs 2.22 lakh').partOfOtherName);
+  assert.ok(n('RYSE', 'Ryse Energy sells turbines in Belgium').partOfOtherName);
+  assert.ok(n('ekos', 'Vontier acquires EKOS to expand fleet connectivity').partOfOtherName);     // capitals differ
+  assert.ok(n('Polymer', 'Structural Characterization of Amphiphilic Star‐Polymer Co‐Networks').partOfOtherName);
+  assert.ok(n('Pet Screening', 'PET Screening in Endocarditis Detects Asymptomatic Lesions').partOfOtherName);
+  assert.ok(n('Path', 'Island maps path to IPO fresh off $400M raise').commonNoun);
+  assert.ok(n('Charlotte Fund', 'Charlotte fund helping thousands of people').commonNoun);
+
+  const finzly = n('Finzly', 'Finzly Certified for Request for Payment on the RTP® Network');
+  assert.ok(!finzly.partOfOtherName && finzly.subject);            // Title Case verb is not a name
+  const passport = n('Passport', 'Charlotte parking tech firm Passport targeted for acquisition');
+  assert.ok(!passport.partOfOtherName && !passport.commonNoun);
+  assert.ok(n('Passport', "Passport's sale to Arrive closes").subject);
+  assert.ok(n('LeanTaaS', 'PE-backed LeanTaaS acquires Hospital IQ').distinctSpelling);
+  assert.ok(n('Pet Screening', 'PetScreening integrates animal screening with HostBuddy AI').distinctSpelling);
+  assert.ok(!n('REBEL', 'Open-box marketplace Rebel is now selling snacks').distinctSpelling);
+});
+
+test('localityInTitle means Charlotte the city, not Charlotte the person or the state', () => {
+  assert.ok(lib.localityInTitle('Charlotte startup Lucid Bots plots expansion'));
+  assert.ok(lib.localityInTitle('Lucid Bots Expands HQ In Charlotte, Doubling Size'));
+  assert.ok(lib.localityInTitle("Sale will recycle capital into Charlotte's tech ecosystem"));
+  assert.ok(!lib.localityInTitle('Judge dismisses case from co-star Charlotte MacInnes'));
+  assert.ok(!lib.localityInTitle('ESPN: North Carolina Has Path to Upset Notre Dame'));
+});
+
+test('stemming matches plurals without collapsing unrelated words', () => {
+  assert.ok(lib.sameStem('brewers', 'breweries'));
+  assert.ok(lib.sameStem('payment', 'payments'));
+  assert.ok(!lib.sameStem('parking', 'parks'));
+  assert.ok(!lib.sameStem('productive', 'products'));
+});
+
+test('regression: headlines the old fetcher filed under the wrong company stay hidden', () => {
+  const byCompany = {};
+  noise.forEach(n => { (byCompany[n.company] = byCompany[n.company] || []).push(n); });
+  Object.keys(byCompany).forEach(company => {
+    const articles = byCompany[company].map(n => art(n.title, n.source, n.sourceUrl));
+    const shown = results => lib.scoreCompany(P(company), results, config, NOW).scored
+      .filter(a => a.score >= config.showScore).map(a => a.title);
+    // As the old fetcher met them: returned by the bare-name search.
+    assert.deepEqual(shown([{ type: 'bare', articles: articles }]), [], company + ' via bare search');
+    // Worst case for each one: the context search happens to return it too. A shared
+    // name returns a lot of unrelated headlines (REBEL: 137 in one live run), so pad
+    // the bare-name results to a realistic volume.
+    const name = P(company).forms[0];
+    const volume = articles.slice();
+    for (let i = 0; volume.length < 30; i++) volume.push(art('Match report ' + i + ': ' + name + ' Rovers win again'));
+    articles.forEach(a => {
+      assert.deepEqual(shown([{ type: 'bare', articles: volume }, { type: 'context', articles: [a] }]), [], company + ' via bare+context');
+    });
+  });
+});
+
+test('real coverage of a common-word name is shown once something proves it', () => {
+  const filler = noise.filter(n => n.company === 'Passport').map(n => art(n.title, n.source, n.sourceUrl));
+  const show = (title, types, source, sourceUrl) =>
+    scoreOne('Passport', art(title, source, sourceUrl), types, filler).score >= config.showScore;
+  // found by the domain search
+  assert.ok(show('Passport Named Legacy Modernization Platform of the Year in 2026 GovTech Breakthrough Awards', ['bare', 'domain']));
+  // Charlotte in the headline
+  assert.ok(show("Passport CEO makes case for Charlotte as a startup city: 'There's serious alpha here'", ['local']));
+  // a Charlotte outlet
+  assert.ok(show('How Passport Helped Produce 15 Charlotte Startups', ['context'], 'Hypepotamus', 'https://www.hypepotamus.com'));
+  // hand-picked keyword ("parking") in the headline, even on the bare search alone
+  assert.ok(show('Arrive to acquire parking tech provider Passport', ['bare']));
+  // …but not when the name is part of another name
+  assert.ok(!show('North End Center Parking Garage now requires Hokie Passport access', ['bare', 'context']));
+  // topic alone is not proof
+  const weak = scoreOne('Passport', art('Passport to Austin restaurants expands'), ['bare', 'context'], filler);
+  assert.ok(weak.score < config.showScore);
+  assert.ok(weak.why.includes('needs-proof'));
+});
+
+test('a distinctive name is trusted on the bare search; a shared one is not', () => {
+  const lean = ['LeanTaaS acquires Aidin to ease hospital discharges', 'LeanTaaS buys LookDeep to bring vision AI to hospital rooms',
+    'PE-backed LeanTaaS acquires Hospital IQ', 'LeanTaaS CEO talks capacity troubles'].map(t => art(t));
+  const r = lib.scoreCompany(P('LeanTaaS'), [{ type: 'bare', articles: lean }], config, NOW);
+  assert.ok(r.distinctiveness > 0.6);
+  assert.ok(r.scored.every(a => a.score >= config.showScore));
+  // "unique" in config.json: one bare mention is enough, no measuring needed
+  const one = lib.scoreCompany(P('Finzly'), [{ type: 'bare', articles: [art('Metropolitan Commercial Bank picks Finzly')] }], config, NOW);
+  assert.ok(one.scored[0].score >= config.showScore);
+
+  const rebel = noise.filter(n => n.company === 'REBEL').map(n => art(n.title, n.source, n.sourceUrl));
+  const r2 = lib.scoreCompany(P('REBEL'), [{ type: 'bare', articles: rebel }], config, NOW);
+  assert.ok(r2.distinctiveness < config.ambiguousBelow);
+});
+
+test('a Charlotte-only organisation shows only stories tied to Charlotte', () => {
+  assert.ok(P('NC IDEA').charlotteOnly);
+  assert.match(lib.buildQueries(P('NC IDEA'), config, NOW).find(q => q.type === 'local').q, /\("Charlotte"\) after:/);
+  const stories = [
+    art('Charlotte startups vie for $50,000 NC IDEA grants'),                                           // Charlotte in the headline
+    art('NC IDEA names spring grant recipients', 'QCity Metro', 'https://www.qcitymetro.com'),          // Charlotte city outlet
+    art('Lucid Bots wins $50K NC IDEA grant'),                                                          // names a directory company
+    art('NC IDEA awards $500K to 22 NC startups, $210K to the Triangle'),
+    art('NC IDEA Takes “Ecosysteming” to Wilmington for 2026 Summit', 'GrepBeat', 'https://grepbeat.com')
+  ];
+  // Returned by every search, the Charlotte one included: a mention of the city somewhere is not a tie.
+  const results = ['bare', 'domain', 'context', 'local'].map(t => ({ type: t, articles: stories }));
+  const r = lib.scoreCompany(P('NC IDEA'), results, config, NOW, profiles);
+  const shown = r.scored.filter(a => a.score >= config.showScore).map(a => a.title);
+  assert.deepEqual(shown, stories.slice(0, 3).map(a => a.title));
+  assert.ok(r.scored.find(a => a.title.startsWith('Lucid Bots')).why.includes('names:Lucid Bots'));
+  assert.ok(r.scored.find(a => a.title.includes('Wilmington')).why.includes('not-charlotte'));
+});
+
+test('junk sources, junk headlines and exclusion keywords are dropped before scoring', () => {
+  const p = Object.assign({}, P('Finzly'), { excludeKeywords: ['webinar'] });
+  const articles = [
+    art('Finzly Revenue 2023: $18.2M Est. ARR', 'GetLatka', 'https://getlatka.com'),
+    art('Finzly', 'The Business Journals', 'https://www.bizjournals.com'),
+    art('Finzly Brokerage Review 2026: Fees, Services & More'),
+    art('Finzly webinar: the future of payments'),
+    art('Finzly Unveils AI Assurance Layer Assure', 'Finovate', 'https://finovate.com')
+  ];
+  const r = lib.scoreCompany(p, [{ type: 'bare', articles: articles }], config, NOW);
+  assert.deepEqual(r.scored.map(a => a.title), ['Finzly Unveils AI Assurance Layer Assure']);
+  assert.deepEqual(r.rejected.map(x => x.reason), ['junk-source', 'junk-title', 'junk-title', 'exclude-keyword:webinar']);
+});
+
+test('stories older than the window are ignored', () => {
+  const old = art('Finzly Unveils Something', 'Finovate', 'https://finovate.com', 500);
+  const r = lib.scoreCompany(P('Finzly'), [{ type: 'bare', articles: [old] }], config, NOW);
+  assert.equal(r.scored.length, 0);
+});
+
+test('mergeArticles tags one story with every company it names and collapses syndicated copies', () => {
+  const base = { published: '2026-11-01T00:00:00.000Z', why: [] };
+  const scored = [
+    Object.assign({}, base, { company: 'ekos', title: 'Next Glass acquires Ekos', url: 'u1', source: 'A', sourceUrl: 'https://a.com', score: 90 }),
+    Object.assign({}, base, { company: 'NextGlass', title: 'Next Glass acquires Ekos', url: 'u1', source: 'A', sourceUrl: 'https://a.com', score: 95 }),
+    Object.assign({}, base, { company: 'Finzly', title: 'Finzly Launches Assure for BankOS', url: 'u2', source: 'Yahoo', sourceUrl: 'https://finance.yahoo.com', score: 80 }),
+    Object.assign({}, base, { company: 'Finzly', title: 'Finzly Launches Assure for BankOS', url: 'u3', source: 'PR Newswire', sourceUrl: 'https://www.prnewswire.com', score: 80 }),
+    Object.assign({}, base, { company: 'Finzly', title: 'Something below the bar', url: 'u4', source: 'B', sourceUrl: 'https://b.com', score: 30 })
+  ];
+  const merged = lib.mergeArticles(scored, config);
+  assert.equal(merged.length, 2);
+  const deal = merged.find(a => a.url === 'u1');
+  assert.deepEqual(deal.companies, ['NextGlass', 'ekos']);
+  assert.equal(deal.score, 95);
+  assert.equal(merged.find(a => a.company === 'Finzly').source, 'PR Newswire');   // the wire original wins
+});
+
+test('applyOverrides removes hand-excluded links and headlines', () => {
+  const list = [{ url: 'https://x.com/a?utm_source=n', title: 'Keep me' }, { url: 'https://x.com/b', title: 'Craftwork is Fostering Creativity' }];
+  assert.equal(lib.applyOverrides(list, { excludeUrls: ['https://x.com/a'] }).length, 1);
+  assert.equal(lib.applyOverrides(list, { excludeTitles: ['craftwork is fostering'] }).length, 1);
+  assert.equal(lib.applyOverrides(list, {}).length, 2);
+});
+
+test('mergeWithPrevious keeps stored stories until they age out and preserves first_seen', () => {
+  const day = d => new Date(NOW - d * 86400000).toISOString();
+  const previous = [
+    { url: 'old', company: 'Finzly', title: 'Still recent', published: day(100), first_seen: day(99), score: 80 },
+    { url: 'same', company: 'Finzly', title: 'Seen again', published: day(10), first_seen: day(9), score: 70 },
+    { url: 'aged', company: 'Finzly', title: 'Too old', published: day(400), first_seen: day(399), score: 80 },
+    { url: 'gone', company: 'Removed Co', title: 'Company left the directory', published: day(5), first_seen: day(5), score: 80 }
+  ];
+  const fresh = [
+    { url: 'same', company: 'Finzly', title: 'Seen again', published: day(10), score: 85 },
+    { url: 'new', company: 'Finzly', title: 'Brand new', published: day(1), score: 90 }
+  ];
+  const out = lib.mergeWithPrevious(fresh, previous, ['Finzly'], config, NOW);
+  assert.deepEqual(out.map(a => a.url), ['new', 'same', 'old']);
+  assert.equal(out[1].first_seen, day(9));
+  assert.equal(out[1].score, 85);
+  assert.equal(out[0].first_seen, new Date(NOW).toISOString());
+});

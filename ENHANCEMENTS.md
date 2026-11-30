@@ -2,6 +2,8 @@
 
 ## ENH-007: Smarter exclusion criteria
 
+**Status (2026-11-30):** per-company blocklist (`pulse_exclude_keywords`), domain blocklist (`junkSources`) and per-story exclusion (`data/pulse-overrides.json`) shipped in `scripts/pulse/`. UI-side exclude button still open.
+
 The current exclusion model is binary — a row is either flagged `exclude` or it isn't. Improvements to consider:
 
 - **Per-company blocklist** — a `pulse_exclude_keywords` column in the Live Startups sheet; any article whose title contains one of those terms gets dropped at ingest. Useful for companies like "Passport" where specific false-positive topics (travel, immigration) recur.
@@ -12,6 +14,8 @@ The current exclusion model is binary — a row is either flagged `exclude` or i
 ---
 
 ## ENH-006: Stronger deduplication
+
+**Status (2026-11-30):** all three shipped in `scripts/pulse/` (server-side title dedup, cross-company tagging, tracking-parameter stripping).
 
 Current dedup catches identical URLs but misses near-duplicates. Improvements:
 

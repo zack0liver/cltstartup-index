@@ -260,9 +260,12 @@
     <script src="assets/filters.js"></script>
     <script>
         // ── Config ──────────────────────────────────────────────────────────────
-        // Paste the published CSV URL of your Pulse Google Sheet tab here.
-        // File → Share → Publish to web → "Pulse" tab → CSV → copy URL
-        const PULSE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTNHcumKyuDJq7RH4oKSp-ANUo97oODMgmy3UBFKRISv-F5bnGawPcc_bTRyRm_Nqm0Oa44WzQl3Qcg/pub?gid=961610690&single=true&output=csv';
+        // The feed is built by scripts/pulse/fetch.js (run on a schedule by
+        // .github/workflows/pulse.yml) and committed to the repo as JSON.
+        const PULSE_JSON_URL = 'data/pulse.json';
+        // false ⇒ the Startups tab shows the under-construction notice instead of the feed.
+        const STARTUPS_FEED_LIVE = true;
+        const DEFAULT_TYPE = STARTUPS_FEED_LIVE ? 'startups' : 'ecosystem';
         // Directory tab (gid=0) — same sheet index.html reads. Used only to learn
         // which companies are Ecosystem support orgs vs startups for the toggle.
         const DIRECTORY_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTNHcumKyuDJq7RH4oKSp-ANUo97oODMgmy3UBFKRISv-F5bnGawPcc_bTRyRm_Nqm0Oa44WzQl3Qcg/pub?gid=0&single=true&output=csv';
@@ -277,13 +280,11 @@
         }
 
         // ── State ────────────────────────────────────────────────────────────────
-        let allArticles   = [];    // display-eligible, URL- + title-deduped
+        let allArticles   = [];    // display-eligible; already deduped when the feed is built
         let companyIsEco  = {};    // lowercased company name → true if Ecosystem org
         let activeCompany = 'all';
-        // Startups feed disabled — too many algorithm false positives (see #renderFeed).
-        // Ecosystem is the reliable default; Startups is still selectable but shows
-        // the under-construction notice instead of the noisy feed.
-        let currentType   = 'ecosystem';
+        let currentType   = DEFAULT_TYPE;
+        let feedGenerated = '';
         let companySearch = '';
         let typeToggle    = null;
 
@@ -292,36 +293,27 @@
 
         // ── Data ─────────────────────────────────────────────────────────────────
         async function fetchPulse() {
-            if (!PULSE_SHEET_CSV_URL) {
-                document.getElementById('loadingState').innerHTML =
-                    '<p class="font-bold text-sm" style="color: #ef4444;">PULSE_SHEET_CSV_URL is not configured yet.</p>';
-                return;
-            }
             try {
                 // Pulse feed + directory (for company→type) fetched in parallel.
-                const [pulseCsv, dirResult] = await Promise.all([
-                    fetch(PULSE_SHEET_CSV_URL + '&t=' + Date.now()).then(r => r.text()),
+                const [feed, dirResult] = await Promise.all([
+                    fetch(PULSE_JSON_URL + '?t=' + Date.now()).then(r => {
+                        if (!r.ok) throw new Error('feed ' + r.status);
+                        return r.json();
+                    }),
                     fetch(DIRECTORY_CSV_URL + '&t=' + Date.now()).then(r => r.text()).catch(() => '')
                 ]);
 
                 companyIsEco = buildCompanyTypeMap(dirResult);
+                feedGenerated = feed.generated || '';
 
-                const parsed = parsePulseCSV(pulseCsv);
-
-                // Deduplicate by URL — keep highest score if same article tagged to multiple companies
-                const byUrl = {};
-                parsed.forEach(a => {
-                    if (!byUrl[a.url] || a.score > byUrl[a.url].score) byUrl[a.url] = a;
-                });
-
-                // Filter: within 1 year, score ≥ 60, not manually excluded
+                // Scoring, exclusions and dedup all happen when the feed is built;
+                // the page only applies the display score and the one-year window.
+                const minScore = feed.show_score || 60;
                 const cutoff = Date.now() - 365 * 86400000;
-                let eligible = Object.values(byUrl)
-                    .filter(a => new Date(a.published).getTime() > cutoff && a.score >= 60 && (a.exclude || '').toLowerCase() !== 'exclude')
+                allArticles = (feed.articles || [])
+                    .filter(a => a.title && a.url && a.score >= minScore && new Date(a.published).getTime() > cutoff)
+                    .map(a => Object.assign({}, a, { companies: a.companies && a.companies.length ? a.companies : [a.company] }))
                     .sort((a, b) => new Date(b.published) - new Date(a.published));
-
-                // Collapse near-identical headlines (same story, different syndication URLs).
-                allArticles = PulseFilters.dedupeByTitle(eligible, { threshold: 0.9 });
 
                 typeToggle = PulseFilters.buildToggle('typeToggle', {
                     active: currentType,
@@ -369,26 +361,30 @@
             return companyIsEco[(company || '').trim().toLowerCase()] === true;
         }
 
-        // allArticles scoped to the active Startups/Ecosystem toggle.
+        function companyMatchesType(company) {
+            return currentType === 'ecosystem' ? isCompanyEco(company) : !isCompanyEco(company);
+        }
+
+        // allArticles scoped to the active Startups/Ecosystem toggle. A story that
+        // names both a startup and an ecosystem org appears under both.
         function typePool() {
-            return allArticles.filter(a =>
-                currentType === 'ecosystem' ? isCompanyEco(a.company) : !isCompanyEco(a.company));
+            return allArticles.filter(a => a.companies.some(companyMatchesType));
         }
 
         // typePool further narrowed by company chip + search box.
         function getVisible() {
             let list = typePool();
-            if (activeCompany !== 'all') list = list.filter(a => a.company === activeCompany);
+            if (activeCompany !== 'all') list = list.filter(a => a.companies.includes(activeCompany));
             const q = companySearch.trim().toLowerCase();
             if (q) list = list.filter(a =>
-                (a.company || '').toLowerCase().includes(q) || (a.title || '').toLowerCase().includes(q));
+                a.companies.some(c => c.toLowerCase().includes(q)) || (a.title || '').toLowerCase().includes(q));
             return list;
         }
 
         function renderAll() {
             updateHeroStats();
             const filterControls = document.getElementById('filterControls');
-            if (currentType === 'startups') {
+            if (startupsUnderConstruction()) {
                 filterControls.classList.add('hidden');
             } else {
                 filterControls.classList.remove('hidden');
@@ -396,6 +392,10 @@
             }
             renderFeed();
             updateBanner();
+        }
+
+        function startupsUnderConstruction() {
+            return currentType === 'startups' && !STARTUPS_FEED_LIVE;
         }
 
         function updateBanner() {
@@ -426,28 +426,15 @@
             companySearch = '';
             const si = document.getElementById('companySearch');
             if (si) si.value = '';
-            currentType = 'ecosystem';
-            if (typeToggle) typeToggle.set('ecosystem');
+            currentType = DEFAULT_TYPE;
+            if (typeToggle) typeToggle.set(DEFAULT_TYPE);
             renderAll();
             window.scrollTo({ top: document.getElementById('chipBar').offsetTop, behavior: 'smooth' });
         }
 
-        function parsePulseCSV(text) {
-            const lines = text.trim().split('\n');
-            if (lines.length < 2) return [];
-            const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
-            return lines.slice(1).map(line => {
-                const values = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
-                const obj = {};
-                headers.forEach((h, i) => obj[h] = (values[i] || '').replace(/"/g, '').trim());
-                obj.score = parseInt(obj.score) || 0;
-                return obj;
-            }).filter(a => a.title && a.url);
-        }
-
         // ── Hero stats ───────────────────────────────────────────────────────────
         function updateHeroStats() {
-            if (currentType === 'startups') {
+            if (startupsUnderConstruction()) {
                 document.getElementById('heroCount').textContent = '—';
                 document.getElementById('heroSources').textContent = '—';
                 document.getElementById('heroUpdated').textContent = 'soon';
@@ -457,17 +444,15 @@
             document.getElementById('heroCount').textContent = pool.length;
             const sources = new Set(pool.map(a => a.source).filter(Boolean));
             document.getElementById('heroSources').textContent = sources.size;
-            if (pool.length > 0) {
-                const latest = pool[0].fetched || pool[0].published;
-                if (latest) document.getElementById('heroUpdated').textContent = relativeDate(latest);
-            }
+            const latest = feedGenerated || (pool.length > 0 ? pool[0].published : '');
+            if (latest) document.getElementById('heroUpdated').textContent = relativeDate(latest);
         }
 
         // ── Company chips ────────────────────────────────────────────────────────
         function buildCompanyChips() {
             // Chips reflect the active toggle population, narrowed by the search box.
             const q = companySearch.trim().toLowerCase();
-            let companies = [...new Set(typePool().map(a => a.company).filter(Boolean))].sort();
+            let companies = [...new Set(typePool().flatMap(a => a.companies).filter(c => c && companyMatchesType(c)))].sort();
             if (q) companies = companies.filter(c => c.toLowerCase().includes(q));
             const container = document.getElementById('companyChips');
 
@@ -506,7 +491,7 @@
             const empty        = document.getElementById('emptyState');
             const construction = document.getElementById('constructionState');
 
-            if (currentType === 'startups') {
+            if (startupsUnderConstruction()) {
                 feed.classList.add('hidden');
                 empty.classList.add('hidden');
                 construction.classList.remove('hidden');
@@ -528,7 +513,13 @@
         }
 
         function renderCard(article) {
-            const color      = getCatColor(article.company);
+            // One pill per company the story names; the active toggle's companies first.
+            const companies  = article.companies.slice().sort((a, b) => companyMatchesType(b) - companyMatchesType(a));
+            const pills      = companies.map(c => {
+                const color = getCatColor(c);
+                return `<span class="text-[10px] font-black uppercase tracking-wide px-2 py-0.5 rounded-md flex-shrink-0"
+                          style="background: ${color}18; color: ${color}; border: 1px solid ${color}28;">${escHtml(c)}</span>`;
+            }).join(' ');
             const favicon    = faviconUrl(article.source_url, article.url);
             const faviconImg = favicon
                 ? `<img src="${favicon}" class="w-4 h-4 rounded-sm flex-shrink-0" onerror="this.style.display='none'" alt="">`
@@ -542,14 +533,11 @@
                         <span class="text-xs font-semibold truncate" style="color: var(--muted);">${escHtml(article.source || 'News')}</span>
                     </div>
                     <span style="color: var(--border); flex-shrink: 0;">·</span>
-                    <span class="text-[10px] font-black uppercase tracking-wide px-2 py-0.5 rounded-md flex-shrink-0"
-                          style="background: ${color}18; color: ${color}; border: 1px solid ${color}28;">
-                        ${escHtml(article.company)}
-                    </span>
+                    ${pills}
                     <span style="color: var(--border); flex-shrink: 0;">·</span>
                     <span class="text-xs font-medium flex-shrink-0" style="color: var(--muted);">${relativeDate(article.published)}</span>
                 </div>
-                <a href="${article.url}" target="_blank" rel="noopener noreferrer"
+                <a href="${escHtml(article.url)}" target="_blank" rel="noopener noreferrer"
                    class="font-black text-base leading-snug hover:opacity-60 transition-opacity block"
                    style="color: var(--dark);">
                     ${escHtml(article.title)}
