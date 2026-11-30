@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T04:11:57.149Z",
+ "generated": "2026-11-30T05:06:23.869Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "articles": [
@@ -217,24 +217,6 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
-   "company": "AvidXchange",
-   "companies": [
-    "AvidXchange"
-   ],
-   "title": "AvidXchange Research Identifies Seven Trends That Will Shape Finance in 2027",
-   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNMzNlbUE0ZDZYakdBSlJiVGgtZ0htZi1zZDBERmZxVlQzdDZPT1AxalZCR3dya216X0JSQnZKOEpfTldQbW52djctME9QV1kxLVkwWHhGV3FvRjRJMzBvdFNrTFNUQTdYM3JCUDVfRGc4UmFDTVY2VnR6Z1FRdExqUWZsS216RDAyc0JMRllmRFpQekt1UWNoRmV1bU51bFRORmtoeXpPVENTOXY2Z3phUkhtUkVodHlNTkhhLUR5cHBVb284X3dYTFhfNW5FbVc5eV9DQWdOMjhKbk1CZFBuZFlkbnk0TWM",
-   "source": "GlobeNewswire",
-   "source_url": "https://www.globenewswire.com",
-   "published": "2026-11-19T22:42:18.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "brand-spelling",
-    "maybe-other-name"
-   ],
-   "first_seen": "2026-11-30T04:11:57.149Z"
-  },
-  {
    "company": "ekos",
    "companies": [
     "ekos"
@@ -254,6 +236,24 @@
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "AvidXchange Research Identifies Seven Trends That Will Shape Finance in 2027",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNMzNlbUE0ZDZYakdBSlJiVGgtZ0htZi1zZDBERmZxVlQzdDZPT1AxalZCR3dya216X0JSQnZKOEpfTldQbW52djctME9QV1kxLVkwWHhGV3FvRjRJMzBvdFNrTFNUQTdYM3JCUDVfRGc4UmFDTVY2VnR6Z1FRdExqUWZsS216RDAyc0JMRllmRFpQekt1UWNoRmV1bU51bFRORmtoeXpPVENTOXY2Z3phUkhtUkVodHlNTkhhLUR5cHBVb284X3dYTFhfNW5FbVc5eV9DQWdOMjhKbk1CZFBuZFlkbnk0TWM",
+   "source": "GlobeNewswire",
+   "source_url": "https://www.globenewswire.com",
+   "published": "2026-11-19T08:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "brand-spelling",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-11-30T04:11:57.149Z"
   },
   {
    "company": "AvidXchange",
@@ -363,7 +363,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "local-search",
     "keyword:privacy",
     "headline-subject"
    ],
@@ -1259,9 +1258,9 @@
    "source": "Commercial Carrier Journal",
    "source_url": "https://www.ccjdigital.com",
    "published": "2026-10-06T07:00:00.000Z",
-   "score": 89,
+   "score": 88,
    "why": [
-    "name:10%",
+    "name:8%",
     "context-search",
     "keyword:fleet"
    ],
@@ -1297,7 +1296,7 @@
    "published": "2026-10-06T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:10%",
+    "name:8%",
     "context-search",
     "local-search",
     "keyword:fleet+inspections+maintenance",
@@ -1315,9 +1314,9 @@
    "source": "Truck News",
    "source_url": "https://www.trucknews.com",
    "published": "2026-10-06T07:00:00.000Z",
-   "score": 97,
+   "score": 96,
    "why": [
-    "name:10%",
+    "name:8%",
     "context-search",
     "keyword:maintenance",
     "headline-subject"
@@ -1572,7 +1571,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "local-search",
     "keyword:banking+fintech",
     "headline-subject"
    ],
@@ -1888,7 +1886,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "local-search",
     "keyword:privacy+secure",
     "headline-subject"
    ],
@@ -2514,7 +2511,7 @@
    "published": "2026-08-17T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "about:brands",
     "needs-proof"
@@ -2568,9 +2565,10 @@
    "source": "WCNC",
    "source_url": "https://www.wcnc.com",
    "published": "2026-08-10T07:00:00.000Z",
-   "score": 87,
+   "score": 100,
    "why": [
     "name:10%",
+    "context-search",
     "about:medical",
     "charlotte-in-title",
     "local-publisher",
@@ -2701,10 +2699,9 @@
    "source": "Hypepotamus",
    "source_url": "https://www.hypepotamus.com",
    "published": "2026-07-27T07:00:00.000Z",
-   "score": 100,
+   "score": 83,
    "why": [
     "name:1%",
-    "context-search",
     "local-search",
     "charlotte-in-title",
     "local-publisher"
@@ -3438,6 +3435,7 @@
    "why": [
     "name:100%",
     "context-search",
+    "local-search",
     "about:statewide",
     "charlotte-in-title"
    ],
@@ -3508,9 +3506,9 @@
    "source": "Work Truck Online",
    "source_url": "https://www.worktruckonline.com",
    "published": "2026-05-11T03:10:35.000Z",
-   "score": 64,
+   "score": 63,
    "why": [
-    "name:10%",
+    "name:8%",
     "keyword:fleet"
    ],
    "first_seen": "2026-11-30T03:48:50.180Z"
@@ -3620,9 +3618,9 @@
    "source": "Ragtrader.com.au",
    "source_url": "https://www.ragtrader.com.au",
    "published": "2026-04-30T07:00:00.000Z",
-   "score": 58,
+   "score": 59,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "headline-subject"
    ],
@@ -3844,7 +3842,7 @@
    "published": "2026-04-07T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:6%",
+    "name:7%",
     "context-search",
     "brand-capitals",
     "needs-proof"
@@ -4114,6 +4112,23 @@
    "first_seen": "2026-11-30T03:45:46.262Z"
   },
   {
+   "company": "Whip Around",
+   "companies": [
+    "Whip Around"
+   ],
+   "title": "Accel-KKR buys Whip Around, boosting NZ tech appeal",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOc0dYRGJ5R3ZtRXpkbHhSTkNqSGdZWHpzZ3V4WF80QzBoUHZNOUc0QllqZE9sLTE5bXJZVDEzc2FCang2eEZMd3R2Zmh0VDQwcnpLUkNDbmRDVHZSMnB6eFI4RHFnUEdrS1RvU3VHeFJvbU1yVHNJaWJLcV9FX0FBZHIxZ0U",
+   "source": "IT Brief New Zealand",
+   "source_url": "https://itbrief.co.nz",
+   "published": "2026-03-18T07:00:00.000Z",
+   "score": 63,
+   "why": [
+    "name:8%",
+    "keyword:accel-kkr"
+   ],
+   "first_seen": "2026-11-30T05:06:23.869Z"
+  },
+  {
    "company": "Phoozy",
    "companies": [
     "Phoozy"
@@ -4307,9 +4322,9 @@
    "source": "PEI Private Equity",
    "source_url": "https://www.privateequityinternational.com",
    "published": "2026-03-03T08:00:00.000Z",
-   "score": 72,
+   "score": 71,
    "why": [
-    "name:10%",
+    "name:8%",
     "keyword:fleet maintenance+accel-kkr"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -4326,7 +4341,7 @@
    "published": "2026-03-03T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:10%",
+    "name:8%",
     "domain-search",
     "context-search",
     "keyword:accel-kkr",
@@ -4652,6 +4667,26 @@
     "not-charlotte"
    ],
    "first_seen": "2026-11-30T03:34:00.706Z"
+  },
+  {
+   "company": "GrepBeat",
+   "companies": [
+    "GrepBeat"
+   ],
+   "title": "GrepBeat’s 2025 In Review",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5ERWNpaWRDeWt1eTZMT1MxWHV5Nm4yaXh2a2FzZFFfaGdob3pGdW5nMjIzNGN5ekxzTDREdnJJa205Yno5MGtEYzMyWi1CV0VReE9iR1NBV1lYbnRJWDZ0SXl3TFBwMUZK",
+   "source": "GrepBeat",
+   "source_url": "https://grepbeat.com",
+   "published": "2026-01-01T08:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "own-site",
+    "local-publisher",
+    "brand-spelling",
+    "headline-subject"
+   ],
+   "first_seen": "2026-11-30T05:06:23.869Z"
   },
   {
    "company": "AvidXchange",
