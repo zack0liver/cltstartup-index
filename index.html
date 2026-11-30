@@ -180,6 +180,15 @@
             50% { opacity: 0.6; transform: scale(0.85); }
         }
         .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+        /* "Hiring · N roles" on directory cards, from the Careers feed (data/jobs.json). */
+        .hiring-badge {
+            display: inline-flex; align-items: center;
+            font-size: 10px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase;
+            padding: 2px 8px; border-radius: 6px;
+            color: #047857; background: rgba(0, 229, 160, 0.14); border: 1px solid rgba(0, 229, 160, 0.35);
+            transition: background 0.2s;
+        }
+        .hiring-badge:hover { background: rgba(0, 229, 160, 0.28); }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -460,9 +469,18 @@
             document.getElementById('uiModal').classList.add('hidden');
         }
 
+        let hiring = {};   // lowercased company name → open roles in the Careers feed
+
         async function fetchData() {
             try {
-                const response = await fetch(`${SHEET_CSV_URL}&t=${Date.now()}`);
+                // Open roles per company from the Careers feed, for the "Hiring" badge. Optional:
+                // the directory renders the same without it.
+                const [response, jobs] = await Promise.all([
+                    fetch(`${SHEET_CSV_URL}&t=${Date.now()}`),
+                    fetch('data/jobs.json?t=' + Date.now()).then(r => r.ok ? r.json() : {}).catch(() => ({}))
+                ]);
+                hiring = {};
+                (jobs.jobs || []).forEach(j => { const k = (j.company || '').toLowerCase(); hiring[k] = (hiring[k] || 0) + 1; });
                 const csvData = await response.text();
                 resources = parseCSV(csvData);
 
@@ -666,11 +684,18 @@
                                 <span class="text-[10px] font-black uppercase tracking-wide px-2 py-0.5 rounded-md flex-shrink-0"
                                       style="color: var(--muted); background: var(--bg); border: 1px solid var(--border);">${r.category}</span>
                             </div>
+                            ${r.lastfunding || hiring[r.title.toLowerCase()] ? `<div class="flex flex-wrap gap-1.5 mb-1">` : ''}
                             ${r.lastfunding ? `
                             <span class="text-[10px] font-black uppercase tracking-wide px-2 py-0.5 rounded-md"
                                   style="color: var(--muted); background: var(--bg); border: 1px solid var(--border);">
                                 ${r.lastfunding}
                             </span>` : ''}
+                            ${hiring[r.title.toLowerCase()] ? `
+                            <a href="jobs.html?company=${encodeURIComponent(r.title)}" class="hiring-badge"
+                               title="See open roles on the Careers page">
+                                Hiring · ${hiring[r.title.toLowerCase()]} ${hiring[r.title.toLowerCase()] === 1 ? 'role' : 'roles'}
+                            </a>` : ''}
+                            ${r.lastfunding || hiring[r.title.toLowerCase()] ? `</div>` : ''}
                             <p class="text-sm leading-relaxed" style="color: var(--muted);">${r.description}</p>
                             ${locationBadge}
                         </div>
