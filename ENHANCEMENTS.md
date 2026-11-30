@@ -1,6 +1,6 @@
 # CLT Startup Index — Enhancements
 
-## Careers page — closing gaps in coverage (ENH-008 to ENH-028)
+## Careers page — closing gaps in coverage (ENH-008 to ENH-029)
 
 Filed 2026-11-30 after the Careers page (Startups + Corporate tech) went live. Each entry is
 a known way the feed misses real openings, with the fix. How the feed works:
@@ -249,6 +249,18 @@ Notion or Google Docs postings.
 A monthly thread with a free public search API (hn.algolia.com). Search each month's thread
 for Charlotte and for directory company names, and show matches as roles that link to the
 comment. Low volume; worth it only after ENH-013 and ENH-014.
+
+---
+
+## ENH-029: Decide the scope for analytics roles (all Corporate tech employers)
+
+Open policy question, deferred 2026-11-30. Corporate tech keeps data analysts, scientists and
+engineers ("Data & AI"), but not business-side analytics and digital roles, e.g. at Lowe's:
+"Lead Analyst-Digital Commerce (Marketplace)", "Sr Analyst-Digital SEO", "Lead Analyst-Digital
+Engagement", "Analyst - Pricing Analytics", "Risk Finance & Analytics Lead"; at Vanguard:
+"Senior Analyst, Operations Analytics". Decide once for every employer (banks in ENH-016 will
+add many more such titles): leave out, add to Data & AI, or add a separate "Analytics & Digital"
+role chip. ENH-009's near-miss list would show how many roles each choice adds.
 
 ---
 

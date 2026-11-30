@@ -96,6 +96,8 @@ A role listing several cities counts when one is in the Charlotte area.
 - Name: **Corporate tech**, separate from Startups.
 - No early-career or level filter: the concept is dropped for now.
 - Microsoft stays in phase 1 (its customer success, solution engineering and data roles fit).
+- Analytics and digital-business roles (pricing, SEO, digital commerce, operations analytics):
+  scope decision deferred, to be made once across all employers (ENH-029).
 - Waystar (bought Digitize.AI): excluded for now, 2026-11-30. No Charlotte office found (offices
   shown: Atlanta, Duluth, Lehi), and careers.waystar.com draws its job list in the browser, so Charlotte
   roles couldn't be confirmed. Add it if a Charlotte office or Charlotte-tagged roles turn up (same
