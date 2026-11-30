@@ -110,6 +110,76 @@ const SYSTEMS = {
       workplace: j.location && j.location.is_remote ? 'Remote' : '', posted: j.published_date || ''
     }))
   },
+  rippling: {
+    tested: true,
+    // The board page carries its job list as JSON in __NEXT_DATA__.
+    html: true,
+    link: [/ats\.rippling\.com\/(?:[a-z]{2}-[A-Z]{2}\/)?([a-z0-9_-]+)/i],
+    feed: s => 'https://ats.rippling.com/' + s + '/jobs',
+    board: s => 'https://ats.rippling.com/' + s + '/jobs',
+    parse: (html) => {
+      const m = /<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/.exec(String(html || ''));
+      if (!m) return [];
+      const items = [];
+      const walk = o => {
+        if (Array.isArray(o)) {
+          if (o.length && o[0] && typeof o[0] === 'object' && o[0].name && /\/jobs\//.test(o[0].url || '')) o.forEach(x => items.push(x));
+          else o.forEach(walk);
+        } else if (o && typeof o === 'object') Object.keys(o).forEach(k => walk(o[k]));
+      };
+      walk(JSON.parse(m[1]));
+      return items.map(j => {
+        const locs = j.locations || [];
+        return {
+          id: j.id, title: j.name, url: j.url,
+          locations: locs.map(l => l.name || [l.city, l.stateCode].filter(Boolean).join(', ')),
+          team: (j.department && (j.department.displayName || j.department.name)) || '',
+          type: j.employmentType && (j.employmentType.label || j.employmentType) || '',
+          workplace: locs.some(l => /REMOTE/.test(l.workplaceType || '')) ? 'Remote' : '',
+          posted: ''
+        };
+      });
+    }
+  },
+  yc: {
+    tested: true,
+    // ycombinator.com/companies/<name>/jobs carries its postings as JSON in data-page.
+    html: true,
+    link: [/(?:www\.)?ycombinator\.com\/companies\/([a-z0-9-]+)/i, /workatastartup\.com\/companies\/([a-z0-9-]+)/i],
+    feed: s => 'https://www.ycombinator.com/companies/' + s + '/jobs',
+    board: s => 'https://www.ycombinator.com/companies/' + s + '/jobs',
+    parse: (html) => {
+      const m = /data-page="([^"]+)"/.exec(String(html || ''));
+      if (!m) return [];
+      const props = (JSON.parse(pulse.decodeEntities(m[1])) || {}).props || {};
+      return (props.jobPostings || []).map(j => ({
+        id: String(j.id), title: j.title,
+        url: /^https?:/.test(j.url || '') ? j.url : 'https://www.ycombinator.com' + (j.url || ''),
+        locations: [j.location || ''], team: j.role || '', type: j.type || '',
+        workplace: /remote/i.test(j.location || '') ? 'Remote' : '', posted: ''
+      }));
+    }
+  },
+  adp: {
+    // ADP Workforce Now's public career center; the board is identified by its cid.
+    link: [/workforcenow\.adp\.com\/mascsr\/default\/mdf\/recruitment\/recruitment\.html\?cid=([a-f0-9-]{36})/i],
+    feed: s => 'https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions?cid=' + s +
+      '&ccId=19000101_000001&lang=en_US&locale=en_US&$top=100',
+    board: s => 'https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=' + s + '&ccId=19000101_000001&lang=en_US',
+    parse: (d, slug) => (d.jobRequisitions || []).map(j => ({
+      id: j.itemID || j.requisitionTitle,
+      title: j.requisitionTitle,
+      url: 'https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=' + slug +
+        '&ccId=19000101_000001&jobId=' + encodeURIComponent(j.itemID || '') + '&lang=en_US',
+      locations: (j.requisitionLocations || []).map(l => {
+        const a = l.address || {};
+        return [a.cityName, a.countrySubdivisionLevel1 && a.countrySubdivisionLevel1.codeValue].filter(Boolean).join(', ') ||
+          (l.nameCode && (l.nameCode.shortName || l.nameCode.longName)) || '';
+      }),
+      team: '', type: (j.workLevelCode && j.workLevelCode.shortName) || '',
+      workplace: '', posted: j.postDate || ''
+    }))
+  },
   recruitee: {
     link: [/([a-z0-9-]+)\.recruitee\.com/i],
     feed: s => 'https://' + s + '.recruitee.com/api/offers/',
@@ -126,12 +196,13 @@ const SYSTEMS = {
 // Boards we can recognise but cannot read for free — the company is
 // still listed as hiring, with a link to its careers page.
 const LINK_ONLY = [
-  /ats\.rippling\.com\/[a-z0-9_-]+/i, /app\.dover\.com\/(?:jobs|apply)\/[a-z0-9_-]+/i,
+  /app\.dover\.com\/(?:jobs|apply)\/[a-z0-9_-]+/i,
   /wellfound\.com\/company\/[a-z0-9_-]+/i, /angel\.co\/company\/[a-z0-9_-]+/i,
   /[a-z0-9-]+\.applytojob\.com/i, /recruiting\.paylocity\.com\/[^"'\s<>]+/i,
   /[a-z0-9-]+\.wd\d+\.myworkdayjobs\.com\/[^"'\s<>]+/i, /jobs\.jobvite\.com\/[a-z0-9_-]+/i,
   /[a-z0-9-]+\.teamtailor\.com/i, /jobs\.gem\.com\/[a-z0-9_-]+/i, /[a-z0-9-]+\.pinpointhq\.com/i,
-  /recruiting\.ultipro\.com\/[^"'\s<>]+/i, /workforcenow\.adp\.com\/[^"'\s<>]+/i,
+  /recruiting\.ultipro\.com\/[^"'\s<>]+/i,
+  /www\.paycomonline\.net\/v4\/ats\/[^"'\s<>]+/i,
   /careers-[a-z0-9-]+\.icims\.com/i
 ];
 
@@ -260,16 +331,26 @@ function parseJobDetail(html, url) {
   if (!h1) return null;
   // Only the short lines between the heading and the description: "Full time · Nepal".
   const header = h1[2].split(/<h[2-6]\b/i)[0];
-  let location = '', type = '';
+  let location = '', type = '', workplace = '';
   const re = /<(p|span|div|li)[^>]*>([\s\S]*?)<\/\1>/gi;
   let m;
   while ((m = re.exec(header))) {
-    const t = cleanText(m[2]);
-    if (!t || t.length > 80) continue;
-    if (!type && t.length <= 25 && typeOf(t)) { type = t; continue; }
-    if (!location && (LOOKS_LIKE_PLACE.test(t) || COUNTRY_CITY.test(t) || (t.length <= 40 && CHARLOTTE_AREA.test(t)))) location = t;
+    const line = cleanText(m[2]);
+    if (!line || line.length > 80) continue;
+    // One line can hold several facts: "On-site Full-time · W-2 $50–70".
+    for (const part of line.split(/\s*[·•|]\s*/)) {
+      if (!part || /\$|\bw-?2\b|\b1099\b|salary|per hour|\/hr\b/i.test(part)) continue;
+      if (!type && part.length <= 30 && typeOf(part)) type = typeOf(part);
+      const wp = /\b(remote|hybrid|on-?site|in[- ]office)\b/i.exec(part);
+      if (!workplace && wp) workplace = /remote/i.test(wp[1]) ? 'Remote' : /hybrid/i.test(wp[1]) ? 'Hybrid' : 'On-site';
+      const place = part.replace(/\b(on-?site|in[- ]office|full[- ]?time|part[- ]?time|contract(or)?|internship|temporary)\b/gi, ' ')
+        .replace(/\s+/g, ' ').replace(/^[\s,–-]+|[\s,–-]+$/g, '');
+      if (!location && place && (LOOKS_LIKE_PLACE.test(place) || COUNTRY_CITY.test(place) || (place.length <= 40 && CHARLOTTE_AREA.test(place)))) location = place;
+    }
   }
-  return { id: url, title: cleanText(h1[1]), url: url, locations: [location], team: '', type: type, workplace: '', posted: '' };
+  // A directory company's on-site or hybrid role with no city named is in Charlotte.
+  if (!location && (workplace === 'On-site' || workplace === 'Hybrid')) location = 'Charlotte area (' + workplace.toLowerCase() + ')';
+  return { id: url, title: cleanText(h1[1]), url: url, locations: [location], team: '', type: type, workplace: workplace === 'Remote' ? 'Remote' : '', posted: '' };
 }
 
 // schema.org JobPosting entries embedded in a careers page.
@@ -354,7 +435,7 @@ function teamOf(job) {
 function normalizeJobs(raw, company, source) {
   const out = [], seen = new Set();
   raw.forEach(j => {
-    const title = String(j.title || '').replace(/\s+/g, ' ').trim();
+    const title = String(j.title || '').replace(/\s+/g, ' ').trim().replace(/(\w{3,})\.$/, '$1');
     const url = String(j.url || '').trim();
     if (!title || !url || GENERAL_APPLICATION.test(title)) return;
     const key = source + ':' + (j.id || url);

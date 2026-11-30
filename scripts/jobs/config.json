@@ -1,5 +1,5 @@
 {
-  "_help": "Careers feed settings. companies: a confirmed job board per company ({ats, slug}), or {none: true} to skip a company, or {careers: url} to point discovery at a specific careers page. Companies not listed are discovered from their own website once a week. ats is one of: greenhouse, lever, ashby, smartrecruiters, workable, bamboohr, breezy, recruitee.",
+  "_help": "Careers feed settings. companies: a confirmed job board per company ({ats, slug}), or {none: true} to skip a company, or {careers: url} to point discovery at a specific careers page, or localOnly: true (acquired companies) to keep only Charlotte-area roles. Companies not listed are discovered from their own website once a week. ats is one of: greenhouse, lever, ashby, smartrecruiters, workable, rippling, yc, adp, bamboohr, breezy, recruitee.",
 
   "requestDelayMs": 400,
   "rediscoverDays": 7,
@@ -10,7 +10,7 @@
   "companies": {
     "Aiwyn": { "ats": "ashby", "slug": "aiwyn" },
     "AvidXchange": { "ats": "greenhouse", "slug": "avidxchangeinc" },
-    "DebtBook": { "ats": "greenhouse", "slug": "monetary", "_why": "renamed Monetary; keep until the directory says Monetary everywhere" },
+    "Craftwork": { "ats": "yc", "slug": "craftwork", "_why": "office roles on YC (and LinkedIn, which can't be read); painters apply through an always-open form" },
     "Monetary": { "ats": "greenhouse", "slug": "monetary", "_why": "board embedded on monetaryhq.com/current-openings" },
     "FastBreak.ai": { "ats": "workable", "slug": "fastbreak-ai" },
     "Field Materials": { "ats": "ashby", "slug": "fieldmaterials" },
@@ -18,6 +18,8 @@
     "LeanTaaS": { "ats": "lever", "slug": "leantaas" },
     "Lucid Bots": { "ats": "greenhouse", "slug": "lucidbots" },
     "Old Well Labs": { "ats": "ashby", "slug": "old-well-labs" },
+    "Passport": { "ats": "adp", "slug": "d23cef2c-fce4-4674-b862-6dab50ccc850", "_why": "ADP board linked from passportinc.com/company/careers" },
+    "Pet Screening": { "ats": "rippling", "slug": "pet-screening-job-board" },
     "Siftwell Analytics": { "ats": "ashby", "slug": "siftwell-analytics" },
     "Skiptown": { "ats": "breezy", "slug": "skipper" },
     "Whip Around": { "ats": "workable", "slug": "whiparound" },
@@ -26,7 +28,10 @@
 
     "gBETA Charlotte": { "none": true, "_why": "its site is gener8tor's, whose board lists national roles" },
     "Defiance Ventures": { "none": true, "_why": "venture firm; its site links to portfolio companies' job boards" },
-    "Stork Exchange": { "none": true, "_why": "acquired by Good Buy Gear; its site now leads to the buyer's careers page" },
+    "StreetFair": { "ats": "ashby", "slug": "thumbtack", "localOnly": true, "_why": "acquired by Thumbtack; only its Charlotte-area roles" },
+    "Stork Exchange": { "localOnly": true, "_why": "acquired by Good Buy Gear, whose site blocks automated visits; only Charlotte-area roles" },
+    "ekos": { "localOnly": true, "_why": "acquired by Next Glass (Paycom board, not readable); only Charlotte-area roles" },
+    "TinyMoney": { "none": true, "_why": "newsletter; its /jobs page is a job board for other employers" },
     "GrepBeat": { "none": true, "_why": "media outlet; grepbeat.com links to other companies' job boards" }
   }
 }
