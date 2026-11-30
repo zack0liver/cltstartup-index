@@ -61,6 +61,7 @@ test('placeOf knows the Charlotte area and remote roles', () => {
   assert.deepEqual(lib.placeOf({ locations: ['Charlotte, NC', 'Remote (US)'] }), { charlotte: true, remote: true });
   assert.deepEqual(lib.placeOf({ locations: ['Atlanta, GA'], workplace: 'Hybrid' }), { charlotte: false, remote: false });
   assert.deepEqual(lib.placeOf({ locations: ['Europe'], workplace: 'remote' }), { charlotte: false, remote: true });
+  assert.deepEqual(lib.placeOf({ locations: ['Virtual'] }), { charlotte: false, remote: true });
 });
 
 test('typeOf and teamOf map the many spellings onto a few buckets', () => {
@@ -74,6 +75,8 @@ test('typeOf and teamOf map the many spellings onto a few buckets', () => {
   assert.equal(lib.teamOf({ team: '', title: 'Chief of Staff' }), 'Other');
   assert.equal(lib.teamOf({ team: '', title: 'Staff Accountant' }), 'Finance & People');
   assert.equal(lib.teamOf({ team: '', title: 'Dog Daycare Attendant' }), 'Operations');
+  assert.equal(lib.teamOf({ team: '', title: 'Dog Bather' }), 'Operations');
+  assert.equal(lib.teamOf({ team: '', title: 'Marketing Associate' }), 'Marketing');
 });
 
 test('findBoards recognises board links and embeds on a company site', () => {
@@ -98,6 +101,22 @@ test('findCareersLinks keeps same-site careers pages, best first', () => {
   const html = `<a href="/about">About</a><a href="/join-us">Join us</a><a href="https://acme.com/careers">Careers</a>
     <a href="https://twitter.com/acme/jobs">Twitter</a><a href="mailto:jobs@acme.com">Email</a>`;
   assert.deepEqual(lib.findCareersLinks(html, 'https://acme.com/'), ['https://acme.com/careers', 'https://acme.com/join-us']);
+});
+
+test('findCareersLinks ignores lookalikes found on the first live run', () => {
+  const html = `<a href="/articles/path-joins-nvidia-inception">Path joins NVIDIA Inception</a>
+    <a href="/features/jobboard">Job board</a><a href="/subscribe">Join</a><a href="/vendors/apply">Apply</a>
+    <a href="/company/careers/">Careers</a><a href="/about">We're hiring</a>`;
+  assert.deepEqual(lib.findCareersLinks(html, 'https://acme.com/'), ['https://acme.com/company/careers/', 'https://acme.com/about']);
+});
+
+test('looksLikeCareersPage rejects soft 404s, the home page again, and unrelated pages', () => {
+  const home = '<title>Acme</title><h1>Software for landlords</h1>';
+  assert.ok(lib.looksLikeCareersPage('<title>Careers | Acme</title>', home));
+  assert.ok(lib.looksLikeCareersPage('<title>Acme</title><h2>Join our team</h2>', home));
+  assert.ok(!lib.looksLikeCareersPage(home, home));
+  assert.ok(!lib.looksLikeCareersPage('<title>Page not found | Acme</title><h1>Careers</h1>', home));
+  assert.ok(!lib.looksLikeCareersPage('<title>Partner with Acme</title><h1>Work with our accelerator</h1>', home));
 });
 
 test('parseJsonLdJobs reads schema.org job postings from a careers page', () => {

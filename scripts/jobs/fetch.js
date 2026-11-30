@@ -21,6 +21,8 @@ const lib = require('./lib.js');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const ALGORITHM = 'jobs-1';
+// Bump when discovery changes so cached results are redone on the next run.
+const DISCOVERY_VERSION = 2;
 const UA = 'Mozilla/5.0 (compatible; careers-feed/1.0)';
 
 function args() {
@@ -57,7 +59,7 @@ async function readBoard(source) {
 
 // Look at the company's own site for a job board, or failing that, job listings in its careers page.
 async function discover(profile, cfg) {
-  const result = { checked: new Date().toISOString(), source: null, careers_url: '', link_only: '', others: [] };
+  const result = { version: DISCOVERY_VERSION, checked: new Date().toISOString(), source: null, careers_url: '', link_only: '', others: [] };
   if (!profile.domain) return Object.assign(result, { note: 'no website in the directory' });
   const base = 'https://' + profile.domain.replace(/\/+$/, '') + '/';
   const pages = [];
@@ -82,7 +84,8 @@ async function discover(profile, cfg) {
     if (boards.some(b => b.ats !== 'link')) break;
     const page = await visit(url);
     if (!page || !page.ok) continue;
-    if (!result.careers_url && page.url.replace(/\/$/, '') !== base.replace(/\/$/, '')) result.careers_url = page.url;
+    if (!result.careers_url && page.url.replace(/\/$/, '') !== base.replace(/\/$/, '') &&
+        lib.looksLikeCareersPage(page.html, home && home.html)) result.careers_url = page.url;
     boards = boards.concat(boardsIn(page));
     const ld = lib.parseJsonLdJobs(page.html, page.url);
     if (ld.length && !boards.some(b => b.ats !== 'link')) {
@@ -132,7 +135,7 @@ async function main() {
       disc = { source: { ats: conf.ats, slug: conf.slug }, careers_url: conf.careers || '', confirmed: true };
     } else {
       const prev = prevCompany.get(p.name);
-      const fresh_enough = prev && prev.discovery && !opt.rediscover &&
+      const fresh_enough = prev && prev.discovery && !opt.rediscover && prev.discovery.version === DISCOVERY_VERSION &&
         (now - Date.parse(prev.discovery.checked || 0)) < staleAfter;
       disc = fresh_enough ? prev.discovery : await discover(p, Object.assign({ careers: conf.careers }, cfg));
       row.discovery = disc;
