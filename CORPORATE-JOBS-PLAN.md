@@ -27,7 +27,7 @@ are the real entry point. Red Ventures is excluded by request.
 
 ## Scope
 
-**Employers, phase 1:** Credit Karma / Intuit, Scout Motors, LendingTree, Lowe's, Microsoft.
+**Employers, phase 1:** Credit Karma / Intuit, Scout Motors, LendingTree, Lowe's, Microsoft; Vanguard added from phase 2.
 **Phase 2 (decided 2026-11-30: worth adding):** Bank of America, Wells Fargo, Truist, Ally,
 Vanguard, TIAA — each needs its job system confirmed first, banks need the tightest filters,
 and Bank of America blocked automated visits in the survey.
@@ -130,3 +130,16 @@ No cost: all sources are free public job pages; the run grows by about a minute.
   category; the landing page pages correctly. The Workday reader stays for phase 2 (banks).
 - Microsoft's 429 in the first main run came from running right after the PR's dry run; it read
   fine in the dry run and should on the daily run.
+- **Lowe's widened (2026-11-30, ENH-008):** the Technology category alone missed tech roles filed
+  under Corporate (e.g. Summer 2027 tech internships, Mooresville data roles). Lowe's is now read
+  through `talent.lowes.com/widgets`, the search its own pages call: categories Technology,
+  Corporate and Merchandising, cities Charlotte and Mooresville, 100 per request (166 roles, two
+  requests) → 15 kept.
+- **Vanguard added (2026-11-30):** vanguardjobs.com runs on Symphony Talent; its job search
+  (`jobsapi-google.m-cloud.io`) ignores location, so all ~311 roles are read (four requests of 100)
+  and filtered here. Many roles list Charlotte as a second or third location, so the reader keeps
+  every location. 28 qualify; the 25 newest are shown (mostly data & AI and security).
+- **Filter fixes found on the way:** "Cybersecurity" now counts as Security; "Application
+  Development" titles (Vanguard's tech leadership program and IT internships) count as Software
+  Engineering; a Charlotte-area town name followed by another state ("Concord, NH", "Monroe, LA")
+  no longer counts as Charlotte (startup feed too; no current startup role changed).

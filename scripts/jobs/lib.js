@@ -415,8 +415,28 @@ function placeOf(job) {
   const locs = (job.locations || []).filter(Boolean).map(String);
   const all = locs.join(' | ');
   const remote = /remote/i.test(job.workplace || '') || /\bremote\b|\banywhere\b|\bvirtual\b/i.test(all);
-  const charlotte = CHARLOTTE_AREA.test(all);
+  const charlotte = locs.some(inCharlotteArea);
   return { charlotte: charlotte, remote: remote };
+}
+
+// A Charlotte-area town name, unless a state other than NC/SC follows it ("Concord, NH",
+// "Monroe, LA", "Charlotte, MI"). Locations may hold several places ("A; B | C").
+const OTHER_STATE = new RegExp('^\\s*,\\s*(?!(NC|SC|North Carolina|South Carolina)\\b)(' +
+  'A[LKZR]|C[AOT]|D[EC]|FL|GA|HI|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[DEHJMVY]|O[HKR]|PA|RI|S[D]|T[NX]|UT|V[AT]|W[AIVY]|' +
+  'Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|' +
+  'Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|' +
+  'Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Dakota|Ohio|Oklahoma|Oregon|' +
+  'Pennsylvania|Rhode Island|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|' +
+  'Wisconsin|Wyoming)\\b');
+function inCharlotteArea(loc) {
+  return String(loc || '').split(/\s*[;|]\s*/).some(part => {
+    const re = new RegExp(CHARLOTTE_AREA.source, 'gi');
+    let m;
+    while ((m = re.exec(part))) {
+      if (!OTHER_STATE.test(part.slice(m.index + m[0].length))) return true;
+    }
+    return false;
+  });
 }
 
 function typeOf(raw) {
@@ -502,5 +522,5 @@ function updateHistory(history, jobs, now, days) {
 
 module.exports = {
   SYSTEMS, LINK_ONLY, findBoards, findCareersLinks, parseJsonLdJobs,
-  looksLikeCareersPage, findJobPageLinks, parseJobDetail, parseSingleJobPage, placeOf, typeOf, teamOf, normalizeJobs, mergeJobs, updateHistory, GENERAL_APPLICATION
+  looksLikeCareersPage, findJobPageLinks, parseJobDetail, parseSingleJobPage, inCharlotteArea, placeOf, typeOf, teamOf, normalizeJobs, mergeJobs, updateHistory, GENERAL_APPLICATION
 };

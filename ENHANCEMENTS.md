@@ -19,6 +19,10 @@ missed. Add the other relevant category pages as extra sources, filtered by the 
 Charlotte-area rules, within the request limit (Phenom shows 10 per page). Likely the biggest
 single gain in the corporate view.
 
+**Done 2026-11-30:** Lowe's is read through Phenom's own search (`phenomsearch`): Technology,
+Corporate and Merchandising roles in Charlotte and Mooresville, 100 per request, two requests.
+9 → 15 roles, plus a fix so "Cybersecurity" titles count as Security.
+
 ---
 
 ## ENH-009: Near-miss list for corporate titles
@@ -109,7 +113,8 @@ card or on the Careers page, rather than as a job.
 
 ## ENH-016: Corporate tech phase 2 — banks and other large employers
 
-Add Bank of America, Wells Fargo, Truist, Ally, Vanguard, TIAA (CORPORATE-JOBS-PLAN.md). Each needs
+Add Bank of America, Wells Fargo, Truist, Ally, TIAA (CORPORATE-JOBS-PLAN.md). **Vanguard added
+2026-11-30** (`mcloud` reader, 25 roles). Each needs
 its job system confirmed. Banks post hundreds of generic titles ("Software Engineer II",
 "Technology Analyst"), so expect to tighten the role filter and raise the 25-per-employer cap.
 Bank of America blocked automated visits in the survey; the Workday reader may serve Wells Fargo,

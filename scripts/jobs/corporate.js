@@ -17,11 +17,11 @@ const lib = require('./lib.js');
 const ROLES = [
   ['Solutions & Forward-Deployed', /\bforward[- ]deployed\b|\bsolutions? (engineer|architect|consultant)\b|\bsolution engineering\b|\bsales engineer\b|\bimplementation (engineer|consultant)\b|\bcustomer engineer\b|\btechnical account manager\b|\baccount technologist\b/i],
   ['Data & AI', /\bdata (engineer|scientist|analyst|architect|science)\b|\bmachine learning\b|\bml (engineer|ops)\b|\bai\b|\bartificial intelligence\b|\banalytics engineer\b|\bapplied scientist\b|\bdecision scien/i],
-  ['Security', /\bsecurity\b|\bcyber\b|\bappsec\b|\bidentity\b|\biam\b|\bred team\b/i],
+  ['Security', /\bsecurity\b|\bcyber|\bappsec\b|\bidentity\b|\biam\b|\bred team\b/i],
   ['Product', /\bproduct (manager|owner|management|lead)\b|\b(principal|senior|staff|group|sr\.?) pm\b|^pm\b/i],
   ['Technical Program Management', /\btechnical program manager\b|\btpm\b|\bagile (delivery|project) (manager|lead)\b|\bscrum master\b/i],
   ['Customer Success', /\bcustomer success\b|\bclient success\b|\bcustomer experience (manager|lead|program manager|specialist)\b|\b(technical )?support engineer\b/i],
-  ['Software Engineering', /\b(software|full[- ]?stack|front[- ]?end|back[- ]?end|mobile|ios|android|web|platform|devops|site reliability|cloud|infrastructure|embedded|java|\.net|python|test|qa|automation)\b[^,;]*\b(engineer|developer|architect)\b|\b(engineer|developer)\b[^,;]*\b(software|full[- ]?stack|front[- ]?end|back[- ]?end|mobile|platform|cloud)\b|^(sr\.? |senior |lead |staff |principal )?(software )?(engineer|developer)( i{1,3}| [1-3])?$|\bsre\b|\bsoftware engineering\b|\bdistinguished engineer\b/i]
+  ['Software Engineering', /\b(software|full[- ]?stack|front[- ]?end|back[- ]?end|mobile|ios|android|web|platform|devops|site reliability|cloud|infrastructure|embedded|java|\.net|python|test|qa|automation)\b[^,;]*\b(engineer|developer|architect)\b|\b(engineer|developer)\b[^,;]*\b(software|full[- ]?stack|front[- ]?end|back[- ]?end|mobile|platform|cloud)\b|^(sr\.? |senior |lead |staff |principal )?(software )?(engineer|developer)( i{1,3}| [1-3])?$|\bsre\b|\bsoftware engineering\b|\bapplication (development|developer|engineer)\b|\bdistinguished engineer\b/i]
 ];
 
 // Out regardless of the above (decided 2026-11-30).
@@ -143,13 +143,41 @@ const READERS = {
       const s = phenomSearch(html);
       return (page + 1) * 10 < ((s && s.totalHits) || 0);
     },
-    parse: (html) => (((phenomSearch(html) || {}).data || {}).jobs || []).map(j => ({
-      id: j.jobId || j.jobSeqNo,
+    parse: (html) => (((phenomSearch(html) || {}).data || {}).jobs || []).map(phenomJob)
+  },
+
+  // Phenom's own search endpoint (the one its pages call): several categories and cities in one
+  // request of up to 100 roles, filtered on the employer's side. `filters` is
+  // { category: [...], city: [...] } using the site's facet values.
+  phenomsearch: {
+    requests: (c, page) => ({
+      url: 'https://' + c.host + '/widgets',
+      method: 'POST',
+      body: JSON.stringify({ lang: 'en_us', deviceType: 'desktop', country: 'us', pageName: 'search-results',
+        ddoKey: 'refineSearch', from: page * 100, size: 100, jobs: true, counts: true,
+        all_fields: Object.keys(c.filters || {}), clearAll: false, jdsource: 'facets',
+        siteType: 'external', keywords: '', global: true, selected_fields: c.filters || {} })
+    }),
+    more: (data, page) => (page + 1) * 100 < ((data && data.refineSearch && data.refineSearch.totalHits) || 0),
+    parse: (data) => (((data && data.refineSearch) || {}).data || {}).jobs ? data.refineSearch.data.jobs.map(phenomJob) : []
+  },
+
+  // Symphony Talent / m-cloud job search (Vanguard): the API behind the employer's careers site.
+  // Its location parameter is ignored, so every role is read (100 per request) and filtered here.
+  mcloud: {
+    requests: (c, page) => ({
+      url: 'https://jobsapi-google.m-cloud.io/api/job/search?companyName=' + encodeURIComponent(c.org) +
+        '&query=&pageSize=100&offset=' + (page * 100)
+    }),
+    more: (data, page) => (page + 1) * 100 < ((data && data.totalHits) || 0),
+    parse: (data) => ((data && data.searchResults) || []).map(r => r.job || {}).map(j => ({
+      id: String(j.id),
       title: j.title,
-      // The apply link minus "/apply" is the public posting on the employer's own job system.
-      url: String(j.applyUrl || '').replace(/\/apply\/?$/, ''),
-      locations: [j.cityStateCountry || j.location].concat((j.multi_location || []).filter(x => x !== j.location)),
-      posted: j.postedDate ? new Date(j.postedDate).toISOString() : '',
+      url: String(j.url || '').replace(/^http:/, 'https:'),
+      locations: [[j.primary_city, j.primary_state].filter(Boolean).join(', ')]
+        .concat((j.addtnl_locations || []).map(a => [a.addtnl_city, a.addtnl_state].filter(Boolean).join(', ')))
+        .filter(Boolean),
+      posted: j.open_date ? new Date(j.open_date + 'Z').toISOString() : '',
       inArea: false
     }))
   },
@@ -166,6 +194,18 @@ const READERS = {
     parse: (data, c) => lib.SYSTEMS.smartrecruiters.parse(data, c.slug).map(j => Object.assign(j, { inArea: false }))
   }
 };
+
+function phenomJob(j) {
+  return {
+    id: j.jobId || j.jobSeqNo,
+    title: j.title,
+    // The apply link minus "/apply" is the public posting on the employer's own job system.
+    url: String(j.applyUrl || '').replace(/\/apply\/?$/, ''),
+    locations: [j.cityStateCountry || j.location].concat((j.multi_location || []).filter(x => x !== j.location)),
+    posted: j.postedDate ? new Date(j.postedDate).toISOString() : '',
+    inArea: false
+  };
+}
 
 function phenomSearch(html) {
   const m = /phApp\.ddo\s*=\s*(\{[\s\S]*?\});\s*phApp/.exec(String(html || ''));
@@ -192,7 +232,7 @@ function selectJobs(raw, employer, cap) {
     seen.add(key); seen.add(dupe);
     const locs = [];
     (j.locations || []).filter(Boolean).forEach(l => String(l).split(/\s*[;|]\s*/).forEach(x => x && locs.push(x)));
-    const clt = locs.find(l => /charlotte|mooresville|fort mill|matthews|concord|huntersville/i.test(l));
+    const clt = locs.find(lib.inCharlotteArea);
     out.push({
       key: key, company: employer, title: title, url: j.url,
       location: clt || locs[0] || 'Charlotte area',

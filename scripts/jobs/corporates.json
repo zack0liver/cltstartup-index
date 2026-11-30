@@ -1,5 +1,5 @@
 {
-  "_help": "Corporate tech employers (CORPORATE-JOBS-PLAN.md). Each employer has one or more sources. system is workday, eightfold, radancy, greenhouse or smartrecruiters. maxRequests caps calls per source per run: big employers rate-limit quickly. Only Charlotte-area roles matching a role filter in corporate.js are kept, at most capPerEmployer per employer.",
+  "_help": "Corporate tech employers (CORPORATE-JOBS-PLAN.md). Each employer has one or more sources. system is workday, eightfold, radancy, phenom, phenomsearch, mcloud, greenhouse or smartrecruiters. maxRequests caps calls per source per run: big employers rate-limit quickly. Only Charlotte-area roles matching a role filter in corporate.js are kept, at most capPerEmployer per employer.",
 
   "capPerEmployer": 25,
   "requestDelayMs": 2500,
@@ -28,8 +28,14 @@
     },
     {
       "name": "Lowe's",
-      "_why": "Read through talent.lowes.com (Phenom), Technology category. Its Workday board refuses requests from GitHub's servers (HTTP 429 on the first request).",
-      "sources": [{ "system": "phenom", "categoryUrl": "https://talent.lowes.com/us/en/c/technology-jobs" }]
+      "_why": "Read through talent.lowes.com's own search (Phenom): Technology, Corporate and Merchandising roles in Charlotte and Mooresville, 100 per request. Its Workday board refuses requests from GitHub's servers (HTTP 429 on the first request).",
+      "sources": [{ "system": "phenomsearch", "host": "talent.lowes.com",
+        "filters": { "category": ["Technology", "Corporate", "Merchandising"], "city": ["Charlotte", "Mooresville"] } }]
+    },
+    {
+      "name": "Vanguard",
+      "_why": "vanguardjobs.com runs on Symphony Talent (m-cloud); its search ignores location, so all ~311 roles are read and filtered to the Charlotte area here. Applications go to Vanguard's Workday.",
+      "sources": [{ "system": "mcloud", "org": "companies/fbd5ce04-22d1-4aae-90dc-0282e45ee06f", "maxRequests": 4 }]
     },
     {
       "name": "Microsoft",

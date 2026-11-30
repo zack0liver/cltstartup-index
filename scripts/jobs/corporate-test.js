@@ -133,3 +133,50 @@ test('selectJobs: Charlotte area only, key roles only, newest first, capped', ()
   assert.equal(out[0].role, 'Data & AI');
   assert.equal(corp.selectJobs(raw, 'X', 1).length, 1);
 });
+
+test('Phenom search reader (Lowe\'s): several categories and cities per request, 100 at a time', () => {
+  const data = JSON.parse(fx('phenomsearch.json'));
+  const src = { host: 'talent.lowes.com', filters: { category: ['Corporate', 'Technology'], city: ['Charlotte', 'Mooresville'] } };
+  const req = corp.READERS.phenomsearch.requests(src, 1);
+  assert.equal(req.url, 'https://talent.lowes.com/widgets');
+  const body = JSON.parse(req.body);
+  assert.equal(body.from, 100);
+  assert.equal(body.size, 100);
+  assert.deepEqual(body.selected_fields, src.filters);
+  assert.equal(corp.READERS.phenomsearch.more(data, 0), true);    // 166 total
+  assert.equal(corp.READERS.phenomsearch.more(data, 1), false);
+  const jobs = corp.selectJobs(corp.READERS.phenomsearch.parse(data), "Lowe's", 25);
+  assert.ok(jobs.some(j => j.title === 'Software Engineer - Full Stack' && j.role === 'Software Engineering'));
+  assert.ok(jobs.some(j => /Digital Product Management/.test(j.title) && j.role === 'Product'));
+  assert.ok(!jobs.some(j => j.title === 'Construction Manager'));
+  jobs.forEach(j => assert.match(j.url, /^https:\/\/lowes\.wd5\.myworkdayjobs\.com\//));
+});
+
+test('roleOf: "Cybersecurity" counts as Security', () => {
+  assert.equal(corp.roleOf('Lead Analyst, Cybersecurity Operations Incident Response'), 'Security');
+  assert.equal(corp.roleOf('Sr Manager, Cybersecurity Incident Management'), 'Security');
+});
+
+test('m-cloud reader (Vanguard): every role read, Charlotte found among extra locations, other states out', () => {
+  const data = JSON.parse(fx('mcloud.json'));
+  const src = { org: 'companies/fbd5ce04-22d1-4aae-90dc-0282e45ee06f' };
+  assert.match(corp.READERS.mcloud.requests(src, 2).url, /companyName=companies%2Ffbd5ce04-22d1-4aae-90dc-0282e45ee06f&query=&pageSize=100&offset=200$/);
+  assert.equal(corp.READERS.mcloud.more(data, 2), true);    // 311 roles: four requests
+  assert.equal(corp.READERS.mcloud.more(data, 3), false);
+  const jobs = corp.selectJobs(corp.READERS.mcloud.parse(data), 'Vanguard', 25);
+  const ds = jobs.find(j => j.title === 'Data Scientist');
+  assert.ok(ds, 'a Dallas-first role that also lists Charlotte');
+  assert.equal(ds.location, 'Charlotte, NC');
+  assert.ok(jobs.some(j => /Full-Stack Engineer/.test(j.title) && j.role === 'Software Engineering'));
+  assert.ok(!jobs.some(j => /Client Service|Financial Advisor|Application Engineer III/.test(j.title)), jobs.map(j => j.title).join(','));
+  jobs.forEach(j => assert.match(j.url, /^https:\/\/www\.vanguardjobs\.com\/job\/\d+\//));
+});
+
+test('Charlotte-area towns in other states are not Charlotte', () => {
+  const lib = require('./lib.js');
+  assert.equal(lib.placeOf({ locations: ['Concord, NH'] }).charlotte, false);
+  assert.equal(lib.placeOf({ locations: ['Monroe, LA'] }).charlotte, false);
+  assert.equal(lib.placeOf({ locations: ['Concord, NC'] }).charlotte, true);
+  assert.equal(lib.placeOf({ locations: ['Dallas, TX; Charlotte, NC'] }).charlotte, true);
+  assert.equal(corp.roleOf('Technology Leadership Program - Application Development (NC)'), 'Software Engineering');
+});

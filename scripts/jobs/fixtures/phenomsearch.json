@@ -1,0 +1,93 @@
+{
+ "refineSearch": {
+  "totalHits": 166,
+  "data": {
+   "jobs": [
+    {
+     "jobId": "JR-02697446",
+     "jobSeqNo": "LOWEUSJR02697446EXTERNALENUS",
+     "title": "Construction Manager",
+     "applyUrl": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Construction-Manager_JR-02697446/apply",
+     "cityStateCountry": "Mooresville, North Carolina, United States of America",
+     "location": "Mooresville, NC (SSC) 1999",
+     "multi_location": [
+      "Mooresville, NC (SSC) 1999"
+     ],
+     "postedDate": "2026-11-04T00:00:00.000+0000",
+     "city": "Mooresville",
+     "category": "Corporate"
+    },
+    {
+     "jobId": "JR-02645845",
+     "jobSeqNo": "LOWEUSJR02645845EXTERNALENUS",
+     "title": "Digital Product Management - Undergrad Internship - Summer 2027",
+     "applyUrl": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Digital-Product-Management---Undergrad-Internship---Summer-2027_JR-02645845/apply",
+     "cityStateCountry": "Charlotte, North Carolina, United States of America",
+     "location": "Lowe's Charlotte Technology Hub 3505",
+     "multi_location": [
+      "Lowe's Charlotte Technology Hub 3505"
+     ],
+     "postedDate": "2026-09-14T00:00:00.000+0000",
+     "city": "Charlotte",
+     "category": "Corporate"
+    },
+    {
+     "jobId": "JR-02698324",
+     "jobSeqNo": "LOWEUSJR02698324EXTERNALENUS",
+     "title": "Sr Manager, Cybersecurity Incident Management",
+     "applyUrl": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Sr-Manager--Security-Incident-Response_JR-02698324/apply",
+     "cityStateCountry": "Charlotte, North Carolina, United States of America",
+     "location": "Lowe's Charlotte Technology Hub 3505",
+     "multi_location": [
+      "Lowe's Charlotte Technology Hub 3505"
+     ],
+     "postedDate": "2026-11-09T00:00:00.000+0000",
+     "city": "Charlotte",
+     "category": "Technology"
+    },
+    {
+     "jobId": "JR-02684821",
+     "jobSeqNo": "LOWEUSJR02684821EXTERNALENUS",
+     "title": "Software Engineer - Full Stack",
+     "applyUrl": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Software-Engineer---Full-Stack_JR-02684821/apply",
+     "cityStateCountry": "Charlotte, North Carolina, United States of America",
+     "location": "Lowe's Charlotte Technology Hub 3505",
+     "multi_location": [
+      "Lowe's Charlotte Technology Hub 3505"
+     ],
+     "postedDate": "2026-11-23T00:00:00.000+0000",
+     "city": "Charlotte",
+     "category": "Technology"
+    },
+    {
+     "jobId": "JR-02656088",
+     "jobSeqNo": "LOWEUSJR02656088EXTERNALENUS",
+     "title": "Lead Analyst, Cybersecurity Operations Incident Response",
+     "applyUrl": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Lead-Analyst--Information-Security_JR-02656088-1/apply",
+     "cityStateCountry": "Charlotte, North Carolina, United States of America",
+     "location": "Lowe's Charlotte Technology Hub 3505",
+     "multi_location": [
+      "Lowe's Charlotte Technology Hub 3505"
+     ],
+     "postedDate": "2026-11-09T00:00:00.000+0000",
+     "city": "Charlotte",
+     "category": "Technology"
+    },
+    {
+     "jobId": "JR-02687987",
+     "jobSeqNo": "LOWEUSJR02687987EXTERNALENUS",
+     "title": "Legal Operations - Data Analyst",
+     "applyUrl": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Legal-Operations---Data-Analyst_JR-02687987-1/apply",
+     "cityStateCountry": "Mooresville, North Carolina, United States of America",
+     "location": "Mooresville, NC (SSC) 1999",
+     "multi_location": [
+      "Mooresville, NC (SSC) 1999"
+     ],
+     "postedDate": "2026-11-17T00:00:00.000+0000",
+     "city": "Mooresville",
+     "category": "Corporate"
+    }
+   ]
+  }
+ }
+}
