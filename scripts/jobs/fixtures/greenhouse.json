@@ -1,0 +1,106 @@
+{
+ "jobs": [
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/zinnia/jobs/4726334006",
+   "internal_job_id": 4569635006,
+   "location": {
+    "name": "Gurugram, Haryana, India"
+   },
+   "metadata": null,
+   "id": 4726334006,
+   "updated_at": "2026-11-03T15:30:15-05:00",
+   "requisition_id": "7815",
+   "title": "Associate II - Licensing",
+   "company_name": "Zinnia",
+   "first_published": "2026-11-02T05:04:02-05:00",
+   "language": "en",
+   "application_deadline": null,
+   "departments": [
+    {
+     "id": 4032267006,
+     "name": "Insurance, Wealth, & Distribution",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 4010053006,
+     "name": "Gurugram",
+     "location": "Gurugram, Haryana, India",
+     "child_ids": [],
+     "parent_id": 4010051006
+    }
+   ]
+  },
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/zinnia/jobs/4716968006",
+   "internal_job_id": 4547807006,
+   "location": {
+    "name": "USA - Remote"
+   },
+   "metadata": null,
+   "id": 4716968006,
+   "updated_at": "2026-11-24T13:17:24-05:00",
+   "requisition_id": "7644",
+   "title": "Associate II, Life Sales (Policygenius)",
+   "company_name": "Zinnia",
+   "first_published": "2026-09-27T12:34:02-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "departments": [
+    {
+     "id": 4032268006,
+     "name": "Policygenius",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 4010046006,
+     "name": "USA - Remote",
+     "location": null,
+     "child_ids": [],
+     "parent_id": 4010039006
+    }
+   ]
+  },
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/zinnia/jobs/4726335006",
+   "internal_job_id": 4569647006,
+   "location": {
+    "name": "Gurugram, Haryana, India"
+   },
+   "metadata": null,
+   "id": 4726335006,
+   "updated_at": "2026-11-03T15:30:15-05:00",
+   "requisition_id": "7825",
+   "title": "Associate II - New Business ",
+   "company_name": "Zinnia",
+   "first_published": "2026-11-02T05:07:59-05:00",
+   "language": "en",
+   "application_deadline": null,
+   "departments": [
+    {
+     "id": 4032267006,
+     "name": "Insurance, Wealth, & Distribution",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 4010053006,
+     "name": "Gurugram",
+     "location": "Gurugram, Haryana, India",
+     "child_ids": [],
+     "parent_id": 4010051006
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "total": 25
+ }
+}

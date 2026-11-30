@@ -1,0 +1,67 @@
+name: Careers feed
+
+# Builds data/jobs.json for jobs.html: finds each approved company's job board
+# (scripts/jobs/config.json, or a link on the company's own website), reads the
+# board's public feed and commits the feed when it changed. A failed run turns
+# this workflow red and GitHub emails the repository owner; the page keeps the
+# last good feed. On a pull request it does a full dry run and writes nothing.
+
+on:
+  schedule:
+    - cron: '43 10 * * *'         # once a day, after the Pulse feed (10:17 UTC)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/jobs/**'
+      - 'scripts/pulse/lib.js'
+      - '.github/workflows/jobs.yml'
+  pull_request:
+    paths:
+      - 'scripts/jobs/**'
+      - 'scripts/pulse/lib.js'
+      - '.github/workflows/jobs.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: careers-feed
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          # No npm dependencies to cache; this job can push, so keep caching off.
+          package-manager-cache: false
+
+      - name: Unit tests
+        run: node --test scripts/jobs/test.js
+
+      - name: Dry run (pull requests)
+        if: github.event_name == 'pull_request'
+        run: node scripts/jobs/fetch.js --dry-run --rediscover
+
+      - name: Build the feed
+        if: github.event_name != 'pull_request'
+        run: node scripts/jobs/fetch.js
+
+      - name: Commit the feed if it changed
+        if: github.event_name != 'pull_request'
+        run: |
+          if [ -z "$(git status --porcelain data/jobs.json)" ]; then
+            echo "Feed unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/jobs.json
+          git commit -m "Update Careers feed"
+          git pull --rebase
+          git push

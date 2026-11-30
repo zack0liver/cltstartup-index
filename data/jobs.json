@@ -1,0 +1,273 @@
+{
+ "generated": "2026-11-30T04:29:43.646Z",
+ "algorithm": "jobs-1",
+ "companies": [
+  {
+   "company": "Field Materials",
+   "ecosystem": false,
+   "status": "board",
+   "open": 7,
+   "ats": "ashby",
+   "board_url": "https://jobs.ashbyhq.com/fieldmaterials"
+  },
+  {
+   "company": "Aiwyn",
+   "ecosystem": false,
+   "status": "board",
+   "open": 4,
+   "ats": "ashby",
+   "board_url": "https://jobs.ashbyhq.com/aiwyn"
+  },
+  {
+   "company": "LeanTaaS",
+   "ecosystem": false,
+   "status": "board",
+   "open": 2,
+   "ats": "lever",
+   "board_url": "https://jobs.lever.co/leantaas"
+  },
+  {
+   "company": "Old Well Labs",
+   "ecosystem": false,
+   "status": "board",
+   "open": 2,
+   "ats": "ashby",
+   "board_url": "https://jobs.ashbyhq.com/old-well-labs"
+  },
+  {
+   "company": "Siftwell Analytics",
+   "ecosystem": false,
+   "status": "board",
+   "open": 1,
+   "ats": "ashby",
+   "board_url": "https://jobs.ashbyhq.com/siftwell-analytics"
+  },
+  {
+   "company": "Lucid Bots",
+   "ecosystem": false,
+   "status": "board",
+   "open": 0,
+   "ats": "greenhouse",
+   "board_url": "https://job-boards.greenhouse.io/lucidbots"
+  }
+ ],
+ "jobs": [
+  {
+   "key": "ashby:355393bb-81cd-4854-ba29-4ce80cc889fa",
+   "company": "Aiwyn",
+   "title": "Director of FP&A",
+   "url": "https://jobs.ashbyhq.com/aiwyn/355393bb-81cd-4854-ba29-4ce80cc889fa",
+   "location": "Remote (US-based)",
+   "charlotte": false,
+   "remote": true,
+   "team": "Finance & People",
+   "type": "Full-time",
+   "posted": "2026-09-21T21:52:46.865Z",
+   "first_seen": "2026-11-30T04:29:43.646Z"
+  },
+  {
+   "key": "ashby:d32355d0-574e-47a2-8ab1-b5f8aaa05919",
+   "company": "Aiwyn",
+   "title": "Engineering Manager, Infrastructure",
+   "url": "https://jobs.ashbyhq.com/aiwyn/d32355d0-574e-47a2-8ab1-b5f8aaa05919",
+   "location": "Remote (US-based)",
+   "charlotte": false,
+   "remote": true,
+   "team": "Engineering",
+   "type": "Full-time",
+   "posted": "2026-11-18T22:52:50.713Z",
+   "first_seen": "2026-11-30T04:29:43.646Z"
+  },
+  {
+   "key": "ashby:c643bd57-2ab8-43fc-8a5b-931aca6b174e",
+   "company": "Aiwyn",
+   "title": "Principal Security Engineer",
+   "url": "https://jobs.ashbyhq.com/aiwyn/c643bd57-2ab8-43fc-8a5b-931aca6b174e",
+   "location": "Remote (US based)",
+   "charlotte": false,
+   "remote": true,
+   "team": "Engineering",
+   "type": "Full-time",
+   "posted": "2026-10-28T22:25:38.745Z",
+   "first_seen": "2026-11-30T04:29:43.646Z"
+  },
+  {
+   "key": "ashby:4b253d6a-aa87-408c-8966-2ba199fa078c",
+   "company": "Aiwyn",
+   "title": "Software Engineer, Experience",
+   "url": "https://jobs.ashbyhq.com/aiwyn/4b253d6a-aa87-408c-8966-2ba199fa078c",
+   "location": "Remote (US-based)",
+   "charlotte": false,
+   "remote": true,
+   "team": "Engineering",
+   "type": "Full-time",
+   "posted": "2026-07-02T16:16:10.363Z",
+   "first_seen": "2026-11-30T04:29:43.646Z"
+  },
+  {
+   "key": "ashby:e0906faa-c4a4-49a0-b103-76085c05df4e",
+   "company": "Field Materials",
+   "title": "Account Executive",
+   "url": "https://jobs.ashbyhq.com/fieldmaterials/e0906faa-c4a4-49a0-b103-76085c05df4e",
+   "location": "Remote · United States",
+   "charlotte": false,
+   "remote": true,
+   "team": "Sales",
+   "type": "Full-time",
+   "posted": "2026-09-02T23:54:07.739Z",
+   "first_seen": "2026-11-30T04:29:43.646Z"
+  },
+  {
+   "key": "ashby:72f48d58-0f84-497e-b689-fc1beffffa8a",
+   "company": "Field Materials",
+   "title": "AI Engineer",
+   "url": "https://jobs.ashbyhq.com/fieldmaterials/72f48d58-0f84-497e-b689-fc1beffffa8a",
+   "location": "Remote · Europe",
+   "charlotte": false,
+   "remote": true,
+   "team": "Engineering",
+   "type": "Full-time",
+   "posted": "2026-09-04T11:39:51.574Z",
+   "first_seen": "2026-11-30T04:29:43.646Z"
+  },
+  {
+   "key": "ashby:90c5d716-e0e2-40a8-a0a5-655f514b8e7f",
+   "company": "Field Materials",
+   "title": "Customer Success Manager",
+   "url": "https://jobs.ashbyhq.com/fieldmaterials/90c5d716-e0e2-40a8-a0a5-655f514b8e7f",
+   "location": "Remote · United States",
+   "charlotte": false,
+   "remote": true,
+   "team": "Customer",
+   "type": "Full-time",
+   "posted": "2026-10-29T20:51:42.042Z",
+   "first_seen": "2026-11-30T04:29:43.646Z"
+  },
+  {
+   "key": "ashby:c5b85820-2780-441f-9a05-f46ac275920c",
+   "company": "Field Materials",
+   "title": "Event Marketing Manager",
+   "url": "https://jobs.ashbyhq.com/fieldmaterials/c5b85820-2780-441f-9a05-f46ac275920c",
+   "location": "Remote · United States",
+   "charlotte": false,
+   "remote": true,
+   "team": "Marketing",
+   "type": "Full-time",
+   "posted": "2026-09-03T21:50:41.225Z",
+   "first_seen": "2026-11-30T04:29:43.646Z"
+  },
+  {
+   "key": "ashby:5ad6004e-bbf1-45db-ac92-031ac57622dd",
+   "company": "Field Materials",
+   "title": "Head of Customer Success",
+   "url": "https://jobs.ashbyhq.com/fieldmaterials/5ad6004e-bbf1-45db-ac92-031ac57622dd",
+   "location": "Remote · United States",
+   "charlotte": false,
+   "remote": true,
+   "team": "Customer",
+   "type": "Full-time",
+   "posted": "2026-11-13T15:46:01.681Z",
+   "first_seen": "2026-11-30T04:29:43.646Z"
+  },
+  {
+   "key": "ashby:184ecbf2-c77c-4627-948c-8b8158eacea4",
+   "company": "Field Materials",
+   "title": "Sales Development Representative",
+   "url": "https://jobs.ashbyhq.com/fieldmaterials/184ecbf2-c77c-4627-948c-8b8158eacea4",
+   "location": "Remote · United States",
+   "charlotte": false,
+   "remote": true,
+   "team": "Sales",
+   "type": "Full-time",
+   "posted": "2026-09-03T21:01:46.080Z",
+   "first_seen": "2026-11-30T04:29:43.646Z"
+  },
+  {
+   "key": "ashby:26f8aced-c743-43d9-a287-70ed33b16cf2",
+   "company": "Field Materials",
+   "title": "Senior Software Engineer (Backend)",
+   "url": "https://jobs.ashbyhq.com/fieldmaterials/26f8aced-c743-43d9-a287-70ed33b16cf2",
+   "location": "Remote · Europe",
+   "charlotte": false,
+   "remote": true,
+   "team": "Engineering",
+   "type": "Full-time",
+   "posted": "2026-09-03T22:00:30.752Z",
+   "first_seen": "2026-11-30T04:29:43.646Z"
+  },
+  {
+   "key": "lever:1b84c02f-5979-4a4b-b152-b31c47a02564",
+   "company": "LeanTaaS",
+   "title": "Senior Clinical Customer Success Manager, Inpatient Flow",
+   "url": "https://jobs.lever.co/leantaas/1b84c02f-5979-4a4b-b152-b31c47a02564",
+   "location": "Remote",
+   "charlotte": false,
+   "remote": true,
+   "team": "Customer",
+   "type": "Full-time",
+   "posted": "2026-11-11T22:14:00.713Z",
+   "first_seen": "2026-11-30T04:29:43.646Z"
+  },
+  {
+   "key": "lever:bfe56c2e-e012-4bd1-b6a1-f29043c64679",
+   "company": "LeanTaaS",
+   "title": "Senior Process Optimization Specialist, iQueue for Infusion Centers",
+   "url": "https://jobs.lever.co/leantaas/bfe56c2e-e012-4bd1-b6a1-f29043c64679",
+   "location": "Remote",
+   "charlotte": false,
+   "remote": true,
+   "team": "Customer",
+   "type": "Full-time",
+   "posted": "2026-11-02T03:16:08.397Z",
+   "first_seen": "2026-11-30T04:29:43.646Z"
+  },
+  {
+   "key": "ashby:4161104b-f494-432f-aeb9-d652bf1f65a8",
+   "company": "Old Well Labs",
+   "title": "Senior Software Engineer, Data",
+   "url": "https://jobs.ashbyhq.com/old-well-labs/4161104b-f494-432f-aeb9-d652bf1f65a8",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Engineering",
+   "type": "Full-time",
+   "posted": "2026-05-03T17:12:49.934Z",
+   "first_seen": "2026-11-30T04:29:43.646Z"
+  },
+  {
+   "key": "ashby:73c91f02-994f-4620-afa4-35d8375619d6",
+   "company": "Old Well Labs",
+   "title": "Senior Software Engineer, Product",
+   "url": "https://jobs.ashbyhq.com/old-well-labs/73c91f02-994f-4620-afa4-35d8375619d6",
+   "location": "Remote",
+   "charlotte": false,
+   "remote": true,
+   "team": "Engineering",
+   "type": "Full-time",
+   "posted": "2026-04-24T23:53:31.562Z",
+   "first_seen": "2026-11-30T04:29:43.646Z"
+  },
+  {
+   "key": "ashby:0bb67374-a9f1-4748-b7f2-14ebfc846f8b",
+   "company": "Siftwell Analytics",
+   "title": "Product Manager",
+   "url": "https://jobs.ashbyhq.com/siftwell-analytics/0bb67374-a9f1-4748-b7f2-14ebfc846f8b",
+   "location": "Remote · Charlotte, NC",
+   "charlotte": true,
+   "remote": true,
+   "team": "Product & Design",
+   "type": "Full-time",
+   "posted": "2026-11-03T19:48:38.556Z",
+   "first_seen": "2026-11-30T04:29:43.646Z"
+  }
+ ],
+ "history": {
+  "2026-11-30": {
+   "Aiwyn": 4,
+   "Field Materials": 7,
+   "LeanTaaS": 2,
+   "Old Well Labs": 2,
+   "Siftwell Analytics": 1
+  }
+ }
+}
