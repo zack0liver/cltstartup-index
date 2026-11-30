@@ -47,6 +47,9 @@ In the **Live Startups sheet** (columns are optional and read by header name):
 - `pulse_aliases` — other names the company goes by (`Next Glass`).
 - `pulse_exclude_keywords` — drop any headline containing one of these.
 - `pulse_query` — an extra search to run as written.
+- `pulse_charlotte_only` — `yes` for a statewide or national organisation (NC IDEA).
+  Its stories are shown only when the headline says Charlotte, a Charlotte city
+  outlet published it, or the headline names a company in the directory.
 
 In the repo:
 

@@ -63,6 +63,7 @@ async function main() {
   const csv = opt.companies ? fs.readFileSync(opt.companies, 'utf8') : await fetchText(config.directoryCsvUrl);
   let profiles = lib.buildProfiles(lib.parseCSV(csv), config);
   if (!profiles.length) throw new Error('No APPROVED companies found in the directory — refusing to overwrite the feed.');
+  const allProfiles = profiles;
   const allNames = profiles.map(p => p.name);
   if (opt.only) {
     const only = opt.only.split(',').map(s => s.trim().toLowerCase());
@@ -95,7 +96,7 @@ async function main() {
       if (articles === null) { incomplete.add(profile.name); continue; }
       results.push({ type: query.type, articles: articles });
     }
-    const r = lib.scoreCompany(profile, results, config, now);
+    const r = lib.scoreCompany(profile, results, config, now, allProfiles);
     r.scored.forEach(a => scored.push(a));
     const shown = r.scored.filter(a => a.score >= config.showScore);
     stats.push({

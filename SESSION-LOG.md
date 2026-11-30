@@ -271,3 +271,7 @@
 ### After merging
 1. Actions tab → Pulse feed → Run workflow; check the summary.
 2. Once happy, remove the `runPulseFetch` trigger in the Apps Script editor — the page no longer reads the Pulse tab. `gas-pulse.gs` and `pulse-logic-test.js` are left in the repo for reference.
+
+### Follow-ups, same session
+- Schedule reduced to once a day (10:17 UTC).
+- **NC IDEA** added to Ecosystem: sheet row 100 changed from `Startup Ecosystem` / `PENDING` to `Ecosystem` / `APPROVED`. New `charlotteOnly` option (config override, or a `pulse_charlotte_only` sheet column) shows a statewide organisation's stories only when tied to Charlotte by headline, a Charlotte city outlet, or a directory company named in the headline. Live check: 15 headlines named NC IDEA, 2 shown (both Charlotte grant stories), statewide and Wilmington/Triangle stories hidden.

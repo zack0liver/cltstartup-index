@@ -167,6 +167,25 @@ test('a distinctive name is trusted on the bare search; a shared one is not', ()
   assert.ok(r2.distinctiveness < config.ambiguousBelow);
 });
 
+test('a Charlotte-only organisation shows only stories tied to Charlotte', () => {
+  assert.ok(P('NC IDEA').charlotteOnly);
+  assert.match(lib.buildQueries(P('NC IDEA'), config, NOW).find(q => q.type === 'local').q, /\("Charlotte"\) after:/);
+  const stories = [
+    art('Charlotte startups vie for $50,000 NC IDEA grants'),                                           // Charlotte in the headline
+    art('NC IDEA names spring grant recipients', 'QCity Metro', 'https://www.qcitymetro.com'),          // Charlotte city outlet
+    art('Lucid Bots wins $50K NC IDEA grant'),                                                          // names a directory company
+    art('NC IDEA awards $500K to 22 NC startups, $210K to the Triangle'),
+    art('NC IDEA Takes “Ecosysteming” to Wilmington for 2026 Summit', 'GrepBeat', 'https://grepbeat.com')
+  ];
+  // Returned by every search, the Charlotte one included: a mention of the city somewhere is not a tie.
+  const results = ['bare', 'domain', 'context', 'local'].map(t => ({ type: t, articles: stories }));
+  const r = lib.scoreCompany(P('NC IDEA'), results, config, NOW, profiles);
+  const shown = r.scored.filter(a => a.score >= config.showScore).map(a => a.title);
+  assert.deepEqual(shown, stories.slice(0, 3).map(a => a.title));
+  assert.ok(r.scored.find(a => a.title.startsWith('Lucid Bots')).why.includes('names:Lucid Bots'));
+  assert.ok(r.scored.find(a => a.title.includes('Wilmington')).why.includes('not-charlotte'));
+});
+
 test('junk sources, junk headlines and exclusion keywords are dropped before scoring', () => {
   const p = Object.assign({}, P('Finzly'), { excludeKeywords: ['webinar'] });
   const articles = [

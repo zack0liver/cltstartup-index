@@ -31,6 +31,13 @@
 
   "localPhrases": ["Charlotte, N.C.", "Charlotte, NC", "Charlotte-based", "North Carolina"],
 
+  "charlottePhrases": ["Charlotte"],
+  "charlottePublishers": [
+    "charlotteobserver.com", "qcitymetro.com", "wfae.org", "wcnc.com", "wbtv.com", "wsoctv.com",
+    "charlotteledger.substack.com", "thecharlotteledger.com", "charlottemagazine.com", "charlottestories.com",
+    "wccbcharlotte.com", "qcnews.com", "thecharlotteweekly.com"
+  ],
+
   "localPublishers": [
     "charlotteobserver.com", "qcitymetro.com", "wfae.org", "wcnc.com", "wbtv.com", "wsoctv.com",
     "charlotteledger.substack.com", "charlottemagazine.com", "grepbeat.com", "hypepotamus.com",
@@ -64,6 +71,7 @@
   ],
 
   "companies": {
+    "NC IDEA": { "charlotteOnly": true },
     "NextGlass": { "aliases": ["Next Glass"] },
     "Passport": { "keywords": ["parking"] },
     "REBEL": { "keywords": ["open-box"] },

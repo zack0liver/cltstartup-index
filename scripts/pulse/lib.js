@@ -237,6 +237,8 @@ function buildProfiles(rows, config) {
       category: (r.category || '').trim(),
       isEcosystem: (r.category || '').trim().toLowerCase() === 'ecosystem',
       nameHasCharlotte: /\b(charlotte|clt)\b/i.test(name),
+      // For statewide or national organisations: show only stories tied to Charlotte.
+      charlotteOnly: o.charlotteOnly === true || /^(yes|true|1)$/i.test((r.pulse_charlotte_only || '').trim()),
       words: terms.words,
       phrases: terms.phrases,
       ownerWords: terms.owner,       // single words the owner listed in pulse_keywords — trusted like phrases
@@ -260,7 +262,8 @@ function buildQueries(profile, config, now) {
   const ctx = profile.phrases.slice(0, 4).map(p => '"' + p + '"').concat(profile.words.slice(0, 5));
   if (ctx.length) queries.push({ type: 'context', q: who + ' (' + ctx.join(' OR ') + ')' + tail });
   if (!profile.nameHasCharlotte) {
-    queries.push({ type: 'local', q: who + ' (' + config.localPhrases.map(p => '"' + p + '"').join(' OR ') + ')' + tail });
+    const phrases = profile.charlotteOnly ? config.charlottePhrases : config.localPhrases;
+    queries.push({ type: 'local', q: who + ' (' + phrases.map(p => '"' + p + '"').join(' OR ') + ')' + tail });
   }
   if (profile.userQuery) queries.push({ type: 'user', q: profile.userQuery + tail });
   return queries;
@@ -502,6 +505,17 @@ function scoreCandidate(c, profile, d, config) {
   if (c.name.commonNoun) { score += w.commonNounUse; why.push('lowercase-word'); }
 
   // A name shared with other things needs proof of identity, not just a related topic.
+  // A statewide organisation's story must be tied to Charlotte by its headline, by a
+  // Charlotte city outlet, or by naming a company in the directory. Being returned by
+  // the Charlotte search is not enough: that only means the city is mentioned somewhere.
+  if (profile.charlotteOnly) {
+    if (c.namesOther) why.push('names:' + c.namesOther);
+    if (!c.locality && !c.charlottePublisher && !c.namesOther && score >= config.showScore) {
+      score = config.showScore - 1;
+      why.push('not-charlotte');
+    }
+  }
+
   if (d < config.ambiguousBelow && !hasProof(c, profile) && score >= config.showScore) {
     score = config.showScore - 1;
     why.push('needs-proof');
@@ -512,7 +526,8 @@ function scoreCandidate(c, profile, d, config) {
 
 // Score everything one company's searches returned.
 // results: [{ type: 'bare'|'domain'|'context'|'local'|'user', articles: [...] }]
-function scoreCompany(profile, results, config, now) {
+// others: every profile in the directory, used only by charlotteOnly companies.
+function scoreCompany(profile, results, config, now, others) {
   const cutoff = new Date((now || Date.now()) - config.windowDays * 86400000).toISOString();
   const byUrl = new Map();
   results.forEach(r => r.articles.forEach(a => {
@@ -531,6 +546,15 @@ function scoreCompany(profile, results, config, now) {
     c.locality = localityInTitle(c.article.title);
     c.localPublisher = sourceMatches(c.article, config.localPublishers);
     c.ownSite = !!profile.domain && sourceMatches(c.article, [profile.domain]);
+    if (profile.charlotteOnly) {
+      c.charlottePublisher = sourceMatches(c.article, config.charlottePublishers);
+      const other = (others || []).find(o => {
+        if (o.name === profile.name) return false;
+        const n = analyzeName(c.article.title, o);
+        return n && !n.commonNoun && !n.partOfOtherName;
+      });
+      c.namesOther = other ? other.name : '';
+    }
     candidates.push(c);
   });
 
