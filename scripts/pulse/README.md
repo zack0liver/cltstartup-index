@@ -1,6 +1,6 @@
 # Pulse feed
 
-Builds `data/pulse.json`, which `pulse.html` displays. Runs four times a day on
+Builds `data/pulse.json`, which `pulse.html` displays. Runs once a day on
 GitHub Actions (`.github/workflows/pulse.yml`). No dependencies, no API keys.
 
 ```

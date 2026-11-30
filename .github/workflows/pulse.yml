@@ -7,7 +7,7 @@ name: Pulse feed
 
 on:
   schedule:
-    - cron: '17 */6 * * *'        # four times a day, off the hour (GitHub delays on-the-hour jobs)
+    - cron: '17 10 * * *'         # once a day, about 5-6am in Charlotte; off the hour (GitHub delays on-the-hour jobs)
   workflow_dispatch:
   push:
     branches: [main]

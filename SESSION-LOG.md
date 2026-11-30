@@ -249,7 +249,7 @@
 - Built in: junk sources/headline patterns, `pulse_exclude_keywords`, `pulse_aliases`, tracking-parameter stripping, syndicated-copy dedup (prefers Charlotte outlet, then the wire original), one card per story tagged with every company it names, `data/pulse-overrides.json` for hand exclusions. Delivers ENH-006 and most of ENH-007.
 - Score now means relevance only; recency is the page's job.
 
-**GitHub Actions (`.github/workflows/pulse.yml`):** tests → build → commit `data/pulse.json` if changed, four times a day + manual run. Failures turn the run red and email the owner; the live feed is left untouched. Run summary lists per-company counts and near-misses.
+**GitHub Actions (`.github/workflows/pulse.yml`):** tests → build → commit `data/pulse.json` if changed, once a day + manual run. Failures turn the run red and email the owner; the live feed is left untouched. Run summary lists per-company counts and near-misses.
 
 **pulse.html:** reads `data/pulse.json` instead of the Pulse sheet tab; multi-company tags; Startups feed re-enabled and made the default (`STARTUPS_FEED_LIVE` flag restores the notice).
 
