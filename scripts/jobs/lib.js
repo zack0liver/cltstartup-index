@@ -327,7 +327,7 @@ const TEAMS = [
   ['Marketing', /marketing|brand|content|communications|growth|social media|seo|demand gen/i],
   ['Customer', /customer|support|success|implementation|onboarding|service|client|clinical/i],
   ['Operations', /operations|ops\b|logistics|supply|field|technician|warehouse|manufacturing|production|pilot|driver|crew|groomer|bather|care|daycare|kennel|attendant|cleaning|store manager|associate/i],
-  ['Finance & People', /financ|accountant|accounting|fp&a|bookkeep|controller|legal|counsel|people|hr\b|human resources|recruit|talent|payroll|admin|office/i]
+  ['Finance & People', /financ|accountant|accounting|fp&a|bookkeep|controller|legal|counsel|people|hr\b|human resources|recruit|talent|payroll|admin|office|assistant/i]
 ];
 function teamOf(job) {
   const dept = String(job.team || ''), title = String(job.title || '');

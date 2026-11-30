@@ -73,6 +73,7 @@ test('typeOf and teamOf map the many spellings onto a few buckets', () => {
   assert.equal(lib.teamOf({ team: 'Customer Success', title: 'Senior Process Optimization Specialist' }), 'Customer');
   assert.equal(lib.teamOf({ team: '', title: 'Director of FP&A' }), 'Finance & People');
   assert.equal(lib.teamOf({ team: '', title: 'Chief of Staff' }), 'Other');
+  assert.equal(lib.teamOf({ team: '', title: 'Executive Assistant' }), 'Finance & People');
   assert.equal(lib.teamOf({ team: '', title: 'Staff Accountant' }), 'Finance & People');
   assert.equal(lib.teamOf({ team: '', title: 'Dog Daycare Attendant' }), 'Operations');
   assert.equal(lib.teamOf({ team: '', title: 'Dog Bather' }), 'Operations');
