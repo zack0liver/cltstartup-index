@@ -1,11 +1,11 @@
 # Plan: Corporate tech jobs on the Careers page
 
-**Status:** Planned, not implemented
+**Status:** Planned, decisions made, not implemented
 **Date:** 2026-11-30
 **Builds on:** `scripts/jobs/` (Careers feed), `jobs.html`
 
-Adds a second view to the Careers page: key tech roles at Charlotte's most tech-heavy
-corporate employers, aimed at people looking for experience. Same rules as the
+Adds a second view to the Careers page, **Corporate tech**: key tech roles at Charlotte's
+most tech-heavy corporate employers. Same rules as the
 startup feed: free public job feeds only, no API keys, one daily GitHub Actions run.
 
 ## What the survey found (2026-11-30)
@@ -50,15 +50,6 @@ and Bank of America blocked automated visits in the survey.
 **Excluded:** engineering leadership (director, VP, head of), vehicle/hardware engineering
 (decided 2026-11-30: out for now), IT business-systems roles, everything non-tech.
 
-**Level** (from the title, then tuned against real listings):
-
-- **Internship** — intern, co-op, apprentice, summer analyst/associate. An internship counts
-  when its title names a tech area (Digital Products, Engineering, IT, Products, Data…):
-  "Intern, Digital Products" in, "Intern, Legal" out.
-- **Early career** — junior, associate, new grad, graduate program, Engineer I / 1 / II.
-  Known traps: Intuit's "Tax Associate" is seasonal tax work; a bank "Analyst" can be mid-career.
-- **Experienced** — everything else that passes the role filter.
-
 **Location:** Charlotte area only (existing `CHARLOTTE_AREA` list, which includes Mooresville).
 A role listing several cities counts when one is in the Charlotte area.
 
@@ -76,8 +67,10 @@ A role listing several cities counts when one is in the Charlotte area.
    - **Eightfold** (Microsoft): `GET /api/pcsx/search?domain=…&location=…`.
    - **Radancy** (Intuit): server-rendered search pages, `/search-jobs/Charlotte?p=N`.
    - Greenhouse and SmartRecruiters already exist.
-3. **Filters** — `roleOf(title)`, `levelOf(title)` as pure functions with tests built from the
-   survey's real titles (all 232 kept as a fixture so every rule change is checked against them).
+3. **Filter** — `roleOf(title)` as a pure function with tests built from the survey's real
+   titles (all 232 kept as a fixture so every rule change is checked against them). There is
+   no seniority or early-career level: a role is in if its title matches one of the seven
+   role filters, internships included only when they do.
 4. **Runner** — a corporate pass in `scripts/jobs/fetch.js` writing a separate
    `data/corporate-jobs.json`, so a corporate failure can never break the startup feed.
    **Request budget: at most 3 requests per employer per day**, 2–3 s apart; on HTTP 429
@@ -86,13 +79,12 @@ A role listing several cities counts when one is in the Charlotte area.
 5. **Workflow** — a step in `.github/workflows/jobs.yml` after the startup build; same commit step.
 6. **Page** — `jobs.html` gets a top switch, **Startups | Corporate tech**, like Pulse's
    Startups/Ecosystem toggle. Startups stays the default. The corporate view has:
-   role chips (the seven filters above, with counts), a level switch
-   (All · Internships · Early career), search, and the same job cards with the employer name
-   and a level badge. Hero stats follow the active view.
+   role chips (the seven filters above, with counts), search, and the same job cards with
+   the employer name. Hero stats follow the active view.
 
 ## Verification
 
-- Unit tests for each reader (live fixtures) and for the role/level rules against the 232 titles.
+- Unit tests for each reader (live fixtures) and for the role rules against the 232 titles.
 - Dry run on the pull request (full fetch on GitHub's servers, nothing written).
 - First live run reviewed by hand, employer by employer, before announcing it.
 - Watch the first week of runs for 429s and empty results.
@@ -102,16 +94,10 @@ A role listing several cities counts when one is in the Charlotte area.
 - Vehicle engineering roles: out for now.
 - Banks: worth adding, as phase 2.
 - Name: **Corporate tech**, separate from Startups.
-
-## Open questions
-
-1. **Startup roles in "early career" too?** Today: Craftwork's Brand Design Intern, Botsplash's
-   entry-level SDR, Monetary's associate roles. Showing them under the same Internship /
-   Early-career filter would make it "experience anywhere", not only at corporates.
-2. **Microsoft** — mostly principal-level roles in Charlotte; keep for customer success and
-   solution engineering, or drop until it posts more early-career roles here?
+- No early-career or level filter: the concept is dropped for now.
+- Microsoft stays in phase 1 (its customer success, solution engineering and data roles fit).
 
 ## Effort
 
-Phase 1 (five employers, three new readers, filters, page view, tests): about one working session.
+Phase 1 (five employers, three new readers, role filter, page view, tests): about one working session.
 No cost: all sources are free public job pages; the run grows by about a minute.
