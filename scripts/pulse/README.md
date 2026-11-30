@@ -58,6 +58,8 @@ one line each:
 - `searches` — extra Google News queries to run as written.
 - `domainSearch: false` — skip the name+domain search when the domain reads like
   ordinary words (`polymer.co`).
+- `formerly` — previous names after a rename (`"Monetary": {"formerly": ["DebtBook"]}`):
+  they are searched too, and stored stories filed under them move to the new name.
 - `charlotteOnly: true` — for a statewide or national organisation (NC IDEA):
   show a story only when the headline says Charlotte, a Charlotte city outlet
   published it, or the headline names a company in the directory.

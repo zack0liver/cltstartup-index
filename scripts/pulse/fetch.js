@@ -118,7 +118,7 @@ async function main() {
   const previousFile = readJson(OUT_FILE, null);
   // A change of algorithm re-judges everything; otherwise keep stories Google no longer returns.
   let previous = previousFile && previousFile.algorithm === ALGORITHM ? previousFile.articles : [];
-  previous = lib.applyOverrides(previous, overrides);
+  previous = lib.applyOverrides(lib.renameCompanies(previous, config), overrides);
   // Stored stories survive a run that did not return them (Google samples its
   // results, and a company's searches can fail), until they age out.
   const merged = lib.mergeWithPrevious(fresh, previous, allNames, config, now).map(lib.toOutput);

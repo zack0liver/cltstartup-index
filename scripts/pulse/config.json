@@ -140,6 +140,7 @@
     "Craftwork": {"name": "shared", "keywords": ["painting", "painters", "home services"]},
     "CreativeCo Capital": {"name": "unique", "keywords": ["growth equity", "vertical AI"]},
     "DebtBook": {"name": "unique", "keywords": ["treasury", "debt management", "public finance", "Monetary"]},
+    "Monetary": {"name": "shared", "formerly": ["DebtBook"], "keywords": ["treasury", "public finance", "debt management", "municipal", "government finance", "DebtBook"], "exclude_keywords": ["monetary policy", "monetary fund", "monetary authority", "international monetary", "monetary union", "monetary system"]},
     "Defiance Ventures": {"name": "unique", "keywords": ["venture builder", "B2B"]},
     "Digitize.AI": {"name": "unique", "keywords": ["prior authorization", "healthcare"]},
     "Dinkr": {"name": "unique", "keywords": ["pickleball"]},

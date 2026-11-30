@@ -10,7 +10,8 @@
   "companies": {
     "Aiwyn": { "ats": "ashby", "slug": "aiwyn" },
     "AvidXchange": { "ats": "greenhouse", "slug": "avidxchangeinc" },
-    "DebtBook": { "ats": "greenhouse", "slug": "monetary", "_why": "renamed Monetary; board embedded on monetaryhq.com/current-openings" },
+    "DebtBook": { "ats": "greenhouse", "slug": "monetary", "_why": "renamed Monetary; keep until the directory says Monetary everywhere" },
+    "Monetary": { "ats": "greenhouse", "slug": "monetary", "_why": "board embedded on monetaryhq.com/current-openings" },
     "FastBreak.ai": { "ats": "workable", "slug": "fastbreak-ai" },
     "Field Materials": { "ats": "ashby", "slug": "fieldmaterials" },
     "Laundry2U/Laundrolabs": { "ats": "breezy", "slug": "2ulaundry" },

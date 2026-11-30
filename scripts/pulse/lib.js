@@ -223,7 +223,8 @@ function buildProfiles(rows, config) {
     // Settings in config.json win over the sheet's pulse_* columns, so tuning has one home.
     const searches = Array.isArray(o.searches) ? o.searches.slice()
       : ((r.pulse_query || '').trim() ? [(r.pulse_query || '').trim()] : []);
-    const aliases = [].concat(splitList(r.pulse_aliases), o.aliases || [])
+    // A former name is searched for too, so coverage from before a rename still matches.
+    const aliases = [].concat(splitList(r.pulse_aliases), o.aliases || [], o.formerly || [])
       .filter(a => a && a.toLowerCase() !== name.toLowerCase());
     const forms = nameForms(name);
     aliases.forEach(a => { if (!forms.some(f => f.toLowerCase() === a.toLowerCase())) forms.push(a); });
@@ -633,6 +634,20 @@ function mergeArticles(scored, config, opts) {
   return kept;
 }
 
+// A company renamed in the directory keeps its stored stories: anything filed
+// under a former name (config.json "formerly") is re-filed under the new one.
+function renameCompanies(articles, config) {
+  const to = {};
+  Object.keys((config && config.companies) || {}).forEach(name => {
+    (config.companies[name].formerly || []).forEach(old => { to[old] = name; });
+  });
+  if (!Object.keys(to).length) return articles;
+  return (articles || []).map(a => {
+    const companies = Array.from(new Set((a.companies || [a.company]).map(c => to[c] || c)));
+    return Object.assign({}, a, { company: to[a.company] || a.company, companies: companies });
+  });
+}
+
 function applyOverrides(articles, overrides) {
   const urls = new Set(((overrides && overrides.excludeUrls) || []).map(canonicalUrl));
   const titles = ((overrides && overrides.excludeTitles) || []).map(normalizeTitle).filter(Boolean);
@@ -688,5 +703,5 @@ module.exports = {
   tokenize, stem, sameStem, contextTerms, nameForms, buildProfiles, buildQueries,
   isTitleCase, analyzeName, titleTermHits, localityInTitle, isJunk,
   hasProof, distinctiveness, scoreCandidate, scoreCompany,
-  mergeArticles, applyOverrides, mergeWithPrevious, toOutput
+  mergeArticles, renameCompanies, applyOverrides, mergeWithPrevious, toOutput
 };
