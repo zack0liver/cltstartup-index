@@ -67,6 +67,8 @@
 }
 
 /* Shared active-filter banner */
+/* Hidden state must not depend on whether Tailwind's .hidden loads before or after this file. */
+.pf-banner.hidden { display: none; }
 .pf-banner {
   display: flex;
   align-items: center;

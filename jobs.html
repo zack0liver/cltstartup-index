@@ -175,7 +175,7 @@
                 <div style="border: 1px solid rgba(255,255,255,0.1); border-radius: 100px; padding: 6px 16px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.55);">
                     <span id="heroCompanies" class="text-white font-black">—</span> companies hiring
                 </div>
-                <div style="border: 1px solid rgba(255,255,255,0.1); border-radius: 100px; padding: 6px 16px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.55);">
+                <div id="heroNewPill" class="hidden" style="border: 1px solid rgba(255,255,255,0.1); border-radius: 100px; padding: 6px 16px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.55);">
                     <span id="heroNew" class="text-white font-black">—</span> new this week
                 </div>
             </div>
@@ -217,7 +217,7 @@
             <section id="alsoHiring" class="hidden mt-14">
                 <h2 class="font-black text-xl tracking-tight mb-1" style="color: var(--dark);">More careers pages</h2>
                 <p class="text-sm font-medium mb-5" style="color: var(--muted);">
-                    These companies post roles on a page we can link to but not list. Check them directly.
+                    Companies with a careers page but no roles we can list today. Worth checking directly.
                 </p>
                 <div id="alsoLinks" class="flex flex-wrap gap-2"></div>
             </section>
@@ -336,7 +336,9 @@
         function renderHero() {
             document.getElementById('heroRoles').textContent = allJobs.length;
             document.getElementById('heroCompanies').textContent = new Set(allJobs.map(j => j.company)).size;
-            document.getElementById('heroNew').textContent = allJobs.filter(j => j.isNew).length;
+            const fresh = allJobs.filter(j => j.isNew).length;
+            document.getElementById('heroNew').textContent = fresh;
+            document.getElementById('heroNewPill').classList.toggle('hidden', fresh === 0);   // "0 new" reads as broken
         }
 
         function renderTeams() {
