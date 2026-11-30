@@ -69,6 +69,17 @@ Wellfound or Indeed, which can't be read automatically. Mitigations:
 - Ask companies directly (newsletter / outreach) to link a job board from their website.
 - Add confirmed boards to `scripts/jobs/config.json` as they're found.
 
+Manual pass (2026-11-30), from an outside research list checked against the directory:
+- Added: Franzy (Breezy board, none open today); VRV Athletics (link only: part-time equity roles
+  drawn in by the browser); PairPEO and Subsalt (see ENH-010).
+- Skipped: Digitize.AI (acquired by Waystar; no Charlotte office).
+- Rejected as the wrong company with the same name: Polymer (polymerhq.io), Path (path.engineer),
+  RYSE (theryseteam.com). REBEL's Rowan job-board profile is unconfirmed.
+- No careers page found: Botsi, RentReady, BatteryXchange, FlightSuite.ai, Msg2ai, Ubora Thrive AI,
+  Dinkr, Linxy, SkillPop (Techstars board, empty), RoboLeanX, BarTopTV, Graphene Integrations,
+  LS Adaptive, Phoozy, ROLARA, Storybutton, Topbins, REBEL. The weekly website check keeps
+  looking for these.
+
 ---
 
 ## ENH-013: "Job board link" field on the directory submission form

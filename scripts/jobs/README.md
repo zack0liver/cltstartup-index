@@ -71,8 +71,8 @@ Wellfound, a plain web page…) is listed under "More careers pages" with a link
 
 - `{ "ats": "...", "slug": "..." }` — confirm a board (skips discovery).
 - `{ "careers": "https://…" }` — point discovery at a specific careers page.
-- `{ "link": "https://…" }` — for a site that refuses automated visits: list its careers
-  page under "More careers pages" without reading it.
+- `{ "link": "https://…" }` — for a site that refuses automated visits or lists roles only in
+  the browser: list its careers page under "More careers pages" without reading it.
 - `{ "jobPage": "https://…" }` — a careers site that is one role's page: the role shows while
   the page still has a role title and an Apply button.
 - `{ "localOnly": true }` — for an acquired company: keep only Charlotte-area roles
