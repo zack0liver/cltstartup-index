@@ -1,0 +1,180 @@
+// ============================================================
+// CLTStartups — Corporate tech jobs, pure logic (no network, no disk).
+// Key tech roles at Charlotte's large employers, shown in the Careers
+// page's "Corporate tech" view. Kept apart from the startup feed: its
+// own config (corporates.json), runner (fetch-corporate.js) and data file.
+// See CORPORATE-JOBS-PLAN.md.
+// ============================================================
+'use strict';
+
+const pulse = require('../pulse/lib.js');
+const lib = require('./lib.js');
+
+// ── Role filter ──────────────────────────────────────────────
+// A role is shown only if its title matches one of these, checked in
+// order (most specific first). There is deliberately no seniority level.
+
+const ROLES = [
+  ['Solutions & Forward-Deployed', /\bforward[- ]deployed\b|\bsolutions? (engineer|architect|consultant)\b|\bsolution engineering\b|\bsales engineer\b|\bimplementation (engineer|consultant)\b|\bcustomer engineer\b|\btechnical account manager\b|\baccount technologist\b/i],
+  ['Data & AI', /\bdata (engineer|scientist|analyst|architect|science)\b|\bmachine learning\b|\bml (engineer|ops)\b|\bai\b|\bartificial intelligence\b|\banalytics engineer\b|\bapplied scientist\b|\bdecision scien/i],
+  ['Security', /\bsecurity\b|\bcyber\b|\bappsec\b|\bidentity\b|\biam\b|\bred team\b/i],
+  ['Product', /\bproduct (manager|owner|management|lead)\b|\b(principal|senior|staff|group|sr\.?) pm\b|^pm\b/i],
+  ['Technical Program Management', /\btechnical program manager\b|\btpm\b|\bagile (delivery|project) (manager|lead)\b|\bscrum master\b/i],
+  ['Customer Success', /\bcustomer success\b|\bclient success\b|\bcustomer experience (manager|lead|program manager|specialist)\b|\b(technical )?support engineer\b/i],
+  ['Software Engineering', /\b(software|full[- ]?stack|front[- ]?end|back[- ]?end|mobile|ios|android|web|platform|devops|site reliability|cloud|infrastructure|embedded|java|\.net|python|test|qa|automation)\b[^,;]*\b(engineer|developer|architect)\b|\b(engineer|developer)\b[^,;]*\b(software|full[- ]?stack|front[- ]?end|back[- ]?end|mobile|platform|cloud)\b|^(sr\.? |senior |lead |staff |principal )?(software )?(engineer|developer)( i{1,3}| [1-3])?$|\bsre\b|\bsoftware engineering\b|\bdistinguished engineer\b/i]
+];
+
+// Out regardless of the above (decided 2026-11-30).
+const LEADERSHIP = /\b(director|vice president|vp|head of|chief|cto|cio|ciso|cpo)\b/i;
+const VEHICLE = /\b(adas|cae|e\/e|complete vehicle|pre-series|vehicle (systems|engineering|integration|dynamics|sw)|powertrain|chassis|battery|homologation|calibration|fusa|functional safety|hil|sil|ecu|infotainment|body systems)\b/i;
+const IT_BUSINESS = /\b(salesforce|sap|servicenow|workday|erp|crm|it business partner|business systems)\b/i;
+
+function roleOf(title) {
+  const t = String(title || '');
+  if (!t || LEADERSHIP.test(t) || IT_BUSINESS.test(t)) return '';
+  const hit = ROLES.find(([, re]) => re.test(t));
+  if (!hit) return '';
+  // Vehicle engineering is out, product roles about vehicle hardware included;
+  // digital products that merely mention vehicles ("Vehicle Transaction Platform") stay.
+  if (VEHICLE.test(t)) return '';
+  return hit[0];
+}
+
+// ── Readers ──────────────────────────────────────────────────
+// Each returns { jobs: [{ id, title, url, locations, posted, inArea }], requests }.
+// inArea: the employer's own search already limited results to the Charlotte area.
+
+// "Posted 6 Days Ago" / "Posted Today" / "Posted 30+ Days Ago" → ISO date.
+function workdayPosted(text, now) {
+  const s = String(text || '').toLowerCase();
+  const day = 86400000;
+  if (/today/.test(s)) return new Date(now).toISOString();
+  if (/yesterday/.test(s)) return new Date(now - day).toISOString();
+  const m = /(\d+)\+?\s+days?/.exec(s);
+  return m ? new Date(now - Number(m[1]) * day).toISOString() : '';
+}
+
+const READERS = {
+  // Workday's public job search: POST with facet filters, 20 results per page.
+  workday: {
+    requests: (c, page) => ({
+      url: 'https://' + c.host + '/wday/cxs/' + c.tenant + '/' + c.site + '/jobs',
+      method: 'POST',
+      body: JSON.stringify({ appliedFacets: c.facets || {}, limit: 20, offset: page * 20, searchText: c.searchText || '' })
+    }),
+    more: (data, page) => (data.jobPostings || []).length === 20 && (page + 1) * 20 < (data.total || 0),
+    parse: (data, c, now) => (data.jobPostings || []).map(j => ({
+      id: (j.bulletFields && j.bulletFields[0]) || j.externalPath,
+      title: j.title,
+      url: 'https://' + c.host + '/en-US/' + c.site + j.externalPath,
+      locations: [j.locationsText],
+      posted: workdayPosted(j.postedOn, now),
+      inArea: !!(c.facets && c.facets.locationMainGroup)
+    }))
+  },
+
+  // Eightfold (Microsoft): GET search, 50 per page. The location parameter ranks
+  // rather than filters, so each role's own locations are checked.
+  eightfold: {
+    requests: (c, page) => ({
+      url: 'https://' + c.host + '/api/pcsx/search?domain=' + encodeURIComponent(c.domain) +
+        '&query=&location=' + encodeURIComponent(c.location) + '&start=' + (page * 50) + '&num=50'
+    }),
+    more: (data, page) => ((data.data && data.data.positions) || []).length === 50,
+    parse: (data, c) => ((data.data && data.data.positions) || []).map(p => ({
+      id: String(p.id),
+      title: p.name,
+      url: 'https://' + c.host + (p.positionUrl || '/careers/job/' + p.id),
+      locations: p.locations || [],
+      posted: p.postedTs ? new Date(p.postedTs * 1000).toISOString() : '',
+      inArea: false
+    }))
+  },
+
+  // Radancy (Intuit): the site's own results endpoint, searched by a location id
+  // (from /search-jobs/locations?term=…). One request returns up to 100 roles as HTML.
+  // Every result lists the city or "Multiple Locations" that include it. Do not page with
+  // ?p= on /search-jobs/<city>: that silently drops the location filter.
+  radancy: {
+    requests: (c, page) => ({
+      url: 'https://' + c.host + '/search-jobs/results?ActiveFacetID=0&CurrentPage=' + (page + 1) +
+        '&RecordsPerPage=100&Distance=' + (c.distance || 50) + '&RadiusUnitType=0&Keywords=' +
+        '&Location=' + encodeURIComponent(c.location) + '&Latitude=' + c.lat + '&Longitude=' + c.lon +
+        '&ShowRadius=False&IsPagination=False&FacetType=0&SearchResultsModuleName=Search+Results' +
+        '&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=1' +
+        '&LocationType=4&LocationPath=' + encodeURIComponent(c.locationPath) +
+        '&OrganizationIds=' + encodeURIComponent(c.orgId) + '&ResultsType=0',
+      headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    }),
+    more: (data, page) => {
+      const m = /(\d[\d,]*)\s+jobs? found/i.exec(String((data && data.results) || ''));
+      const total = m ? Number(m[1].replace(/,/g, '')) : 0;
+      return (page + 1) * 100 < total;
+    },
+    parse: (data, c) => {
+      const html = String((data && data.results) || '');
+      const out = [];
+      const re = /<a[^>]+href="(\/job\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/g;
+      let m;
+      while ((m = re.exec(html))) {
+        const title = /<h2[^>]*>([\s\S]*?)<\/h2>/.exec(m[2]);
+        const loc = /class="job-location"[^>]*>([\s\S]*?)</.exec(m[2]);
+        if (!title) continue;
+        out.push({
+          id: m[1],
+          title: pulse.decodeEntities(title[1].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim(),
+          url: 'https://' + c.host + m[1],
+          locations: [loc ? pulse.decodeEntities(loc[1]).trim() : ''],
+          posted: '',
+          inArea: true          // the search itself is by the Charlotte location id
+        });
+      }
+      return out;
+    }
+  },
+
+  // Boards the startup feed already reads.
+  greenhouse: {
+    requests: c => ({ url: lib.SYSTEMS.greenhouse.feed(c.slug) }),
+    more: () => false,
+    parse: (data, c) => lib.SYSTEMS.greenhouse.parse(data, c.slug).map(j => Object.assign(j, { inArea: false }))
+  },
+  smartrecruiters: {
+    requests: c => ({ url: lib.SYSTEMS.smartrecruiters.feed(c.slug) }),
+    more: () => false,
+    parse: (data, c) => lib.SYSTEMS.smartrecruiters.parse(data, c.slug).map(j => Object.assign(j, { inArea: false }))
+  }
+};
+
+// ── Normalising ──────────────────────────────────────────────
+
+// Charlotte-area key tech roles only, newest first, at most `cap` per employer.
+function selectJobs(raw, employer, cap) {
+  const seen = new Set();
+  const out = [];
+  raw.forEach(j => {
+    const title = String(j.title || '').replace(/\s+/g, ' ').trim();
+    if (!title || !j.url) return;
+    const role = roleOf(title);
+    if (!role) return;
+    const place = lib.placeOf({ locations: j.locations });
+    if (!place.charlotte && !j.inArea) return;
+    const key = employer + ':' + (j.id || j.url);
+    const dupe = (title + '|' + (j.locations || []).join(',')).toLowerCase();
+    if (seen.has(key) || seen.has(dupe)) return;
+    seen.add(key); seen.add(dupe);
+    const locs = [];
+    (j.locations || []).filter(Boolean).forEach(l => String(l).split(/\s*[;|]\s*/).forEach(x => x && locs.push(x)));
+    const clt = locs.find(l => /charlotte|mooresville|fort mill|matthews|concord|huntersville/i.test(l));
+    out.push({
+      key: key, company: employer, title: title, url: j.url,
+      location: clt || locs[0] || 'Charlotte area',
+      role: role, posted: j.posted || ''
+    });
+  });
+  return out
+    .sort((a, b) => (b.posted || '').localeCompare(a.posted || ''))
+    .slice(0, cap || 25);
+}
+
+module.exports = { ROLES, roleOf, READERS, workdayPosted, selectJobs };

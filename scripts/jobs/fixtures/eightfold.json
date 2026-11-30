@@ -1,0 +1,178 @@
+{
+ "status": 200,
+ "data": {
+  "positions": [
+   {
+    "id": 1970393556952700,
+    "displayJobId": "200046325",
+    "name": "Principal Data Scientist",
+    "locations": [
+     "United States, Washington, Redmond",
+     "United States, Texas, Las Colinas",
+     "United States, North Carolina, Charlotte",
+     "United States, North Dakota, Fargo"
+    ],
+    "standardizedLocations": [
+     "Redmond, WA, US",
+     "Irving, TX, US",
+     "Charlotte, NC, US",
+     "Fargo, ND, US"
+    ],
+    "postedTs": 1785992894,
+    "department": "Technical Support Engineering",
+    "creationTs": 1785442860,
+    "isHot": 0,
+    "workLocationOption": "onsite",
+    "locationFlexibility": null,
+    "atsJobId": "200046325",
+    "positionUrl": "/careers/job/1970393556952700"
+   },
+   {
+    "id": 1970393557047531,
+    "displayJobId": "200063961",
+    "name": "Land Development & Permitting Program Manager",
+    "locations": [
+     "United States, Washington, Redmond",
+     "United States, Georgia, Atlanta",
+     "United States, Texas, San Antonio",
+     "United States, North Carolina, Charlotte",
+     "United States, Wisconsin, Milwaukee",
+     "United States, Multiple Locations, Multiple Locations"
+    ],
+    "standardizedLocations": [
+     "Redmond, WA, US",
+     "Atlanta, GA, US",
+     "San Antonio, TX, US",
+     "Charlotte, NC, US",
+     "Milwaukee, WI, US",
+     "US"
+    ],
+    "postedTs": 1793383348,
+    "department": "Real Estate Portfolio Management",
+    "creationTs": 1793058828,
+    "isHot": 0,
+    "workLocationOption": "onsite",
+    "locationFlexibility": null,
+    "atsJobId": "200063961",
+    "positionUrl": "/careers/job/1970393557047531"
+   },
+   {
+    "id": 1970393556945411,
+    "displayJobId": "200045595",
+    "name": "Senior Customer Experience Program Manager",
+    "locations": [
+     "United States, Washington, Redmond",
+     "United States, Georgia, Atlanta",
+     "United States, North Carolina, Charlotte",
+     "United States, Texas, Dallas",
+     "United States, Virginia, Reston",
+     "United States, California, Mountain View"
+    ],
+    "standardizedLocations": [
+     "Redmond, WA, US",
+     "Atlanta, GA, US",
+     "Charlotte, NC, US",
+     "Dallas, TX, US",
+     "Reston, VA, US",
+     "Mountain View, CA, US"
+    ],
+    "postedTs": 1795029534,
+    "department": "Customer Experience Program Mgmt",
+    "creationTs": 1785176672,
+    "isHot": 0,
+    "workLocationOption": "onsite",
+    "locationFlexibility": null,
+    "atsJobId": "200045595",
+    "positionUrl": "/careers/job/1970393556945411"
+   },
+   {
+    "id": 1970393557070250,
+    "displayJobId": "200066539",
+    "name": "Critical Environment Technical Trainer",
+    "locations": [
+     "United States, North Carolina, Charlotte"
+    ],
+    "standardizedLocations": [
+     "Charlotte, NC, US"
+    ],
+    "postedTs": 1795012270,
+    "department": "Technical Training",
+    "creationTs": 1794270699,
+    "isHot": 0,
+    "workLocationOption": "onsite",
+    "locationFlexibility": null,
+    "atsJobId": "200066539",
+    "positionUrl": "/careers/job/1970393557070250"
+   },
+   {
+    "id": 1970393557025713,
+    "displayJobId": "200060085",
+    "name": "Digital Solution Engineering",
+    "locations": [
+     "United States, Texas, Dallas",
+     "United States, North Dakota, Fargo",
+     "United States, Georgia, Atlanta",
+     "United States, Minnesota, Minneapolis",
+     "United States, Illinois, Chicago",
+     "United States, Texas, Austin",
+     "United States, Washington, Seattle",
+     "United States, California, San Diego",
+     "United States, Florida, Miami",
+     "United States, North Carolina, Charlotte",
+     "United States, Arizona, Phoenix"
+    ],
+    "standardizedLocations": [
+     "Dallas, TX, US",
+     "Fargo, ND, US",
+     "Atlanta, GA, US",
+     "Minneapolis, MN, US",
+     "Chicago, IL, US",
+     "Austin, TX, US",
+     "Seattle, WA, US",
+     "San Diego, CA, US",
+     "Miami, FL, US",
+     "Charlotte, NC, US",
+     "Phoenix, AZ, US"
+    ],
+    "postedTs": 1795535840,
+    "department": "Digital Solution Engineering",
+    "creationTs": 1791303640,
+    "isHot": 0,
+    "workLocationOption": "onsite",
+    "locationFlexibility": null,
+    "atsJobId": "200060085",
+    "positionUrl": "/careers/job/1970393557025713"
+   },
+   {
+    "id": 1970393557046371,
+    "displayJobId": "200063780",
+    "name": "Business Program Manager - Chief of Staff Office",
+    "locations": [
+     "United States, Multiple Locations, Multiple Locations",
+     "United States, North Carolina, Charlotte",
+     "United States, North Dakota, Fargo",
+     "United States, Texas, Las Colinas",
+     "United States, Washington, Redmond",
+     "United States, Georgia, Atlanta"
+    ],
+    "standardizedLocations": [
+     "US",
+     "Charlotte, NC, US",
+     "Fargo, ND, US",
+     "Irving, TX, US",
+     "Redmond, WA, US",
+     "Atlanta, GA, US"
+    ],
+    "postedTs": 1793659915,
+    "department": "Business Program Management",
+    "creationTs": 1792816789,
+    "isHot": 0,
+    "workLocationOption": "onsite",
+    "locationFlexibility": null,
+    "atsJobId": "200063780",
+    "positionUrl": "/careers/job/1970393557046371"
+   }
+  ],
+  "count": 23
+ }
+}

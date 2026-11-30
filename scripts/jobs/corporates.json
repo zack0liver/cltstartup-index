@@ -1,0 +1,45 @@
+{
+  "_help": "Corporate tech employers (CORPORATE-JOBS-PLAN.md). Each employer has one or more sources. system is workday, eightfold, radancy, greenhouse or smartrecruiters. maxRequests caps calls per source per run: big employers rate-limit quickly. Only Charlotte-area roles matching a role filter in corporate.js are kept, at most capPerEmployer per employer.",
+
+  "capPerEmployer": 25,
+  "requestDelayMs": 2500,
+  "maxRequests": 3,
+
+  "employers": [
+    {
+      "name": "Intuit / Credit Karma",
+      "_why": "Radancy site; location id from jobs.intuit.com/search-jobs/locations?term=Charlotte",
+      "sources": [{
+        "system": "radancy", "host": "jobs.intuit.com", "orgId": "27595",
+        "location": "Charlotte, NC", "lat": 35.22709, "lon": -80.84313,
+        "locationPath": "6252001-4482348-4478884-4460243"
+      }]
+    },
+    {
+      "name": "Scout Motors",
+      "sources": [{ "system": "greenhouse", "slug": "scoutmotors" }]
+    },
+    {
+      "name": "LendingTree",
+      "sources": [
+        { "system": "greenhouse", "slug": "lendingtree" },
+        { "system": "smartrecruiters", "slug": "lendingtree" }
+      ]
+    },
+    {
+      "name": "Lowe's",
+      "_why": "Workday behind talent.lowes.com. Facets: job families Digital + Technology; locations Charlotte Technology Hub + Mooresville HQ (SSC). Facet ids are Workday's and can change; a run that finds none says so in its summary.",
+      "sources": [{
+        "system": "workday", "host": "lowes.wd5.myworkdayjobs.com", "tenant": "lowes", "site": "LWS_External_CS",
+        "facets": {
+          "jobFamilyGroup": ["02b0c958653f01dc63f0e6fafb055345", "02b0c958653f01d9810ce8fafb055745"],
+          "locationMainGroup": ["8ec9148beca410141b721ebdaf9e0000", "02b0c958653f01368c99bf101406859a"]
+        }
+      }]
+    },
+    {
+      "name": "Microsoft",
+      "sources": [{ "system": "eightfold", "host": "apply.careers.microsoft.com", "domain": "microsoft.com", "location": "Charlotte, North Carolina, United States", "maxRequests": 2 }]
+    }
+  ]
+}

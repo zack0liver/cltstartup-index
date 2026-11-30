@@ -1,6 +1,6 @@
 # Plan: Corporate tech jobs on the Careers page
 
-**Status:** Planned, decisions made, not implemented
+**Status:** Phase 1 built 2026-11-30 — `scripts/jobs/corporate.js`, `fetch-corporate.js`, `corporates.json`, `data/corporate-jobs.json`, and the **Startups | Corporate tech** switch on `jobs.html`. See "Built" at the end.
 **Date:** 2026-11-30
 **Builds on:** `scripts/jobs/` (Careers feed), `jobs.html`
 
@@ -101,3 +101,20 @@ A role listing several cities counts when one is in the Charlotte area.
 
 Phase 1 (five employers, three new readers, role filter, page view, tests): about one working session.
 No cost: all sources are free public job pages; the run grows by about a minute.
+
+## Built (phase 1, 2026-11-30)
+
+- Readers: Workday (Lowe's), Eightfold (Microsoft), Radancy (Intuit), plus the existing
+  Greenhouse (Scout Motors, LendingTree) and SmartRecruiters (LendingTree). Tests:
+  `node --test scripts/jobs/corporate-test.js`, fixtures from the survey's live responses.
+- **Radancy correction:** paging `/search-jobs/Charlotte?p=N` silently drops the city filter
+  (the survey's Intuit numbers, including three "Charlotte" forward-deployed engineers, came
+  from those pages and were wrong). The reader now uses the site's results endpoint with the
+  Charlotte location id: one request, 50 roles, all Charlotte or "Multiple Locations".
+- First build: 43 roles — Intuit / Credit Karma 13, Scout Motors 16, LendingTree 9,
+  Microsoft 5. Lowe's was rate-limiting the dev sandbox; GitHub's servers start fresh.
+- Page: corporate roles alternate by employer (some employers give no dates); the location
+  switch and "More careers pages" belong to the startup view; `jobs.html#corporate` opens
+  the corporate view directly.
+- Workflow: a separate `continue-on-error` step, so a corporate failure never blocks the
+  startup feed.

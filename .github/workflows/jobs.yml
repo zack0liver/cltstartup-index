@@ -1,6 +1,6 @@
 name: Careers feed
 
-# Builds data/jobs.json for jobs.html: finds each approved company's job board
+# Builds data/jobs.json and data/corporate-jobs.json for jobs.html. Startups: finds each approved company's job board
 # (scripts/jobs/config.json, or a link on the company's own website), reads the
 # board's public feed and commits the feed when it changed. A failed run turns
 # this workflow red and GitHub emails the repository owner; the page keeps the
@@ -42,26 +42,35 @@ jobs:
           package-manager-cache: false
 
       - name: Unit tests
-        run: node --test scripts/jobs/test.js
+        run: node --test scripts/jobs/test.js scripts/jobs/corporate-test.js
 
       - name: Dry run (pull requests)
         if: github.event_name == 'pull_request'
-        run: node scripts/jobs/fetch.js --dry-run --rediscover
+        run: |
+          node scripts/jobs/fetch.js --dry-run --rediscover
+          node scripts/jobs/fetch-corporate.js --dry-run
 
       - name: Build the feed
         if: github.event_name != 'pull_request'
         run: node scripts/jobs/fetch.js
 
+      # Corporate tech (CORPORATE-JOBS-PLAN.md). Separate step: if every employer
+      # fails, this step goes red but the startup feed above is still committed.
+      - name: Build the corporate tech feed
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        run: node scripts/jobs/fetch-corporate.js
+
       - name: Commit the feed if it changed
         if: github.event_name != 'pull_request'
         run: |
-          if [ -z "$(git status --porcelain data/jobs.json)" ]; then
+          if [ -z "$(git status --porcelain data/jobs.json data/corporate-jobs.json)" ]; then
             echo "Feed unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/jobs.json
+          git add data/jobs.json data/corporate-jobs.json
           git commit -m "Update Careers feed"
           git pull --rebase
           git push
