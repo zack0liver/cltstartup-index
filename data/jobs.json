@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T04:39:08.592Z",
+ "generated": "2026-11-30T05:07:31.071Z",
  "algorithm": "jobs-1",
  "companies": [
   {
@@ -7,36 +7,42 @@
    "ecosystem": false,
    "status": "board",
    "open": 23,
+   "ats": "greenhouse",
+   "board_url": "https://job-boards.greenhouse.io/avidxchangeinc"
+  },
+  {
+   "company": "TinyMoney",
+   "ecosystem": false,
+   "status": "board",
+   "open": 21,
    "discovery": {
-    "checked": "2026-11-30T04:40:47.954Z",
+    "version": 3,
+    "checked": "2026-11-30T05:08:33.280Z",
     "source": {
-     "ats": "greenhouse",
-     "slug": "avidxchangeinc"
+     "ats": "site",
+     "url": "https://tinymoney.com/jobs/"
     },
-    "careers_url": "https://www.avidxchange.com/about/careers/",
+    "careers_url": "https://tinymoney.com/jobs/",
     "link_only": "",
     "others": []
    },
-   "careers_url": "https://www.avidxchange.com/about/careers/",
+   "careers_url": "https://tinymoney.com/jobs/",
+   "ats": "site",
+   "board_url": "https://tinymoney.com/jobs/"
+  },
+  {
+   "company": "DebtBook",
+   "ecosystem": false,
+   "status": "board",
+   "open": 15,
    "ats": "greenhouse",
-   "board_url": "https://job-boards.greenhouse.io/avidxchangeinc"
+   "board_url": "https://job-boards.greenhouse.io/monetary"
   },
   {
    "company": "Skiptown",
    "ecosystem": false,
    "status": "board",
    "open": 10,
-   "discovery": {
-    "checked": "2026-11-30T04:41:07.499Z",
-    "source": {
-     "ats": "breezy",
-     "slug": "skipper"
-    },
-    "careers_url": "https://skiptown.io/join-our-team/",
-    "link_only": "",
-    "others": []
-   },
-   "careers_url": "https://skiptown.io/join-our-team/",
    "ats": "breezy",
    "board_url": "https://skipper.breezy.hr"
   },
@@ -53,17 +59,6 @@
    "ecosystem": false,
    "status": "board",
    "open": 6,
-   "discovery": {
-    "checked": "2026-11-30T04:39:09.897Z",
-    "source": {
-     "ats": "workable",
-     "slug": "fastbreak-ai"
-    },
-    "careers_url": "https://www.fastbreak.ai/careers",
-    "link_only": "",
-    "others": []
-   },
-   "careers_url": "https://www.fastbreak.ai/careers",
    "ats": "workable",
    "board_url": "https://apply.workable.com/fastbreak-ai"
   },
@@ -72,18 +67,28 @@
    "ecosystem": false,
    "status": "board",
    "open": 6,
+   "ats": "breezy",
+   "board_url": "https://2ulaundry.breezy.hr"
+  },
+  {
+   "company": "Botsplash",
+   "ecosystem": false,
+   "status": "board",
+   "open": 5,
    "discovery": {
-    "checked": "2026-11-30T04:39:47.055Z",
+    "version": 3,
+    "checked": "2026-11-30T05:07:56.760Z",
     "source": {
-     "ats": "breezy",
-     "slug": "2ulaundry"
+     "ats": "site",
+     "url": "https://www.botsplash.com/careers"
     },
-    "careers_url": "",
+    "careers_url": "https://www.botsplash.com/careers",
     "link_only": "",
     "others": []
    },
-   "ats": "breezy",
-   "board_url": "https://2ulaundry.breezy.hr"
+   "careers_url": "https://www.botsplash.com/careers",
+   "ats": "site",
+   "board_url": "https://www.botsplash.com/careers"
   },
   {
    "company": "Aiwyn",
@@ -110,6 +115,26 @@
    "board_url": "https://jobs.ashbyhq.com/old-well-labs"
   },
   {
+   "company": "CLT Startup House",
+   "ecosystem": false,
+   "status": "board",
+   "open": 1,
+   "discovery": {
+    "version": 3,
+    "checked": "2026-11-30T05:09:26.170Z",
+    "source": {
+     "ats": "site",
+     "url": "https://cltstartuphouse.com/careers/"
+    },
+    "careers_url": "https://cltstartuphouse.com/careers/",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://cltstartuphouse.com/careers/",
+   "ats": "site",
+   "board_url": "https://cltstartuphouse.com/careers/"
+  },
+  {
    "company": "Siftwell Analytics",
    "ecosystem": false,
    "status": "board",
@@ -118,12 +143,33 @@
    "board_url": "https://jobs.ashbyhq.com/siftwell-analytics"
   },
   {
+   "company": "Tradier",
+   "ecosystem": false,
+   "status": "board",
+   "open": 1,
+   "discovery": {
+    "version": 3,
+    "checked": "2026-11-30T05:08:12.959Z",
+    "source": {
+     "ats": "site",
+     "url": "https://tradier.com/company/careers"
+    },
+    "careers_url": "https://tradier.com/company/careers",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://tradier.com/company/careers",
+   "ats": "site",
+   "board_url": "https://tradier.com/company/careers"
+  },
+  {
    "company": "BarTopTV",
    "ecosystem": false,
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:39:36.464Z",
+    "version": 3,
+    "checked": "2026-11-30T05:07:53.814Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -136,7 +182,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:39:50.979Z",
+    "version": 3,
+    "checked": "2026-11-30T05:08:06.872Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -149,7 +196,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:40:56.285Z",
+    "version": 3,
+    "checked": "2026-11-30T05:09:17.131Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -157,26 +205,13 @@
    }
   },
   {
-   "company": "Botsplash",
-   "ecosystem": false,
-   "status": "careers-page",
-   "open": 0,
-   "discovery": {
-    "checked": "2026-11-30T04:39:39.042Z",
-    "source": null,
-    "careers_url": "https://www.botsplash.com/careers",
-    "link_only": "",
-    "others": []
-   },
-   "careers_url": "https://www.botsplash.com/careers"
-  },
-  {
    "company": "Carolina Fintech Hub",
    "ecosystem": true,
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:41:46.020Z",
+    "version": 3,
+    "checked": "2026-11-30T05:10:05.610Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -190,7 +225,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:41:40.088Z",
+    "version": 3,
+    "checked": "2026-11-30T05:10:00.059Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -203,7 +239,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:41:48.966Z",
+    "version": 3,
+    "checked": "2026-11-30T05:10:08.606Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -216,7 +253,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:41:32.415Z",
+    "version": 3,
+    "checked": "2026-11-30T05:09:51.903Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -229,7 +267,8 @@
    "status": "careers-page",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:40:23.175Z",
+    "version": 3,
+    "checked": "2026-11-30T05:08:51.043Z",
     "source": null,
     "careers_url": "https://www.civiceye.com/about-us/career/",
     "link_only": "",
@@ -238,26 +277,13 @@
    "careers_url": "https://www.civiceye.com/about-us/career/"
   },
   {
-   "company": "CLT Startup House",
-   "ecosystem": false,
-   "status": "careers-page",
-   "open": 0,
-   "discovery": {
-    "checked": "2026-11-30T04:41:04.674Z",
-    "source": null,
-    "careers_url": "https://cltstartuphouse.com/careers/",
-    "link_only": "",
-    "others": []
-   },
-   "careers_url": "https://cltstartuphouse.com/careers/"
-  },
-  {
    "company": "Craftwork",
    "ecosystem": false,
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:39:17.477Z",
+    "version": 3,
+    "checked": "2026-11-30T05:07:38.502Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -270,7 +296,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:41:29.801Z",
+    "version": 3,
+    "checked": "2026-11-30T05:09:48.961Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -278,39 +305,11 @@
    }
   },
   {
-   "company": "DebtBook",
-   "ecosystem": false,
-   "status": "careers-page",
-   "open": 0,
-   "discovery": {
-    "checked": "2026-11-30T04:39:19.979Z",
-    "source": null,
-    "careers_url": "https://monetaryhq.com/careers/",
-    "link_only": "",
-    "others": []
-   },
-   "careers_url": "https://monetaryhq.com/careers/"
-  },
-  {
    "company": "Defiance Ventures",
    "ecosystem": true,
-   "status": "board-missing",
+   "status": "none",
    "open": 0,
-   "discovery": {
-    "checked": "1970-01-01T00:00:00.000Z",
-    "source": {
-     "ats": "breezy",
-     "slug": "defiance"
-    },
-    "careers_url": "https://defianceventures.com/careers/",
-    "link_only": "",
-    "others": [
-     "breezy:tavve"
-    ]
-   },
-   "careers_url": "https://defianceventures.com/careers/",
-   "ats": "breezy",
-   "board_url": "https://defiance.breezy.hr"
+   "note": "skipped in config"
   },
   {
    "company": "Digitize.AI",
@@ -318,7 +317,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:41:04.674Z",
+    "version": 3,
+    "checked": "2026-11-30T05:09:26.170Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -332,7 +332,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:39:11.510Z",
+    "version": 3,
+    "checked": "2026-11-30T05:07:32.827Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -345,7 +346,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:41:34.751Z",
+    "version": 3,
+    "checked": "2026-11-30T05:09:54.481Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -358,7 +360,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:41:18.692Z",
+    "version": 3,
+    "checked": "2026-11-30T05:09:38.375Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -372,7 +375,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:39:59.918Z",
+    "version": 3,
+    "checked": "2026-11-30T05:08:14.902Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -386,7 +390,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:40:35.310Z",
+    "version": 3,
+    "checked": "2026-11-30T05:08:57.907Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -399,7 +404,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:39:14.616Z",
+    "version": 3,
+    "checked": "2026-11-30T05:07:35.460Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -412,7 +418,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:42:14.022Z",
+    "version": 3,
+    "checked": "2026-11-30T05:10:30.393Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -432,7 +439,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:42:27.087Z",
+    "version": 3,
+    "checked": "2026-11-30T05:10:44.824Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -449,30 +457,30 @@
   {
    "company": "Innovate Charlotte",
    "ecosystem": true,
-   "status": "careers-page",
+   "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:41:26.795Z",
+    "version": 3,
+    "checked": "2026-11-30T05:09:46.017Z",
     "source": null,
-    "careers_url": "https://www.innovatecharlotte.org/subscribe",
+    "careers_url": "",
     "link_only": "",
     "others": []
-   },
-   "careers_url": "https://www.innovatecharlotte.org/subscribe"
+   }
   },
   {
    "company": "Joules Accelerator",
    "ecosystem": true,
-   "status": "careers-page",
+   "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:41:52.170Z",
+    "version": 3,
+    "checked": "2026-11-30T05:10:11.734Z",
     "source": null,
-    "careers_url": "https://www.joulesaccelerator.com/work-with-us",
+    "careers_url": "",
     "link_only": "",
     "others": []
-   },
-   "careers_url": "https://www.joulesaccelerator.com/work-with-us"
+   }
   },
   {
    "company": "LaunchCLT",
@@ -480,7 +488,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:41:37.788Z",
+    "version": 3,
+    "checked": "2026-11-30T05:09:57.604Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -493,7 +502,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:39:41.696Z",
+    "version": 3,
+    "checked": "2026-11-30T05:08:00.618Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -506,7 +516,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:41:15.038Z",
+    "version": 3,
+    "checked": "2026-11-30T05:09:34.662Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -527,7 +538,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:40:58.830Z",
+    "version": 3,
+    "checked": "2026-11-30T05:09:20.089Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -540,7 +552,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:42:10.072Z",
+    "version": 3,
+    "checked": "2026-11-30T05:10:27.859Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -554,7 +567,8 @@
    "status": "careers-page",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:40:37.784Z",
+    "version": 3,
+    "checked": "2026-11-30T05:09:00.683Z",
     "source": null,
     "careers_url": "https://www.nextglass.co/careers/",
     "link_only": "",
@@ -565,17 +579,17 @@
   {
    "company": "PairPEO",
    "ecosystem": false,
-   "status": "careers-page",
+   "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:42:16.558Z",
+    "version": 3,
+    "checked": "2026-11-30T05:10:33.333Z",
     "source": null,
-    "careers_url": "https://www.pairpeo.com/jobs",
+    "careers_url": "",
     "link_only": "",
     "others": [],
     "note": "website did not load"
-   },
-   "careers_url": "https://www.pairpeo.com/jobs"
+   }
   },
   {
    "company": "Passport",
@@ -583,7 +597,8 @@
    "status": "careers-page",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:40:44.089Z",
+    "version": 3,
+    "checked": "2026-11-30T05:09:07.318Z",
     "source": null,
     "careers_url": "https://www.passportinc.com/company/careers/",
     "link_only": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=d23cef2c-fce4-4674-b862-6dab50ccc850&ccId=19000101_000001&lang=en_US",
@@ -594,16 +609,16 @@
   {
    "company": "Path",
    "ecosystem": false,
-   "status": "careers-page",
+   "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:40:19.838Z",
+    "version": 3,
+    "checked": "2026-11-30T05:08:47.996Z",
     "source": null,
-    "careers_url": "https://www.trypath.io/articles/path-joins-nvidia-inception",
+    "careers_url": "",
     "link_only": "",
     "others": []
-   },
-   "careers_url": "https://www.trypath.io/articles/path-joins-nvidia-inception"
+   }
   },
   {
    "company": "Pet Screening",
@@ -611,7 +626,8 @@
    "status": "careers-page",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:40:03.435Z",
+    "version": 3,
+    "checked": "2026-11-30T05:08:17.986Z",
     "source": null,
     "careers_url": "https://www.petscreening.com/careers",
     "link_only": "https://ats.rippling.com/pet-screening-job-board",
@@ -625,7 +641,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:41:01.528Z",
+    "version": 3,
+    "checked": "2026-11-30T05:09:22.890Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -638,7 +655,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:41:20.892Z",
+    "version": 3,
+    "checked": "2026-11-30T05:09:40.528Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -648,16 +666,16 @@
   {
    "company": "Polymer",
    "ecosystem": false,
-   "status": "careers-page",
+   "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:39:48.447Z",
+    "version": 3,
+    "checked": "2026-11-30T05:08:04.289Z",
     "source": null,
-    "careers_url": "https://www.polymer.co/features/jobboard",
+    "careers_url": "",
     "link_only": "",
     "others": []
-   },
-   "careers_url": "https://www.polymer.co/features/jobboard"
+   }
   },
   {
    "company": "Rabbu",
@@ -665,7 +683,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:40:12.092Z",
+    "version": 3,
+    "checked": "2026-11-30T05:08:27.930Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -679,7 +698,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:42:19.155Z",
+    "version": 3,
+    "checked": "2026-11-30T05:10:35.931Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -689,16 +709,16 @@
   {
    "company": "RentReady",
    "ecosystem": false,
-   "status": "careers-page",
+   "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:39:54.344Z",
+    "version": 3,
+    "checked": "2026-11-30T05:08:09.582Z",
     "source": null,
-    "careers_url": "https://www.rentready.com/vendors/apply",
+    "careers_url": "",
     "link_only": "",
     "others": []
-   },
-   "careers_url": "https://www.rentready.com/vendors/apply"
+   }
   },
   {
    "company": "RevTech Labs",
@@ -706,7 +726,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:41:43.006Z",
+    "version": 3,
+    "checked": "2026-11-30T05:10:02.704Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -719,7 +740,8 @@
    "status": "careers-page",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:40:50.655Z",
+    "version": 3,
+    "checked": "2026-11-30T05:09:11.620Z",
     "source": null,
     "careers_url": "https://roam.shopping/careers",
     "link_only": "",
@@ -733,7 +755,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:42:22.231Z",
+    "version": 3,
+    "checked": "2026-11-30T05:10:39.425Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -746,7 +769,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:39:33.330Z",
+    "version": 3,
+    "checked": "2026-11-30T05:07:50.864Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -756,16 +780,16 @@
   {
    "company": "RYSE",
    "ecosystem": false,
-   "status": "careers-page",
+   "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:42:24.454Z",
+    "version": 3,
+    "checked": "2026-11-30T05:10:42.037Z",
     "source": null,
-    "careers_url": "https://www.rysekids.com/careers",
+    "careers_url": "",
     "link_only": "",
     "others": []
-   },
-   "careers_url": "https://www.rysekids.com/careers"
+   }
   },
   {
    "company": "Skillpop",
@@ -773,7 +797,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:40:14.215Z",
+    "version": 3,
+    "checked": "2026-11-30T05:08:30.055Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -786,7 +811,8 @@
    "status": "careers-page",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:41:09.478Z",
+    "version": 3,
+    "checked": "2026-11-30T05:09:28.985Z",
     "source": null,
     "careers_url": "https://www.gospidr.com/careers",
     "link_only": "",
@@ -797,16 +823,9 @@
   {
    "company": "Stork Exchange",
    "ecosystem": false,
-   "status": "careers-page",
+   "status": "none",
    "open": 0,
-   "discovery": {
-    "checked": "2026-11-30T04:40:27.207Z",
-    "source": null,
-    "careers_url": "https://goodbuygear.com/pages/careers",
-    "link_only": "https://recruiting.paylocity.com/recruiting/jobs/All/84800a9b-7ffe-46ff-8c2d-48b7adfff621/GoodBuy-Gear-Inc",
-    "others": []
-   },
-   "careers_url": "https://goodbuygear.com/pages/careers"
+   "note": "skipped in config"
   },
   {
    "company": "Storybutton",
@@ -814,7 +833,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:39:25.608Z",
+    "version": 3,
+    "checked": "2026-11-30T05:07:43.187Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -827,7 +847,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:39:30.977Z",
+    "version": 3,
+    "checked": "2026-11-30T05:07:48.513Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -841,7 +862,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:39:28.734Z",
+    "version": 3,
+    "checked": "2026-11-30T05:07:46.371Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -855,7 +877,8 @@
    "status": "careers-page",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:41:12.227Z",
+    "version": 3,
+    "checked": "2026-11-30T05:09:31.766Z",
     "source": null,
     "careers_url": "https://tadatoday.ai/careers",
     "link_only": "",
@@ -869,7 +892,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:42:00.704Z",
+    "version": 3,
+    "checked": "2026-11-30T05:10:21.114Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -882,26 +906,13 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:41:55.213Z",
+    "version": 3,
+    "checked": "2026-11-30T05:10:14.663Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
     "others": []
    }
-  },
-  {
-   "company": "TinyMoney",
-   "ecosystem": false,
-   "status": "careers-page",
-   "open": 0,
-   "discovery": {
-    "checked": "2026-11-30T04:40:16.705Z",
-    "source": null,
-    "careers_url": "https://tinymoney.com/jobs/",
-    "link_only": "",
-    "others": []
-   },
-   "careers_url": "https://tinymoney.com/jobs/"
   },
   {
    "company": "Topbins",
@@ -909,7 +920,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:40:08.505Z",
+    "version": 3,
+    "checked": "2026-11-30T05:08:23.514Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -917,32 +929,18 @@
    }
   },
   {
-   "company": "Tradier",
-   "ecosystem": false,
-   "status": "careers-page",
-   "open": 0,
-   "discovery": {
-    "checked": "2026-11-30T04:39:57.533Z",
-    "source": null,
-    "careers_url": "https://tradier.com/company/careers",
-    "link_only": "",
-    "others": []
-   },
-   "careers_url": "https://tradier.com/company/careers"
-  },
-  {
    "company": "Ubora Thrive AI",
    "ecosystem": false,
-   "status": "careers-page",
+   "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:42:29.443Z",
+    "version": 3,
+    "checked": "2026-11-30T05:10:47.374Z",
     "source": null,
-    "careers_url": "https://uborathrive.ai/careers",
+    "careers_url": "",
     "link_only": "",
     "others": []
-   },
-   "careers_url": "https://uborathrive.ai/careers"
+   }
   },
   {
    "company": "UNC Charlotte Center for Entrepreneurship and Innovation",
@@ -950,7 +948,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:41:58.347Z",
+    "version": 3,
+    "checked": "2026-11-30T05:10:18.675Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -960,16 +959,16 @@
   {
    "company": "VRV Athletics",
    "ecosystem": false,
-   "status": "careers-page",
+   "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:40:53.797Z",
+    "version": 3,
+    "checked": "2026-11-30T05:09:14.690Z",
     "source": null,
-    "careers_url": "https://vrvathletics.com/jobs",
+    "careers_url": "",
     "link_only": "",
     "others": []
-   },
-   "careers_url": "https://vrvathletics.com/jobs"
+   }
   },
   {
    "company": "Wayhaven",
@@ -977,7 +976,8 @@
    "status": "careers-page",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:40:31.991Z",
+    "version": 3,
+    "checked": "2026-11-30T05:08:54.997Z",
     "source": null,
     "careers_url": "https://wayhaven.com/company/careers",
     "link_only": "",
@@ -990,16 +990,6 @@
    "ecosystem": false,
    "status": "board",
    "open": 0,
-   "discovery": {
-    "checked": "2026-11-30T04:40:34.282Z",
-    "source": {
-     "ats": "workable",
-     "slug": "whiparound"
-    },
-    "careers_url": "",
-    "link_only": "",
-    "others": []
-   },
    "ats": "workable",
    "board_url": "https://apply.workable.com/whiparound"
   },
@@ -1009,7 +999,8 @@
    "status": "none",
    "open": 0,
    "discovery": {
-    "checked": "2026-11-30T04:40:06.271Z",
+    "version": 3,
+    "checked": "2026-11-30T05:08:20.839Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -1019,6 +1010,565 @@
   }
  ],
  "jobs": [
+  {
+   "key": "site:https://www.botsplash.com/jobs/business-development-representative",
+   "company": "Botsplash",
+   "title": "Business Development Representative",
+   "url": "https://www.botsplash.com/jobs/business-development-representative",
+   "location": "US - Charlotte",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "Full-time",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://www.botsplash.com/jobs/client-success-associate",
+   "company": "Botsplash",
+   "title": "Client Success Associate",
+   "url": "https://www.botsplash.com/jobs/client-success-associate",
+   "location": "US - Charlotte",
+   "charlotte": true,
+   "remote": false,
+   "team": "Customer",
+   "type": "Full-time",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://www.botsplash.com/jobs/data-analyst-reports-developer",
+   "company": "Botsplash",
+   "title": "Data Analyst / Reports Developer",
+   "url": "https://www.botsplash.com/jobs/data-analyst-reports-developer",
+   "location": "Nepal",
+   "charlotte": false,
+   "remote": false,
+   "team": "Engineering",
+   "type": "Full-time",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://www.botsplash.com/jobs/jr-sales-development-representative",
+   "company": "Botsplash",
+   "title": "Sales Development Representative (Entry Level)",
+   "url": "https://www.botsplash.com/jobs/jr-sales-development-representative",
+   "location": "US - Charlotte",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "Full-time",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://www.botsplash.com/jobs/security-analyst",
+   "company": "Botsplash",
+   "title": "Security Analyst",
+   "url": "https://www.botsplash.com/jobs/security-analyst",
+   "location": "Nepal",
+   "charlotte": false,
+   "remote": false,
+   "team": "Engineering",
+   "type": "Full-time",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://cltstartuphouse.com/careers/community-manager.html",
+   "company": "CLT Startup House",
+   "title": "Community Engagement Manager.",
+   "url": "https://cltstartuphouse.com/careers/community-manager.html",
+   "location": "On-site Full-time · W-2 $50–70K Charlotte, NC Reports to Drew Burdick",
+   "charlotte": true,
+   "remote": false,
+   "team": "Other",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "greenhouse:4747838005",
+   "company": "DebtBook",
+   "title": "Associate Quantitative Strategist",
+   "url": "https://job-boards.greenhouse.io/monetary/jobs/4747838005",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Product & Design",
+   "type": "",
+   "posted": "2026-10-26T20:49:21.000Z",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "greenhouse:4746216005",
+   "company": "DebtBook",
+   "title": "Capital Markets Account Executive",
+   "url": "https://job-boards.greenhouse.io/monetary/jobs/4746216005",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "2026-10-21T21:35:11.000Z",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "greenhouse:4750861005",
+   "company": "DebtBook",
+   "title": "Contracts & Legal Operations Specialist",
+   "url": "https://job-boards.greenhouse.io/monetary/jobs/4750861005",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Operations",
+   "type": "",
+   "posted": "2026-11-04T18:32:37.000Z",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "greenhouse:4747553005",
+   "company": "DebtBook",
+   "title": "Customer Support Associate",
+   "url": "https://job-boards.greenhouse.io/monetary/jobs/4747553005",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Customer",
+   "type": "",
+   "posted": "2026-10-26T14:09:52.000Z",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "greenhouse:4747839005",
+   "company": "DebtBook",
+   "title": "Enterprise Account Executive",
+   "url": "https://job-boards.greenhouse.io/monetary/jobs/4747839005",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "2026-10-26T20:50:09.000Z",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "greenhouse:4758236005",
+   "company": "DebtBook",
+   "title": "Executive Assistant",
+   "url": "https://job-boards.greenhouse.io/monetary/jobs/4758236005",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Finance & People",
+   "type": "",
+   "posted": "2026-11-24T14:00:06.000Z",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "greenhouse:4747840005",
+   "company": "DebtBook",
+   "title": "Mid-Market Account Manager",
+   "url": "https://job-boards.greenhouse.io/monetary/jobs/4747840005",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "2026-10-26T20:50:58.000Z",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "greenhouse:4747833005",
+   "company": "DebtBook",
+   "title": "Sales Development Representative",
+   "url": "https://job-boards.greenhouse.io/monetary/jobs/4747833005",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "2026-10-26T20:45:39.000Z",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "greenhouse:4754757005",
+   "company": "DebtBook",
+   "title": "Senior Information Security Engineer",
+   "url": "https://job-boards.greenhouse.io/monetary/jobs/4754757005",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Engineering",
+   "type": "",
+   "posted": "2026-11-17T15:01:54.000Z",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "greenhouse:4746195005",
+   "company": "DebtBook",
+   "title": "Senior Partnership Sales Manager",
+   "url": "https://job-boards.greenhouse.io/monetary/jobs/4746195005",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "2026-10-21T21:45:51.000Z",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "greenhouse:4747834005",
+   "company": "DebtBook",
+   "title": "Senior Software Engineer",
+   "url": "https://job-boards.greenhouse.io/monetary/jobs/4747834005",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Engineering",
+   "type": "",
+   "posted": "2026-10-26T20:46:29.000Z",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "greenhouse:4600358005",
+   "company": "DebtBook",
+   "title": "SMB Account Manager",
+   "url": "https://job-boards.greenhouse.io/monetary/jobs/4600358005",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "2025-08-22T13:08:18.000Z",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "greenhouse:4747836005",
+   "company": "DebtBook",
+   "title": "Software Engineer",
+   "url": "https://job-boards.greenhouse.io/monetary/jobs/4747836005",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Engineering",
+   "type": "",
+   "posted": "2026-10-26T20:47:17.000Z",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "greenhouse:4755031005",
+   "company": "DebtBook",
+   "title": "Software Engineering Manager",
+   "url": "https://job-boards.greenhouse.io/monetary/jobs/4755031005",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Engineering",
+   "type": "",
+   "posted": "2026-11-17T15:30:53.000Z",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "greenhouse:4758462005",
+   "company": "DebtBook",
+   "title": "Solutions Consultant (Presales)",
+   "url": "https://job-boards.greenhouse.io/monetary/jobs/4758462005",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "2026-11-24T20:19:47.000Z",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://tinymoney.com/job/octagon-job-account-manager-golf-sponsorships/",
+   "company": "TinyMoney",
+   "title": "Account Manager, Golf Sponsorships",
+   "url": "https://tinymoney.com/job/octagon-job-account-manager-golf-sponsorships/",
+   "location": "Charlotte, NC (Hybrid)",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://tinymoney.com/job/social-design-house-job-art-director/",
+   "company": "TinyMoney",
+   "title": "Art Director",
+   "url": "https://tinymoney.com/job/social-design-house-job-art-director/",
+   "location": "Charlotte, NC (Remote)",
+   "charlotte": true,
+   "remote": true,
+   "team": "Other",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://tinymoney.com/job/dyer-co-job-client-services-associate-part-time/",
+   "company": "TinyMoney",
+   "title": "Client Services Associate (part-time)",
+   "url": "https://tinymoney.com/job/dyer-co-job-client-services-associate-part-time/",
+   "location": "Charlotte, NC (Hybrid)",
+   "charlotte": true,
+   "remote": false,
+   "team": "Customer",
+   "type": "Part-time",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://tinymoney.com/job/tread-athletics-content-marketing-manager/",
+   "company": "TinyMoney",
+   "title": "Content Marketing Manager",
+   "url": "https://tinymoney.com/job/tread-athletics-content-marketing-manager/",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Marketing",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://tinymoney.com/job/scout-motors-job-counsel-state-legislative-strategy/",
+   "company": "TinyMoney",
+   "title": "Counsel, State Legislative Strategy",
+   "url": "https://tinymoney.com/job/scout-motors-job-counsel-state-legislative-strategy/",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Finance & People",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://tinymoney.com/job/lowes-job-digital-brand-analyst-2/",
+   "company": "TinyMoney",
+   "title": "Digital Brand Analyst",
+   "url": "https://tinymoney.com/job/lowes-job-digital-brand-analyst-2/",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Marketing",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://tinymoney.com/job/craftwork-job-head-of-marketing/",
+   "company": "TinyMoney",
+   "title": "Head of Marketing",
+   "url": "https://tinymoney.com/job/craftwork-job-head-of-marketing/",
+   "location": "Charlotte, NC (Hybrid)",
+   "charlotte": true,
+   "remote": false,
+   "team": "Marketing",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://tinymoney.com/job/lendingtree-head-of-social-programmatic/",
+   "company": "TinyMoney",
+   "title": "Head of Social & Programmatic",
+   "url": "https://tinymoney.com/job/lendingtree-head-of-social-programmatic/",
+   "location": "Charlotte, NC (Hybrid)",
+   "charlotte": true,
+   "remote": false,
+   "team": "Other",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://tinymoney.com/job/hornets-job-manager-digital-media-partnerships/",
+   "company": "TinyMoney",
+   "title": "Manager, Digital Media & Partnerships",
+   "url": "https://tinymoney.com/job/hornets-job-manager-digital-media-partnerships/",
+   "location": "Charlotte Hornets",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://tinymoney.com/job/marketing-events-specialist/",
+   "company": "TinyMoney",
+   "title": "Marketing & Events Specialist",
+   "url": "https://tinymoney.com/job/marketing-events-specialist/",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Marketing",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://tinymoney.com/job/discovery-place-marketing-manager/",
+   "company": "TinyMoney",
+   "title": "Marketing Manager",
+   "url": "https://tinymoney.com/job/discovery-place-marketing-manager/",
+   "location": "Charlotte, NC (Hybrid)",
+   "charlotte": true,
+   "remote": false,
+   "team": "Marketing",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://tinymoney.com/job/whitewater-center-marketing-manager/",
+   "company": "TinyMoney",
+   "title": "Marketing Manager",
+   "url": "https://tinymoney.com/job/whitewater-center-marketing-manager/",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Marketing",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://tinymoney.com/job/northline-roofing-job-outside-sales-representative/",
+   "company": "TinyMoney",
+   "title": "Outside Sales Representative",
+   "url": "https://tinymoney.com/job/northline-roofing-job-outside-sales-representative/",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://tinymoney.com/job/atrium-job-program-coordinator-seacrest-studios/",
+   "company": "TinyMoney",
+   "title": "Program Coordinator, Seacrest Studios",
+   "url": "https://tinymoney.com/job/atrium-job-program-coordinator-seacrest-studios/",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Other",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://tinymoney.com/job/barings-job-senior-director-investment-content/",
+   "company": "TinyMoney",
+   "title": "Senior Director, Investment Content",
+   "url": "https://tinymoney.com/job/barings-job-senior-director-investment-content/",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Marketing",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://tinymoney.com/job/credit-karma-job-senior-editor-personal-loans/",
+   "company": "TinyMoney",
+   "title": "Senior Editor, Personal Loans",
+   "url": "https://tinymoney.com/job/credit-karma-job-senior-editor-personal-loans/",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Other",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://tinymoney.com/job/central-piedmont-job-social-media-manager/",
+   "company": "TinyMoney",
+   "title": "Social Media Manager",
+   "url": "https://tinymoney.com/job/central-piedmont-job-social-media-manager/",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Marketing",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://tinymoney.com/job/scout-motors-job-supervisor-talent-attraction/",
+   "company": "TinyMoney",
+   "title": "Supervisor, Talent Attraction",
+   "url": "https://tinymoney.com/job/scout-motors-job-supervisor-talent-attraction/",
+   "location": "Charlotte, NC (Hybrid)",
+   "charlotte": true,
+   "remote": false,
+   "team": "Finance & People",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://tinymoney.com/job/red-ventures-job-tech-lead-manager-growth/",
+   "company": "TinyMoney",
+   "title": "Tech Lead Manager, Growth",
+   "url": "https://tinymoney.com/job/red-ventures-job-tech-lead-manager-growth/",
+   "location": "Charlotte, NC (Hybrid)",
+   "charlotte": true,
+   "remote": false,
+   "team": "Marketing",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://tinymoney.com/job/metrolina-association-for-the-blind-job-vp-of-philanthropy/",
+   "company": "TinyMoney",
+   "title": "VP of Philanthropy",
+   "url": "https://tinymoney.com/job/metrolina-association-for-the-blind-job-vp-of-philanthropy/",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Other",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://tinymoney.com/job/bank-of-america-wealth-management-marketing-lead/",
+   "company": "TinyMoney",
+   "title": "Wealth Management Marketing Lead",
+   "url": "https://tinymoney.com/job/bank-of-america-wealth-management-marketing-lead/",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Marketing",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
+  {
+   "key": "site:https://tradier.com/company/careers/customer-service-representative-bilingual",
+   "company": "Tradier",
+   "title": "Customer Service Representative - English/Spanish Bilingual",
+   "url": "https://tradier.com/company/careers/customer-service-representative-bilingual",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Customer",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:07:31.071Z"
+  },
   {
    "key": "greenhouse:5059324007",
    "company": "AvidXchange",
@@ -1037,9 +1587,9 @@
    "company": "AvidXchange",
    "title": "Channel Account Executive",
    "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5251201007",
-   "location": "Virtual",
+   "location": "Remote · Virtual",
    "charlotte": false,
-   "remote": false,
+   "remote": true,
    "team": "Sales",
    "type": "",
    "posted": "2026-10-02T01:05:19.000Z",
@@ -1167,9 +1717,9 @@
    "company": "AvidXchange",
    "title": "Senior Capacity Planning Analyst",
    "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5262526007",
-   "location": "Charlotte, North Carolina, United States; Virtual",
+   "location": "Remote · Charlotte, North Carolina, United States; Virtual",
    "charlotte": true,
-   "remote": false,
+   "remote": true,
    "team": "Customer",
    "type": "",
    "posted": "2026-10-09T19:17:41.000Z",
@@ -1193,9 +1743,9 @@
    "company": "AvidXchange",
    "title": "Senior Pricing and Packaging Manager",
    "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5261464007",
-   "location": "Charlotte, North Carolina, United States; Virtual",
+   "location": "Remote · Charlotte, North Carolina, United States; Virtual",
    "charlotte": true,
-   "remote": false,
+   "remote": true,
    "team": "Marketing",
    "type": "",
    "posted": "2026-10-12T14:15:01.000Z",
@@ -1206,9 +1756,9 @@
    "company": "AvidXchange",
    "title": "Senior Product Marketing Manager (Integrations)",
    "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5293361007",
-   "location": "Virtual",
+   "location": "Remote · Virtual",
    "charlotte": false,
-   "remote": false,
+   "remote": true,
    "team": "Marketing",
    "type": "",
    "posted": "2026-11-18T16:00:06.000Z",
@@ -1219,9 +1769,9 @@
    "company": "AvidXchange",
    "title": "Senior Product Marketing Manager (Verticals)",
    "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5293359007",
-   "location": "Virtual",
+   "location": "Remote · Virtual",
    "charlotte": false,
-   "remote": false,
+   "remote": true,
    "team": "Marketing",
    "type": "",
    "posted": "2026-11-16T20:25:53.000Z",
@@ -1284,9 +1834,9 @@
    "company": "AvidXchange",
    "title": "Strategic Partnerships Director",
    "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5256900007",
-   "location": "Charlotte, North Carolina, United States; Virtual",
+   "location": "Remote · Charlotte, North Carolina, United States; Virtual",
    "charlotte": true,
-   "remote": false,
+   "remote": true,
    "team": "Sales",
    "type": "",
    "posted": "2026-10-07T15:13:03.000Z",
@@ -1469,7 +2019,7 @@
    "location": "Charlotte, NC",
    "charlotte": true,
    "remote": false,
-   "team": "Other",
+   "team": "Operations",
    "type": "Full-time",
    "posted": "2026-10-20T15:50:21.837Z",
    "first_seen": "2026-11-30T04:39:08.592Z"
@@ -1482,7 +2032,7 @@
    "location": "Charlotte, US",
    "charlotte": true,
    "remote": false,
-   "team": "Other",
+   "team": "Operations",
    "type": "Full-time",
    "posted": "2026-11-24T15:58:24.552Z",
    "first_seen": "2026-11-30T04:39:08.592Z"
@@ -1573,7 +2123,7 @@
    "location": "ATLANTA, GA",
    "charlotte": false,
    "remote": false,
-   "team": "Other",
+   "team": "Operations",
    "type": "Part-time",
    "posted": "2026-10-16T13:43:46.339Z",
    "first_seen": "2026-11-30T04:39:08.592Z"
@@ -1815,6 +2365,11 @@
  ],
  "history": {
   "2026-11-30": {
+   "Botsplash": 5,
+   "CLT Startup House": 1,
+   "DebtBook": 15,
+   "TinyMoney": 21,
+   "Tradier": 1,
    "AvidXchange": 23,
    "FastBreak.ai": 6,
    "Laundry2U/Laundrolabs": 6,
