@@ -72,6 +72,20 @@ test('Workday reader (Lowe\'s): URL, posted date and location', () => {
   assert.ok(kept.every(j => /Charlotte|Mooresville/.test(j.location)), kept.map(j => j.location).join(','));
 });
 
+test('Phenom reader (Lowe\'s): category page paging, Charlotte roles only', () => {
+  const html = fx('phenom.html');
+  const src = { categoryUrl: 'https://talent.lowes.com/us/en/c/technology-jobs' };
+  assert.equal(corp.READERS.phenom.requests(src, 0).url, 'https://talent.lowes.com/us/en/c/technology-jobs');
+  assert.equal(corp.READERS.phenom.requests(src, 1).url, 'https://talent.lowes.com/us/en/c/technology-jobs?from=10&s=1');
+  assert.equal(corp.READERS.phenom.more(html, 1), false);   // 19 total: two pages
+  assert.equal(corp.READERS.phenom.more(html, 0), true);
+  const jobs = corp.selectJobs(corp.READERS.phenom.parse(html, src), "Lowe's", 25);
+  assert.ok(jobs.some(j => j.title === 'Lead AI Engineer - AI Platform' && j.role === 'Data & AI'));
+  assert.ok(jobs.some(j => j.title === 'Sr Network Security Engineer' && j.role === 'Security'));
+  assert.ok(!jobs.some(j => /Kirkland|Winston/.test(j.location)), jobs.map(j => j.location).join(','));
+  jobs.forEach(j => assert.match(j.url, /^https:\/\/lowes\.wd5\.myworkdayjobs\.com\/LWS_External_CS\/job\/.+_JR-\d+(-\d+)?$/));
+});
+
 test('Eightfold reader (Microsoft): keeps roles listing Charlotte among several cities', () => {
   const data = JSON.parse(fx('eightfold.json'));
   const src = { host: 'apply.careers.microsoft.com', domain: 'microsoft.com', location: 'Charlotte, North Carolina, United States' };

@@ -118,3 +118,10 @@ No cost: all sources are free public job pages; the run grows by about a minute.
   the corporate view directly.
 - Workflow: a separate `continue-on-error` step, so a corporate failure never blocks the
   startup feed.
+- **Lowe's correction (first live run):** its Workday board answers HTTP 429 to the very first
+  request from GitHub's servers, so Lowe's is read through talent.lowes.com (Phenom), whose pages
+  embed their search results: the Technology category landing page, `/c/technology-jobs`, two
+  requests, 12 Charlotte roles. Paging `/search-results?category=…` with `from=` silently drops the
+  category; the landing page pages correctly. The Workday reader stays for phase 2 (banks).
+- Microsoft's 429 in the first main run came from running right after the PR's dry run; it read
+  fine in the dry run and should on the daily run.

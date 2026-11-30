@@ -28,14 +28,8 @@
     },
     {
       "name": "Lowe's",
-      "_why": "Workday behind talent.lowes.com. Facets: job families Digital + Technology; locations Charlotte Technology Hub + Mooresville HQ (SSC). Facet ids are Workday's and can change; a run that finds none says so in its summary.",
-      "sources": [{
-        "system": "workday", "host": "lowes.wd5.myworkdayjobs.com", "tenant": "lowes", "site": "LWS_External_CS",
-        "facets": {
-          "jobFamilyGroup": ["02b0c958653f01dc63f0e6fafb055345", "02b0c958653f01d9810ce8fafb055745"],
-          "locationMainGroup": ["8ec9148beca410141b721ebdaf9e0000", "02b0c958653f01368c99bf101406859a"]
-        }
-      }]
+      "_why": "Read through talent.lowes.com (Phenom), Technology category. Its Workday board refuses requests from GitHub's servers (HTTP 429 on the first request).",
+      "sources": [{ "system": "phenom", "categoryUrl": "https://talent.lowes.com/us/en/c/technology-jobs" }]
     },
     {
       "name": "Microsoft",
