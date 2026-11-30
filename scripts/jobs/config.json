@@ -30,6 +30,7 @@
     "Finzly": { "link": "https://finzly.com/careers/#openroles", "_why": "roles on its own pages; the site drops automated requests, so it is linked, not read (2026-11-30)" },
 
     "gBETA Charlotte": { "none": true, "_why": "its site is gener8tor's, whose board lists national roles" },
+    "NC IDEA": { "none": true, "_why": "Durham-based foundation; ncidea.org/now-hiring says no openings (2026-11-30), and the site turns the feed away" },
     "Zinnia": { "none": true, "_why": "shut down (owner, 2026-11-30)" },
     "Defiance Ventures": { "none": true, "_why": "venture firm; its site links to portfolio companies' job boards" },
     "StreetFair": { "ats": "ashby", "slug": "thumbtack", "localOnly": true, "_why": "acquired by Thumbtack; only its Charlotte-area roles" },

@@ -45,7 +45,9 @@ bottom of subsalt.ai/about, now named in config (a careers page named in config 
 when it doesn't look like one). Its sheet website should change to subsalt.ai.
 PairPEO hires through careers.pairpeo.com, a one-role page not linked from its site; read with
 `{jobPage: url}`.
-Left: NC IDEA (site erroring), Carolina Fintech Hub (refuses connections) — both ecosystem orgs.
+NC IDEA: its site turns the feed away (error 520), and ncidea.org/now-hiring says it has no openings;
+it is Durham-based, so it is skipped.
+Left: Carolina Fintech Hub (refuses connections), an ecosystem org.
 
 ---
 
