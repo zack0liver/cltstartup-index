@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T05:07:31.071Z",
+ "generated": "2026-11-30T05:34:03.113Z",
  "algorithm": "jobs-1",
  "companies": [
   {
@@ -11,27 +11,7 @@
    "board_url": "https://job-boards.greenhouse.io/avidxchangeinc"
   },
   {
-   "company": "TinyMoney",
-   "ecosystem": false,
-   "status": "board",
-   "open": 21,
-   "discovery": {
-    "version": 3,
-    "checked": "2026-11-30T05:08:33.280Z",
-    "source": {
-     "ats": "site",
-     "url": "https://tinymoney.com/jobs/"
-    },
-    "careers_url": "https://tinymoney.com/jobs/",
-    "link_only": "",
-    "others": []
-   },
-   "careers_url": "https://tinymoney.com/jobs/",
-   "ats": "site",
-   "board_url": "https://tinymoney.com/jobs/"
-  },
-  {
-   "company": "DebtBook",
+   "company": "Monetary",
    "ecosystem": false,
    "status": "board",
    "open": 15,
@@ -99,6 +79,14 @@
    "board_url": "https://jobs.ashbyhq.com/aiwyn"
   },
   {
+   "company": "Craftwork",
+   "ecosystem": false,
+   "status": "board",
+   "open": 2,
+   "ats": "yc",
+   "board_url": "https://www.ycombinator.com/companies/craftwork/jobs"
+  },
+  {
    "company": "LeanTaaS",
    "ecosystem": false,
    "status": "board",
@@ -113,6 +101,14 @@
    "open": 2,
    "ats": "ashby",
    "board_url": "https://jobs.ashbyhq.com/old-well-labs"
+  },
+  {
+   "company": "Pet Screening",
+   "ecosystem": false,
+   "status": "board",
+   "open": 2,
+   "ats": "rippling",
+   "board_url": "https://ats.rippling.com/pet-screening-job-board/jobs"
   },
   {
    "company": "CLT Startup House",
@@ -277,20 +273,6 @@
    "careers_url": "https://www.civiceye.com/about-us/career/"
   },
   {
-   "company": "Craftwork",
-   "ecosystem": false,
-   "status": "none",
-   "open": 0,
-   "discovery": {
-    "version": 3,
-    "checked": "2026-11-30T05:07:38.502Z",
-    "source": null,
-    "careers_url": "",
-    "link_only": "",
-    "others": []
-   }
-  },
-  {
    "company": "CreativeCo Capital",
    "ecosystem": true,
    "status": "none",
@@ -359,6 +341,7 @@
    "ecosystem": false,
    "status": "none",
    "open": 0,
+   "local_only": true,
    "discovery": {
     "version": 3,
     "checked": "2026-11-30T05:09:38.375Z",
@@ -594,17 +577,10 @@
   {
    "company": "Passport",
    "ecosystem": false,
-   "status": "careers-page",
+   "status": "board",
    "open": 0,
-   "discovery": {
-    "version": 3,
-    "checked": "2026-11-30T05:09:07.318Z",
-    "source": null,
-    "careers_url": "https://www.passportinc.com/company/careers/",
-    "link_only": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=d23cef2c-fce4-4674-b862-6dab50ccc850&ccId=19000101_000001&lang=en_US",
-    "others": []
-   },
-   "careers_url": "https://www.passportinc.com/company/careers/"
+   "ats": "adp",
+   "board_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=d23cef2c-fce4-4674-b862-6dab50ccc850&ccId=19000101_000001&lang=en_US"
   },
   {
    "company": "Path",
@@ -619,21 +595,6 @@
     "link_only": "",
     "others": []
    }
-  },
-  {
-   "company": "Pet Screening",
-   "ecosystem": false,
-   "status": "careers-page",
-   "open": 0,
-   "discovery": {
-    "version": 3,
-    "checked": "2026-11-30T05:08:17.986Z",
-    "source": null,
-    "careers_url": "https://www.petscreening.com/careers",
-    "link_only": "https://ats.rippling.com/pet-screening-job-board",
-    "others": []
-   },
-   "careers_url": "https://www.petscreening.com/careers"
   },
   {
    "company": "Phoozy",
@@ -825,7 +786,15 @@
    "ecosystem": false,
    "status": "none",
    "open": 0,
-   "note": "skipped in config"
+   "local_only": true,
+   "discovery": {
+    "version": 3,
+    "checked": "2026-11-30T05:34:16.864Z",
+    "source": null,
+    "careers_url": "https://goodbuygear.com/pages/careers",
+    "link_only": "https://recruiting.paylocity.com/recruiting/jobs/All/84800a9b-7ffe-46ff-8c2d-48b7adfff621/GoodBuy-Gear-Inc",
+    "others": []
+   }
   },
   {
    "company": "Storybutton",
@@ -844,17 +813,11 @@
   {
    "company": "StreetFair",
    "ecosystem": false,
-   "status": "none",
+   "status": "board",
    "open": 0,
-   "discovery": {
-    "version": 3,
-    "checked": "2026-11-30T05:07:48.513Z",
-    "source": null,
-    "careers_url": "",
-    "link_only": "",
-    "others": [],
-    "note": "website did not load"
-   }
+   "local_only": true,
+   "ats": "ashby",
+   "board_url": "https://jobs.ashbyhq.com/thumbtack"
   },
   {
    "company": "Subsalt",
@@ -913,6 +876,13 @@
     "link_only": "",
     "others": []
    }
+  },
+  {
+   "company": "TinyMoney",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "note": "skipped in config"
   },
   {
    "company": "Topbins",
@@ -1011,6 +981,58 @@
  ],
  "jobs": [
   {
+   "key": "yc:118231",
+   "company": "Craftwork",
+   "title": "Brand Design Intern",
+   "url": "https://www.ycombinator.com/companies/craftwork/jobs/ZHGXyxX-brand-design-intern",
+   "location": "Charlotte, NC, US",
+   "charlotte": true,
+   "remote": false,
+   "team": "Product & Design",
+   "type": "Internship",
+   "posted": "",
+   "first_seen": "2026-11-30T05:34:03.113Z"
+  },
+  {
+   "key": "yc:120531",
+   "company": "Craftwork",
+   "title": "Head of Marketing",
+   "url": "https://www.ycombinator.com/companies/craftwork/jobs/LIGeaVt-head-of-marketing",
+   "location": "Charlotte, NC, US",
+   "charlotte": true,
+   "remote": false,
+   "team": "Marketing",
+   "type": "Full-time",
+   "posted": "",
+   "first_seen": "2026-11-30T05:34:03.113Z"
+  },
+  {
+   "key": "rippling:00c3ec0a-c60f-46a7-8899-9bcd07579267",
+   "company": "Pet Screening",
+   "title": "Multimedia Designer",
+   "url": "https://ats.rippling.com/pet-screening-job-board/jobs/00c3ec0a-c60f-46a7-8899-9bcd07579267",
+   "location": "Mooresville, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Marketing",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:34:03.113Z"
+  },
+  {
+   "key": "rippling:918da39b-3066-42c9-9c33-9dc43c129e8f",
+   "company": "Pet Screening",
+   "title": "Short Term Rental Account Executive",
+   "url": "https://ats.rippling.com/pet-screening-job-board/jobs/918da39b-3066-42c9-9c33-9dc43c129e8f",
+   "location": "Mooresville, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-11-30T05:34:03.113Z"
+  },
+  {
    "key": "site:https://www.botsplash.com/jobs/business-development-representative",
    "company": "Botsplash",
    "title": "Business Development Representative",
@@ -1078,19 +1100,19 @@
   {
    "key": "site:https://cltstartuphouse.com/careers/community-manager.html",
    "company": "CLT Startup House",
-   "title": "Community Engagement Manager.",
+   "title": "Community Engagement Manager",
    "url": "https://cltstartuphouse.com/careers/community-manager.html",
-   "location": "On-site Full-time · W-2 $50–70K Charlotte, NC Reports to Drew Burdick",
+   "location": "Charlotte area (on-site)",
    "charlotte": true,
    "remote": false,
    "team": "Other",
-   "type": "",
+   "type": "Full-time",
    "posted": "",
    "first_seen": "2026-11-30T05:07:31.071Z"
   },
   {
    "key": "greenhouse:4747838005",
-   "company": "DebtBook",
+   "company": "Monetary",
    "title": "Associate Quantitative Strategist",
    "url": "https://job-boards.greenhouse.io/monetary/jobs/4747838005",
    "location": "Charlotte, NC",
@@ -1103,7 +1125,7 @@
   },
   {
    "key": "greenhouse:4746216005",
-   "company": "DebtBook",
+   "company": "Monetary",
    "title": "Capital Markets Account Executive",
    "url": "https://job-boards.greenhouse.io/monetary/jobs/4746216005",
    "location": "Charlotte, NC",
@@ -1116,7 +1138,7 @@
   },
   {
    "key": "greenhouse:4750861005",
-   "company": "DebtBook",
+   "company": "Monetary",
    "title": "Contracts & Legal Operations Specialist",
    "url": "https://job-boards.greenhouse.io/monetary/jobs/4750861005",
    "location": "Charlotte, NC",
@@ -1129,7 +1151,7 @@
   },
   {
    "key": "greenhouse:4747553005",
-   "company": "DebtBook",
+   "company": "Monetary",
    "title": "Customer Support Associate",
    "url": "https://job-boards.greenhouse.io/monetary/jobs/4747553005",
    "location": "Charlotte, NC",
@@ -1142,7 +1164,7 @@
   },
   {
    "key": "greenhouse:4747839005",
-   "company": "DebtBook",
+   "company": "Monetary",
    "title": "Enterprise Account Executive",
    "url": "https://job-boards.greenhouse.io/monetary/jobs/4747839005",
    "location": "Charlotte, NC",
@@ -1155,7 +1177,7 @@
   },
   {
    "key": "greenhouse:4758236005",
-   "company": "DebtBook",
+   "company": "Monetary",
    "title": "Executive Assistant",
    "url": "https://job-boards.greenhouse.io/monetary/jobs/4758236005",
    "location": "Charlotte, NC",
@@ -1168,7 +1190,7 @@
   },
   {
    "key": "greenhouse:4747840005",
-   "company": "DebtBook",
+   "company": "Monetary",
    "title": "Mid-Market Account Manager",
    "url": "https://job-boards.greenhouse.io/monetary/jobs/4747840005",
    "location": "Charlotte, NC",
@@ -1181,7 +1203,7 @@
   },
   {
    "key": "greenhouse:4747833005",
-   "company": "DebtBook",
+   "company": "Monetary",
    "title": "Sales Development Representative",
    "url": "https://job-boards.greenhouse.io/monetary/jobs/4747833005",
    "location": "Charlotte, NC",
@@ -1194,7 +1216,7 @@
   },
   {
    "key": "greenhouse:4754757005",
-   "company": "DebtBook",
+   "company": "Monetary",
    "title": "Senior Information Security Engineer",
    "url": "https://job-boards.greenhouse.io/monetary/jobs/4754757005",
    "location": "Charlotte, NC",
@@ -1207,7 +1229,7 @@
   },
   {
    "key": "greenhouse:4746195005",
-   "company": "DebtBook",
+   "company": "Monetary",
    "title": "Senior Partnership Sales Manager",
    "url": "https://job-boards.greenhouse.io/monetary/jobs/4746195005",
    "location": "Charlotte, NC",
@@ -1220,7 +1242,7 @@
   },
   {
    "key": "greenhouse:4747834005",
-   "company": "DebtBook",
+   "company": "Monetary",
    "title": "Senior Software Engineer",
    "url": "https://job-boards.greenhouse.io/monetary/jobs/4747834005",
    "location": "Charlotte, NC",
@@ -1233,7 +1255,7 @@
   },
   {
    "key": "greenhouse:4600358005",
-   "company": "DebtBook",
+   "company": "Monetary",
    "title": "SMB Account Manager",
    "url": "https://job-boards.greenhouse.io/monetary/jobs/4600358005",
    "location": "Charlotte, NC",
@@ -1246,7 +1268,7 @@
   },
   {
    "key": "greenhouse:4747836005",
-   "company": "DebtBook",
+   "company": "Monetary",
    "title": "Software Engineer",
    "url": "https://job-boards.greenhouse.io/monetary/jobs/4747836005",
    "location": "Charlotte, NC",
@@ -1259,7 +1281,7 @@
   },
   {
    "key": "greenhouse:4755031005",
-   "company": "DebtBook",
+   "company": "Monetary",
    "title": "Software Engineering Manager",
    "url": "https://job-boards.greenhouse.io/monetary/jobs/4755031005",
    "location": "Charlotte, NC",
@@ -1272,7 +1294,7 @@
   },
   {
    "key": "greenhouse:4758462005",
-   "company": "DebtBook",
+   "company": "Monetary",
    "title": "Solutions Consultant (Presales)",
    "url": "https://job-boards.greenhouse.io/monetary/jobs/4758462005",
    "location": "Charlotte, NC",
@@ -1281,279 +1303,6 @@
    "team": "Sales",
    "type": "",
    "posted": "2026-11-24T20:19:47.000Z",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "site:https://tinymoney.com/job/octagon-job-account-manager-golf-sponsorships/",
-   "company": "TinyMoney",
-   "title": "Account Manager, Golf Sponsorships",
-   "url": "https://tinymoney.com/job/octagon-job-account-manager-golf-sponsorships/",
-   "location": "Charlotte, NC (Hybrid)",
-   "charlotte": true,
-   "remote": false,
-   "team": "Sales",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "site:https://tinymoney.com/job/social-design-house-job-art-director/",
-   "company": "TinyMoney",
-   "title": "Art Director",
-   "url": "https://tinymoney.com/job/social-design-house-job-art-director/",
-   "location": "Charlotte, NC (Remote)",
-   "charlotte": true,
-   "remote": true,
-   "team": "Other",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "site:https://tinymoney.com/job/dyer-co-job-client-services-associate-part-time/",
-   "company": "TinyMoney",
-   "title": "Client Services Associate (part-time)",
-   "url": "https://tinymoney.com/job/dyer-co-job-client-services-associate-part-time/",
-   "location": "Charlotte, NC (Hybrid)",
-   "charlotte": true,
-   "remote": false,
-   "team": "Customer",
-   "type": "Part-time",
-   "posted": "",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "site:https://tinymoney.com/job/tread-athletics-content-marketing-manager/",
-   "company": "TinyMoney",
-   "title": "Content Marketing Manager",
-   "url": "https://tinymoney.com/job/tread-athletics-content-marketing-manager/",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Marketing",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "site:https://tinymoney.com/job/scout-motors-job-counsel-state-legislative-strategy/",
-   "company": "TinyMoney",
-   "title": "Counsel, State Legislative Strategy",
-   "url": "https://tinymoney.com/job/scout-motors-job-counsel-state-legislative-strategy/",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Finance & People",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "site:https://tinymoney.com/job/lowes-job-digital-brand-analyst-2/",
-   "company": "TinyMoney",
-   "title": "Digital Brand Analyst",
-   "url": "https://tinymoney.com/job/lowes-job-digital-brand-analyst-2/",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Marketing",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "site:https://tinymoney.com/job/craftwork-job-head-of-marketing/",
-   "company": "TinyMoney",
-   "title": "Head of Marketing",
-   "url": "https://tinymoney.com/job/craftwork-job-head-of-marketing/",
-   "location": "Charlotte, NC (Hybrid)",
-   "charlotte": true,
-   "remote": false,
-   "team": "Marketing",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "site:https://tinymoney.com/job/lendingtree-head-of-social-programmatic/",
-   "company": "TinyMoney",
-   "title": "Head of Social & Programmatic",
-   "url": "https://tinymoney.com/job/lendingtree-head-of-social-programmatic/",
-   "location": "Charlotte, NC (Hybrid)",
-   "charlotte": true,
-   "remote": false,
-   "team": "Other",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "site:https://tinymoney.com/job/hornets-job-manager-digital-media-partnerships/",
-   "company": "TinyMoney",
-   "title": "Manager, Digital Media & Partnerships",
-   "url": "https://tinymoney.com/job/hornets-job-manager-digital-media-partnerships/",
-   "location": "Charlotte Hornets",
-   "charlotte": true,
-   "remote": false,
-   "team": "Sales",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "site:https://tinymoney.com/job/marketing-events-specialist/",
-   "company": "TinyMoney",
-   "title": "Marketing & Events Specialist",
-   "url": "https://tinymoney.com/job/marketing-events-specialist/",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Marketing",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "site:https://tinymoney.com/job/discovery-place-marketing-manager/",
-   "company": "TinyMoney",
-   "title": "Marketing Manager",
-   "url": "https://tinymoney.com/job/discovery-place-marketing-manager/",
-   "location": "Charlotte, NC (Hybrid)",
-   "charlotte": true,
-   "remote": false,
-   "team": "Marketing",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "site:https://tinymoney.com/job/whitewater-center-marketing-manager/",
-   "company": "TinyMoney",
-   "title": "Marketing Manager",
-   "url": "https://tinymoney.com/job/whitewater-center-marketing-manager/",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Marketing",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "site:https://tinymoney.com/job/northline-roofing-job-outside-sales-representative/",
-   "company": "TinyMoney",
-   "title": "Outside Sales Representative",
-   "url": "https://tinymoney.com/job/northline-roofing-job-outside-sales-representative/",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Sales",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "site:https://tinymoney.com/job/atrium-job-program-coordinator-seacrest-studios/",
-   "company": "TinyMoney",
-   "title": "Program Coordinator, Seacrest Studios",
-   "url": "https://tinymoney.com/job/atrium-job-program-coordinator-seacrest-studios/",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Other",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "site:https://tinymoney.com/job/barings-job-senior-director-investment-content/",
-   "company": "TinyMoney",
-   "title": "Senior Director, Investment Content",
-   "url": "https://tinymoney.com/job/barings-job-senior-director-investment-content/",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Marketing",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "site:https://tinymoney.com/job/credit-karma-job-senior-editor-personal-loans/",
-   "company": "TinyMoney",
-   "title": "Senior Editor, Personal Loans",
-   "url": "https://tinymoney.com/job/credit-karma-job-senior-editor-personal-loans/",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Other",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "site:https://tinymoney.com/job/central-piedmont-job-social-media-manager/",
-   "company": "TinyMoney",
-   "title": "Social Media Manager",
-   "url": "https://tinymoney.com/job/central-piedmont-job-social-media-manager/",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Marketing",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "site:https://tinymoney.com/job/scout-motors-job-supervisor-talent-attraction/",
-   "company": "TinyMoney",
-   "title": "Supervisor, Talent Attraction",
-   "url": "https://tinymoney.com/job/scout-motors-job-supervisor-talent-attraction/",
-   "location": "Charlotte, NC (Hybrid)",
-   "charlotte": true,
-   "remote": false,
-   "team": "Finance & People",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "site:https://tinymoney.com/job/red-ventures-job-tech-lead-manager-growth/",
-   "company": "TinyMoney",
-   "title": "Tech Lead Manager, Growth",
-   "url": "https://tinymoney.com/job/red-ventures-job-tech-lead-manager-growth/",
-   "location": "Charlotte, NC (Hybrid)",
-   "charlotte": true,
-   "remote": false,
-   "team": "Marketing",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "site:https://tinymoney.com/job/metrolina-association-for-the-blind-job-vp-of-philanthropy/",
-   "company": "TinyMoney",
-   "title": "VP of Philanthropy",
-   "url": "https://tinymoney.com/job/metrolina-association-for-the-blind-job-vp-of-philanthropy/",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Other",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "site:https://tinymoney.com/job/bank-of-america-wealth-management-marketing-lead/",
-   "company": "TinyMoney",
-   "title": "Wealth Management Marketing Lead",
-   "url": "https://tinymoney.com/job/bank-of-america-wealth-management-marketing-lead/",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Marketing",
-   "type": "",
-   "posted": "",
    "first_seen": "2026-11-30T05:07:31.071Z"
   },
   {
@@ -2365,10 +2114,11 @@
  ],
  "history": {
   "2026-11-30": {
+   "Craftwork": 2,
+   "Pet Screening": 2,
    "Botsplash": 5,
    "CLT Startup House": 1,
-   "DebtBook": 15,
-   "TinyMoney": 21,
+   "Monetary": 15,
    "Tradier": 1,
    "AvidXchange": 23,
    "FastBreak.ai": 6,
