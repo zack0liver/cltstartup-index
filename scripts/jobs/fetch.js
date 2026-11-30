@@ -21,6 +21,9 @@ const lib = require('./lib.js');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const ALGORITHM = 'jobs-1';
+// Bump when discovery changes so cached results are redone on the next run.
+const DISCOVERY_VERSION = 3;
+const MAX_JOB_PAGES = 30;
 const UA = 'Mozilla/5.0 (compatible; careers-feed/1.0)';
 
 function args() {
@@ -57,7 +60,7 @@ async function readBoard(source) {
 
 // Look at the company's own site for a job board, or failing that, job listings in its careers page.
 async function discover(profile, cfg) {
-  const result = { checked: new Date().toISOString(), source: null, careers_url: '', link_only: '', others: [] };
+  const result = { version: DISCOVERY_VERSION, checked: new Date().toISOString(), source: null, careers_url: '', link_only: '', others: [] };
   if (!profile.domain) return Object.assign(result, { note: 'no website in the directory' });
   const base = 'https://' + profile.domain.replace(/\/+$/, '') + '/';
   const pages = [];
@@ -71,8 +74,8 @@ async function discover(profile, cfg) {
     } catch (e) { pages.push({ url: url, ok: false, html: '' }); return null; }
   };
 
-  const home = await visit(cfg.careers || base);
-  const candidates = [];
+  const home = await visit(base);
+  const candidates = cfg.careers ? [cfg.careers] : [];
   if (home && home.ok) lib.findCareersLinks(home.html, home.url).slice(0, 2).forEach(u => candidates.push(u));
   cfg.careersPaths.forEach(p => candidates.push(new URL(p, base).toString()));
 
@@ -82,11 +85,16 @@ async function discover(profile, cfg) {
     if (boards.some(b => b.ats !== 'link')) break;
     const page = await visit(url);
     if (!page || !page.ok) continue;
-    if (!result.careers_url && page.url.replace(/\/$/, '') !== base.replace(/\/$/, '')) result.careers_url = page.url;
+    if (!result.careers_url && page.url.replace(/\/$/, '') !== base.replace(/\/$/, '') &&
+        lib.looksLikeCareersPage(page.html, home && home.html)) result.careers_url = page.url;
     boards = boards.concat(boardsIn(page));
+    if (boards.some(b => b.ats !== 'link')) break;
     const ld = lib.parseJsonLdJobs(page.html, page.url);
-    if (ld.length && !boards.some(b => b.ats !== 'link')) {
-      result.source = { ats: 'careers-page', url: page.url };
+    if (ld.length) { result.source = { ats: 'careers-page', url: page.url }; break; }
+    // A plain careers page whose openings link to pages of their own.
+    if (lib.looksLikeCareersPage(page.html, home && home.html) && lib.findJobPageLinks(page.html, page.url).length) {
+      result.source = { ats: 'site', url: page.url };
+      result.careers_url = page.url;
       break;
     }
   }
@@ -132,7 +140,7 @@ async function main() {
       disc = { source: { ats: conf.ats, slug: conf.slug }, careers_url: conf.careers || '', confirmed: true };
     } else {
       const prev = prevCompany.get(p.name);
-      const fresh_enough = prev && prev.discovery && !opt.rediscover &&
+      const fresh_enough = prev && prev.discovery && !opt.rediscover && prev.discovery.version === DISCOVERY_VERSION &&
         (now - Date.parse(prev.discovery.checked || 0)) < staleAfter;
       disc = fresh_enough ? prev.discovery : await discover(p, Object.assign({ careers: conf.careers }, cfg));
       row.discovery = disc;
@@ -163,6 +171,26 @@ async function main() {
         const page = await get(src.url, 'text/html');
         if (page.status !== 200) throw new Error('HTTP ' + page.status);
         const jobs = lib.normalizeJobs(lib.parseJsonLdJobs(page.text, page.url), p.name, 'page');
+        jobs.forEach(j => fresh.push(j));
+        row.status = 'board';
+        row.open = jobs.length;
+      } else if (src && src.ats === 'site') {
+        boardsTried++;
+        row.ats = 'site';
+        row.board_url = src.url;
+        const page = await get(src.url, 'text/html');
+        if (page.status !== 200) throw new Error('HTTP ' + page.status);
+        const raw = [];
+        for (const link of lib.findJobPageLinks(page.text, page.url).slice(0, MAX_JOB_PAGES)) {
+          let job = null;
+          try {
+            const d = await get(link.url, 'text/html');
+            if (d.status === 200) job = lib.parseJobDetail(d.text, link.url);
+          } catch (e) { /* keep the listing's own title below */ }
+          raw.push(Object.assign({ id: link.url, url: link.url, locations: [], team: '', type: '', workplace: '', posted: '' },
+            job || {}, { title: (job && job.title) || link.title, url: link.url }));
+        }
+        const jobs = lib.normalizeJobs(raw, p.name, 'site');
         jobs.forEach(j => fresh.push(j));
         row.status = 'board';
         row.open = jobs.length;

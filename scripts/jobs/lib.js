@@ -163,6 +163,20 @@ function findBoards(html) {
   return found;
 }
 
+const CAREERS_LABEL = /^(see )?(careers?|jobs|join (us|our team|the team)|we'?re hiring|now hiring|hiring|open (roles|positions)|current openings|job openings|work (at|for) [a-z0-9 .]+)( →| ->|!)?$/i;
+const CAREERS_PATH = /\/(careers?|jobs|join-us|join-our-team|join-the-team|we-are-hiring|hiring|open-(roles|positions)|openings|job-openings)\/?$/i;
+
+// Does a fetched page look like a careers page (and not a soft 404 or the home page again)?
+function looksLikeCareersPage(html, homeHtml) {
+  const h = String(html || '');
+  if (!h || (homeHtml && h === homeHtml)) return false;
+  const title = ((/<title[^>]*>([\s\S]*?)<\/title>/i.exec(h) || [])[1] || '');
+  const heads = (h.match(/<h[12][^>]*>[\s\S]*?<\/h[12]>/gi) || []).slice(0, 6).join(' ');
+  const text = pulse.decodeEntities((title + ' ' + heads).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
+  if (/\b(404|not found|page doesn'?t exist)\b/i.test(title)) return false;
+  return /\bcareers?\b|\bjobs?\b|\bhiring\b|join (our|the) team|open (roles|positions)|\bopenings\b|work (at|with) us/i.test(text);
+}
+
 // Same-site links that look like a careers page, best first.
 function findCareersLinks(html, baseUrl) {
   const out = [];
@@ -172,16 +186,90 @@ function findCareersLinks(html, baseUrl) {
   while ((m = re.exec(String(html || '')))) {
     const href = m[1].trim();
     const label = m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
-    if (!/careers?|jobs?|join|hiring|work[- ]with[- ]us|open (roles|positions)/.test(href.toLowerCase() + ' ' + label)) continue;
-    let abs;
-    try { abs = new URL(href, baseUrl).toString(); } catch (e) { continue; }
+    let abs, pathname;
+    try { const u = new URL(href, baseUrl); abs = u.toString(); pathname = u.pathname.toLowerCase(); } catch (e) { continue; }
     if (!/^https?:/.test(abs)) continue;
+    // Whole words only: "/articles/path-joins-nvidia", "/features/jobboard" and a
+    // "Join" newsletter button are not careers pages.
+    const byLabel = label.length <= 40 && CAREERS_LABEL.test(label);
+    const byPath = CAREERS_PATH.test(pathname);
+    if (!byLabel && !byPath) continue;
     const h = pulse.hostOf(abs);
     if (h !== host && !h.endsWith('.' + host)) continue;            // board links are handled by findBoards
-    const rank = /careers?|jobs?/.test(label + href.toLowerCase()) ? 0 : 1;
+    const rank = (byPath ? 0 : 1) + (/careers?|jobs/.test(label + pathname) ? 0 : 1);
     if (!out.some(o => o.url === abs)) out.push({ url: abs, rank: rank });
   }
   return out.sort((a, b) => a.rank - b.rank).map(o => o.url);
+}
+
+// ── Plain careers pages (no hiring system) ───────────────────
+// Many small companies list each opening as a link to its own page under the
+// careers page: /company/careers/customer-service-representative. Navigation
+// pages that live there too (benefits, culture…) are left out by name.
+
+const NOT_A_JOB = /^(benefits|perks|culture|our culture|life at\b.*|our (team|values|story|mission)|values|team|about( us)?|faq|faqs|apply( now)?|view (all|more|jobs|openings|positions|roles)|see (all|more|openings|open positions)|learn more|read more|careers?|jobs|open (positions|roles)|openings|internships?|students|university|diversity.*|inclusion|equal opportunity|privacy.*|terms.*|back|next|previous|home|contact( us)?|search|explore|join (us|our team))$/i;
+
+function cleanText(s) {
+  return pulse.decodeEntities(String(s || '').replace(/<svg[\s\S]*?<\/svg>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+}
+
+function findJobPageLinks(html, pageUrl) {
+  let base;
+  try { base = new URL(pageUrl); } catch (e) { return []; }
+  const basePath = base.pathname.replace(/\/+$/, '');
+  const out = [], seen = new Set();
+  const re = /<a\b[^>]*href\s*=\s*["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  let m;
+  while ((m = re.exec(String(html || '')))) {
+    let u;
+    try { u = new URL(m[1].trim(), base); } catch (e) { continue; }
+    if (pulse.hostOf(u.href) !== pulse.hostOf(base.href)) continue;
+    const p = u.pathname.replace(/\/+$/, '');
+    const child = basePath && p.indexOf(basePath + '/') === 0 && p.length > basePath.length + 3;
+    const jobPath = /\/(jobs?|careers?|positions?|openings?|roles?|opportunities)\/[a-z0-9][a-z0-9-]{2,}$/i.test(p);
+    if (!child && !jobPath) continue;
+    const heading = /<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/i.exec(m[2]);
+    const title = cleanText(heading ? heading[1] : m[2]);
+    if (title.length < 3 || title.length > 120 || NOT_A_JOB.test(title)) continue;
+    const url = u.origin + u.pathname;
+    if (seen.has(url)) continue;
+    seen.add(url);
+    out.push({ url: url, title: title });
+  }
+  return out;
+}
+
+const LOOKS_LIKE_PLACE = new RegExp([
+  ',\\s*[A-Z]{2}\\b', ',\\s*(north|south) carolina\\b',
+  '^(remote|hybrid|on-?site|in[- ]office|anywhere)\\b', '\\b(remote|hybrid)\\b',
+  // Countries and regions small companies commonly hire in, written on their own.
+  '^(united states|usa|us|canada|mexico|brazil|colombia|argentina|costa rica|latam|latin america|' +
+    'united kingdom|uk|ireland|europe|emea|poland|ukraine|portugal|spain|germany|' +
+    'india|nepal|pakistan|philippines|vietnam|sri lanka|bangladesh|apac|asia|australia|south africa|nigeria|kenya|egypt)$'
+].join('|'), 'i');
+
+// "US - Charlotte", "IN - Pune"
+const COUNTRY_CITY = /^[A-Z]{2,3}\s*[-–:]\s*[A-Z][A-Za-z .'-]{2,30}$/;
+
+// One job's own page: the main heading, and the short location line under it.
+function parseJobDetail(html, url) {
+  const h = String(html || '');
+  const ld = parseJsonLdJobs(h, url);
+  if (ld.length) return ld[0];
+  const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>([\s\S]{0,1500})/i.exec(h);
+  if (!h1) return null;
+  // Only the short lines between the heading and the description: "Full time · Nepal".
+  const header = h1[2].split(/<h[2-6]\b/i)[0];
+  let location = '', type = '';
+  const re = /<(p|span|div|li)[^>]*>([\s\S]*?)<\/\1>/gi;
+  let m;
+  while ((m = re.exec(header))) {
+    const t = cleanText(m[2]);
+    if (!t || t.length > 80) continue;
+    if (!type && t.length <= 25 && typeOf(t)) { type = t; continue; }
+    if (!location && (LOOKS_LIKE_PLACE.test(t) || COUNTRY_CITY.test(t) || (t.length <= 40 && CHARLOTTE_AREA.test(t)))) location = t;
+  }
+  return { id: url, title: cleanText(h1[1]), url: url, locations: [location], team: '', type: type, workplace: '', posted: '' };
 }
 
 // schema.org JobPosting entries embedded in a careers page.
@@ -229,7 +317,7 @@ const GENERAL_APPLICATION = /\b(general (interest|application|applications|consi
 function placeOf(job) {
   const locs = (job.locations || []).filter(Boolean).map(String);
   const all = locs.join(' | ');
-  const remote = /remote/i.test(job.workplace || '') || /\bremote\b|\banywhere\b/i.test(all);
+  const remote = /remote/i.test(job.workplace || '') || /\bremote\b|\banywhere\b|\bvirtual\b/i.test(all);
   const charlotte = CHARLOTTE_AREA.test(all);
   return { charlotte: charlotte, remote: remote };
 }
@@ -252,8 +340,8 @@ const TEAMS = [
   ['Sales', /sales|account executive|business development|\bbdr\b|\bsdr\b|partnerships|account manager/i],
   ['Marketing', /marketing|brand|content|communications|growth|social media|seo|demand gen/i],
   ['Customer', /customer|support|success|implementation|onboarding|service|client|clinical/i],
-  ['Operations', /operations|ops\b|logistics|supply|field|technician|warehouse|manufacturing|production|pilot|driver|crew|groomer|care|daycare|kennel|attendant/i],
-  ['Finance & People', /financ|accountant|accounting|fp&a|bookkeep|controller|legal|counsel|people|hr\b|human resources|recruit|talent|payroll|admin|office/i]
+  ['Operations', /operations|ops\b|logistics|supply|field|technician|warehouse|manufacturing|production|pilot|driver|crew|groomer|bather|care|daycare|kennel|attendant|cleaning|store manager|associate/i],
+  ['Finance & People', /financ|accountant|accounting|fp&a|bookkeep|controller|legal|counsel|people|hr\b|human resources|recruit|talent|payroll|admin|office|assistant/i]
 ];
 function teamOf(job) {
   const dept = String(job.team || ''), title = String(job.title || '');
@@ -317,5 +405,5 @@ function updateHistory(history, jobs, now, days) {
 
 module.exports = {
   SYSTEMS, LINK_ONLY, findBoards, findCareersLinks, parseJsonLdJobs,
-  placeOf, typeOf, teamOf, normalizeJobs, mergeJobs, updateHistory, GENERAL_APPLICATION
+  looksLikeCareersPage, findJobPageLinks, parseJobDetail, placeOf, typeOf, teamOf, normalizeJobs, mergeJobs, updateHistory, GENERAL_APPLICATION
 };

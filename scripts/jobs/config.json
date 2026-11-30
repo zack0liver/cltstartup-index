@@ -9,13 +9,24 @@
 
   "companies": {
     "Aiwyn": { "ats": "ashby", "slug": "aiwyn" },
+    "AvidXchange": { "ats": "greenhouse", "slug": "avidxchangeinc" },
+    "DebtBook": { "ats": "greenhouse", "slug": "monetary", "_why": "renamed Monetary; keep until the directory says Monetary everywhere" },
+    "Monetary": { "ats": "greenhouse", "slug": "monetary", "_why": "board embedded on monetaryhq.com/current-openings" },
+    "FastBreak.ai": { "ats": "workable", "slug": "fastbreak-ai" },
     "Field Materials": { "ats": "ashby", "slug": "fieldmaterials" },
+    "Laundry2U/Laundrolabs": { "ats": "breezy", "slug": "2ulaundry" },
     "LeanTaaS": { "ats": "lever", "slug": "leantaas" },
     "Lucid Bots": { "ats": "greenhouse", "slug": "lucidbots" },
     "Old Well Labs": { "ats": "ashby", "slug": "old-well-labs" },
     "Siftwell Analytics": { "ats": "ashby", "slug": "siftwell-analytics" },
+    "Skiptown": { "ats": "breezy", "slug": "skipper" },
+    "Whip Around": { "ats": "workable", "slug": "whiparound" },
+    "Tradier": { "careers": "https://tradier.com/company/careers" },
+    "Botsplash": { "careers": "https://www.botsplash.com/careers" },
 
     "gBETA Charlotte": { "none": true, "_why": "its site is gener8tor's, whose board lists national roles" },
+    "Defiance Ventures": { "none": true, "_why": "venture firm; its site links to portfolio companies' job boards" },
+    "Stork Exchange": { "none": true, "_why": "acquired by Good Buy Gear; its site now leads to the buyer's careers page" },
     "GrepBeat": { "none": true, "_why": "media outlet; grepbeat.com links to other companies' job boards" }
   }
 }

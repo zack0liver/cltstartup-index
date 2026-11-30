@@ -243,6 +243,21 @@ test('applyOverrides removes hand-excluded links and headlines', () => {
   assert.equal(lib.applyOverrides(list, {}).length, 2);
 });
 
+test('a renamed company keeps its stored stories and still matches its old name', () => {
+  const cfg = { companies: { Monetary: { name: 'shared', formerly: ['DebtBook'], keywords: ['treasury'] } } };
+  const rows = [{ title: 'Monetary', status: 'APPROVED', domain: 'monetaryhq.com', description: 'Treasury software' }];
+  const m = lib.buildProfiles(rows, Object.assign({}, config, cfg))[0];
+  assert.ok(m.forms.includes('DebtBook'));
+  assert.ok(lib.buildQueries(m, config, NOW)[0].q.includes('"DebtBook"'));
+  const stored = [{ company: 'DebtBook', companies: ['DebtBook', 'Finzly'], title: 'DebtBook rebrands as Monetary', url: 'u' }];
+  const out = lib.renameCompanies(stored, cfg);
+  assert.equal(out[0].company, 'Monetary');
+  assert.deepEqual(out[0].companies, ['Monetary', 'Finzly']);
+  // Pulse keeps only stored stories of companies still in the directory: after the rename that is Monetary.
+  const kept = lib.mergeWithPrevious([], out.map(a => Object.assign({}, a, { published: new Date(NOW - 5 * 864e5).toISOString() })), ['Monetary'], config, NOW);
+  assert.equal(kept.length, 1);
+});
+
 test('mergeWithPrevious keeps stored stories until they age out and preserves first_seen', () => {
   const day = d => new Date(NOW - d * 86400000).toISOString();
   const previous = [

@@ -34,6 +34,12 @@ The board for each company is found one of two ways:
 Board names are **never guessed**. A guessed board for "Passport" or "Zinnia"
 finds a different company with the same name.
 
+Companies that list openings on their own site, with no hiring system (Tradier),
+are read too: on a confirmed careers page, links to pages underneath it
+(`/company/careers/<role>`, `/jobs/<role>`) are taken as jobs, skipping navigation
+such as "Benefits", and each job page gives the title (its main heading) and the
+location line under it. At most 30 job pages per company per run.
+
 A company whose careers page we can find but not read (Rippling, Workday,
 Wellfound, a plain web page…) is listed under "More careers pages" with a link.
 

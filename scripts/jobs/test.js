@@ -61,6 +61,7 @@ test('placeOf knows the Charlotte area and remote roles', () => {
   assert.deepEqual(lib.placeOf({ locations: ['Charlotte, NC', 'Remote (US)'] }), { charlotte: true, remote: true });
   assert.deepEqual(lib.placeOf({ locations: ['Atlanta, GA'], workplace: 'Hybrid' }), { charlotte: false, remote: false });
   assert.deepEqual(lib.placeOf({ locations: ['Europe'], workplace: 'remote' }), { charlotte: false, remote: true });
+  assert.deepEqual(lib.placeOf({ locations: ['Virtual'] }), { charlotte: false, remote: true });
 });
 
 test('typeOf and teamOf map the many spellings onto a few buckets', () => {
@@ -72,8 +73,11 @@ test('typeOf and teamOf map the many spellings onto a few buckets', () => {
   assert.equal(lib.teamOf({ team: 'Customer Success', title: 'Senior Process Optimization Specialist' }), 'Customer');
   assert.equal(lib.teamOf({ team: '', title: 'Director of FP&A' }), 'Finance & People');
   assert.equal(lib.teamOf({ team: '', title: 'Chief of Staff' }), 'Other');
+  assert.equal(lib.teamOf({ team: '', title: 'Executive Assistant' }), 'Finance & People');
   assert.equal(lib.teamOf({ team: '', title: 'Staff Accountant' }), 'Finance & People');
   assert.equal(lib.teamOf({ team: '', title: 'Dog Daycare Attendant' }), 'Operations');
+  assert.equal(lib.teamOf({ team: '', title: 'Dog Bather' }), 'Operations');
+  assert.equal(lib.teamOf({ team: '', title: 'Marketing Associate' }), 'Marketing');
 });
 
 test('findBoards recognises board links and embeds on a company site', () => {
@@ -98,6 +102,59 @@ test('findCareersLinks keeps same-site careers pages, best first', () => {
   const html = `<a href="/about">About</a><a href="/join-us">Join us</a><a href="https://acme.com/careers">Careers</a>
     <a href="https://twitter.com/acme/jobs">Twitter</a><a href="mailto:jobs@acme.com">Email</a>`;
   assert.deepEqual(lib.findCareersLinks(html, 'https://acme.com/'), ['https://acme.com/careers', 'https://acme.com/join-us']);
+});
+
+test('findCareersLinks ignores lookalikes found on the first live run', () => {
+  const html = `<a href="/articles/path-joins-nvidia-inception">Path joins NVIDIA Inception</a>
+    <a href="/features/jobboard">Job board</a><a href="/subscribe">Join</a><a href="/vendors/apply">Apply</a>
+    <a href="/company/careers/">Careers</a><a href="/about">We're hiring</a>`;
+  assert.deepEqual(lib.findCareersLinks(html, 'https://acme.com/'), ['https://acme.com/company/careers/', 'https://acme.com/about']);
+});
+
+test('looksLikeCareersPage rejects soft 404s, the home page again, and unrelated pages', () => {
+  const home = '<title>Acme</title><h1>Software for landlords</h1>';
+  assert.ok(lib.looksLikeCareersPage('<title>Careers | Acme</title>', home));
+  assert.ok(lib.looksLikeCareersPage('<title>Acme</title><h2>Join our team</h2>', home));
+  assert.ok(!lib.looksLikeCareersPage(home, home));
+  assert.ok(!lib.looksLikeCareersPage('<title>Page not found | Acme</title><h1>Careers</h1>', home));
+  assert.ok(!lib.looksLikeCareersPage('<title>Partner with Acme</title><h1>Work with our accelerator</h1>', home));
+});
+
+test('a plain careers page: job links under it, then each job page (Tradier, live 2026-11-30)', () => {
+  const page = fs.readFileSync(path.join(__dirname, 'fixtures', 'site-careers.html'), 'utf8');
+  const links = lib.findJobPageLinks(page, 'https://tradier.com/company/careers');
+  assert.deepEqual(links, [{
+    url: 'https://tradier.com/company/careers/customer-service-representative-bilingual',
+    title: 'Customer Service Representative - English/Spanish Bilingual'
+  }]);   // "Benefits" under the same path, and the careers link itself, are left out
+  assert.ok(lib.looksLikeCareersPage(page, '<title>Tradier</title>'));
+
+  const detail = fs.readFileSync(path.join(__dirname, 'fixtures', 'site-job.html'), 'utf8');
+  const job = lib.normalizeJobs([lib.parseJobDetail(detail, links[0].url)], 'Tradier', 'site')[0];
+  assert.equal(job.title, 'Customer Service Representative - English/Spanish Bilingual');
+  assert.equal(job.location, 'Charlotte, NC');
+  assert.equal(job.charlotte, true);
+  assert.equal(job.team, 'Customer');
+});
+
+test('a job page with type and a bare country under the heading (Botsplash, live 2026-11-30)', () => {
+  const html = fs.readFileSync(path.join(__dirname, 'fixtures', 'site-job-2.html'), 'utf8');
+  const job = lib.normalizeJobs([lib.parseJobDetail(html, 'https://www.botsplash.com/jobs/security-analyst')], 'Botsplash', 'site')[0];
+  assert.equal(job.title, 'Security Analyst');
+  assert.equal(job.location, 'Nepal');               // not "Charlotte, NC" from the company blurb below
+  assert.equal(job.type, 'Full-time');
+  assert.equal(job.charlotte, false);
+
+  const clt = lib.parseJobDetail('<h1>Client Success Associate</h1><div><div>Full time</div><div>US - Charlotte</div></div>' +
+    '<div>Candidates must be willing to work in the United States. This opportunity is for Full-time, onsite employment only.</div><h3>Job Description</h3>', 'u');
+  assert.deepEqual(clt.locations, ['US - Charlotte']);
+  assert.equal(lib.normalizeJobs([clt], 'Botsplash', 'site')[0].charlotte, true);
+});
+
+test('findJobPageLinks also accepts /jobs/<role> paths but not navigation words', () => {
+  const html = '<a href="/jobs/dog-groomer">Dog Groomer</a><a href="/jobs/benefits">Benefits</a>' +
+    '<a href="/careers/life-at-acme">Life at Acme</a><a href="https://other.com/jobs/engineer">Engineer</a>';
+  assert.deepEqual(lib.findJobPageLinks(html, 'https://acme.com/careers').map(l => l.title), ['Dog Groomer']);
 });
 
 test('parseJsonLdJobs reads schema.org job postings from a careers page', () => {
