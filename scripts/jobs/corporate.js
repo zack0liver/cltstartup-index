@@ -133,6 +133,27 @@ const READERS = {
     }
   },
 
+  // Phenom career sites (Lowe's): each page embeds its search results as JSON in
+  // phApp.ddo. Use a category landing page (/c/<category>-jobs) — paging a
+  // /search-results?category=… URL with from= silently drops the category.
+  phenom: {
+    html: true,
+    requests: (c, page) => ({ url: c.categoryUrl + (page ? (c.categoryUrl.indexOf('?') === -1 ? '?' : '&') + 'from=' + (page * 10) + '&s=1' : '') }),
+    more: (html, page) => {
+      const s = phenomSearch(html);
+      return (page + 1) * 10 < ((s && s.totalHits) || 0);
+    },
+    parse: (html) => (((phenomSearch(html) || {}).data || {}).jobs || []).map(j => ({
+      id: j.jobId || j.jobSeqNo,
+      title: j.title,
+      // The apply link minus "/apply" is the public posting on the employer's own job system.
+      url: String(j.applyUrl || '').replace(/\/apply\/?$/, ''),
+      locations: [j.cityStateCountry || j.location].concat((j.multi_location || []).filter(x => x !== j.location)),
+      posted: j.postedDate ? new Date(j.postedDate).toISOString() : '',
+      inArea: false
+    }))
+  },
+
   // Boards the startup feed already reads.
   greenhouse: {
     requests: c => ({ url: lib.SYSTEMS.greenhouse.feed(c.slug) }),
@@ -145,6 +166,12 @@ const READERS = {
     parse: (data, c) => lib.SYSTEMS.smartrecruiters.parse(data, c.slug).map(j => Object.assign(j, { inArea: false }))
   }
 };
+
+function phenomSearch(html) {
+  const m = /phApp\.ddo\s*=\s*(\{[\s\S]*?\});\s*phApp/.exec(String(html || ''));
+  if (!m) return null;
+  try { return JSON.parse(m[1]).eagerLoadRefineSearch || null; } catch (e) { return null; }
+}
 
 // ── Normalising ──────────────────────────────────────────────
 

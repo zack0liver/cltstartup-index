@@ -1,6 +1,14 @@
 {
- "generated": "2026-11-30T06:04:28.946Z",
+ "generated": "2026-11-30T06:13:39.196Z",
  "employers": [
+  {
+   "company": "Lowe's",
+   "status": "ok",
+   "open": 12,
+   "sources": [
+    "phenom: 19 listed, 2 request(s)"
+   ]
+  },
   {
    "company": "Intuit / Credit Karma",
    "status": "ok",
@@ -27,14 +35,6 @@
    ]
   },
   {
-   "company": "Lowe's",
-   "status": "error",
-   "open": 0,
-   "sources": [
-    "workday: rate-limited (HTTP 429) after 1 request(s)"
-   ]
-  },
-  {
    "company": "Microsoft",
    "status": "error",
    "open": 5,
@@ -44,6 +44,126 @@
   }
  ],
  "jobs": [
+  {
+   "key": "Lowe's:JR-02502086",
+   "company": "Lowe's",
+   "title": "Lead AI Engineer - AI Platform",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Lead-AI-Engineer---AI-Platform_JR-02502086-1",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Data & AI",
+   "posted": "2026-10-02T00:00:00.000Z",
+   "first_seen": "2026-11-30T06:13:39.196Z"
+  },
+  {
+   "key": "Lowe's:JR-02594333",
+   "company": "Lowe's",
+   "title": "Lead Security Engineer, CIAM (Customer Identity Access Management)",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Lead-Engineer--Information-Security_JR-02594333",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Security",
+   "posted": "2026-11-09T00:00:00.000Z",
+   "first_seen": "2026-11-30T06:13:39.196Z"
+  },
+  {
+   "key": "Lowe's:JR-02589430",
+   "company": "Lowe's",
+   "title": "Lead Security Engineer, IAM (Workforce Authentication)",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Lead-Engineer--Information-Security_JR-02589430",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Security",
+   "posted": "2026-11-12T00:00:00.000Z",
+   "first_seen": "2026-11-30T06:13:39.196Z"
+  },
+  {
+   "key": "Lowe's:JR-02677991",
+   "company": "Lowe's",
+   "title": "Lead Software Engineer - Lowe's Commerce Solutions",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Lead-Software-Engineer---Lowe-s-Commerce-Solutions_JR-02677991",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Software Engineering",
+   "posted": "2026-10-15T00:00:00.000Z",
+   "first_seen": "2026-11-30T06:13:39.196Z"
+  },
+  {
+   "key": "Lowe's:JR-02705984",
+   "company": "Lowe's",
+   "title": "Lead Software Engineer - Marketplace",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Lead-Software-Engineer---Marketplace_JR-02705984",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Software Engineering",
+   "posted": "2026-11-20T00:00:00.000Z",
+   "first_seen": "2026-11-30T06:13:39.196Z"
+  },
+  {
+   "key": "Lowe's:JR-02639635",
+   "company": "Lowe's",
+   "title": "Principal Software Engineer - Mobile Apps",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Principal-Software-Engineer---Mobile-Apps_JR-02639635-1",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Software Engineering",
+   "posted": "2026-11-16T00:00:00.000Z",
+   "first_seen": "2026-11-30T06:13:39.196Z"
+  },
+  {
+   "key": "Lowe's:JR-02702663",
+   "company": "Lowe's",
+   "title": "Product Manager, OMS Warehouse Fulfillment",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Product-Manager--OMS-Warehouse-Fulfillment_JR-02702663",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Product",
+   "posted": "2026-11-17T00:00:00.000Z",
+   "first_seen": "2026-11-30T06:13:39.196Z"
+  },
+  {
+   "key": "Lowe's:JR-02684821",
+   "company": "Lowe's",
+   "title": "Software Engineer - Full Stack",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Software-Engineer---Full-Stack_JR-02684821",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Software Engineering",
+   "posted": "2026-11-23T00:00:00.000Z",
+   "first_seen": "2026-11-30T06:13:39.196Z"
+  },
+  {
+   "key": "Lowe's:JR-02614841",
+   "company": "Lowe's",
+   "title": "Software Engineer - LCE",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Senior-Software-Engineer---OMS_JR-02614841",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Software Engineering",
+   "posted": "2026-10-21T00:00:00.000Z",
+   "first_seen": "2026-11-30T06:13:39.196Z"
+  },
+  {
+   "key": "Lowe's:JR-02679822",
+   "company": "Lowe's",
+   "title": "Sr Manager, Software Engineering - Mobile Apps (iOS and Android)",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Sr-Manager--Software-Engineering---Mobile-Apps--iOS-and-Android--_JR-02679822",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Software Engineering",
+   "posted": "2026-10-22T00:00:00.000Z",
+   "first_seen": "2026-11-30T06:13:39.196Z"
+  },
+  {
+   "key": "Lowe's:JR-02569399",
+   "company": "Lowe's",
+   "title": "Sr Network Security Engineer",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Sr-Engineer--Information-Security_JR-02569399",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Security",
+   "posted": "2026-10-19T00:00:00.000Z",
+   "first_seen": "2026-11-30T06:13:39.196Z"
+  },
+  {
+   "key": "Lowe's:JR-02596329",
+   "company": "Lowe's",
+   "title": "Sr Software Engineer - Search Platform (Data Ingestion)",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Sr-Software-Engineer---Search-Platform--Data-Ingestion-_JR-02596329",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Software Engineering",
+   "posted": "2026-11-09T00:00:00.000Z",
+   "first_seen": "2026-11-30T06:13:39.196Z"
+  },
   {
    "key": "Intuit / Credit Karma:/job/charlotte/data-scientist-ii-credit-karma-insurance-partnership-analytics/27595/100674391536",
    "company": "Intuit / Credit Karma",
