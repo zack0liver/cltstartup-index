@@ -18,6 +18,8 @@ const lib = require('./lib.js');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const UA = 'Mozilla/5.0 (compatible; careers-feed/1.0)';
+// An employer that can't be read keeps its last roles for at most this long.
+const KEEP_DAYS = 7;
 
 function args() {
   const a = process.argv.slice(2), o = {};
@@ -87,12 +89,23 @@ async function main() {
         row.sources.push(src.system + ': ' + (err.message || err));
       }
     }
+    const prevRow = (previous.employers || []).find(r => r.company === e.name) || {};
     if (broken && !raw.length) {
-      // Nothing read: keep yesterday's roles for this employer.
-      failed.push(e.name);
-      row.status = 'error';
-      row.open = (previous.jobs || []).filter(j => j.company === e.name).length;
+      // Nothing read: keep the last roles for this employer, but not indefinitely —
+      // roles that can't be re-checked for a week may well be filled.
+      row.last_ok = prevRow.last_ok || previous.generated || '';
+      const age = row.last_ok ? (now - Date.parse(row.last_ok)) / 86400000 : Infinity;
+      if (age <= KEEP_DAYS) {
+        failed.push(e.name);
+        row.status = 'error';
+        row.open = (previous.jobs || []).filter(j => j.company === e.name).length;
+      } else {
+        row.status = 'stale';
+        row.open = 0;
+        row.sources.push('not read since ' + (row.last_ok || 'ever') + ': last roles dropped');
+      }
     } else {
+      row.last_ok = new Date(now).toISOString();
       const jobs = corp.selectJobs(raw, e.name, cfg.capPerEmployer);
       jobs.forEach(j => fresh.push(j));
       row.open = jobs.length;
@@ -111,6 +124,7 @@ async function main() {
   const report = ['## Corporate tech run', '',
     '- ' + jobs.length + ' roles at ' + new Set(jobs.map(j => j.company)).size + ' employers',
     '- By role: ' + Object.keys(byRole).map(k => k + ' ' + byRole[k]).join(', '),
+    allRows.some(r => r.status === 'stale') ? '- **Not read for over ' + KEEP_DAYS + ' days, roles dropped:** ' + allRows.filter(r => r.status === 'stale').map(r => r.company).join(', ') : '',
     '', '| Employer | Status | Roles | Sources |', '|---|---|---|---|']
     .concat(allRows.map(r => '| ' + r.company + ' | ' + r.status + ' | ' + r.open + ' | ' + r.sources.join('; ') + ' |'))
     .join('\n') + '\n';
