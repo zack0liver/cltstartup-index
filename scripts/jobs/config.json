@@ -1,5 +1,5 @@
 {
-  "_help": "Careers feed settings. companies: a confirmed job board per company ({ats, slug}), or {none: true} to skip a company, or {link: url} to list a careers page under \"More careers pages\" without reading it (sites that refuse automated visits), or {careers: url} to point discovery at a specific careers page, or localOnly: true (acquired companies) to keep only Charlotte-area roles. Companies not listed are discovered from their own website once a week. ats is one of: greenhouse, lever, ashby, smartrecruiters, workable, rippling, yc, adp, bamboohr, breezy, recruitee.",
+  "_help": "Careers feed settings. companies: a confirmed job board per company ({ats, slug}), or {none: true} to skip a company, or {link: url} to list a careers page under \"More careers pages\" without reading it (sites that refuse automated visits), or {jobPage: url} for a careers site that is a single role's page (shown while it still has a role title and an Apply button), or {careers: url} to point discovery at a specific careers page, or localOnly: true (acquired companies) to keep only Charlotte-area roles. Companies not listed are discovered from their own website once a week. ats is one of: greenhouse, lever, ashby, smartrecruiters, workable, rippling, yc, adp, bamboohr, breezy, recruitee.",
 
   "requestDelayMs": 400,
   "rediscoverDays": 7,
@@ -26,6 +26,7 @@
     "Tradier": { "careers": "https://tradier.com/company/careers" },
     "Botsplash": { "careers": "https://www.botsplash.com/careers" },
     "Subsalt": { "careers": "https://subsalt.ai/about", "_why": "openings at the bottom of the About page; the directory's getsubsalt.com no longer loads (2026-11-30)" },
+    "PairPEO": { "jobPage": "https://careers.pairpeo.com/", "_why": "one-role careers site, not linked from pairpeo.com (2026-11-30)" },
     "Finzly": { "link": "https://finzly.com/careers/#openroles", "_why": "roles on its own pages; the site drops automated requests, so it is linked, not read (2026-11-30)" },
 
     "gBETA Charlotte": { "none": true, "_why": "its site is gener8tor's, whose board lists national roles" },

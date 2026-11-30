@@ -43,7 +43,9 @@ Rabbu: no careers page found by hand either (2026-11-30); left as is, so nothing
 Subsalt was never blocking: the directory's getsubsalt.com no longer loads. Its openings are at the
 bottom of subsalt.ai/about, now named in config (a careers page named in config is trusted even
 when it doesn't look like one). Its sheet website should change to subsalt.ai.
-Left: PairPEO, NC IDEA, Carolina Fintech Hub — check whether these block or just moved.
+PairPEO hires through careers.pairpeo.com, a one-role page not linked from its site; read with
+`{jobPage: url}`.
+Left: NC IDEA (site erroring), Carolina Fintech Hub (refuses connections) — both ecosystem orgs.
 
 ---
 

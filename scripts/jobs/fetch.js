@@ -145,7 +145,9 @@ async function main() {
     if (conf.localOnly) row.local_only = true;
 
     let disc;
-    if (conf.ats) {
+    if (conf.jobPage) {
+      disc = { source: { ats: 'jobpage', url: conf.jobPage }, careers_url: conf.jobPage, confirmed: true };
+    } else if (conf.ats) {
       disc = { source: { ats: conf.ats, slug: conf.slug }, careers_url: conf.careers || '', confirmed: true };
     } else {
       const prev = prevCompany.get(p.name);
@@ -180,6 +182,16 @@ async function main() {
         const page = await get(src.url, 'text/html');
         if (page.status !== 200) throw new Error('HTTP ' + page.status);
         const jobs = local(lib.normalizeJobs(lib.parseJsonLdJobs(page.text, page.url), p.name, 'page'));
+        jobs.forEach(j => fresh.push(j));
+        row.status = 'board';
+        row.open = jobs.length;
+      } else if (src && src.ats === 'jobpage') {
+        boardsTried++;
+        row.ats = 'jobpage';
+        row.board_url = src.url;
+        const page = await get(src.url, 'text/html');
+        if (page.status !== 200) throw new Error('HTTP ' + page.status);
+        const jobs = local(lib.normalizeJobs(lib.parseSingleJobPage(page.text, page.url), p.name, 'site'));
         jobs.forEach(j => fresh.push(j));
         row.status = 'board';
         row.open = jobs.length;

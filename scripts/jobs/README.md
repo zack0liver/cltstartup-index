@@ -73,6 +73,8 @@ Wellfound, a plain web page…) is listed under "More careers pages" with a link
 - `{ "careers": "https://…" }` — point discovery at a specific careers page.
 - `{ "link": "https://…" }` — for a site that refuses automated visits: list its careers
   page under "More careers pages" without reading it.
+- `{ "jobPage": "https://…" }` — a careers site that is one role's page: the role shows while
+  the page still has a role title and an Apply button.
 - `{ "localOnly": true }` — for an acquired company: keep only Charlotte-area roles
   (from its own board or the buyer's), and show no careers link otherwise.
 - `{ "none": true }` — leave a company out (e.g. a media outlet whose site links
