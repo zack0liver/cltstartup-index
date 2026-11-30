@@ -46,6 +46,17 @@ test('Rippling boards carry their jobs in the page data (Pet Screening, live 202
     [{ ats: 'rippling', slug: 'pet-screening-job-board' }]);
 });
 
+test('YC company job pages (Craftwork, live 2026-11-30)', () => {
+  const html = fs.readFileSync(path.join(__dirname, 'fixtures', 'yc.html'), 'utf8');
+  const jobs = lib.normalizeJobs(lib.SYSTEMS.yc.parse(html, 'craftwork'), 'Craftwork', 'yc');
+  assert.deepEqual(jobs.map(j => j.title).sort(), ['Brand Design Intern', 'Head of Marketing']);
+  const intern = jobs.find(j => j.title === 'Brand Design Intern');
+  assert.equal(intern.type, 'Internship');
+  assert.equal(intern.charlotte, true);
+  assert.match(intern.url, /^https:\/\/www\.ycombinator\.com\/companies\/craftwork\/jobs\//);
+  assert.deepEqual(lib.findBoards('<a href="https://www.ycombinator.com/companies/craftwork">YC</a>'), [{ ats: 'yc', slug: 'craftwork' }]);
+});
+
 test('ADP boards are found from the careers link and an empty board reads as no jobs (Passport, live 2026-11-30)', () => {
   const link = 'https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=d23cef2c-fce4-4674-b862-6dab50ccc850&ccId=19000101_000001&lang=en_US';
   assert.deepEqual(lib.findBoards('<a href="' + link + '">Open roles</a>'), [{ ats: 'adp', slug: 'd23cef2c-fce4-4674-b862-6dab50ccc850' }]);

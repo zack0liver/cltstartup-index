@@ -134,6 +134,10 @@ async function main() {
     const conf = cfg.companies[p.name] || {};
     const row = { company: p.name, ecosystem: p.isEcosystem, status: 'none', open: 0 };
     if (conf.none) { rows.push(Object.assign(row, { note: 'skipped in config' })); continue; }
+    // Acquired companies: only roles in the Charlotte area count, and no careers link
+    // is shown for them (the buyer's careers page is not this company's).
+    const local = jobs => conf.localOnly ? jobs.filter(j => j.charlotte) : jobs;
+    if (conf.localOnly) row.local_only = true;
 
     let disc;
     if (conf.ats) {
@@ -159,7 +163,7 @@ async function main() {
           row.status = 'board-missing';
           if (!disc.confirmed && row.discovery) row.discovery.checked = new Date(0).toISOString(); // look again next run
         } else {
-          const jobs = lib.normalizeJobs(r.jobs, p.name, src.ats);
+          const jobs = local(lib.normalizeJobs(r.jobs, p.name, src.ats));
           jobs.forEach(j => fresh.push(j));
           row.status = 'board';
           row.open = jobs.length;
@@ -170,7 +174,7 @@ async function main() {
         row.board_url = src.url;
         const page = await get(src.url, 'text/html');
         if (page.status !== 200) throw new Error('HTTP ' + page.status);
-        const jobs = lib.normalizeJobs(lib.parseJsonLdJobs(page.text, page.url), p.name, 'page');
+        const jobs = local(lib.normalizeJobs(lib.parseJsonLdJobs(page.text, page.url), p.name, 'page'));
         jobs.forEach(j => fresh.push(j));
         row.status = 'board';
         row.open = jobs.length;
@@ -190,7 +194,7 @@ async function main() {
           raw.push(Object.assign({ id: link.url, url: link.url, locations: [], team: '', type: '', workplace: '', posted: '' },
             job || {}, { title: (job && job.title) || link.title, url: link.url }));
         }
-        const jobs = lib.normalizeJobs(raw, p.name, 'site');
+        const jobs = local(lib.normalizeJobs(raw, p.name, 'site'));
         jobs.forEach(j => fresh.push(j));
         row.status = 'board';
         row.open = jobs.length;
@@ -204,6 +208,7 @@ async function main() {
       row.error = String(e && e.message || e).slice(0, 120);
       row.open = (previous.jobs || []).filter(j => j.company === p.name).length;
     }
+    if (row.local_only && !row.open) { delete row.careers_url; if (row.status === 'careers-page') row.status = 'none'; }
     rows.push(row);
     console.log(p.name.padEnd(30).slice(0, 30) + ' ' + row.status.padEnd(13) + ' ' +
       String(row.open).padStart(3) + '  ' + (row.ats ? row.ats + ' ' : '') + (row.board_url || row.careers_url || row.note || (disc && disc.note) || ''));

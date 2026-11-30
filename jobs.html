@@ -394,7 +394,7 @@
         function renderAlso() {
             const listed = new Set(allJobs.map(j => j.company));
             const also = companies
-                .filter(c => !listed.has(c.company) && (c.careers_url || (c.status === 'board' && c.board_url)))
+                .filter(c => !listed.has(c.company) && !c.local_only && (c.careers_url || (c.status === 'board' && c.board_url)))
                 .map(c => ({ company: c.company, url: c.careers_url || c.board_url }))
                 .sort((a, b) => a.company.localeCompare(b.company));
             if (!also.length) return;

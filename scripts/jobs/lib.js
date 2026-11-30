@@ -141,6 +141,25 @@ const SYSTEMS = {
       });
     }
   },
+  yc: {
+    tested: true,
+    // ycombinator.com/companies/<name>/jobs carries its postings as JSON in data-page.
+    html: true,
+    link: [/(?:www\.)?ycombinator\.com\/companies\/([a-z0-9-]+)/i, /workatastartup\.com\/companies\/([a-z0-9-]+)/i],
+    feed: s => 'https://www.ycombinator.com/companies/' + s + '/jobs',
+    board: s => 'https://www.ycombinator.com/companies/' + s + '/jobs',
+    parse: (html) => {
+      const m = /data-page="([^"]+)"/.exec(String(html || ''));
+      if (!m) return [];
+      const props = (JSON.parse(pulse.decodeEntities(m[1])) || {}).props || {};
+      return (props.jobPostings || []).map(j => ({
+        id: String(j.id), title: j.title,
+        url: /^https?:/.test(j.url || '') ? j.url : 'https://www.ycombinator.com' + (j.url || ''),
+        locations: [j.location || ''], team: j.role || '', type: j.type || '',
+        workplace: /remote/i.test(j.location || '') ? 'Remote' : '', posted: ''
+      }));
+    }
+  },
   adp: {
     // ADP Workforce Now's public career center; the board is identified by its cid.
     link: [/workforcenow\.adp\.com\/mascsr\/default\/mdf\/recruitment\/recruitment\.html\?cid=([a-f0-9-]{36})/i],

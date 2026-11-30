@@ -21,6 +21,7 @@ feed:
 | Ashby | `api.ashbyhq.com/posting-api/job-board/{board}` | yes |
 | SmartRecruiters | `api.smartrecruiters.com/v1/companies/{board}/postings` | yes |
 | Rippling | the job list in the board page's own data | yes |
+| YC (ycombinator.com/companies/…/jobs) | the job list in the page's own data | yes |
 | Workable, Breezy | their public job lists | yes (live boards in use) |
 | ADP Workforce Now | `…/careercenter/public/events/staffing/v1/job-requisitions` | empty board only |
 | BambooHR, Recruitee | their public job lists | not yet |
@@ -63,6 +64,8 @@ Wellfound, a plain web page…) is listed under "More careers pages" with a link
 
 - `{ "ats": "...", "slug": "..." }` — confirm a board (skips discovery).
 - `{ "careers": "https://…" }` — point discovery at a specific careers page.
+- `{ "localOnly": true }` — for an acquired company: keep only Charlotte-area roles
+  (from its own board or the buyer's), and show no careers link otherwise.
 - `{ "none": true }` — leave a company out (e.g. a media outlet whose site links
   to other companies' boards).
 
