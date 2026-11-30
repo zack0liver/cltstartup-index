@@ -1,8 +1,46 @@
 {
- "generated": "2026-11-30T05:32:04.528Z",
+ "generated": "2026-11-30T23:26:21.903Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "articles": [
+  {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "AvidXchange 2027 Trends: Why AI Adoption in Finance Still Lacks Strategic Depth",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPZEgwdW9YM0dQWlhLUlJ2cFI2aWhOa3FJZE5RbllYb0pHQVBidndrN2xmUlRpeWlYdlpnNlM5Tnp4SWVuNTNtUGxYNXlEX2dyYWFrbXBGNFd3WjlpZU14ckpoQm1lamFwMXgxYS1ZRnVueFQ4emVXTXZ6UkxCQXl1dDlvM3hqakh4bnJIVzFYOWpDRld4WXlGUUx3U21DSmRqa0llcVRFLXE4SldrUlE",
+   "source": "FF News",
+   "source_url": "https://ffnews.com",
+   "published": "2026-11-30T21:39:30.000Z",
+   "score": 90,
+   "why": [
+    "name:100%",
+    "context-search",
+    "brand-spelling",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-11-30T23:26:21.903Z"
+  },
+  {
+   "company": "The Pearl",
+   "companies": [
+    "The Pearl"
+   ],
+   "title": "Atrium's The Pearl innovation district in Charlotte gains new funding vehicle",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNSlRNTHY1Y1RHdEdTbGtfQ0dJYi1XNXlRX0ViWHkyOUhHd0VlNmV2Y0JYVG15WFFkNm1tYnhJZ2JLZnROYzFVZ19RcGxCQ0JGd3A2eGU5eGZ2c055c19JWmhMRUYyTS0tNEtrckpkcjhHRm5IWWk0SXdSb1JZZXlfX18wSWJCVzQ0VzBydndIZDZWYkJRNEVpbWJ2SkF6SHpxZVE",
+   "source": "The Business Journals",
+   "source_url": "https://www.bizjournals.com",
+   "published": "2026-11-30T17:27:00.000Z",
+   "score": 100,
+   "why": [
+    "name:10%",
+    "context-search",
+    "keyword:innovation district",
+    "charlotte-in-title"
+   ],
+   "first_seen": "2026-11-30T23:26:21.903Z"
+  },
   {
    "company": "Finzly",
    "companies": [
@@ -170,30 +208,11 @@
    "source": "FinanceX Magazine",
    "source_url": "https://www.financexmagazine.com",
    "published": "2026-11-20T16:52:57.000Z",
-   "score": 80,
-   "why": [
-    "name:100%",
-    "brand-spelling"
-   ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
-  },
-  {
-   "company": "AvidXchange",
-   "companies": [
-    "AvidXchange"
-   ],
-   "title": "AvidXchange Announces Winners of 2026 Change Maker Awards",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORHNvQUpXNEZ4QTRuRkdPb2NTOEtKYWlFckhXLVk2RzhhODNib3NLLWQ5NTVrV09jVUE3SlZsR2UzMkdzRmVILTNkZk1qaGVqSGwxRFhGalVNVkx6WnctMHBzRmpVNVNvOG5qNXFvUFlUNW1TNTI4YTFVMkVqSWpsQ0tCeUt4RDhHZ0F1MV9tWk1mcjMycGgtdlFKZ01LTkZ4djJaSldUSjM",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com",
-   "published": "2026-11-20T15:35:00.000Z",
    "score": 100,
    "why": [
     "name:100%",
-    "domain-search",
-    "local-search",
-    "brand-spelling",
-    "headline-subject"
+    "context-search",
+    "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
@@ -207,10 +226,11 @@
    "source": "Uprise RI",
    "source_url": "https://upriseri.com",
    "published": "2026-11-20T08:00:00.000Z",
-   "score": 85,
+   "score": 100,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
+    "local-search",
     "keyword:parking"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -220,21 +240,20 @@
    "companies": [
     "AvidXchange"
    ],
-   "title": "AvidXchange Research Identifies Seven Trends That Will Shape Finance in 2027",
-   "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOMzZiTWo5SUpaamNTX2VJbVZ5ZnZRTWlTMC16SEE4Zk9PczhkV3IwTDlrNmZOOVMzeFpVUEc5SXZheVBkRnd5OURqcDNKWGRsNFdqbWFyNXdnMnY5WHNaVXNjbk1VVldsRk91ZXdYVHlJRW5LR05qdWQ4Wk1mQVdoN241M1lUSnpzdGRhNmhuZTAtUlZ0N2Y5am9VVU00d2pCUnVBQTdiRGdlVUtmU25FMkpwNkx6NVByNWcwaFZ0WnE0aVlRUFp5dFEzRUZoVG1VaDZBbmZjOW5Ia3E4Z1d3NTJOdW9xUU1wSU9JeGE0MmhrdEVpdXBiRlFLOFd2NEdKRkM4TU9VdzUyUQ",
-   "source": "WBOC TV",
-   "source_url": "https://www.wboc.com",
-   "published": "2026-11-19T22:42:18.000Z",
+   "title": "AvidXchange Announces Winners of 2026 Change Maker Awards",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORHNvQUpXNEZ4QTRuRkdPb2NTOEtKYWlFckhXLVk2RzhhODNib3NLLWQ5NTVrV09jVUE3SlZsR2UzMkdzRmVILTNkZk1qaGVqSGwxRFhGalVNVkx6WnctMHBzRmpVNVNvOG5qNXFvUFlUNW1TNTI4YTFVMkVqSWpsQ0tCeUt4RDhHZ0F1MV9tWk1mcjMycGgtdlFKZ01LTkZ4djJaSldUSjM",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com",
+   "published": "2026-11-20T08:00:00.000Z",
    "score": 100,
    "why": [
     "name:100%",
     "domain-search",
-    "context-search",
     "local-search",
     "brand-spelling",
-    "maybe-other-name"
+    "headline-subject"
    ],
-   "first_seen": "2026-11-30T05:32:04.528Z"
+   "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
    "company": "ekos",
@@ -242,20 +261,37 @@
     "ekos"
    ],
    "title": "Ekos Launches Co-Packer Portal, Giving Contract Brewers and Beverage Producers a Live Client View of Every Run",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNcWdjVzZjX1RJeW16Wk9tWDc5ckJkR0ttMVJMSVEyVEs2UHl1SUVSMmZDbzRrM2RtQWJYZUVLa1J3VUladjdaTUNqV21RS2VJQk9acDdtUUVtUmU1SWdwZ1BwWmE4RlE4ZUFUb0YzS3ZHTVRveEx4RXJSdDdiZVlhaUdGRjl5NFdoaEp0MV9LeHVtZXQ0WGdkNllGMWZZYVBwSXhpTzVQekVKY0wwZXg0cDZVTktMcGF2akdwTjhNdkVscERvOTNvQzdRenFKRFJ0WjNHXzBtTklqWHVXOG9STkhB",
-   "source": "Brewbound",
-   "source_url": "https://www.brewbound.com",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPR2MyUlkwY2oySHNJTkUySEVOdnd6Nmt0ckpQUDB0SExIdXlVbHBaNVozNi1DVzF5dmhEZ1FnTFotcFg4NU1iclNBNzRMSjRvczJCaTFmUW03d3Q0UkF5TlcyVXRfY0ZNdFRoM1pKRmo4R0NHNllYTDBqNlJRQVZFNmt3ZnFkUDFHaEhKcHZoMlgwTl9MVTlsUEVyYzFSbS16ZzZHSlNKNVQtNEl3QUNLZFppMU14aW9GVzF2ZHdhdko1R3JzU082OVkxUVk5YTBZbmwtVjN4S0NkWnlpZkE",
+   "source": "BevNET.com",
+   "source_url": "https://www.bevnet.com",
    "published": "2026-11-19T08:00:00.000Z",
    "score": 100,
    "why": [
     "name:10%",
     "domain-search",
-    "context-search",
     "local-search",
     "keyword:co-packer+brewery+beverage",
     "headline-subject"
    ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
+   "first_seen": "2026-11-30T23:26:21.903Z"
+  },
+  {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "AvidXchange Research Identifies Seven Trends That Will Shape Finance in 2027",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNMzNlbUE0ZDZYakdBSlJiVGgtZ0htZi1zZDBERmZxVlQzdDZPT1AxalZCR3dya216X0JSQnZKOEpfTldQbW52djctME9QV1kxLVkwWHhGV3FvRjRJMzBvdFNrTFNUQTdYM3JCUDVfRGc4UmFDTVY2VnR6Z1FRdExqUWZsS216RDAyc0JMRllmRFpQekt1UWNoRmV1bU51bFRORmtoeXpPVENTOXY2Z3phUkhtUkVodHlNTkhhLUR5cHBVb284X3dYTFhfNW5FbVc5eV9DQWdOMjhKbk1CZFBuZFlkbnk0TWM",
+   "source": "GlobeNewswire",
+   "source_url": "https://www.globenewswire.com",
+   "published": "2026-11-19T08:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "brand-spelling",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-11-30T23:26:21.903Z"
   },
   {
    "company": "AvidXchange",
@@ -344,7 +380,7 @@
    "published": "2026-11-17T14:00:00.000Z",
    "score": 100,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "keyword:deal hunting+shopping app+consumer",
     "brand-capitals",
@@ -365,7 +401,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
     "keyword:privacy",
     "headline-subject"
    ],
@@ -557,9 +592,8 @@
    "published": "2026-11-12T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:1%",
+    "name:2%",
     "domain-search",
-    "context-search",
     "keyword:govtech",
     "headline-subject"
    ],
@@ -599,6 +633,7 @@
    "score": 59,
    "why": [
     "name:100%",
+    "local-search",
     "about:ecosystem",
     "local-publisher",
     "headline-subject",
@@ -806,11 +841,11 @@
    "companies": [
     "Tradier"
    ],
-   "title": "Tradier Brokerage Data Breach Exposed Social Security Numbers",
+   "title": "Tradier Brokerage Data Breach Affects 98,844 People",
    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1RM3NaMW91ZlgzeDNtTXRjRDJ2LUJ5eWJDdEo0NWptc05zT2NkYlQyV3B2cFNyblZQMmt6N2d0OHJKS2xad2JSMFVLN3VYRXVWdFFhcDdmWWJaN3lDMG9DeA",
    "source": "Claim Depot",
    "source_url": "https://www.claimdepot.com",
-   "published": "2026-10-30T15:15:54.000Z",
+   "published": "2026-10-30T07:00:00.000Z",
    "score": 100,
    "why": [
     "name:100%",
@@ -831,12 +866,9 @@
    "source": "WCCB Charlotte",
    "source_url": "https://www.wccbcharlotte.com",
    "published": "2026-10-29T07:00:00.000Z",
-   "score": 100,
+   "score": 70,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
     "local-publisher"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -922,9 +954,9 @@
    "source": "South Florida Reporter",
    "source_url": "https://southfloridareporter.com",
    "published": "2026-10-24T07:00:00.000Z",
-   "score": 92,
+   "score": 89,
    "why": [
-    "name:63%",
+    "name:55%",
     "context-search",
     "about:rental",
     "headline-subject"
@@ -943,7 +975,8 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:63%",
+    "name:55%",
+    "context-search",
     "keyword:short-term rental+short term+term rental",
     "headline-subject"
    ],
@@ -1073,9 +1106,8 @@
    "published": "2026-10-14T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:4%",
+    "name:5%",
     "domain-search",
-    "context-search",
     "local-search",
     "keyword:municipal",
     "headline-subject"
@@ -1169,7 +1201,7 @@
    "published": "2026-10-12T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:4%",
+    "name:5%",
     "domain-search",
     "context-search",
     "local-search",
@@ -1282,7 +1314,7 @@
    "source": "Commercial Carrier Journal",
    "source_url": "https://www.ccjdigital.com",
    "published": "2026-10-06T07:00:00.000Z",
-   "score": 88,
+   "score": 89,
    "why": [
     "name:10%",
     "context-search",
@@ -1338,7 +1370,7 @@
    "source": "Truck News",
    "source_url": "https://www.trucknews.com",
    "published": "2026-10-06T07:00:00.000Z",
-   "score": 96,
+   "score": 97,
    "why": [
     "name:10%",
     "context-search",
@@ -1470,6 +1502,7 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "keyword:dog+franchise+care",
     "headline-subject"
    ],
@@ -1550,9 +1583,10 @@
    "published": "2026-09-28T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:1%",
+    "name:2%",
     "domain-search",
     "context-search",
+    "local-search",
     "keyword:parking+curb",
     "headline-subject"
    ],
@@ -1593,6 +1627,8 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
+    "local-search",
     "keyword:banking+fintech",
     "headline-subject"
    ],
@@ -1735,7 +1771,7 @@
    "published": "2026-09-22T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:63%",
+    "name:55%",
     "domain-search",
     "context-search",
     "local-search",
@@ -1872,6 +1908,7 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "keyword:baby gear+good buy gear"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -1901,18 +1938,17 @@
     "Subsalt"
    ],
    "title": "Subsalt Launches Secure Runtime for Broader Health Data Analysis Following Datavant Privacy Evaluation",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNcXM2b254QzdJcVNUUldqZFgzaFRJcFZCYUlBS0d2MmU0N3ZPN01xWVUwRm81ZDV6NWQ2TWtoVkZVWFhZaC05aldXcWV2aFVXQ1l6WUktOWYybXhXMDhydjNjTUlXUzFmZVlLcVFzTXo1TEp0a1p5RGdWTTJDQlBZam82OFNrTmxDNGFKU3ZTZW9VRjNva1duUUNIT3NGZ2s5d1E",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com",
+   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNTGpaZTN2ZHRhLTRsOWFnS3hjd19DcXlTb0xfNzJ2ZER3R21WRW03V0NkcnlYa1R2SWdsNnV6SVlUZzZMZHdSZlQ0Rmg4RnZ2N3RkYk9DeWhmZFNnd1RDeTlhS2hHUUVxUHRWa3hKR0hWaUlNbTRQY29UVDl4MDRoZDRBYUtpdWJndHljSVEzLW5fRVVFYXBKdW1MNGlXbUQzN3IwMGRFcjBBMGQyTm5CVi1ITzRNSXlBcDV3aklVbUtudV9senJCLXcxQ2JJVUR3YTgxOThid1h0TjZzZHJISnBwbU9kNFR2LTRndllOcw",
+   "source": "PR Newswire",
+   "source_url": "https://www.prnewswire.com",
    "published": "2026-09-14T07:00:00.000Z",
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
     "keyword:privacy+secure",
     "headline-subject"
    ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
+   "first_seen": "2026-11-30T23:26:21.903Z"
   },
   {
    "company": "Topbins",
@@ -2193,8 +2229,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
-    "local-search",
     "keyword:bankos",
     "headline-subject"
    ],
@@ -2346,7 +2380,7 @@
    "published": "2026-08-31T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "keyword:parking",
     "maybe-other-name",
@@ -2459,9 +2493,9 @@
    "source": "Inquirer.net",
    "source_url": "https://newsinfo.inquirer.net",
    "published": "2026-08-23T07:00:00.000Z",
-   "score": 59,
+   "score": 58,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "headline-subject"
    ],
@@ -2552,7 +2586,7 @@
    "published": "2026-08-17T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "about:brands",
     "needs-proof"
@@ -2606,10 +2640,9 @@
    "source": "WCNC",
    "source_url": "https://www.wcnc.com",
    "published": "2026-08-10T07:00:00.000Z",
-   "score": 100,
+   "score": 87,
    "why": [
     "name:10%",
-    "context-search",
     "about:medical",
     "charlotte-in-title",
     "local-publisher",
@@ -2740,9 +2773,9 @@
    "source": "Hypepotamus",
    "source_url": "https://www.hypepotamus.com",
    "published": "2026-07-27T07:00:00.000Z",
-   "score": 83,
+   "score": 84,
    "why": [
-    "name:1%",
+    "name:2%",
     "local-search",
     "charlotte-in-title",
     "local-publisher"
@@ -2823,6 +2856,27 @@
     "maybe-other-name"
    ],
    "first_seen": "2026-11-30T05:32:04.528Z"
+  },
+  {
+   "company": "Skiptown",
+   "companies": [
+    "Skiptown"
+   ],
+   "title": "Skiptown Maintains Midyear Growth with Continued Franchise Development Momentum",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9TdHRwVEhYX1lVLXdHeE42UlVnZWRrMEh4Zm9aZEtPOWl6OWVvUTUtWUlPUEJKYTQxaGlZVTNmX0Q1cVhac21UVUlBVGVfV01jVGVCR3lUSUM",
+   "source": "Webull",
+   "source_url": "https://www.webull.com",
+   "published": "2026-07-21T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
+    "keyword:franchise",
+    "headline-subject"
+   ],
+   "first_seen": "2026-11-30T23:26:21.903Z"
   },
   {
    "company": "Innovate Charlotte",
@@ -2917,6 +2971,25 @@
     "needs-proof"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
+  },
+  {
+   "company": "RYSE",
+   "companies": [
+    "RYSE"
+   ],
+   "title": "Ryse: Son of Rome was supposed to be Xbox's Assassin's Creed but nobody bought it",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQZk5QWWZVRU15U0VaMERjNmV6by15bGVnZHRHVk1Qd3dlSnFJN3lzQm5RV1ZPSzRsSThTbTg5LXdfV01SMmRmRTlpYkVnUUp1c3ZMVUR3TGVvOUJ5NU5ySDd4N3ZSenBDSDZZU0dZUnRaaERrZE9GczBWako4dVFaek5oQTVOcllCcXBLdFhKV0RSay1hQ2dYdWRjc1UxZkQyN0FIS3ZjTWlmOHdsNXhGZWhPVnpkYzVldGk3bnh3cWYxUkF6Qnc",
+   "source": "TweakTown",
+   "source_url": "https://www.tweaktown.com",
+   "published": "2026-07-12T07:00:00.000Z",
+   "score": 59,
+   "why": [
+    "name:10%",
+    "context-search",
+    "headline-subject",
+    "needs-proof"
+   ],
+   "first_seen": "2026-11-30T23:26:21.903Z"
   },
   {
    "company": "RoboLeanX",
@@ -3106,7 +3179,7 @@
    "published": "2026-06-25T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:4%",
+    "name:5%",
     "context-search",
     "local-search",
     "keyword:public finance+treasury",
@@ -3221,9 +3294,9 @@
    "source": "Modern Retail",
    "source_url": "https://www.modernretail.co",
    "published": "2026-06-12T07:00:00.000Z",
-   "score": 94,
+   "score": 93,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "keyword:open-box",
     "headline-subject"
@@ -3240,9 +3313,10 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-06-12T07:00:00.000Z",
-   "score": 88,
+   "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "brand-spelling",
     "headline-subject"
    ],
@@ -3317,7 +3391,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "domain-search",
     "context-search",
     "local-search",
     "keyword:payments+fintech",
@@ -3450,9 +3523,9 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-05-21T07:00:00.000Z",
-   "score": 81,
+   "score": 82,
    "why": [
-    "name:1%",
+    "name:2%",
     "local-search",
     "charlotte-in-title",
     "headline-subject"
@@ -3493,6 +3566,7 @@
    "why": [
     "name:100%",
     "context-search",
+    "local-search",
     "about:statewide",
     "charlotte-in-title"
    ],
@@ -3563,9 +3637,9 @@
    "source": "Work Truck Online",
    "source_url": "https://www.worktruckonline.com",
    "published": "2026-05-11T03:10:35.000Z",
-   "score": 63,
+   "score": 64,
    "why": [
-    "name:8%",
+    "name:10%",
     "keyword:fleet"
    ],
    "first_seen": "2026-11-30T03:48:50.180Z"
@@ -3601,7 +3675,7 @@
    "published": "2026-05-07T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "about:consumer",
     "needs-proof"
@@ -3675,9 +3749,9 @@
    "source": "Ragtrader.com.au",
    "source_url": "https://www.ragtrader.com.au",
    "published": "2026-04-30T07:00:00.000Z",
-   "score": 59,
+   "score": 58,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "headline-subject"
    ],
@@ -3899,7 +3973,7 @@
    "published": "2026-04-07T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:6%",
+    "name:10%",
     "context-search",
     "brand-capitals",
     "needs-proof"
@@ -4007,7 +4081,7 @@
    "source": "PR Newswire",
    "source_url": "https://www.prnewswire.com",
    "published": "2026-03-30T07:00:00.000Z",
-   "score": 100,
+   "score": 60,
    "why": [
     "name:100%"
    ],
@@ -4161,7 +4235,7 @@
    "source": "Australasian Lawyer",
    "source_url": "https://www.thelawyermag.com",
    "published": "2026-03-20T07:00:00.000Z",
-   "score": 63,
+   "score": 64,
    "why": [
     "name:10%",
     "keyword:accel-kkr"
@@ -4235,6 +4309,9 @@
    "score": 100,
    "why": [
     "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
     "keyword:banking",
     "headline-subject"
    ],
@@ -4306,9 +4383,9 @@
    "source": "Automotive World",
    "source_url": "https://www.automotiveworld.com",
    "published": "2026-03-05T08:00:00.000Z",
-   "score": 85,
+   "score": 86,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "keyword:parking tech"
    ],
@@ -4326,7 +4403,7 @@
    "published": "2026-03-04T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "local-search",
     "keyword:parking tech",
@@ -4379,7 +4456,7 @@
    "source": "PEI Private Equity",
    "source_url": "https://www.privateequityinternational.com",
    "published": "2026-03-03T08:00:00.000Z",
-   "score": 71,
+   "score": 72,
    "why": [
     "name:10%",
     "keyword:fleet maintenance+accel-kkr"
@@ -4610,6 +4687,7 @@
    "why": [
     "name:100%",
     "context-search",
+    "local-search",
     "keyword:pet care"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -4641,10 +4719,11 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-01-26T08:00:00.000Z",
-   "score": 89,
+   "score": 100,
    "why": [
     "name:10%",
     "context-search",
+    "local-search",
     "keyword:midtown"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -4665,6 +4744,26 @@
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "NC IDEA",
+   "companies": [
+    "NC IDEA"
+   ],
+   "title": "Monday Mix: One Million Cups x2, LiLa, and NC IDEA Grant Info Sessions",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOSC0yME03S0g0MkpTemJSc2xoLXNyTm1OTWxHZ0dzTHRRV0tDdzNRTGFXOFpWWHp2ZTRBLTJRVFZ4eTBIYi1hazF3c2VCVzJMRU9ydmQ5Q2YzQS1pRTJDWERVMWJqR3d3V0NoUnFmei04ekZyQ0FfeVgyOWVzX3BZZG1tOVlwdHJPaXYySUV6ZEFTTUZYTEdoeWxMVlNKbU13elE",
+   "source": "GrepBeat",
+   "source_url": "https://grepbeat.com",
+   "published": "2026-01-19T08:00:00.000Z",
+   "score": 59,
+   "why": [
+    "name:100%",
+    "context-search",
+    "keyword:grant",
+    "local-publisher",
+    "not-charlotte"
+   ],
+   "first_seen": "2026-11-30T23:26:21.903Z"
   },
   {
    "company": "FastBreak.ai",
@@ -4717,7 +4816,6 @@
    "why": [
     "name:100%",
     "context-search",
-    "local-search",
     "keyword:grant",
     "local-publisher",
     "not-charlotte"
@@ -4737,6 +4835,8 @@
    "score": 100,
    "why": [
     "name:100%",
+    "domain-search",
+    "context-search",
     "own-site",
     "local-publisher",
     "brand-spelling",
