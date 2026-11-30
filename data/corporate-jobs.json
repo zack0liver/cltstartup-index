@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T14:10:23.924Z",
+ "generated": "2026-11-30T23:42:16.340Z",
  "employers": [
   {
    "company": "Intuit / Credit Karma",
@@ -8,16 +8,16 @@
    "sources": [
     "radancy: 50 listed, 1 request(s)"
    ],
-   "last_ok": "2026-11-30T14:10:23.924Z"
+   "last_ok": "2026-11-30T23:42:16.340Z"
   },
   {
    "company": "Scout Motors",
    "status": "ok",
-   "open": 16,
+   "open": 15,
    "sources": [
-    "greenhouse: 215 listed, 1 request(s)"
+    "greenhouse: 213 listed, 1 request(s)"
    ],
-   "last_ok": "2026-11-30T14:10:23.924Z"
+   "last_ok": "2026-11-30T23:42:16.340Z"
   },
   {
    "company": "LendingTree",
@@ -27,25 +27,25 @@
     "greenhouse: 20 listed, 1 request(s)",
     "smartrecruiters: 9 listed, 1 request(s)"
    ],
-   "last_ok": "2026-11-30T14:10:23.924Z"
+   "last_ok": "2026-11-30T23:42:16.340Z"
   },
   {
    "company": "Lowe's",
    "status": "ok",
-   "open": 15,
+   "open": 14,
    "sources": [
-    "phenomsearch: 166 listed, 2 request(s)"
+    "phenomsearch: 169 listed, 2 request(s)"
    ],
-   "last_ok": "2026-11-30T14:10:23.924Z"
+   "last_ok": "2026-11-30T23:42:16.340Z"
   },
   {
    "company": "Vanguard",
    "status": "ok",
    "open": 25,
    "sources": [
-    "mcloud: 311 listed, 4 request(s)"
+    "mcloud: 310 listed, 4 request(s)"
    ],
-   "last_ok": "2026-11-30T14:10:23.924Z"
+   "last_ok": "2026-11-30T23:42:16.340Z"
   },
   {
    "company": "Microsoft",
@@ -86,16 +86,6 @@
    "location": "Charlotte, North Carolina, United States of America",
    "role": "Security",
    "posted": "2026-11-09T00:00:00.000Z",
-   "first_seen": "2026-11-30T13:56:07.457Z"
-  },
-  {
-   "key": "Lowe's:JR-02687987",
-   "company": "Lowe's",
-   "title": "Legal Operations - Data Analyst",
-   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Legal-Operations---Data-Analyst_JR-02687987-1",
-   "location": "Mooresville, North Carolina, United States of America",
-   "role": "Data & AI",
-   "posted": "2026-11-17T00:00:00.000Z",
    "first_seen": "2026-11-30T13:56:07.457Z"
   },
   {
@@ -746,16 +736,6 @@
    "location": "Charlotte, North Carolina, United States",
    "role": "Data & AI",
    "posted": "2026-11-20T14:39:03-05:00",
-   "first_seen": "2026-11-30T05:57:07.595Z"
-  },
-  {
-   "key": "Scout Motors:5248196007",
-   "company": "Scout Motors",
-   "title": "AI Workflow Engineer",
-   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5248196007",
-   "location": "Charlotte, North Carolina, United States",
-   "role": "Data & AI",
-   "posted": "2026-10-02T12:48:37-04:00",
    "first_seen": "2026-11-30T05:57:07.595Z"
   },
   {
