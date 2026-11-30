@@ -22,6 +22,7 @@
     "Skiptown": { "ats": "breezy", "slug": "skipper" },
     "Whip Around": { "ats": "workable", "slug": "whiparound" },
     "Tradier": { "careers": "https://tradier.com/company/careers" },
+    "Botsplash": { "careers": "https://www.botsplash.com/careers" },
 
     "gBETA Charlotte": { "none": true, "_why": "its site is gener8tor's, whose board lists national roles" },
     "Defiance Ventures": { "none": true, "_why": "venture firm; its site links to portfolio companies' job boards" },

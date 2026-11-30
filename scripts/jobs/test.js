@@ -137,6 +137,20 @@ test('a plain careers page: job links under it, then each job page (Tradier, liv
   assert.equal(job.team, 'Customer');
 });
 
+test('a job page with type and a bare country under the heading (Botsplash, live 2026-11-30)', () => {
+  const html = fs.readFileSync(path.join(__dirname, 'fixtures', 'site-job-2.html'), 'utf8');
+  const job = lib.normalizeJobs([lib.parseJobDetail(html, 'https://www.botsplash.com/jobs/security-analyst')], 'Botsplash', 'site')[0];
+  assert.equal(job.title, 'Security Analyst');
+  assert.equal(job.location, 'Nepal');               // not "Charlotte, NC" from the company blurb below
+  assert.equal(job.type, 'Full-time');
+  assert.equal(job.charlotte, false);
+
+  const clt = lib.parseJobDetail('<h1>Client Success Associate</h1><div><div>Full time</div><div>US - Charlotte</div></div>' +
+    '<div>Candidates must be willing to work in the United States. This opportunity is for Full-time, onsite employment only.</div><h3>Job Description</h3>', 'u');
+  assert.deepEqual(clt.locations, ['US - Charlotte']);
+  assert.equal(lib.normalizeJobs([clt], 'Botsplash', 'site')[0].charlotte, true);
+});
+
 test('findJobPageLinks also accepts /jobs/<role> paths but not navigation words', () => {
   const html = '<a href="/jobs/dog-groomer">Dog Groomer</a><a href="/jobs/benefits">Benefits</a>' +
     '<a href="/careers/life-at-acme">Life at Acme</a><a href="https://other.com/jobs/engineer">Engineer</a>';

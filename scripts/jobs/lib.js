@@ -239,7 +239,17 @@ function findJobPageLinks(html, pageUrl) {
   return out;
 }
 
-const LOOKS_LIKE_PLACE = /,\s*[A-Z]{2}\b|\b(remote|hybrid|on-?site|united states|usa)\b|,\s*(north|south) carolina\b/i;
+const LOOKS_LIKE_PLACE = new RegExp([
+  ',\\s*[A-Z]{2}\\b', ',\\s*(north|south) carolina\\b',
+  '^(remote|hybrid|on-?site|in[- ]office|anywhere)\\b', '\\b(remote|hybrid)\\b',
+  // Countries and regions small companies commonly hire in, written on their own.
+  '^(united states|usa|us|canada|mexico|brazil|colombia|argentina|costa rica|latam|latin america|' +
+    'united kingdom|uk|ireland|europe|emea|poland|ukraine|portugal|spain|germany|' +
+    'india|nepal|pakistan|philippines|vietnam|sri lanka|bangladesh|apac|asia|australia|south africa|nigeria|kenya|egypt)$'
+].join('|'), 'i');
+
+// "US - Charlotte", "IN - Pune"
+const COUNTRY_CITY = /^[A-Z]{2,3}\s*[-–:]\s*[A-Z][A-Za-z .'-]{2,30}$/;
 
 // One job's own page: the main heading, and the short location line under it.
 function parseJobDetail(html, url) {
@@ -248,14 +258,18 @@ function parseJobDetail(html, url) {
   if (ld.length) return ld[0];
   const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>([\s\S]{0,1500})/i.exec(h);
   if (!h1) return null;
-  let location = '';
-  const re = /<(p|span|div|li|h[2-6])[^>]*>([\s\S]*?)<\/\1>/gi;
+  // Only the short lines between the heading and the description: "Full time · Nepal".
+  const header = h1[2].split(/<h[2-6]\b/i)[0];
+  let location = '', type = '';
+  const re = /<(p|span|div|li)[^>]*>([\s\S]*?)<\/\1>/gi;
   let m;
-  while ((m = re.exec(h1[2]))) {
+  while ((m = re.exec(header))) {
     const t = cleanText(m[2]);
-    if (t && t.length <= 80 && LOOKS_LIKE_PLACE.test(t)) { location = t; break; }
+    if (!t || t.length > 80) continue;
+    if (!type && t.length <= 25 && typeOf(t)) { type = t; continue; }
+    if (!location && (LOOKS_LIKE_PLACE.test(t) || COUNTRY_CITY.test(t) || (t.length <= 40 && CHARLOTTE_AREA.test(t)))) location = t;
   }
-  return { id: url, title: cleanText(h1[1]), url: url, locations: [location], team: '', type: '', workplace: '', posted: '' };
+  return { id: url, title: cleanText(h1[1]), url: url, locations: [location], team: '', type: type, workplace: '', posted: '' };
 }
 
 // schema.org JobPosting entries embedded in a careers page.
