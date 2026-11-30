@@ -1,6 +1,6 @@
 # CLT Startup Index — Enhancements
 
-## Careers page — closing gaps in coverage (ENH-008 to ENH-025)
+## Careers page — closing gaps in coverage (ENH-008 to ENH-028)
 
 Filed 2026-11-30 after the Careers page (Startups + Corporate tech) went live. Each entry is
 a known way the feed misses real openings, with the fix. How the feed works:
@@ -192,6 +192,34 @@ in `scripts/jobs/corporate.js`.
   for Lowe's) are dropped on purpose.
 Mitigation: for multi-location roles, read the role's own page for its full location list when the
 summary line doesn't name a city.
+
+---
+
+## ENH-026: Find directory companies with a Y Combinator page
+
+YC company job pages (`ycombinator.com/companies/<name>/jobs`) are public and already read by
+the `yc` reader, but only when a company's website links to them (Craftwork). Check each
+directory company for a YC page, accept it only when YC lists the same website (names alone
+match unrelated companies: "Path", "Polymer" and "Ryse" all have YC pages that aren't ours), and
+add confirmed ones to `scripts/jobs/config.json`. Repeat when companies are approved.
+
+---
+
+## ENH-027: "Hiring on Wellfound" link-out
+
+Wellfound has no public API, forbids automated collection and blocks bots, so its listings
+can't be read under the project's rules. For startups that hire only there, show a
+"Hiring on Wellfound" link on the directory card and the Careers page, with no role list.
+Same mechanism as ENH-013's "Job board link" field, which also covers LinkedIn job posts and
+Notion or Google Docs postings.
+
+---
+
+## ENH-028: Hacker News "Who is hiring?" threads
+
+A monthly thread with a free public search API (hn.algolia.com). Search each month's thread
+for Charlotte and for directory company names, and show matches as roles that link to the
+comment. Low volume; worth it only after ENH-013 and ENH-014.
 
 ---
 
