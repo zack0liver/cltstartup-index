@@ -18,6 +18,7 @@ on:
   pull_request:
     paths:
       - 'scripts/pulse/**'
+      - '.github/workflows/pulse.yml'
 
 permissions:
   contents: write
