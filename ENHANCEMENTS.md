@@ -1,5 +1,123 @@
 # CLT Startup Index — Enhancements
 
+## Careers page — closing gaps in coverage (ENH-008 to ENH-019)
+
+Filed 2026-11-30 after the Careers page (Startups + Corporate tech) went live. Each entry is
+a known way the feed misses real openings, with the fix. How the feed works:
+`scripts/jobs/README.md` and `CORPORATE-JOBS-PLAN.md`.
+
+**Suggested first:** ENH-008, ENH-009, ENH-011, ENH-013 (all small), plus ENH-010's
+one-time lookup.
+
+---
+
+## ENH-008: Read Lowe's other job categories (Corporate tech)
+
+Lowe's is read from its **Technology** category only (talent.lowes.com/us/en/c/technology-jobs).
+Product, data and digital roles filed under **Corporate**, and many Mooresville HQ roles, are
+missed. Add the other relevant category pages as extra sources, filtered by the same role and
+Charlotte-area rules, within the request limit (Phenom shows 10 per page). Likely the biggest
+single gain in the corporate view.
+
+---
+
+## ENH-009: Near-miss list for corporate titles
+
+The role filter matches titles against seven role types, so unusual titles are dropped silently
+("Technology Analyst", "Applications Engineer", "Engineer II" with no software word). Each run
+should list excluded Charlotte titles that contain words like engineer, developer, product, data,
+analyst or architect in the run summary, so the filter can be tuned from real misses, not guesses.
+
+---
+
+## ENH-010: Confirm job boards for sites that block automated visits
+
+Seven company sites refuse the feed: Finzly, Zinnia, Rabbu, Subsalt, NC IDEA, PairPEO, Carolina
+Fintech Hub. One-time manual fix: look up each careers page in a browser, note the job board link,
+and confirm it in `scripts/jobs/config.json`. About 10 minutes; permanent.
+
+---
+
+## ENH-011: Widen the website check and the Charlotte-area town list
+
+- Discovery looks at the home page, its careers links and a few addresses (`/careers`, `/jobs`…).
+  Monetary's board was on `/current-openings`, which was missed. Add `/current-openings`,
+  `/open-positions`, `/openings`, `/team`, `/about`, `/company`.
+- The Charlotte-area town list misses places like Statesville, Salisbury, Shelby, Lincolnton and
+  Lake Wylie. Widen it (`CHARLOTTE_AREA` in `scripts/jobs/lib.js`).
+
+---
+
+## ENH-012: Companies whose careers page isn't linked from their website
+
+About 30 directory companies have no careers page the feed can find. Many post only on LinkedIn,
+Wellfound or Indeed, which can't be read automatically. Mitigations:
+- ENH-013's submission field.
+- Ask companies directly (newsletter / outreach) to link a job board from their website.
+- Add confirmed boards to `scripts/jobs/config.json` as they're found.
+
+---
+
+## ENH-013: "Job board link" field on the directory submission form
+
+Add an optional field to the submit modal in `index.html` (and the sheet), so companies can give
+their job board when they submit. Copy it into `scripts/jobs/config.json` on approval, or read it
+straight from the sheet in `scripts/jobs/fetch.js`.
+
+---
+
+## ENH-014: Readers for more hiring systems
+
+Companies on systems the feed can't read show only as links under "More careers pages" (today:
+NextGlass on Paycom, whose page renders in the browser only). Add readers as systems become common
+among directory companies: Paycom, JazzHR, Dover, Gem, Pinpoint, Teamtailor. A Workday reader
+already exists (`scripts/jobs/corporate.js`) and could serve startups too.
+
+---
+
+## ENH-015: "Always hiring" note for standing applications
+
+General-interest and always-open applications are dropped on purpose (e.g. Craftwork's painter
+form at crft.link/apply). They could appear as an "Always hiring: Painters" note on the company's
+card or on the Careers page, rather than as a job.
+
+---
+
+## ENH-016: Corporate tech phase 2 — banks and other large employers
+
+Add Bank of America, Wells Fargo, Truist, Ally, Vanguard, TIAA (CORPORATE-JOBS-PLAN.md). Each needs
+its job system confirmed. Banks post hundreds of generic titles ("Software Engineer II",
+"Technology Analyst"), so expect to tighten the role filter and raise the 25-per-employer cap.
+Bank of America blocked automated visits in the survey; the Workday reader may serve Wells Fargo,
+Truist and Ally.
+
+---
+
+## ENH-017: Remote roles open to Charlotte residents (Corporate tech)
+
+The corporate view requires a Charlotte-area location, so US-remote roles at Charlotte-based
+employers are excluded. Policy choice: include "Remote (US)" roles at employers headquartered in
+Charlotte, labelled as remote.
+
+---
+
+## ENH-018: Employers that refuse requests
+
+Lowe's Workday blocks GitHub's servers outright (worked around via its Phenom site); Microsoft's
+Eightfold search refuses on and off. Roles are kept up to 7 days through refusals. If Microsoft
+keeps failing: try its request at a different time of day, add one delayed retry, or drop it.
+
+---
+
+## ENH-019: Freshness and alerting
+
+- Scheduled daily runs had not fired as of 2026-11-30; until they do, feeds only update on merges.
+  If they stay unreliable, add a second schedule or an external trigger.
+- Add a "roles dropped sharply since yesterday" line to the run summary, so a company whose board
+  quietly moved is noticed instead of silently disappearing.
+
+---
+
 ## ENH-007: Smarter exclusion criteria
 
 **Status (2026-11-30):** per-company blocklist (`pulse_exclude_keywords`), domain blocklist (`junkSources`) and per-story exclusion (`data/pulse-overrides.json`) shipped in `scripts/pulse/`. UI-side exclude button still open.
