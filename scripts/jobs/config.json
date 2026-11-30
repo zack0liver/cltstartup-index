@@ -19,6 +19,7 @@
     "Siftwell Analytics": { "ats": "ashby", "slug": "siftwell-analytics" },
     "Skiptown": { "ats": "breezy", "slug": "skipper" },
     "Whip Around": { "ats": "workable", "slug": "whiparound" },
+    "Tradier": { "careers": "https://tradier.com/company/careers" },
 
     "gBETA Charlotte": { "none": true, "_why": "its site is gener8tor's, whose board lists national roles" },
     "Defiance Ventures": { "none": true, "_why": "venture firm; its site links to portfolio companies' job boards" },

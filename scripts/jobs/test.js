@@ -119,6 +119,29 @@ test('looksLikeCareersPage rejects soft 404s, the home page again, and unrelated
   assert.ok(!lib.looksLikeCareersPage('<title>Partner with Acme</title><h1>Work with our accelerator</h1>', home));
 });
 
+test('a plain careers page: job links under it, then each job page (Tradier, live 2026-11-30)', () => {
+  const page = fs.readFileSync(path.join(__dirname, 'fixtures', 'site-careers.html'), 'utf8');
+  const links = lib.findJobPageLinks(page, 'https://tradier.com/company/careers');
+  assert.deepEqual(links, [{
+    url: 'https://tradier.com/company/careers/customer-service-representative-bilingual',
+    title: 'Customer Service Representative - English/Spanish Bilingual'
+  }]);   // "Benefits" under the same path, and the careers link itself, are left out
+  assert.ok(lib.looksLikeCareersPage(page, '<title>Tradier</title>'));
+
+  const detail = fs.readFileSync(path.join(__dirname, 'fixtures', 'site-job.html'), 'utf8');
+  const job = lib.normalizeJobs([lib.parseJobDetail(detail, links[0].url)], 'Tradier', 'site')[0];
+  assert.equal(job.title, 'Customer Service Representative - English/Spanish Bilingual');
+  assert.equal(job.location, 'Charlotte, NC');
+  assert.equal(job.charlotte, true);
+  assert.equal(job.team, 'Customer');
+});
+
+test('findJobPageLinks also accepts /jobs/<role> paths but not navigation words', () => {
+  const html = '<a href="/jobs/dog-groomer">Dog Groomer</a><a href="/jobs/benefits">Benefits</a>' +
+    '<a href="/careers/life-at-acme">Life at Acme</a><a href="https://other.com/jobs/engineer">Engineer</a>';
+  assert.deepEqual(lib.findJobPageLinks(html, 'https://acme.com/careers').map(l => l.title), ['Dog Groomer']);
+});
+
 test('parseJsonLdJobs reads schema.org job postings from a careers page', () => {
   const html = `<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
     {"@type":"Organization","name":"Acme"},

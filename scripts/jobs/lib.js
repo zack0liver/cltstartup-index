@@ -202,6 +202,62 @@ function findCareersLinks(html, baseUrl) {
   return out.sort((a, b) => a.rank - b.rank).map(o => o.url);
 }
 
+// ── Plain careers pages (no hiring system) ───────────────────
+// Many small companies list each opening as a link to its own page under the
+// careers page: /company/careers/customer-service-representative. Navigation
+// pages that live there too (benefits, culture…) are left out by name.
+
+const NOT_A_JOB = /^(benefits|perks|culture|our culture|life at\b.*|our (team|values|story|mission)|values|team|about( us)?|faq|faqs|apply( now)?|view (all|more|jobs|openings|positions|roles)|see (all|more|openings|open positions)|learn more|read more|careers?|jobs|open (positions|roles)|openings|internships?|students|university|diversity.*|inclusion|equal opportunity|privacy.*|terms.*|back|next|previous|home|contact( us)?|search|explore|join (us|our team))$/i;
+
+function cleanText(s) {
+  return pulse.decodeEntities(String(s || '').replace(/<svg[\s\S]*?<\/svg>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+}
+
+function findJobPageLinks(html, pageUrl) {
+  let base;
+  try { base = new URL(pageUrl); } catch (e) { return []; }
+  const basePath = base.pathname.replace(/\/+$/, '');
+  const out = [], seen = new Set();
+  const re = /<a\b[^>]*href\s*=\s*["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  let m;
+  while ((m = re.exec(String(html || '')))) {
+    let u;
+    try { u = new URL(m[1].trim(), base); } catch (e) { continue; }
+    if (pulse.hostOf(u.href) !== pulse.hostOf(base.href)) continue;
+    const p = u.pathname.replace(/\/+$/, '');
+    const child = basePath && p.indexOf(basePath + '/') === 0 && p.length > basePath.length + 3;
+    const jobPath = /\/(jobs?|careers?|positions?|openings?|roles?|opportunities)\/[a-z0-9][a-z0-9-]{2,}$/i.test(p);
+    if (!child && !jobPath) continue;
+    const heading = /<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/i.exec(m[2]);
+    const title = cleanText(heading ? heading[1] : m[2]);
+    if (title.length < 3 || title.length > 120 || NOT_A_JOB.test(title)) continue;
+    const url = u.origin + u.pathname;
+    if (seen.has(url)) continue;
+    seen.add(url);
+    out.push({ url: url, title: title });
+  }
+  return out;
+}
+
+const LOOKS_LIKE_PLACE = /,\s*[A-Z]{2}\b|\b(remote|hybrid|on-?site|united states|usa)\b|,\s*(north|south) carolina\b/i;
+
+// One job's own page: the main heading, and the short location line under it.
+function parseJobDetail(html, url) {
+  const h = String(html || '');
+  const ld = parseJsonLdJobs(h, url);
+  if (ld.length) return ld[0];
+  const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>([\s\S]{0,1500})/i.exec(h);
+  if (!h1) return null;
+  let location = '';
+  const re = /<(p|span|div|li|h[2-6])[^>]*>([\s\S]*?)<\/\1>/gi;
+  let m;
+  while ((m = re.exec(h1[2]))) {
+    const t = cleanText(m[2]);
+    if (t && t.length <= 80 && LOOKS_LIKE_PLACE.test(t)) { location = t; break; }
+  }
+  return { id: url, title: cleanText(h1[1]), url: url, locations: [location], team: '', type: '', workplace: '', posted: '' };
+}
+
 // schema.org JobPosting entries embedded in a careers page.
 function parseJsonLdJobs(html, pageUrl) {
   const jobs = [];
@@ -335,5 +391,5 @@ function updateHistory(history, jobs, now, days) {
 
 module.exports = {
   SYSTEMS, LINK_ONLY, findBoards, findCareersLinks, parseJsonLdJobs,
-  looksLikeCareersPage, placeOf, typeOf, teamOf, normalizeJobs, mergeJobs, updateHistory, GENERAL_APPLICATION
+  looksLikeCareersPage, findJobPageLinks, parseJobDetail, placeOf, typeOf, teamOf, normalizeJobs, mergeJobs, updateHistory, GENERAL_APPLICATION
 };
