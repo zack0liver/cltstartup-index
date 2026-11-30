@@ -85,14 +85,17 @@ async function discover(profile, cfg) {
     if (boards.some(b => b.ats !== 'link')) break;
     const page = await visit(url);
     if (!page || !page.ok) continue;
-    if (!result.careers_url && page.url.replace(/\/$/, '') !== base.replace(/\/$/, '') &&
-        lib.looksLikeCareersPage(page.html, home && home.html)) result.careers_url = page.url;
+    // A careers page named in config is trusted even when it doesn't look like one
+    // (e.g. openings at the bottom of an About page).
+    const named = cfg.careers && url === cfg.careers;
+    const careersLike = named || lib.looksLikeCareersPage(page.html, home && home.html);
+    if (!result.careers_url && page.url.replace(/\/$/, '') !== base.replace(/\/$/, '') && careersLike) result.careers_url = page.url;
     boards = boards.concat(boardsIn(page));
     if (boards.some(b => b.ats !== 'link')) break;
     const ld = lib.parseJsonLdJobs(page.html, page.url);
     if (ld.length) { result.source = { ats: 'careers-page', url: page.url }; break; }
     // A plain careers page whose openings link to pages of their own.
-    if (lib.looksLikeCareersPage(page.html, home && home.html) && lib.findJobPageLinks(page.html, page.url).length) {
+    if (careersLike && lib.findJobPageLinks(page.html, page.url).length) {
       result.source = { ats: 'site', url: page.url };
       result.careers_url = page.url;
       break;

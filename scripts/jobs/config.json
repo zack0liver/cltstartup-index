@@ -25,6 +25,7 @@
     "Whip Around": { "ats": "workable", "slug": "whiparound" },
     "Tradier": { "careers": "https://tradier.com/company/careers" },
     "Botsplash": { "careers": "https://www.botsplash.com/careers" },
+    "Subsalt": { "careers": "https://subsalt.ai/about", "_why": "openings at the bottom of the About page; the directory's getsubsalt.com no longer loads (2026-11-30)" },
     "Finzly": { "link": "https://finzly.com/careers/#openroles", "_why": "roles on its own pages; the site drops automated requests, so it is linked, not read (2026-11-30)" },
 
     "gBETA Charlotte": { "none": true, "_why": "its site is gener8tor's, whose board lists national roles" },

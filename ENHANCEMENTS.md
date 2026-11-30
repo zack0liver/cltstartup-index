@@ -40,7 +40,10 @@ Progress (2026-11-30): Zinnia has shut down (skipped). Finzly lists roles on its
 hiring system, so it is linked under "More careers pages" with `{link: url}` instead of read.
 Where a site has no hiring system, use `link`; reading the site anyway would get around its block.
 Rabbu: no careers page found by hand either (2026-11-30); left as is, so nothing is shown.
-Left: Subsalt, PairPEO, NC IDEA, Carolina Fintech Hub.
+Subsalt was never blocking: the directory's getsubsalt.com no longer loads. Its openings are at the
+bottom of subsalt.ai/about, now named in config (a careers page named in config is trusted even
+when it doesn't look like one). Its sheet website should change to subsalt.ai.
+Left: PairPEO, NC IDEA, Carolina Fintech Hub — check whether these block or just moved.
 
 ---
 
