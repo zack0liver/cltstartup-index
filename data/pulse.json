@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T03:48:50.180Z",
+ "generated": "2026-11-30T04:11:57.149Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "articles": [
@@ -170,10 +170,9 @@
    "source": "FinanceX Magazine",
    "source_url": "https://www.financexmagazine.com",
    "published": "2026-11-20T16:52:57.000Z",
-   "score": 100,
+   "score": 80,
    "why": [
     "name:100%",
-    "context-search",
     "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -192,7 +191,6 @@
    "why": [
     "name:100%",
     "domain-search",
-    "context-search",
     "local-search",
     "brand-spelling",
     "headline-subject"
@@ -224,20 +222,17 @@
     "AvidXchange"
    ],
    "title": "AvidXchange Research Identifies Seven Trends That Will Shape Finance in 2027",
-   "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOMzZiTWo5SUpaamNTX2VJbVZ5ZnZRTWlTMC16SEE4Zk9PczhkV3IwTDlrNmZOOVMzeFpVUEc5SXZheVBkRnd5OURqcDNKWGRsNFdqbWFyNXdnMnY5WHNaVXNjbk1VVldsRk91ZXdYVHlJRW5LR05qdWQ4Wk1mQVdoN241M1lUSnpzdGRhNmhuZTAtUlZ0N2Y5am9VVU00d2pCUnVBQTdiRGdlVUtmU25FMkpwNkx6NVByNWcwaFZ0WnE0aVlRUFp5dFEzRUZoVG1VaDZBbmZjOW5Ia3E4Z1d3NTJOdW9xUU1wSU9JeGE0MmhrdEVpdXBiRlFLOFd2NEdKRkM4TU9VdzUyUQ",
-   "source": "WBOC TV",
-   "source_url": "https://www.wboc.com",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNMzNlbUE0ZDZYakdBSlJiVGgtZ0htZi1zZDBERmZxVlQzdDZPT1AxalZCR3dya216X0JSQnZKOEpfTldQbW52djctME9QV1kxLVkwWHhGV3FvRjRJMzBvdFNrTFNUQTdYM3JCUDVfRGc4UmFDTVY2VnR6Z1FRdExqUWZsS216RDAyc0JMRllmRFpQekt1UWNoRmV1bU51bFRORmtoeXpPVENTOXY2Z3phUkhtUkVodHlNTkhhLUR5cHBVb284X3dYTFhfNW5FbVc5eV9DQWdOMjhKbk1CZFBuZFlkbnk0TWM",
+   "source": "GlobeNewswire",
+   "source_url": "https://www.globenewswire.com",
    "published": "2026-11-19T22:42:18.000Z",
    "score": 100,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
     "brand-spelling",
     "maybe-other-name"
    ],
-   "first_seen": "2026-11-30T03:48:50.180Z"
+   "first_seen": "2026-11-30T04:11:57.149Z"
   },
   {
    "company": "ekos",
@@ -347,7 +342,7 @@
    "published": "2026-11-17T14:00:00.000Z",
    "score": 100,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "keyword:deal hunting+shopping app+consumer",
     "brand-capitals",
@@ -368,7 +363,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
     "local-search",
     "keyword:privacy",
     "headline-subject"
@@ -501,9 +495,9 @@
    "source": "Physics World",
    "source_url": "https://physicsworld.com",
    "published": "2026-11-14T04:11:48.000Z",
-   "score": 59,
+   "score": 58,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "headline-subject"
    ],
@@ -1163,6 +1157,25 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
+   "company": "Path",
+   "companies": [
+    "Path"
+   ],
+   "title": "Webinar: Your Path to Buying Property in Germany",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPS3lkZ0pwVkVHeVdzTFdxR1FYUy1tZ0QxZUhPSU1RbzdZNlM3cFdKM0pxb29XanR1RWptYV96YU12aGE4QmtMaXkzVW1sbHlsVjRLT3dQZUdHaGJUeHhkSW9CUWtsSU5CN1BTQWJJYi1WY0M5YWx3cjd3SWxEUk5NRVpZT0tpeUlIV2tMN0xMdi1nUlE3ckhLSGZ5Y0FzOFRlaEE",
+   "source": "IamExpat in Germany",
+   "source_url": "https://www.iamexpat.de",
+   "published": "2026-10-09T10:22:25.000Z",
+   "score": 59,
+   "why": [
+    "name:1%",
+    "context-search",
+    "about:property",
+    "needs-proof"
+   ],
+   "first_seen": "2026-11-30T04:11:57.149Z"
+  },
+  {
    "company": "Lucid Bots",
    "companies": [
     "Lucid Bots"
@@ -1559,7 +1572,7 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
+    "local-search",
     "keyword:banking+fintech",
     "headline-subject"
    ],
@@ -1875,7 +1888,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
     "local-search",
     "keyword:privacy+secure",
     "headline-subject"
@@ -2409,9 +2421,9 @@
    "source": "Inquirer.net",
    "source_url": "https://newsinfo.inquirer.net",
    "published": "2026-08-23T07:00:00.000Z",
-   "score": 58,
+   "score": 59,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "headline-subject"
    ],
@@ -2556,10 +2568,9 @@
    "source": "WCNC",
    "source_url": "https://www.wcnc.com",
    "published": "2026-08-10T07:00:00.000Z",
-   "score": 100,
+   "score": 87,
    "why": [
     "name:10%",
-    "context-search",
     "about:medical",
     "charlotte-in-title",
     "local-publisher",
@@ -2906,6 +2917,7 @@
    "score": 59,
    "why": [
     "name:100%",
+    "context-search",
     "not-charlotte"
    ],
    "first_seen": "2026-11-30T03:34:00.706Z"
@@ -3154,9 +3166,9 @@
    "source": "Modern Retail",
    "source_url": "https://www.modernretail.co",
    "published": "2026-06-12T07:00:00.000Z",
-   "score": 93,
+   "score": 94,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "keyword:open-box",
     "headline-subject"
@@ -3173,10 +3185,9 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-06-12T07:00:00.000Z",
-   "score": 100,
+   "score": 88,
    "why": [
     "name:100%",
-    "context-search",
     "brand-spelling",
     "headline-subject"
    ],
@@ -3403,11 +3414,13 @@
    "source": "GrepBeat",
    "source_url": "https://grepbeat.com",
    "published": "2026-05-21T07:00:00.000Z",
-   "score": 55,
+   "score": 59,
    "why": [
     "name:100%",
+    "context-search",
     "local-publisher",
-    "maybe-other-name"
+    "maybe-other-name",
+    "not-charlotte"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
   },
@@ -3424,6 +3437,7 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "about:statewide",
     "charlotte-in-title"
    ],
@@ -3532,7 +3546,7 @@
    "published": "2026-05-07T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "about:consumer",
     "needs-proof"
@@ -3700,9 +3714,9 @@
    "source": "Big Rigs",
    "source_url": "https://bigrigs.com.au",
    "published": "2026-04-24T07:00:00.000Z",
-   "score": 59,
+   "score": 58,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "headline-subject"
    ],
@@ -3775,6 +3789,7 @@
    "why": [
     "name:100%",
     "domain-search",
+    "context-search",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -4166,6 +4181,7 @@
    "score": 59,
    "why": [
     "name:100%",
+    "context-search",
     "headline-subject",
     "not-charlotte"
    ],
@@ -4553,10 +4569,11 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-01-26T08:00:00.000Z",
-   "score": 89,
+   "score": 100,
    "why": [
     "name:10%",
     "context-search",
+    "local-search",
     "keyword:midtown"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
