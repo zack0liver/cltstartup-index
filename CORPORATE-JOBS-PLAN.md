@@ -28,8 +28,12 @@ are the real entry point. Red Ventures is excluded by request.
 ## Scope
 
 **Employers, phase 1:** Credit Karma / Intuit, Scout Motors, LendingTree, Lowe's, Microsoft.
-**Later candidates:** Bank of America, Wells Fargo, Truist, Ally, Vanguard, TIAA — each needs
-its job system confirmed first, and banks need the tightest filters.
+**Phase 2 (decided 2026-11-30: worth adding):** Bank of America, Wells Fargo, Truist, Ally,
+Vanguard, TIAA — each needs its job system confirmed first, banks need the tightest filters,
+and Bank of America blocked automated visits in the survey.
+
+**Name:** the section is **Corporate tech**, kept separate from Startups everywhere
+(page switch, data file, config).
 
 **Roles** (title-based, case-insensitive; a role must match one):
 
@@ -43,9 +47,8 @@ its job system confirmed first, and banks need the tightest filters.
 | Security | security / cyber / identity / fraud red team | |
 | Technical Program Management | technical program manager, TPM, agile delivery | |
 
-**Excluded by default:** engineering leadership (director, VP, head of), vehicle/hardware
-engineering (Scout-specific; possible later filter), IT business-systems roles, everything
-non-tech.
+**Excluded:** engineering leadership (director, VP, head of), vehicle/hardware engineering
+(decided 2026-11-30: out for now), IT business-systems roles, everything non-tech.
 
 **Level** (from the title, then tuned against real listings):
 
@@ -94,15 +97,18 @@ A role listing several cities counts when one is in the Charlotte area.
 - First live run reviewed by hand, employer by employer, before announcing it.
 - Watch the first week of runs for 429s and empty results.
 
+## Decided (2026-11-30)
+
+- Vehicle engineering roles: out for now.
+- Banks: worth adding, as phase 2.
+- Name: **Corporate tech**, separate from Startups.
+
 ## Open questions
 
 1. **Startup roles in "early career" too?** Today: Craftwork's Brand Design Intern, Botsplash's
    entry-level SDR, Monetary's associate roles. Showing them under the same Internship /
    Early-career filter would make it "experience anywhere", not only at corporates.
-2. **Vehicle engineering** at Scout Motors — leave out, or its own filter?
-3. **Banks** — worth the effort for phase 2? They post hundreds of tech roles, but titles are
-   generic ("Software Engineer II", "Technology Analyst") and Bank of America blocks automated visits.
-4. **Microsoft** — mostly principal-level roles in Charlotte; keep for customer success and
+2. **Microsoft** — mostly principal-level roles in Charlotte; keep for customer success and
    solution engineering, or drop until it posts more early-career roles here?
 
 ## Effort
