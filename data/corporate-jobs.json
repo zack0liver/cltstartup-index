@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T05:57:07.595Z",
+ "generated": "2026-11-30T06:04:28.946Z",
  "employers": [
   {
    "company": "Intuit / Credit Karma",
@@ -36,10 +36,10 @@
   },
   {
    "company": "Microsoft",
-   "status": "ok",
+   "status": "error",
    "open": 5,
    "sources": [
-    "eightfold: 10 listed, 1 request(s)"
+    "eightfold: rate-limited (HTTP 429) after 1 request(s)"
    ]
   }
  ],
