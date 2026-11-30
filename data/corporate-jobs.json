@@ -1,0 +1,478 @@
+{
+ "generated": "2026-11-30T05:57:07.595Z",
+ "employers": [
+  {
+   "company": "Intuit / Credit Karma",
+   "status": "ok",
+   "open": 13,
+   "sources": [
+    "radancy: 50 listed, 1 request(s)"
+   ]
+  },
+  {
+   "company": "Scout Motors",
+   "status": "ok",
+   "open": 16,
+   "sources": [
+    "greenhouse: 217 listed, 1 request(s)"
+   ]
+  },
+  {
+   "company": "LendingTree",
+   "status": "ok",
+   "open": 9,
+   "sources": [
+    "greenhouse: 20 listed, 1 request(s)",
+    "smartrecruiters: 9 listed, 1 request(s)"
+   ]
+  },
+  {
+   "company": "Lowe's",
+   "status": "error",
+   "open": 0,
+   "sources": [
+    "workday: rate-limited (HTTP 429) after 1 request(s)"
+   ]
+  },
+  {
+   "company": "Microsoft",
+   "status": "ok",
+   "open": 5,
+   "sources": [
+    "eightfold: 10 listed, 1 request(s)"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "key": "Intuit / Credit Karma:/job/charlotte/data-scientist-ii-credit-karma-insurance-partnership-analytics/27595/100674391536",
+   "company": "Intuit / Credit Karma",
+   "title": "Data Scientist II - Credit Karma (Insurance Partnership Analytics)",
+   "url": "https://jobs.intuit.com/job/charlotte/data-scientist-ii-credit-karma-insurance-partnership-analytics/27595/100674391536",
+   "location": "Charlotte, North Carolina",
+   "role": "Data & AI",
+   "posted": "",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Intuit / Credit Karma:/job/charlotte/principal-pm-ck-verticals/27595/102353534048",
+   "company": "Intuit / Credit Karma",
+   "title": "Principal PM, CK Verticals",
+   "url": "https://jobs.intuit.com/job/charlotte/principal-pm-ck-verticals/27595/102353534048",
+   "location": "Multiple Locations",
+   "role": "Product",
+   "posted": "",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Intuit / Credit Karma:/job/charlotte/senior-ai-scientist-credit-karma-partner-decision-science/27595/103537127760",
+   "company": "Intuit / Credit Karma",
+   "title": "Senior AI Scientist — Credit Karma (Partner Decision Science)",
+   "url": "https://jobs.intuit.com/job/charlotte/senior-ai-scientist-credit-karma-partner-decision-science/27595/103537127760",
+   "location": "Charlotte, North Carolina",
+   "role": "Data & AI",
+   "posted": "",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Intuit / Credit Karma:/job/oakland/senior-data-scientist-personal-finance/27595/99777862688",
+   "company": "Intuit / Credit Karma",
+   "title": "Senior Data Scientist, Personal Finance",
+   "url": "https://jobs.intuit.com/job/oakland/senior-data-scientist-personal-finance/27595/99777862688",
+   "location": "Multiple Locations",
+   "role": "Data & AI",
+   "posted": "",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Intuit / Credit Karma:/job/charlotte/senior-incident-response-security-engineer-escalations/27595/100643069376",
+   "company": "Intuit / Credit Karma",
+   "title": "Senior Incident Response Security Engineer - Escalations",
+   "url": "https://jobs.intuit.com/job/charlotte/senior-incident-response-security-engineer-escalations/27595/100643069376",
+   "location": "Charlotte, North Carolina",
+   "role": "Security",
+   "posted": "",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Intuit / Credit Karma:/job/oakland/senior-staff-data-scientist-credit-karma-engagement/27595/100688998832",
+   "company": "Intuit / Credit Karma",
+   "title": "Senior Staff Data Scientist - Credit Karma Engagement",
+   "url": "https://jobs.intuit.com/job/oakland/senior-staff-data-scientist-credit-karma-engagement/27595/100688998832",
+   "location": "Multiple Locations",
+   "role": "Data & AI",
+   "posted": "",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Intuit / Credit Karma:/job/mountain-view/software-engineer-1/27595/102012325536",
+   "company": "Intuit / Credit Karma",
+   "title": "Software Engineer 1",
+   "url": "https://jobs.intuit.com/job/mountain-view/software-engineer-1/27595/102012325536",
+   "location": "Multiple Locations",
+   "role": "Software Engineering",
+   "posted": "",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Intuit / Credit Karma:/job/oakland/staff-data-scientist-engagement/27595/101580723616",
+   "company": "Intuit / Credit Karma",
+   "title": "Staff Data Scientist - Engagement",
+   "url": "https://jobs.intuit.com/job/oakland/staff-data-scientist-engagement/27595/101580723616",
+   "location": "Multiple Locations",
+   "role": "Data & AI",
+   "posted": "",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Intuit / Credit Karma:/job/san-diego/staff-data-scientist-ck-intelligence/27595/101115235200",
+   "company": "Intuit / Credit Karma",
+   "title": "Staff Data Scientist | CK Intelligence",
+   "url": "https://jobs.intuit.com/job/san-diego/staff-data-scientist-ck-intelligence/27595/101115235200",
+   "location": "Multiple Locations",
+   "role": "Data & AI",
+   "posted": "",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Intuit / Credit Karma:/job/oakland/staff-product-manager-ck-insurance/27595/103752129792",
+   "company": "Intuit / Credit Karma",
+   "title": "Staff Product Manager - CK Insurance",
+   "url": "https://jobs.intuit.com/job/oakland/staff-product-manager-ck-insurance/27595/103752129792",
+   "location": "Multiple Locations",
+   "role": "Product",
+   "posted": "",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Intuit / Credit Karma:/job/oakland/staff-product-manager-credit-karma-money/27595/103432262016",
+   "company": "Intuit / Credit Karma",
+   "title": "Staff Product Manager - Credit Karma Money",
+   "url": "https://jobs.intuit.com/job/oakland/staff-product-manager-credit-karma-money/27595/103432262016",
+   "location": "Multiple Locations",
+   "role": "Product",
+   "posted": "",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Intuit / Credit Karma:/job/new-york/staff-software-engineer-ck-money/27595/102873747216",
+   "company": "Intuit / Credit Karma",
+   "title": "Staff Software Engineer, CK Money",
+   "url": "https://jobs.intuit.com/job/new-york/staff-software-engineer-ck-money/27595/102873747216",
+   "location": "Multiple Locations",
+   "role": "Software Engineering",
+   "posted": "",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Intuit / Credit Karma:/job/mountain-view/summer-2027-software-engineering-intern-full-stack/27595/100620927520",
+   "company": "Intuit / Credit Karma",
+   "title": "Summer 2027: Software Engineering Intern - Full Stack",
+   "url": "https://jobs.intuit.com/job/mountain-view/summer-2027-software-engineering-intern-full-stack/27595/100620927520",
+   "location": "Multiple Locations",
+   "role": "Software Engineering",
+   "posted": "",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "LendingTree:8160143",
+   "company": "LendingTree",
+   "title": "Agile Project Manager",
+   "url": "https://job-boards.greenhouse.io/lendingtree/jobs/8160143",
+   "location": "Charlotte, NC, United States",
+   "role": "Technical Program Management",
+   "posted": "2026-08-26T14:22:11-04:00",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "LendingTree:743999661906098",
+   "company": "LendingTree",
+   "title": "Front End Developer (With an Eye for Design)",
+   "url": "https://jobs.smartrecruiters.com/lendingtree/743999661906098",
+   "location": "Charlotte, NC, United States",
+   "role": "Software Engineering",
+   "posted": "2017-10-31T15:30:26.000Z",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "LendingTree:8282338",
+   "company": "LendingTree",
+   "title": "Manager, Data Science",
+   "url": "https://job-boards.greenhouse.io/lendingtree/jobs/8282338",
+   "location": "Charlotte, NC, United States",
+   "role": "Data & AI",
+   "posted": "2026-10-14T15:30:30-04:00",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "LendingTree:8036298",
+   "company": "LendingTree",
+   "title": "Manager, Software Engineering",
+   "url": "https://job-boards.greenhouse.io/lendingtree/jobs/8036298",
+   "location": "Charlotte, NC, United States",
+   "role": "Software Engineering",
+   "posted": "2026-06-29T14:39:17-04:00",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "LendingTree:8399839",
+   "company": "LendingTree",
+   "title": "Product Manager",
+   "url": "https://job-boards.greenhouse.io/lendingtree/jobs/8399839",
+   "location": "Charlotte, NC, United States",
+   "role": "Product",
+   "posted": "2026-11-18T12:42:06-05:00",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "LendingTree:8303422",
+   "company": "LendingTree",
+   "title": "Senior Data Scientist",
+   "url": "https://job-boards.greenhouse.io/lendingtree/jobs/8303422",
+   "location": "Charlotte, NC, United States",
+   "role": "Data & AI",
+   "posted": "2026-10-20T11:00:34-04:00",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "LendingTree:8347762",
+   "company": "LendingTree",
+   "title": "Senior Software Engineer",
+   "url": "https://job-boards.greenhouse.io/lendingtree/jobs/8347762",
+   "location": "Charlotte, NC, United States",
+   "role": "Software Engineering",
+   "posted": "2026-11-02T15:41:23-05:00",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "LendingTree:8279366",
+   "company": "LendingTree",
+   "title": "Senior Test Engineer",
+   "url": "https://job-boards.greenhouse.io/lendingtree/jobs/8279366",
+   "location": "Charlotte, NC, United States",
+   "role": "Software Engineering",
+   "posted": "2026-10-13T14:44:56-04:00",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "LendingTree:84802184",
+   "company": "LendingTree",
+   "title": "Sr. Designer/ Front-End Developer",
+   "url": "https://jobs.smartrecruiters.com/lendingtree/84802184",
+   "location": "Charlotte, NC, United States",
+   "role": "Software Engineering",
+   "posted": "2015-08-20T18:44:35.000Z",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Microsoft:1970393557025713",
+   "company": "Microsoft",
+   "title": "Digital Solution Engineering",
+   "url": "https://apply.careers.microsoft.com/careers/job/1970393557025713",
+   "location": "United States, North Carolina, Charlotte",
+   "role": "Solutions & Forward-Deployed",
+   "posted": "2026-11-24T15:57:20.000Z",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Microsoft:1970393556952699",
+   "company": "Microsoft",
+   "title": "Principal Data Scientist Lead",
+   "url": "https://apply.careers.microsoft.com/careers/job/1970393556952699",
+   "location": "United States, North Carolina, Charlotte",
+   "role": "Data & AI",
+   "posted": "2026-08-06T03:35:37.000Z",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Microsoft:1970393557044689",
+   "company": "Microsoft",
+   "title": "Strategic Account Technologist",
+   "url": "https://apply.careers.microsoft.com/careers/job/1970393557044689",
+   "location": "United States, North Carolina, Charlotte",
+   "role": "Solutions & Forward-Deployed",
+   "posted": "2026-11-06T16:56:56.000Z",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Microsoft:1970393557046194",
+   "company": "Microsoft",
+   "title": "Technical Support Engineer",
+   "url": "https://apply.careers.microsoft.com/careers/job/1970393557046194",
+   "location": "United States, North Carolina, Charlotte",
+   "role": "Customer Success",
+   "posted": "2026-11-17T20:27:09.000Z",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Microsoft:1970393557046191",
+   "company": "Microsoft",
+   "title": "Technical Support Engineer",
+   "url": "https://apply.careers.microsoft.com/careers/job/1970393557046191",
+   "location": "United States, North Carolina, Charlotte",
+   "role": "Customer Success",
+   "posted": "2026-11-17T20:23:22.000Z",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Scout Motors:5160824007",
+   "company": "Scout Motors",
+   "title": "AI Agent Engineer",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5160824007",
+   "location": "Charlotte, North Carolina, United States",
+   "role": "Data & AI",
+   "posted": "2026-06-11T14:08:39-04:00",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Scout Motors:5301146007",
+   "company": "Scout Motors",
+   "title": "AI Infrastructure Engineer",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5301146007",
+   "location": "Charlotte, North Carolina, United States",
+   "role": "Data & AI",
+   "posted": "2026-11-20T14:39:03-05:00",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Scout Motors:5248196007",
+   "company": "Scout Motors",
+   "title": "AI Workflow Engineer",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5248196007",
+   "location": "Charlotte, North Carolina, United States",
+   "role": "Data & AI",
+   "posted": "2026-10-02T12:48:37-04:00",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Scout Motors:5293592007",
+   "company": "Scout Motors",
+   "title": "Lead Data Scientist",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5293592007",
+   "location": "Charlotte, North Carolina, United States",
+   "role": "Data & AI",
+   "posted": "2026-11-18T13:12:42-05:00",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Scout Motors:5144166007",
+   "company": "Scout Motors",
+   "title": "Lead, AI Engineering",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5144166007",
+   "location": "Charlotte, North Carolina, United States",
+   "role": "Data & AI",
+   "posted": "2026-05-22T13:59:13-04:00",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Scout Motors:5205871007",
+   "company": "Scout Motors",
+   "title": "Manager, Data Platform - AI Engineering",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5205871007",
+   "location": "Charlotte, North Carolina, United States",
+   "role": "Data & AI",
+   "posted": "2026-08-07T14:20:36-04:00",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Scout Motors:5202899007",
+   "company": "Scout Motors",
+   "title": "Senior Full Stack Developer",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5202899007",
+   "location": "Charlotte, North Carolina, United States",
+   "role": "Software Engineering",
+   "posted": "2026-08-05T10:48:53-04:00",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Scout Motors:5279028007",
+   "company": "Scout Motors",
+   "title": "Senior Manager, Digital Product Management-Vehicle Transaction Platform",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5279028007",
+   "location": "Charlotte, North Carolina, United States",
+   "role": "Product",
+   "posted": "2026-10-30T18:33:52-04:00",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Scout Motors:5182309007",
+   "company": "Scout Motors",
+   "title": "Senior Staff Software Engineer, Software & Frameworks (Android Applications)",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5182309007",
+   "location": "Charlotte, North Carolina",
+   "role": "Software Engineering",
+   "posted": "2026-07-08T10:29:08-04:00",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Scout Motors:5254722007",
+   "company": "Scout Motors",
+   "title": "Sr. DevOps Engineer",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5254722007",
+   "location": "Charlotte, North Carolina, United States",
+   "role": "Software Engineering",
+   "posted": "2026-10-02T11:07:25-04:00",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Scout Motors:5291339007",
+   "company": "Scout Motors",
+   "title": "Sr. Software Engineer (Sales), Backend",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5291339007",
+   "location": "Charlotte, North Carolina,  United States",
+   "role": "Software Engineering",
+   "posted": "2026-11-12T11:26:19-05:00",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Scout Motors:5155556007",
+   "company": "Scout Motors",
+   "title": "Sr. Specialist - AI Automation & Testing",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5155556007",
+   "location": "Charlotte, North Carolina, United States",
+   "role": "Data & AI",
+   "posted": "2026-06-08T14:48:48-04:00",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Scout Motors:5155600007",
+   "company": "Scout Motors",
+   "title": "Sr. Specialist/TPM – L1 Test Management",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5155600007",
+   "location": "Charlotte, North Carolina, United States",
+   "role": "Technical Program Management",
+   "posted": "2026-06-08T14:49:37-04:00",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Scout Motors:5239818007",
+   "company": "Scout Motors",
+   "title": "Sr. Specialist/TPM – L2 Test Management",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5239818007",
+   "location": "Charlotte, North Carolina, United States",
+   "role": "Technical Program Management",
+   "posted": "2026-09-16T15:34:34-04:00",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Scout Motors:5233859007",
+   "company": "Scout Motors",
+   "title": "Staff Technical Product Manager - Workshop Operations",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5233859007",
+   "location": "Charlotte, North Carolina, United States",
+   "role": "Product",
+   "posted": "2026-09-10T11:28:17-04:00",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Scout Motors:5212214007",
+   "company": "Scout Motors",
+   "title": "Systems Specialist, AI Data",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5212214007",
+   "location": "Charlotte, North Carolina, United States",
+   "role": "Data & AI",
+   "posted": "2026-08-17T12:43:38-04:00",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  }
+ ]
+}

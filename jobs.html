@@ -122,10 +122,10 @@
         }
         .also-link:hover { border-color: var(--dark); }
 
-        /* Three options must fit a 375px phone inside the bar's padding. */
-        #placeToggle { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-        #placeToggle::-webkit-scrollbar { display: none; }
-        #placeToggle .pf-toggle-btn { padding: 6px 14px; }
+        /* Both switches must fit a 375px phone inside the bar's padding. */
+        #placeToggle, #viewToggle { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+        #placeToggle::-webkit-scrollbar, #viewToggle::-webkit-scrollbar { display: none; }
+        #placeToggle .pf-toggle-btn, #viewToggle .pf-toggle-btn { padding: 6px 14px; }
 
         #chipBar {
             background: rgba(245, 242, 235, 0.92);
@@ -165,7 +165,7 @@
             </div>
             <h1 class="font-black text-white tracking-tighter leading-none mb-4"
                 style="font-size: clamp(2.5rem, 6vw, 4.5rem);">Careers</h1>
-            <p class="text-lg font-medium max-w-lg mb-8" style="color: rgba(255,255,255,0.45);">
+            <p id="heroSub" class="text-lg font-medium max-w-lg mb-8" style="color: rgba(255,255,255,0.45);">
                 Open roles at Charlotte startups, read daily from their own job boards.
             </p>
             <div class="flex flex-wrap gap-3">
@@ -173,7 +173,7 @@
                     <span id="heroRoles" class="text-white font-black">—</span> open roles
                 </div>
                 <div style="border: 1px solid rgba(255,255,255,0.1); border-radius: 100px; padding: 6px 16px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.55);">
-                    <span id="heroCompanies" class="text-white font-black">—</span> companies hiring
+                    <span id="heroCompanies" class="text-white font-black">—</span> <span id="heroCompaniesLabel">companies hiring</span>
                 </div>
                 <div id="heroNewPill" class="hidden" style="border: 1px solid rgba(255,255,255,0.1); border-radius: 100px; padding: 6px 16px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.55);">
                     <span id="heroNew" class="text-white font-black">—</span> new this week
@@ -185,7 +185,10 @@
     <!-- Sticky filter bar -->
     <div id="chipBar" class="sticky top-0 z-50 px-6 py-3">
         <div class="max-w-3xl mx-auto flex flex-col gap-3">
-            <div id="placeToggle"></div>
+            <div class="flex flex-wrap items-center gap-3">
+                <div id="viewToggle"></div>
+                <div id="placeToggle"></div>
+            </div>
             <div class="pf-search-wrap">
                 <input type="text" id="jobSearch" class="pf-search" placeholder="Search roles, companies or teams...">
                 <svg class="pf-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -210,7 +213,7 @@
             </div>
             <div id="emptyState" class="hidden text-center py-20 rounded-3xl border-2 border-dashed" style="border-color: var(--border);">
                 <p class="font-black text-lg" style="color: var(--dark);">No roles match</p>
-                <p class="text-sm mt-1" style="color: var(--muted);">Try another location or team, or clear the search.</p>
+                <p class="text-sm mt-1" style="color: var(--muted);">Try another filter, or clear the search.</p>
             </div>
             <div id="jobList" class="space-y-3 hidden"></div>
 
@@ -257,8 +260,20 @@
 
     <script src="assets/filters.js"></script>
     <script>
-        // Built by scripts/jobs/fetch.js (run daily by .github/workflows/jobs.yml).
+        // Built daily by .github/workflows/jobs.yml: startups by scripts/jobs/fetch.js,
+        // corporate tech by scripts/jobs/fetch-corporate.js (see CORPORATE-JOBS-PLAN.md).
         const JOBS_JSON_URL = 'data/jobs.json';
+        const CORPORATE_JSON_URL = 'data/corporate-jobs.json';
+        const VIEWS = {
+            startups: {
+                sub: 'Open roles at Charlotte startups, read daily from their own job boards.',
+                companiesLabel: 'companies hiring', field: 'team', allLabel: 'All teams'
+            },
+            corporate: {
+                sub: "Software, product, data & AI, security and other key tech roles at Charlotte's most tech-heavy employers.",
+                companiesLabel: 'employers', field: 'role', allLabel: 'All roles'
+            }
+        };
         const NEW_DAYS = 7;
 
         const CAT_PALETTE = ['#6366f1','#10b981','#f59e0b','#ec4899','#0ea5e9','#f97316','#8b5cf6','#14b8a6','#ef4444','#a855f7','#84cc16'];
@@ -271,20 +286,36 @@
         const escHtml = PulseFilters.escHtml;
 
         let allJobs = [], companies = [], feedStart = '';
-        let place = 'all', team = 'all', query = '', placeToggle = null;
+        let startupJobs = [], corporateJobs = [], corporateStart = '';
+        let view = location.hash === '#corporate' ? 'corporate' : 'startups';
+        let place = 'all', team = 'all', query = '', placeToggle = null, viewToggle = null;
 
         window.onload = load;
 
         async function load() {
             try {
-                const r = await fetch(JOBS_JSON_URL + '?t=' + Date.now());
+                const [r, rc] = await Promise.all([
+                    fetch(JOBS_JSON_URL + '?t=' + Date.now()),
+                    fetch(CORPORATE_JSON_URL + '?t=' + Date.now()).catch(() => null)
+                ]);
                 if (!r.ok) throw new Error('feed ' + r.status);
                 const feed = await r.json();
                 companies = feed.companies || [];
                 feedStart = Object.keys(feed.history || {}).sort()[0] || '';
-                allJobs = (feed.jobs || [])
-                    .map(j => Object.assign({}, j, { isNew: isNew(j), sortDate: j.posted || j.first_seen || '' }))
-                    .sort((a, b) => (b.sortDate || '').localeCompare(a.sortDate || '') || a.company.localeCompare(b.company));
+                startupJobs = prepare(feed.jobs || [], feedStart);
+                // The corporate feed is optional: the page works without it.
+                const corp = rc && rc.ok ? await rc.json().catch(() => ({})) : {};
+                corporateStart = (corp.jobs || []).map(j => (j.first_seen || '').slice(0, 10)).filter(Boolean).sort()[0] || '';
+                corporateJobs = interleave(prepare(corp.jobs || [], corporateStart));
+
+                viewToggle = PulseFilters.buildToggle('viewToggle', {
+                    active: view,
+                    options: [
+                        { value: 'startups', label: 'Startups' },
+                        { value: 'corporate', label: 'Corporate tech' }
+                    ],
+                    onChange: v => { setView(v); }
+                });
 
                 placeToggle = PulseFilters.buildToggle('placeToggle', {
                     active: place,
@@ -296,21 +327,54 @@
                     onChange: v => { place = v; team = 'all'; renderAll(); }
                 });
                 document.getElementById('jobSearch').oninput = e => { query = e.target.value; renderAll(); };
-                renderHero();
                 renderAlso();
-                renderAll();
+                setView(view, true);
             } catch (e) {
                 document.getElementById('loadingState').innerHTML =
                     '<p class="font-bold text-sm" style="color: #ef4444;">Error loading roles. Please try again.</p>';
             }
         }
 
+        function prepare(jobs, start) {
+            return jobs
+                .map(j => Object.assign({}, j, { isNew: isNew(j, start), sortDate: j.posted || j.first_seen || '' }))
+                .sort((a, b) => (b.sortDate || '').localeCompare(a.sortDate || '') || a.company.localeCompare(b.company));
+        }
+
+        // Employers post at very different rates and some give no dates, so the corporate
+        // list takes one role from each employer in turn (newest first within each).
+        function interleave(jobs) {
+            const by = {};
+            jobs.forEach(j => { (by[j.company] = by[j.company] || []).push(j); });
+            const queues = Object.keys(by).sort().map(k => by[k]);
+            const out = [];
+            while (queues.some(q => q.length)) queues.forEach(q => { if (q.length) out.push(q.shift()); });
+            return out;
+        }
+
+        // Startups or Corporate tech. Corporate roles are all in the Charlotte area, so the
+        // location switch and "More careers pages" belong to the startup view only.
+        function setView(v, initial) {
+            view = v;
+            allJobs = v === 'corporate' ? corporateJobs : startupJobs;
+            place = 'all'; team = 'all';
+            if (placeToggle) placeToggle.set('all');
+            if (viewToggle) viewToggle.set(v);
+            document.getElementById('placeToggle').classList.toggle('hidden', v === 'corporate');
+            document.getElementById('alsoHiring').classList.toggle('hidden', v === 'corporate' || !document.getElementById('alsoLinks').innerHTML);
+            document.getElementById('heroSub').textContent = VIEWS[v].sub;
+            document.getElementById('heroCompaniesLabel').textContent = VIEWS[v].companiesLabel;
+            if (!initial) history.replaceState(null, '', v === 'corporate' ? '#corporate' : location.pathname + location.search);
+            renderHero();
+            renderAll();
+        }
+
         // "New" means posted in the last week; where a board gives no date, first seen in
         // the last week — but not on the feed's first day, when everything is first seen.
-        function isNew(j) {
+        function isNew(j, start) {
             const cutoff = Date.now() - NEW_DAYS * 86400000;
             if (j.posted) return Date.parse(j.posted) > cutoff;
-            return !!j.first_seen && Date.parse(j.first_seen) > cutoff && j.first_seen.slice(0, 10) > feedStart;
+            return !!j.first_seen && Date.parse(j.first_seen) > cutoff && j.first_seen.slice(0, 10) > start;
         }
 
         function placePool() {
@@ -321,9 +385,10 @@
 
         function visible() {
             let list = placePool();
-            if (team !== 'all') list = list.filter(j => j.team === team);
+            const field = VIEWS[view].field;
+            if (team !== 'all') list = list.filter(j => j[field] === team);
             const q = query.trim().toLowerCase();
-            if (q) list = list.filter(j => (j.title + ' ' + j.company + ' ' + j.team + ' ' + j.location).toLowerCase().includes(q));
+            if (q) list = list.filter(j => (j.title + ' ' + j.company + ' ' + (j[field] || '') + ' ' + j.location).toLowerCase().includes(q));
             return list;
         }
 
@@ -343,13 +408,14 @@
 
         function renderTeams() {
             const counts = {};
-            placePool().forEach(j => { counts[j.team] = (counts[j.team] || 0) + 1; });
+            const field = VIEWS[view].field;
+            placePool().forEach(j => { counts[j[field]] = (counts[j[field]] || 0) + 1; });
             const teams = Object.keys(counts).sort((a, b) => (a === 'Other') - (b === 'Other') || counts[b] - counts[a]);
             const chip = (value, label) =>
                 `<button onclick="setTeam(this.dataset.team)" data-team="${escHtml(value)}"
                     class="category-pill px-4 py-1.5 rounded-full uppercase ${team === value ? 'active' : ''}">${escHtml(label)}</button>`;
             document.getElementById('teamChips').innerHTML =
-                chip('all', 'All teams') + teams.map(t => chip(t, t + ' ' + counts[t])).join('');
+                chip('all', VIEWS[view].allLabel) + teams.map(t => chip(t, t + ' ' + counts[t])).join('');
         }
 
         function setTeam(t) {
@@ -371,7 +437,8 @@
 
         function renderCard(j) {
             const color = getCatColor(j.company);
-            const meta = [j.location, j.type, j.team !== 'Other' ? j.team : ''].filter(Boolean)
+            const group = j.role || (j.team !== 'Other' ? j.team : '');
+            const meta = [j.location, j.type, group].filter(Boolean)
                 .map(x => `<span>${escHtml(x)}</span>`).join('');
             return `
             <div class="job-card">
@@ -397,11 +464,11 @@
                 .filter(c => !listed.has(c.company) && !c.local_only && (c.careers_url || (c.status === 'board' && c.board_url)))
                 .map(c => ({ company: c.company, url: c.careers_url || c.board_url }))
                 .sort((a, b) => a.company.localeCompare(b.company));
-            if (!also.length) return;
+            if (!also.length) { document.getElementById('alsoLinks').innerHTML = ''; return; }
             document.getElementById('alsoLinks').innerHTML = also.map(c =>
                 `<a class="also-link" href="${escHtml(c.url)}" target="_blank" rel="noopener noreferrer">${escHtml(c.company)} <span style="color: var(--muted);">↗</span></a>`
             ).join('');
-            document.getElementById('alsoHiring').classList.remove('hidden');
+            if (view === 'startups') document.getElementById('alsoHiring').classList.remove('hidden');
         }
 
         function renderBanner() {
@@ -422,7 +489,7 @@
             place = 'all'; team = 'all'; query = '';
             document.getElementById('jobSearch').value = '';
             if (placeToggle) placeToggle.set('all');
-            renderAll();
+            renderAll();   // stays in the current view
             window.scrollTo({ top: document.getElementById('chipBar').offsetTop, behavior: 'smooth' });
         }
     </script>
