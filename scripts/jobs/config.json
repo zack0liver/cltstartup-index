@@ -25,6 +25,7 @@
 
     "gBETA Charlotte": { "none": true, "_why": "its site is gener8tor's, whose board lists national roles" },
     "Defiance Ventures": { "none": true, "_why": "venture firm; its site links to portfolio companies' job boards" },
+    "Stork Exchange": { "none": true, "_why": "acquired by Good Buy Gear; its site now leads to the buyer's careers page" },
     "GrepBeat": { "none": true, "_why": "media outlet; grepbeat.com links to other companies' job boards" }
   }
 }
