@@ -174,14 +174,14 @@ function splitList(s) {
 // Phrases (two adjacent meaningful words, or a multi-word pulse_keywords entry)
 // are far more specific than single words, so they are preferred in searches.
 function contextTerms(description, category, keywords, nameTokens) {
-  const words = [], phrases = [], owner = [], seen = new Set();
+  const words = [], phrases = [], ownerTerms = [], seen = new Set();
   const add = (list, t) => { if (!seen.has(t)) { seen.add(t); list.push(t); } };
   const meaningful = w => w.length >= 4 && !STOPWORDS.has(w) && !nameTokens.has(w) && !/^\d+$/.test(w);
 
   splitList(keywords).forEach(k => {
     const kl = k.toLowerCase();
-    if (/[\s-]/.test(kl)) add(phrases, kl);
-    else if (kl.length >= 3 && !nameTokens.has(kl)) { add(words, kl); owner.push(kl); }
+    if (/[\s-]/.test(kl)) { add(phrases, kl); ownerTerms.push(kl); }
+    else if (kl.length >= 3 && !nameTokens.has(kl)) { add(words, kl); ownerTerms.push(kl); }
   });
 
   String(description || '').split(/[.!?;:()|—–\n]+/).forEach(sentence => {
@@ -194,7 +194,7 @@ function contextTerms(description, category, keywords, nameTokens) {
     }
   });
   tokenize(category).forEach(w => { if (meaningful(w)) add(words, w); });
-  return { words: words, phrases: phrases, owner: owner };
+  return { words: words, phrases: phrases, ownerTerms: ownerTerms };
 }
 
 // "Lucid Bots" also appears as "LucidBots"; "FastBreak.ai" as "FastBreak AI".
@@ -220,20 +220,26 @@ function buildProfiles(rows, config) {
     const o = overrides[name] || {};
     if (o.skip) return;
 
-    const userQuery = (r.pulse_query || '').trim();
+    // Settings in config.json win over the sheet's pulse_* columns, so tuning has one home.
+    const searches = Array.isArray(o.searches) ? o.searches.slice()
+      : ((r.pulse_query || '').trim() ? [(r.pulse_query || '').trim()] : []);
     const aliases = [].concat(splitList(r.pulse_aliases), o.aliases || [])
       .filter(a => a && a.toLowerCase() !== name.toLowerCase());
     const forms = nameForms(name);
     aliases.forEach(a => { if (!forms.some(f => f.toLowerCase() === a.toLowerCase())) forms.push(a); });
 
     const nameTokens = new Set(tokenize(forms.join(' ')));
-    const keywords = [r.pulse_keywords || ''].concat(o.keywords || []).join(',');
+    const keywords = Array.isArray(o.keywords) ? o.keywords.join(',') : (r.pulse_keywords || '');
     const terms = contextTerms(r.description, r.category, keywords, nameTokens);
 
     profiles.push({
       name: name,
       forms: forms,
       domain: hostOf(o.domain || r.domain || r.link || ''),
+      // Skip the name+domain search when the domain reads like ordinary words ("polymer.co").
+      domainSearch: o.domainSearch !== false,
+      // "unique": an invented name, trusted on sight. "shared": always needs proof. Unset: measured each run.
+      nameKind: o.name === 'unique' || o.name === 'shared' ? o.name : '',
       category: (r.category || '').trim(),
       isEcosystem: (r.category || '').trim().toLowerCase() === 'ecosystem',
       nameHasCharlotte: /\b(charlotte|clt)\b/i.test(name),
@@ -241,9 +247,11 @@ function buildProfiles(rows, config) {
       charlotteOnly: o.charlotteOnly === true || /^(yes|true|1)$/i.test((r.pulse_charlotte_only || '').trim()),
       words: terms.words,
       phrases: terms.phrases,
-      ownerWords: terms.owner,       // single words the owner listed in pulse_keywords — trusted like phrases
+      // Keywords a person chose (config.json, or the sheet's pulse_keywords). Only these
+      // count as proof of identity; terms pulled from the description only steer searches.
+      ownerTerms: terms.ownerTerms,
       excludeKeywords: [].concat(splitList(r.pulse_exclude_keywords), o.exclude_keywords || []).map(k => k.toLowerCase()),
-      userQuery: userQuery
+      searches: searches
     });
   });
   return profiles;
@@ -258,14 +266,14 @@ function buildQueries(profile, config, now) {
   const tail = ' after:' + after;
   // Google returns a sample, and a different one with and without a date filter — ask both ways.
   const queries = [{ type: 'bare', q: who }, { type: 'bare', q: who + tail }];
-  if (profile.domain) queries.push({ type: 'domain', q: who + ' "' + profile.domain + '"' + tail });
+  if (profile.domain && profile.domainSearch) queries.push({ type: 'domain', q: who + ' "' + profile.domain + '"' + tail });
   const ctx = profile.phrases.slice(0, 4).map(p => '"' + p + '"').concat(profile.words.slice(0, 5));
   if (ctx.length) queries.push({ type: 'context', q: who + ' (' + ctx.join(' OR ') + ')' + tail });
   if (!profile.nameHasCharlotte) {
     const phrases = profile.charlotteOnly ? config.charlottePhrases : config.localPhrases;
     queries.push({ type: 'local', q: who + ' (' + phrases.map(p => '"' + p + '"').join(' OR ') + ')' + tail });
   }
-  if (profile.userQuery) queries.push({ type: 'user', q: profile.userQuery + tail });
+  profile.searches.forEach(q => queries.push({ type: 'user', q: q + tail }));
   return queries;
 }
 
@@ -290,6 +298,7 @@ const VERB_BASES = ('acquire add adopt advance aim announce appoint approve arri
   'push put raise reach receive recognize redefine release rename report reveal roll run scale score secure ' +
   'see seek select sell set share shift show shut sign simplify snag speed spin start stay step strengthen ' +
   'surpass take tap target team tell top triple turn unveil upgrade use want welcome win work accelerate accuse ' +
+  'achieve headline notify reach earn kick deliver debut ' +
   'attend automate certify climb combine consider cost deepen demo embrace empower establish exceed expect ' +
   'explore feature fine focus forecast forge generate handle harness hike honor inspire issue jump leverage ' +
   'link list lower maintain manage map match measure miss modernize monitor mull navigate notch order outline ' +
@@ -409,7 +418,7 @@ function titleTermHits(title, profile) {
   const low = ' ' + normalizeTitle(title) + ' ';
   const toks = tokenize(title);
   const hits = [];
-  profile.phrases.forEach(p => { if (low.indexOf(' ' + normalizeTitle(p) + ' ') !== -1) hits.push(p); });
+  profile.phrases.forEach(p => { if (normalizeTitle(p) && low.indexOf(' ' + normalizeTitle(p) + ' ') !== -1) hits.push(p); });
   profile.words.forEach(w => {
     if (hits.some(h => h.split(' ').some(part => sameStem(part, w)))) return;
     if (toks.some(t => sameStem(t, w))) hits.push(w);
@@ -425,7 +434,7 @@ function localityInTitle(title) {
   const next = m[2] || '';
   if (!next) return true;
   const nb = bareToken(next);
-  return !isCapitalized(next) || FUNCTION_WORDS.has(nb) || VERBS.has(nb) || DESCRIPTORS.has(nb) ||
+  return !isCapitalized(next) || FUNCTION_WORDS.has(nb) || VERBS.has(nb) || DESCRIPTORS.has(nb) || DESCRIPTORS.has(nb.replace(/s$/, '')) ||
     /^(tech|area|region|metro|market|office|hq|headquarters|firm|bank|hospital)$/.test(nb);
 }
 
@@ -449,12 +458,12 @@ function isJunk(article, profile, config) {
 }
 
 // Proof of identity, as opposed to a merely related topic: the company's own
-// domain in the article, the owner's custom search, a Charlotte outlet or
-// "Charlotte" in the headline, a phrase from its description (or an owner
-// keyword) in the headline, an unmistakable brand spelling, or two independent
-// full-text searches agreeing.
+// domain in the article, a custom search, a Charlotte outlet or "Charlotte" in
+// the headline, a hand-picked keyword in the headline, an unmistakable brand
+// spelling, or two independent full-text searches agreeing.
 function hasProof(c, profile) {
-  const strongTerm = c.termHits.some(h => /[\s-]/.test(h) || profile.ownerWords.indexOf(h) !== -1);
+  // A keyword does not rescue a name that is part of another name ("Honda Passport … parking").
+  const strongTerm = !c.name.partOfOtherName && c.termHits.some(h => profile.ownerTerms.indexOf(h) !== -1);
   return (c.name.distinctSpelling && !c.name.partOfOtherName) || c.queries.has('domain') || c.queries.has('user') ||
     c.ownSite || c.localPublisher || strongTerm || (!profile.nameHasCharlotte && c.locality) ||
     (c.queries.has('context') && c.queries.has('local'));
@@ -489,8 +498,11 @@ function scoreCandidate(c, profile, d, config) {
   score += Math.min(prov, w.provenanceCap);
 
   if (c.termHits.length) {
-    score += Math.min(w.titleTermFirst + (c.termHits.length - 1) * w.titleTermNext, w.titleTermCap);
-    why.push('about:' + c.termHits.slice(0, 3).join('+'));
+    // A hand-picked keyword beside the name says far more than a word lifted from the description.
+    const picked = c.termHits.some(h => profile.ownerTerms.indexOf(h) !== -1);
+    const first = picked ? w.keywordFirst : w.titleTermFirst;
+    score += Math.min(first + (c.termHits.length - 1) * w.titleTermNext, picked ? w.keywordCap : w.titleTermCap);
+    why.push((picked ? 'keyword:' : 'about:') + c.termHits.slice(0, 3).join('+'));
   }
   if (c.ownSite) { score += w.ownSite; why.push('own-site'); }
   if (!profile.nameHasCharlotte && c.locality) { score += w.localityInTitle; why.push('charlotte-in-title'); }
@@ -558,7 +570,8 @@ function scoreCompany(profile, results, config, now, others) {
     candidates.push(c);
   });
 
-  const d = distinctiveness(candidates, profile, cutoff);
+  const measured = distinctiveness(candidates, profile, cutoff);
+  const d = profile.nameKind === 'unique' ? 1 : profile.nameKind === 'shared' ? Math.min(measured, 0.1) : measured;
   const scored = candidates.filter(c => c.article.published >= cutoff).map(c => {
     const s = scoreCandidate(c, profile, d, config);
     return Object.assign({ company: profile.name, score: s.score, why: s.why, localPublisher: c.localPublisher }, c.article);

@@ -63,10 +63,17 @@ test('buildProfiles keeps APPROVED companies only and derives domain, name forms
   assert.ok(P('Lucid Bots').forms.includes('LucidBots'));
   assert.ok(P('FastBreak.ai').forms.includes('FastBreak AI'));
   assert.ok(P('ekos').words.includes('breweries'));
-  assert.ok(P('Passport').phrases.includes('parking compliance'));
-  assert.ok(P('Passport').ownerWords.includes('parking'));        // config override keyword
-  assert.ok(P('REBEL').phrases.includes('open-box'));
-  assert.ok(!P('StreetFair').forms.includes('Thumbtack'));        // a pulse_query is a search, not an alias
+  assert.ok(P('Passport').phrases.includes('parking compliance')); // lifted from the description: steers searches only
+  assert.ok(!P('Passport').ownerTerms.includes('parking compliance'));
+  assert.ok(P('Passport').ownerTerms.includes('parking'));        // hand-picked in config.json: counts as proof
+  assert.ok(P('REBEL').ownerTerms.includes('open-box'));
+  assert.equal(P('LeanTaaS').nameKind, 'unique');
+  assert.equal(P('Path').nameKind, 'shared');
+  assert.ok(P('Path').forms.includes('TryPath'));
+  // config.json replaces the sheet's pulse_query / pulse_keywords for a company it lists
+  assert.deepEqual(P('StreetFair').searches, ['"StreetFair" Thumbtack']);
+  assert.deepEqual(P('Path').searches, []);
+  assert.equal(P('Polymer').domainSearch, false);
 });
 
 test('buildQueries asks for the name alone, with its domain, with context, and locally', () => {
@@ -75,7 +82,8 @@ test('buildQueries asks for the name alone, with its domain, with context, and l
   assert.equal(q[0].q, '"ekos"');
   assert.equal(q[2].q, '"ekos" "goekos.com" after:2025-11-30');
   assert.match(q[3].q, /^"ekos" \(.*breweries.*\) after:2025-11-30$/);
-  assert.ok(lib.buildQueries(P('StreetFair'), config, NOW).some(x => x.type === 'user' && x.q.startsWith('"Thumbtack"')));
+  assert.ok(lib.buildQueries(P('StreetFair'), config, NOW).some(x => x.type === 'user' && x.q.startsWith('"StreetFair" Thumbtack')));
+  assert.ok(!lib.buildQueries(P('Polymer'), config, NOW).some(x => x.type === 'domain'));
   assert.ok(!lib.buildQueries(P('Charlotte Fund'), config, NOW).some(x => x.type === 'local'));
 });
 
@@ -147,8 +155,10 @@ test('real coverage of a common-word name is shown once something proves it', ()
   assert.ok(show("Passport CEO makes case for Charlotte as a startup city: 'There's serious alpha here'", ['local']));
   // a Charlotte outlet
   assert.ok(show('How Passport Helped Produce 15 Charlotte Startups', ['context'], 'Hypepotamus', 'https://www.hypepotamus.com'));
-  // owner keyword ("parking") in the headline
-  assert.ok(show('Arrive to acquire parking tech provider Passport', ['context']));
+  // hand-picked keyword ("parking") in the headline, even on the bare search alone
+  assert.ok(show('Arrive to acquire parking tech provider Passport', ['bare']));
+  // …but not when the name is part of another name
+  assert.ok(!show('North End Center Parking Garage now requires Hokie Passport access', ['bare', 'context']));
   // topic alone is not proof
   const weak = scoreOne('Passport', art('Passport to Austin restaurants expands'), ['bare', 'context'], filler);
   assert.ok(weak.score < config.showScore);
@@ -161,6 +171,9 @@ test('a distinctive name is trusted on the bare search; a shared one is not', ()
   const r = lib.scoreCompany(P('LeanTaaS'), [{ type: 'bare', articles: lean }], config, NOW);
   assert.ok(r.distinctiveness > 0.6);
   assert.ok(r.scored.every(a => a.score >= config.showScore));
+  // "unique" in config.json: one bare mention is enough, no measuring needed
+  const one = lib.scoreCompany(P('Finzly'), [{ type: 'bare', articles: [art('Metropolitan Commercial Bank picks Finzly')] }], config, NOW);
+  assert.ok(one.scored[0].score >= config.showScore);
 
   const rebel = noise.filter(n => n.company === 'REBEL').map(n => art(n.title, n.source, n.sourceUrl));
   const r2 = lib.scoreCompany(P('REBEL'), [{ type: 'bare', articles: rebel }], config, NOW);

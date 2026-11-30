@@ -102,7 +102,7 @@ async function main() {
     stats.push({
       name: profile.name, distinctiveness: r.distinctiveness,
       named: r.scored.length, shown: shown.length, junk: r.rejected.length,
-      weakProfile: !profile.domain && profile.phrases.length + profile.words.length < 3,
+      weakProfile: profile.nameKind !== 'unique' && profile.ownerTerms.length === 0 && r.distinctiveness < config.ambiguousBelow,
       near: r.scored.filter(a => a.score < config.showScore && a.score >= config.showScore - 15)
         .sort((a, b) => b.score - a.score).slice(0, 3)
     });
@@ -156,7 +156,7 @@ function buildReport(stats, merged, config, run) {
   L.push('- ' + run.requests + ' searches, ' + run.failed + ' failed');
   if (run.incomplete.length) L.push('- Searches failed for: ' + run.incomplete.join(', '));
   const weak = stats.filter(s => s.weakProfile).map(s => s.name);
-  if (weak.length) L.push('- No domain and almost no description to search with (add `domain` or `pulse_keywords`): ' + weak.join(', '));
+  if (weak.length) L.push('- Shared-looking names with no hand-picked keywords (add `keywords` in scripts/pulse/config.json): ' + weak.join(', '));
   L.push('', '| Company | Name confidence | Headlines naming it | Shown |', '|---|---|---|---|');
   stats.slice().sort((a, b) => b.named - a.named).forEach(s => {
     L.push('| ' + s.name + ' | ' + Math.round(s.distinctiveness * 100) + '% | ' + s.named + ' | ' + s.shown + ' |');

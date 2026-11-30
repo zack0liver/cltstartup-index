@@ -28,32 +28,50 @@ The headline must name the company. How the name is used also counts: lowercase
 Group", "Star-Polymer") or written in different capitals ("PET screening") all
 count against it.
 
-**Name confidence** is measured each run: the share of a company's bare-name
-results that anything else corroborates. LeanTaaS scores about 90%, Passport 1%.
-Below 30%, topic alone is not enough — a story needs proof of identity (domain
-search, Charlotte in the headline, a Charlotte outlet, a phrase from the
-description or an owner keyword in the headline, or two searches agreeing).
+**Name confidence** decides how much a bare mention is worth. In `config.json`
+each company's name is marked `unique` (an invented word such as Finzly or
+LeanTaaS: any clean mention in a headline is shown), `shared` (also a common word
+or another brand, such as Passport or REBEL: every story needs proof), or left
+unmarked, in which case it is measured each run from how often the bare-name
+results are corroborated.
+
+**Proof** for a shared name is any one of: found by the name+domain search,
+"Charlotte" in the headline, a Charlotte outlet, a hand-picked keyword in the
+headline, an unmistakable brand spelling, or two different full-text searches
+agreeing. Words lifted automatically from the description steer the searches but
+never count as proof.
 
 Stories scoring 60+ are shown. Every story carries a `why` list in the JSON, and
 each run's summary on the Actions page lists the near-misses.
 
-## Tuning without touching code
+## Tuning
 
-In the **Live Startups sheet** (columns are optional and read by header name):
+Per-company settings live in **`scripts/pulse/config.json`** under `companies`,
+one line each:
 
-- `domain` or `link` — the strongest signal there is; fill it in.
-- `pulse_keywords` — comma-separated. Phrases (`parking compliance`) and single
-  words listed here count as proof when they appear in a headline.
-- `pulse_aliases` — other names the company goes by (`Next Glass`).
-- `pulse_exclude_keywords` — drop any headline containing one of these.
-- `pulse_query` — an extra search to run as written.
-- `pulse_charlotte_only` — `yes` for a statewide or national organisation (NC IDEA).
-  Its stories are shown only when the headline says Charlotte, a Charlotte city
-  outlet published it, or the headline names a company in the directory.
+- `name` — `"unique"` or `"shared"` (see above).
+- `keywords` — hand-picked terms that prove a headline is about this company
+  (`"parking"`, `"open-box"`, `"fleet maintenance"`). Pick words the wrong
+  matches would not use.
+- `aliases` — other spellings (`"Next Glass"`, `"TryPath"`).
+- `exclude_keywords` — drop any headline containing one of these.
+- `searches` — extra Google News queries to run as written.
+- `domainSearch: false` — skip the name+domain search when the domain reads like
+  ordinary words (`polymer.co`).
+- `charlotteOnly: true` — for a statewide or national organisation (NC IDEA):
+  show a story only when the headline says Charlotte, a Charlotte city outlet
+  published it, or the headline names a company in the directory.
 
-In the repo:
+A company listed there ignores the sheet's `pulse_query` / `pulse_keywords`
+columns. A company not listed still reads them, plus `pulse_aliases`,
+`pulse_exclude_keywords` and `pulse_charlotte_only`, so a newly approved company
+works before anyone tunes it. The sheet's `domain` / `link` always matter.
+
+Also in the repo:
 
 - `data/pulse-overrides.json` — `excludeUrls` / `excludeTitles` to remove a
   specific story for good.
-- `scripts/pulse/config.json` — weights, the display score, Charlotte outlets,
-  junk sources and headline patterns, and per-company keywords/aliases.
+- The rest of `config.json` — weights, the display score, Charlotte outlets,
+  junk sources and headline patterns.
+
+To check a change before it ships: `node scripts/pulse/fetch.js --only "Name" --dry-run --report r.md`.
