@@ -1,12 +1,12 @@
 {
- "generated": "2026-11-30T23:41:58.038Z",
+ "generated": "2026-12-02T02:20:52.612Z",
  "algorithm": "jobs-1",
  "companies": [
   {
    "company": "AvidXchange",
    "ecosystem": false,
    "status": "board",
-   "open": 21,
+   "open": 20,
    "ats": "greenhouse",
    "board_url": "https://job-boards.greenhouse.io/avidxchangeinc"
   },
@@ -22,7 +22,7 @@
    "company": "Skiptown",
    "ecosystem": false,
    "status": "board",
-   "open": 10,
+   "open": 8,
    "ats": "breezy",
    "board_url": "https://skipper.breezy.hr"
   },
@@ -33,14 +33,6 @@
    "open": 7,
    "ats": "ashby",
    "board_url": "https://jobs.ashbyhq.com/fieldmaterials"
-  },
-  {
-   "company": "FastBreak.ai",
-   "ecosystem": false,
-   "status": "board",
-   "open": 6,
-   "ats": "workable",
-   "board_url": "https://apply.workable.com/fastbreak-ai"
   },
   {
    "company": "Laundry2U/Laundrolabs",
@@ -69,6 +61,14 @@
    "careers_url": "https://www.botsplash.com/careers",
    "ats": "site",
    "board_url": "https://www.botsplash.com/careers"
+  },
+  {
+   "company": "FastBreak.ai",
+   "ecosystem": false,
+   "status": "board",
+   "open": 5,
+   "ats": "workable",
+   "board_url": "https://apply.workable.com/fastbreak-ai"
   },
   {
    "company": "Aiwyn",
@@ -1335,19 +1335,6 @@
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
-   "key": "greenhouse:5262109007",
-   "company": "AvidXchange",
-   "title": "Manager of Business Development",
-   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5262109007",
-   "location": "Charlotte, North Carolina, United States",
-   "charlotte": true,
-   "remote": false,
-   "team": "Sales",
-   "type": "",
-   "posted": "2026-10-15T17:17:40.000Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
    "key": "greenhouse:5281414007",
    "company": "AvidXchange",
    "title": "PA (Payment Accelerator) Account Manager",
@@ -1543,19 +1530,6 @@
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
-   "key": "workable:F0F7923BCD",
-   "company": "FastBreak.ai",
-   "title": "Corporate Controller",
-   "url": "https://apply.workable.com/j/F0F7923BCD",
-   "location": "Charlotte, North Carolina, United States",
-   "charlotte": true,
-   "remote": false,
-   "team": "Finance & People",
-   "type": "",
-   "posted": "2026-11-02T00:00:00.000Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
    "key": "workable:E0EA69689D",
    "company": "FastBreak.ai",
    "title": "Hotel Procurement Specialist",
@@ -1712,19 +1686,6 @@
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
-   "key": "breezy:8c36172e1472",
-   "company": "Skiptown",
-   "title": "Dog Daycare Attendant",
-   "url": "https://skipper.breezy.hr/p/8c36172e1472-dog-daycare-attendant",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Operations",
-   "type": "Full-time",
-   "posted": "2026-11-05T16:21:32.204Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
    "key": "breezy:ef8ffd3039eb",
    "company": "Skiptown",
    "title": "Dog Daycare Attendant",
@@ -1748,19 +1709,6 @@
    "team": "Operations",
    "type": "Part-time",
    "posted": "2026-11-19T20:44:07.285Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
-   "key": "breezy:ec57d68974b6",
-   "company": "Skiptown",
-   "title": "Dog Park Attendant",
-   "url": "https://skipper.breezy.hr/p/ec57d68974b6-dog-park-attendant",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Operations",
-   "type": "Part-time",
-   "posted": "2026-08-11T21:14:34.291Z",
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
@@ -1870,7 +1818,7 @@
   {
    "key": "ashby:4b253d6a-aa87-408c-8966-2ba199fa078c",
    "company": "Aiwyn",
-   "title": "Software Engineer, Experience",
+   "title": "Software Engineer, Practice",
    "url": "https://jobs.ashbyhq.com/aiwyn/4b253d6a-aa87-408c-8966-2ba199fa078c",
    "location": "Remote (US-based)",
    "charlotte": false,
@@ -2050,6 +1998,24 @@
    "FastBreak.ai": 6,
    "Laundry2U/Laundrolabs": 6,
    "Skiptown": 10,
+   "Aiwyn": 4,
+   "Field Materials": 7,
+   "LeanTaaS": 2,
+   "Old Well Labs": 2,
+   "Siftwell Analytics": 1
+  },
+  "2026-12-02": {
+   "Monetary": 14,
+   "PairPEO": 1,
+   "Craftwork": 2,
+   "Pet Screening": 2,
+   "Botsplash": 5,
+   "CLT Startup House": 1,
+   "Tradier": 1,
+   "AvidXchange": 20,
+   "FastBreak.ai": 5,
+   "Laundry2U/Laundrolabs": 6,
+   "Skiptown": 8,
    "Aiwyn": 4,
    "Field Materials": 7,
    "LeanTaaS": 2,
