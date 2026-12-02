@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T02:20:52.612Z",
+ "generated": "2026-12-02T08:15:48.370Z",
  "algorithm": "jobs-1",
  "companies": [
   {
@@ -210,6 +210,20 @@
    }
   },
   {
+   "company": "Build-A-Bookie",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "version": 3,
+    "checked": "2026-12-02T08:16:06.588Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
    "company": "Carolina Fintech Hub",
    "ecosystem": true,
    "status": "none",
@@ -360,6 +374,20 @@
    "open": 0,
    "careers_url": "https://finzly.com/careers/#openroles",
    "note": "link only (set in config)"
+  },
+  {
+   "company": "Fixxr",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "version": 3,
+    "checked": "2026-12-02T08:16:12.532Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
   },
   {
    "company": "FlightSuite.ai",
@@ -913,6 +941,20 @@
     "others": []
    },
    "careers_url": "https://wayhaven.com/company/careers"
+  },
+  {
+   "company": "WheelPrice",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "version": 3,
+    "checked": "2026-12-02T08:16:09.715Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
   },
   {
    "company": "Whip Around",
