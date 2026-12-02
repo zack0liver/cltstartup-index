@@ -1,8 +1,67 @@
 {
- "generated": "2026-11-30T23:26:21.903Z",
+ "generated": "2026-12-02T08:02:46.301Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "articles": [
+  {
+   "company": "NC IDEA",
+   "companies": [
+    "NC IDEA"
+   ],
+   "title": "Robotics startup Kathedra lands $50,000 NC IDEA grant for upholstery automation",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOcUd1LTA4TzdEMEZ6XzZTWE90RGczT0E4dkZDeEJ5ajNyaEk5Y0NoMEZ0UU84b0h3UzVHRHJVSG9sT3E2djA3TXdzdlRFN1pfd0RrYkRGNmVXUTBUNWRhMmNUVUU5LUdibjFvZnNlNXFsZDNHTjlGa3ptSHlhRzE5UlhSSzhaTV9WMThTZW9DdXlwUE9USHIzdXJueHhwY0MwZ2tjT2pKY1FTbDBrZGNqd1RR",
+   "source": "Dealroom",
+   "source_url": "https://app.dealroom.co",
+   "published": "2026-12-02T01:52:27.000Z",
+   "score": 59,
+   "why": [
+    "name:100%",
+    "context-search",
+    "keyword:grant",
+    "not-charlotte"
+   ],
+   "first_seen": "2026-12-02T08:02:46.301Z"
+  },
+  {
+   "company": "GrepBeat",
+   "companies": [
+    "GrepBeat"
+   ],
+   "title": "Introducing The “GrepBeat Awards”",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE55b204d1lpSTVELU5tREZuZXdCU3ZMdW5yQXdGODU5amxOWU1INmh2U3NpV2NvQW5rb09SZW5ta1VZUmpId1hUV1dCZy1TV01hVUp6dHl3bzJDUUVfdFRiN0NQLVI5bS1TbXk4Y1E3LXZTQQ",
+   "source": "GrepBeat",
+   "source_url": "https://grepbeat.com",
+   "published": "2026-12-01T16:50:52.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "own-site",
+    "local-publisher",
+    "brand-spelling"
+   ],
+   "first_seen": "2026-12-02T08:02:46.301Z"
+  },
+  {
+   "company": "NC IDEA",
+   "companies": [
+    "NC IDEA"
+   ],
+   "title": "MSC Incubator Company Kathedra Awarded $50,000 NC IDEA SEED Grant For Robotics Innovation",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQWkFHVEdtalU1NzZuQVZxOWZWbkREd2stS25pWVNMTXdESkExQUw0alBnZmQ2VjcxSGMxTmtENkxubzBXT0dIa2tyVUtBV2t3MmJRNTZTVl9CNHphSDZHUFB5ZERPNU5SRktJX2ZwY3Rjc3VULTNNRzI0SkR3VDlGYWh3Y3dPRVRLeE5ra0Z4ZThxbzRMNjBjZWxtdlctcHh6ZFo5WDN4M1ltd2lmcHlxcDlyY0FUaVZPY3drR1J5UXlacGhEQk5DaHJGb0VDZ08yblNkWnBR",
+   "source": "Textile World",
+   "source_url": "https://www.textileworld.com",
+   "published": "2026-12-01T15:58:16.000Z",
+   "score": 59,
+   "why": [
+    "name:100%",
+    "context-search",
+    "keyword:grant",
+    "not-charlotte"
+   ],
+   "first_seen": "2026-12-02T08:02:46.301Z"
+  },
   {
    "company": "AvidXchange",
    "companies": [
@@ -199,24 +258,6 @@
    "first_seen": "2026-11-30T03:34:00.706Z"
   },
   {
-   "company": "AvidXchange",
-   "companies": [
-    "AvidXchange"
-   ],
-   "title": "BILL Take-Private Hands TPG and Corpay a $6bn Rerun of AvidXchange",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQLXNjTkxfVDBDYXp0UERaRXdJOWlpNEFQX3dsS1VKWGtwR3Q0Rjhrb1AwQlFVZVZLRWpuN1ZkSG5yZW9lX3FVcUFnaWNzMkcteTRDYWh5M09uMnJZVHhhTFY5V0FhclZPVWliLTg5S085YjQwTzBxal93cWJkOHN4M0Vkb2txbzM3Ukd2ZnZha1NjVExpUmFrZmh6ZENQSWZlMFNLRXBB",
-   "source": "FinanceX Magazine",
-   "source_url": "https://www.financexmagazine.com",
-   "published": "2026-11-20T16:52:57.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "context-search",
-    "brand-spelling"
-   ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
-  },
-  {
    "company": "Passport",
    "companies": [
     "Passport"
@@ -240,6 +281,24 @@
    "companies": [
     "AvidXchange"
    ],
+   "title": "BILL Take-Private Hands TPG and Corpay a $6bn Rerun of AvidXchange",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQLXNjTkxfVDBDYXp0UERaRXdJOWlpNEFQX3dsS1VKWGtwR3Q0Rjhrb1AwQlFVZVZLRWpuN1ZkSG5yZW9lX3FVcUFnaWNzMkcteTRDYWh5M09uMnJZVHhhTFY5V0FhclZPVWliLTg5S085YjQwTzBxal93cWJkOHN4M0Vkb2txbzM3Ukd2ZnZha1NjVExpUmFrZmh6ZENQSWZlMFNLRXBB",
+   "source": "FinanceX Magazine",
+   "source_url": "https://www.financexmagazine.com",
+   "published": "2026-11-20T08:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "context-search",
+    "brand-spelling"
+   ],
+   "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
    "title": "AvidXchange Announces Winners of 2026 Change Maker Awards",
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORHNvQUpXNEZ4QTRuRkdPb2NTOEtKYWlFckhXLVk2RzhhODNib3NLLWQ5NTVrV09jVUE3SlZsR2UzMkdzRmVILTNkZk1qaGVqSGwxRFhGalVNVkx6WnctMHBzRmpVNVNvOG5qNXFvUFlUNW1TNTI4YTFVMkVqSWpsQ0tCeUt4RDhHZ0F1MV9tWk1mcjMycGgtdlFKZ01LTkZ4djJaSldUSjM",
    "source": "Yahoo Finance",
@@ -254,6 +313,27 @@
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "AvidXchange Research Identifies Seven Trends That Will Shape Finance in 2027",
+   "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOMzZiTWo5SUpaamNTX2VJbVZ5ZnZRTWlTMC16SEE4Zk9PczhkV3IwTDlrNmZOOVMzeFpVUEc5SXZheVBkRnd5OURqcDNKWGRsNFdqbWFyNXdnMnY5WHNaVXNjbk1VVldsRk91ZXdYVHlJRW5LR05qdWQ4Wk1mQVdoN241M1lUSnpzdGRhNmhuZTAtUlZ0N2Y5am9VVU00d2pCUnVBQTdiRGdlVUtmU25FMkpwNkx6NVByNWcwaFZ0WnE0aVlRUFp5dFEzRUZoVG1VaDZBbmZjOW5Ia3E4Z1d3NTJOdW9xUU1wSU9JeGE0MmhrdEVpdXBiRlFLOFd2NEdKRkM4TU9VdzUyUQ",
+   "source": "WBOC TV",
+   "source_url": "https://www.wboc.com",
+   "published": "2026-11-19T22:42:18.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
+    "brand-spelling",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-12-02T08:02:46.301Z"
   },
   {
    "company": "ekos",
@@ -280,24 +360,6 @@
    "companies": [
     "AvidXchange"
    ],
-   "title": "AvidXchange Research Identifies Seven Trends That Will Shape Finance in 2027",
-   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNMzNlbUE0ZDZYakdBSlJiVGgtZ0htZi1zZDBERmZxVlQzdDZPT1AxalZCR3dya216X0JSQnZKOEpfTldQbW52djctME9QV1kxLVkwWHhGV3FvRjRJMzBvdFNrTFNUQTdYM3JCUDVfRGc4UmFDTVY2VnR6Z1FRdExqUWZsS216RDAyc0JMRllmRFpQekt1UWNoRmV1bU51bFRORmtoeXpPVENTOXY2Z3phUkhtUkVodHlNTkhhLUR5cHBVb284X3dYTFhfNW5FbVc5eV9DQWdOMjhKbk1CZFBuZFlkbnk0TWM",
-   "source": "GlobeNewswire",
-   "source_url": "https://www.globenewswire.com",
-   "published": "2026-11-19T08:00:00.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "brand-spelling",
-    "maybe-other-name"
-   ],
-   "first_seen": "2026-11-30T23:26:21.903Z"
-  },
-  {
-   "company": "AvidXchange",
-   "companies": [
-    "AvidXchange"
-   ],
    "title": "TPG and Corpay agree to take BILL private in a $6 billion deal, repeating their AvidXchange playbook",
    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9ZenhiMXRjVjRsekQtS1hpYWs2dFB6WE5KLVd0RGhOWmlXVHloZ1pCZldUWDJfM3VTeDQ5UGZBYXhJYndoeXFMOHFXU2dOb2ZwS2FsNWxSd1NsWG40WDhaTzhINHRmX2VMdlA4",
    "source": "CEO Economy",
@@ -310,26 +372,6 @@
     "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
-  },
-  {
-   "company": "NC IDEA",
-   "companies": [
-    "NC IDEA"
-   ],
-   "title": "NC IDEA awards $500K to 22 NC startups, $210K to the Triangle",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPbGdBb3RYTHpMbEpJSmpMdm1IOEhlOXM5NXNJTjNyMzNvNEU4d0ZIQXl4REZCR25idjR3cUZJNU5uUGZMdmR1V21WcXlDU1NZaHBsRVNhRWpIS2VadzNHVjYtOUdVbFJ5d3l5VDY0c1NqcDRFLV85cmJucGhuRW9zR0ViemtJSTVHVTFBQVZZc1RSOVlNQXhz",
-   "source": "Dealroom",
-   "source_url": "https://app.dealroom.co",
-   "published": "2026-11-18T23:04:07.000Z",
-   "score": 59,
-   "why": [
-    "name:100%",
-    "domain-search",
-    "context-search",
-    "headline-subject",
-    "not-charlotte"
-   ],
-   "first_seen": "2026-11-30T03:34:00.706Z"
   },
   {
    "company": "AvidXchange",
@@ -369,14 +411,34 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
+   "company": "NC IDEA",
+   "companies": [
+    "NC IDEA"
+   ],
+   "title": "NC IDEA awards $500K to 22 NC startups, $210K to the Triangle",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPbGdBb3RYTHpMbEpJSmpMdm1IOEhlOXM5NXNJTjNyMzNvNEU4d0ZIQXl4REZCR25idjR3cUZJNU5uUGZMdmR1V21WcXlDU1NZaHBsRVNhRWpIS2VadzNHVjYtOUdVbFJ5d3l5VDY0c1NqcDRFLV85cmJucGhuRW9zR0ViemtJSTVHVTFBQVZZc1RSOVlNQXhz",
+   "source": "Dealroom",
+   "source_url": "https://app.dealroom.co",
+   "published": "2026-11-18T00:43:28.000Z",
+   "score": 59,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "headline-subject",
+    "not-charlotte"
+   ],
+   "first_seen": "2026-11-30T03:34:00.706Z"
+  },
+  {
    "company": "REBEL",
    "companies": [
     "REBEL"
    ],
    "title": "REBEL Launches New Shopping App, Bringing the Thrill of Deal Hunting to Consumers' Fingertips",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOS0Y5S0E0Y1J2Y1pPVjhFX1JtRWdOUkx2WlVjTUVOWGNPNnRxaHREc0xHZEVTOE5VY0djeVBJd3kxU2g1emFEUDg2TGVpQThpQmI2eTJrZi11clFXd0JtMkxBeUlCM20yVXJ6bmhQMUdOLS1YVm1FZW40ZjVPbnpQY3hWQVNLaW52Qk5hSVB2aE5OczFURTdIeXp3RXJuZ21RYUc4",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com",
+   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOdXZMd2c4c3lvMEM0YzlrekZKYlZ6NVVQT0dNZ2o5NDFDVmY5NV90RTFwb09GTDRnaGFxSE1uMzlXRzdGZ1VIenJVTzZrc0R6Tmp1SmFfQVVYLVRKUXA3MGF2aGFaTTZXOUpOV1Z2WWNTQkg2SERGdXZFYWh2SXdqa0s4WkZuUl8wQXJqSUlPaEhtaUZ3ZWd3Q1phM1NKcTV1SUFGTU5MU3BwY2V0M3dpTGVTcXdhUlBRWHN6T1JDZzJNTHY0YmN4c2ZTLW4zRUNsM2JQeWEyQkp4aVdWbnB5U1BCOFlJbkJUaGJuRC1veERRM0ZSUGc",
+   "source": "GlobeNewswire",
+   "source_url": "https://www.globenewswire.com",
    "published": "2026-11-17T14:00:00.000Z",
    "score": 100,
    "why": [
@@ -386,7 +448,7 @@
     "brand-capitals",
     "headline-subject"
    ],
-   "first_seen": "2026-11-30T03:45:46.262Z"
+   "first_seen": "2026-12-02T08:02:46.301Z"
   },
   {
    "company": "Subsalt",
@@ -512,7 +574,7 @@
    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQVFRKZG1BYnl1Nno0aFpKX1ZKUklSQ21Nc3pKaFJsVVVLVDB3dGZmMUtjcGZvd043TUh6OHBoUWpsM3VjRjZsNXc4WjlYNXRjMjRfa2Y1WjlBTWswdk1ncW9xMjFqNks1RXo3Y0swY0tqdDRZeXo3Zy1PNWIyTVRQaEhRVU0tMlR1Qnpia0w0TUktNFU",
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
-   "published": "2026-11-14T09:44:28.000Z",
+   "published": "2026-11-14T13:24:31.000Z",
    "score": 59,
    "why": [
     "name:100%",
@@ -550,9 +612,9 @@
    "source": "Short Term Rentalz",
    "source_url": "https://shorttermrentalz.com",
    "published": "2026-11-13T08:00:00.000Z",
-   "score": 95,
+   "score": 97,
    "why": [
-    "name:49%",
+    "name:54%",
     "context-search",
     "brand-spelling",
     "headline-subject"
@@ -571,9 +633,7 @@
    "published": "2026-11-12T12:04:00.000Z",
    "score": 100,
    "why": [
-    "name:49%",
-    "domain-search",
-    "context-search",
+    "name:54%",
     "keyword:pet policy+service animal+verification",
     "brand-spelling",
     "headline-subject"
@@ -609,12 +669,9 @@
    "source": "Business Wire",
    "source_url": "https://www.businesswire.com",
    "published": "2026-11-10T08:00:00.000Z",
-   "score": 100,
+   "score": 80,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
     "about:partner",
     "headline-subject"
    ],
@@ -688,7 +745,7 @@
    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQQ0VhQTJNUWVmUmtRVy13TWpkRjF5eEdQUEcyaEVGT2pBeFFGcWxfS1gzMXMtLWpSb21Hb09FeDlxU1YwYWZBTkJoQmJ0ZUNlMWhsb1ZIZWNXZkFoaVgyZjBwT053U1Rvb2RfQzdsZHpzbG9PWS1naVk4N21UMU45WERYNHZsTnBWVlNNcVNtOS1HRk5qZWUyTw",
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
-   "published": "2026-11-04T03:58:47.000Z",
+   "published": "2026-11-03T17:44:37.000Z",
    "score": 100,
    "why": [
     "name:100%",
@@ -709,9 +766,9 @@
    "source": "PEI Private Equity",
    "source_url": "https://www.privateequityinternational.com",
    "published": "2026-11-03T16:15:48.000Z",
-   "score": 93,
+   "score": 91,
    "why": [
-    "name:71%",
+    "name:67%",
     "keyword:invests",
     "headline-subject"
    ],
@@ -874,6 +931,24 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
+   "company": "Skiptown",
+   "companies": [
+    "Skiptown"
+   ],
+   "title": "Tricks & Treats from the pups at Skiptown",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPd0lSQ2Q4SV9OSm15eXZoVm1FQ2RtcDJoWVpvcnRVYWxwdkRzV0pLV001aVZ0U0kxMnJWSTE5Z0RDS3FoMFlmTlJhUlZyQVBnSGtBZmFUSUNGRThsWlpkYm94dXJMNFRRUDlPYUJ5RWZ5bzlFaUFxcmZCbGRnNmNOQTNRQmszSEhLcEtaaw",
+   "source": "Queen City News",
+   "source_url": "https://www.qcnews.com",
+   "published": "2026-10-29T07:00:00.000Z",
+   "score": 90,
+   "why": [
+    "name:100%",
+    "local-search",
+    "local-publisher"
+   ],
+   "first_seen": "2026-12-02T08:02:46.301Z"
+  },
+  {
    "company": "AvidXchange",
    "companies": [
     "AvidXchange"
@@ -954,10 +1029,9 @@
    "source": "South Florida Reporter",
    "source_url": "https://southfloridareporter.com",
    "published": "2026-10-24T07:00:00.000Z",
-   "score": 89,
+   "score": 67,
    "why": [
-    "name:55%",
-    "context-search",
+    "name:63%",
     "about:rental",
     "headline-subject"
    ],
@@ -975,7 +1049,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:55%",
+    "name:63%",
     "context-search",
     "keyword:short-term rental+short term+term rental",
     "headline-subject"
@@ -1011,7 +1085,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:71%",
+    "name:67%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -1030,7 +1104,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:71%",
+    "name:67%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -1049,7 +1123,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:49%",
+    "name:54%",
     "domain-search",
     "context-search",
     "brand-spelling"
@@ -1106,9 +1180,8 @@
    "published": "2026-10-14T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:5%",
+    "name:7%",
     "domain-search",
-    "local-search",
     "keyword:municipal",
     "headline-subject"
    ],
@@ -1201,7 +1274,7 @@
    "published": "2026-10-12T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:5%",
+    "name:7%",
     "domain-search",
     "context-search",
     "local-search",
@@ -1259,9 +1332,11 @@
    "source": "Sports Travel Magazine",
    "source_url": "https://www.sportstravelmagazine.com",
    "published": "2026-10-08T07:00:00.000Z",
-   "score": 68,
+   "score": 100,
    "why": [
     "name:100%",
+    "domain-search",
+    "context-search",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -1299,6 +1374,7 @@
    "why": [
     "name:100%",
     "context-search",
+    "local-search",
     "keyword:dog+franchise+care",
     "headline-subject"
    ],
@@ -1314,9 +1390,9 @@
    "source": "Commercial Carrier Journal",
    "source_url": "https://www.ccjdigital.com",
    "published": "2026-10-06T07:00:00.000Z",
-   "score": 89,
+   "score": 88,
    "why": [
-    "name:10%",
+    "name:8%",
     "context-search",
     "keyword:fleet"
    ],
@@ -1352,7 +1428,7 @@
    "published": "2026-10-06T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:10%",
+    "name:8%",
     "context-search",
     "local-search",
     "keyword:fleet+inspections+maintenance",
@@ -1370,9 +1446,9 @@
    "source": "Truck News",
    "source_url": "https://www.trucknews.com",
    "published": "2026-10-06T07:00:00.000Z",
-   "score": 97,
+   "score": 96,
    "why": [
-    "name:10%",
+    "name:8%",
     "context-search",
     "keyword:maintenance",
     "headline-subject"
@@ -1646,7 +1722,7 @@
    "published": "2026-09-25T23:20:05.000Z",
    "score": 100,
    "why": [
-    "name:71%",
+    "name:67%",
     "context-search",
     "keyword:series b+led by"
    ],
@@ -1664,7 +1740,7 @@
    "published": "2026-09-25T23:11:59.000Z",
    "score": 100,
    "why": [
-    "name:71%",
+    "name:67%",
     "context-search",
     "keyword:series b+investment from"
    ],
@@ -1682,7 +1758,7 @@
    "published": "2026-09-25T23:03:59.000Z",
    "score": 100,
    "why": [
-    "name:71%",
+    "name:67%",
     "context-search",
     "keyword:series a+led by"
    ],
@@ -1698,9 +1774,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T23:03:58.000Z",
-   "score": 93,
+   "score": 91,
    "why": [
-    "name:71%",
+    "name:67%",
     "keyword:series a+investment from"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -1715,9 +1791,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T22:53:57.000Z",
-   "score": 93,
+   "score": 91,
    "why": [
-    "name:71%",
+    "name:67%",
     "keyword:series a+led by"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -1734,7 +1810,7 @@
    "published": "2026-09-25T22:45:53.000Z",
    "score": 100,
    "why": [
-    "name:71%",
+    "name:67%",
     "context-search",
     "keyword:investment from+equity"
    ],
@@ -1752,7 +1828,7 @@
    "published": "2026-09-25T22:33:47.000Z",
    "score": 100,
    "why": [
-    "name:71%",
+    "name:67%",
     "keyword:growth equity+vertical saas",
     "charlotte-in-title",
     "headline-subject"
@@ -1765,20 +1841,17 @@
     "Rabbu"
    ],
    "title": "Rabbu and SMF Cost Segregation Advisors Announce Exclusive Partnership for Short-Term Rental Investors",
-   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOQlZ1N3hsMGwyaVlIbzFodVo3cm91eHA4MEl6Y2hVNjRma2V5d1FXV3FkUWRES3JtNTlDQTJhYUxheFJSVHExNk43MFdDdDNtR1hjZUxOVDRobzAxRkZhTjg5d1NrT1RTQzVNN0hrYlpQelVUd3FJcHAtRXFlaFZyTzJnNVp4bGZtUll3bW9kdC1ndjFvNUZpOWRxZUNIdmJoSVFfa1JDMXRQUjhzdEJtSl81U2ZxTVhHMnVBaUFKMnFMZWpVaHM4bzJyVHU5STZ2Rl9wRDhwNmFsZGpu",
-   "source": "EIN News",
-   "source_url": "https://www.einnews.com",
+   "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNZ3VEVmdsTklhSXNGLWRmaTFPTFBWT3NSZVVoUmRtNVVmemM0dDFlQ3VCRnVra01JRzVsZW5jVGdaTzNJVC1UVkdhOVNVNGdGN3Qwek1NM3NjSkdUXzF1ZldGQ2lFNm93cEJMQTh1U19Pem55bFk0NnFnLXBGenBFLUJjdmhEb00tOWxrZURlcWlFdm9SaHkxOVVMb0YwYUNva0lYcTdjYnBvWUZLVG9VU0ZCekpNbVhQdC1FdE9YeHlGYVhzUWQzNGtrTnMzQVFVbnZIWU1qVjY1UnBLVG1PSXVuWjVCR2Q5TTVuTjhEVlJWbUpG",
+   "source": "The Courier-Journal",
+   "source_url": "https://www.courier-journal.com",
    "published": "2026-09-22T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:55%",
-    "domain-search",
-    "context-search",
-    "local-search",
+    "name:63%",
     "keyword:short-term rental+rental investors+short term",
     "headline-subject"
    ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
+   "first_seen": "2026-12-02T08:02:46.301Z"
   },
   {
    "company": "Finzly",
@@ -2640,9 +2713,10 @@
    "source": "WCNC",
    "source_url": "https://www.wcnc.com",
    "published": "2026-08-10T07:00:00.000Z",
-   "score": 87,
+   "score": 100,
    "why": [
     "name:10%",
+    "context-search",
     "about:medical",
     "charlotte-in-title",
     "local-publisher",
@@ -2879,6 +2953,25 @@
    "first_seen": "2026-11-30T23:26:21.903Z"
   },
   {
+   "company": "Fixxr",
+   "companies": [
+    "Fixxr"
+   ],
+   "title": "Q&A with Colton McComas ’26 on his mobile app, Fixxr",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNcGk5c0stYTA2TFltQVlJNzRuU0o1NUVIdURja0k4amQ2SU9ielFOVzBNTm1Ld2c5Z0lORUc1dy1meDhKN0haXy02b1NOM0FENV8zYWs1NGNEdUVGOUo5cl9fdjhXS0hFRU94eElRR0NQZThCdlpsOGhiN09ub1ZjeTExcWxxTU0xM3VoVEh0Q3N4aHBF",
+   "source": "Inside UNC Charlotte",
+   "source_url": "https://inside.charlotte.edu",
+   "published": "2026-07-21T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:63%",
+    "custom-search",
+    "context-search",
+    "about:colton mccomas"
+   ],
+   "first_seen": "2026-12-02T08:02:46.301Z"
+  },
+  {
    "company": "Innovate Charlotte",
    "companies": [
     "Innovate Charlotte"
@@ -3110,6 +3203,25 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
+   "company": "Fixxr",
+   "companies": [
+    "Fixxr"
+   ],
+   "title": "Charlotte’s Fixxr Brings Transparency to Auto Repair",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOXzdvZW5NX0ZCNjJWTlFSOFRUWHU1NlJXSnphS0htUGpIYkpOMmJRS3BkbnZ5eHU0V1o5RUhRWlhaMVY5M0k0Q3ctM1dIaUQ4UGJkaVlvNm1rN1d0NmUzakRVWGw0cms1a0pTd3FwcGhROXdjYl9zVTlUOFdiY2JFSWxJLTFiYjRwMXl1Qw",
+   "source": "GrepBeat",
+   "source_url": "https://grepbeat.com",
+   "published": "2026-07-06T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:63%",
+    "keyword:auto repair",
+    "charlotte-in-title",
+    "local-publisher"
+   ],
+   "first_seen": "2026-12-02T08:02:46.301Z"
+  },
+  {
    "company": "Lucid Bots",
    "companies": [
     "Lucid Bots"
@@ -3160,8 +3272,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
-    "local-search",
     "keyword:dog+care",
     "headline-subject"
    ],
@@ -3179,7 +3289,7 @@
    "published": "2026-06-25T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:5%",
+    "name:7%",
     "context-search",
     "local-search",
     "keyword:public finance+treasury",
@@ -3222,11 +3332,29 @@
    "why": [
     "name:100%",
     "context-search",
-    "local-search",
     "keyword:franchise",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "The Pearl",
+   "companies": [
+    "The Pearl"
+   ],
+   "title": "Police acknowledge ‘increase in reported crime in the Pearl District’ amid concerns",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQS1IxSllIcXNTSHNoQWswWmtWcF9NM2U4QlNzOTNxelVEWi0wR3VFVTkxMi1maUJQZ2otcG1JanhXMXJrR1V0MG1jWFZwTldfZGdTWWpCeWhZVmpjTWlZd1VMb0xpVENLVU5ESDhHNU5ZVW9FWEFvenQyamNoblRRam1KZGdVUUhmbmIxMWFacml5Z2FWYU9SUDBBcWNlZHBTTlFMRTdUdkZsNlhzZThRdzZMTWwxb3JJ0gG-AUFVX3lxTE55Y0cyLUpLeklZcEFOYTJpSkVsNnVlRjl2ZzRCNmFWQkZZZTBDWjNNWGxMNlpMNDAzY3RtdGtzcEVaNHYxUkV6SEJzS3FfYkQtcjJfLXl0WlFCaE13N2pWNS1teHNidG5oWHhqV0pQWkdfcHpVQ0ZDQ1JqNHg1S3hPU1ByZVgxUnlKWHBicDg1ckNYQW9hMHVRUHZhUGFUS1cxWmh4djRaR3BLOWgxeTc4N1NhVkZOcmVIR195LXc",
+   "source": "KOIN.com",
+   "source_url": "https://www.koin.com",
+   "published": "2026-06-22T07:00:00.000Z",
+   "score": 59,
+   "why": [
+    "name:10%",
+    "context-search",
+    "about:district",
+    "needs-proof"
+   ],
+   "first_seen": "2026-12-02T08:02:46.301Z"
   },
   {
    "company": "Tradier",
@@ -3357,6 +3485,24 @@
    "first_seen": "2026-11-30T03:45:46.262Z"
   },
   {
+   "company": "FastBreak.ai",
+   "companies": [
+    "FastBreak.ai"
+   ],
+   "title": "Fastbreak AI Announces Multi-Year Partnership With Lega Serie A To Power Scheduling",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNSll3VWpiY21qVTlaektDdDZUNGxlLVA4dDRIZTQ3TTJuSlhzVy1DTnVJVHhuMlhMRzV5d2ZVVmVrem84M0UxbnNKWVlFSXpkUjVzV0lhNlQ2aGR2d2VaMUs4MmpKZHF5RnpudzEzNHVHUWlfYlBfUkJJMndCMG1mOE9wR3hNaXUwT2hwNmtORDBYTm5yRElrLXFfdXJ0cHF6ejAyVGNJQjJGM3FZbEtIak1GTG5MS21hOHEyc2JSeUM",
+   "source": "AiThority",
+   "source_url": "https://aithority.com",
+   "published": "2026-06-05T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "keyword:scheduling",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-02T08:02:46.301Z"
+  },
+  {
    "company": "Craftwork",
    "companies": [
     "Craftwork"
@@ -3391,30 +3537,10 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
-    "local-search",
     "keyword:payments+fintech",
     "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
-  },
-  {
-   "company": "FastBreak.ai",
-   "companies": [
-    "FastBreak.ai"
-   ],
-   "title": "Fastbreak AI Announces Multi-Year Partnership With Lega Serie A To Power Scheduling",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPSktSakdObVVQak9xNTRHV0c4bW5oTElKX25DaWoxOENDbW1TX3VPWTh3YlYwNU1rZUMyM01sWFpjUmxWZ3RhbnhPSTJ0NWF3YmUydmtDX2xFZlpCTVU3eDBqOXhHcHp6RkdwNXdvS212ekVGMDZELWdYUjJ4eEhpM1hySEZac3d3UGhsY3hJSHBLMHNLYlY5SEh1M250b0tDSFVRNUs2RmY1TWlNc1E",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com",
-   "published": "2026-06-04T07:00:00.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "keyword:scheduling",
-    "headline-subject"
-   ],
-   "first_seen": "2026-11-30T03:45:46.262Z"
   },
   {
    "company": "AvidXchange",
@@ -3470,6 +3596,24 @@
     "keyword:drone+sherpa"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
+  },
+  {
+   "company": "Pet Screening",
+   "companies": [
+    "Pet Screening"
+   ],
+   "title": "Yardi expands their Renter Essentials with new PetScreening collaboration",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOQktSN29lTHVINEY2M3h5ZXh1YWw3RmJYb3dzRGxGaXR6ODRHSlpsMWZnd3pNT2xtdVp0dzhucUNfSXZMZ2k0UHowTjBnYlJEM2Nib016Z0s1dF9BaXFkQkpicWt6V1R1SE1VTEI1a0tBRjBKWG9TTUlQR1J2bWNzSXFUZWo5LVp5NGJ3bGNIaXNsZmVkLWs4N09LN3BCVEYxdWNIVTFhaC01dkhIbHhTNTZKYUhIdVhrbV9YTXEwaThsMWpnd2hv",
+   "source": "StreetInsider",
+   "source_url": "https://www.streetinsider.com",
+   "published": "2026-05-28T07:00:00.000Z",
+   "score": 99,
+   "why": [
+    "name:54%",
+    "keyword:renters",
+    "brand-spelling"
+   ],
+   "first_seen": "2026-12-02T08:02:46.301Z"
   },
   {
    "company": "AvidXchange",
@@ -3566,11 +3710,29 @@
    "why": [
     "name:100%",
     "context-search",
-    "local-search",
     "about:statewide",
     "charlotte-in-title"
    ],
    "first_seen": "2026-11-30T03:34:00.706Z"
+  },
+  {
+   "company": "Build-A-Bookie",
+   "companies": [
+    "Build-A-Bookie"
+   ],
+   "title": "Charlotte’s Build-A-Bookie Offers No-Money Social Gambling Platform",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPZU1Gc0VGdzl2N21pckw0QUctVnk5azlRbDB1Rk1Cb2xDSC1XRlhNQmcwdllXd3ZwTi0yM0l2VWdCTjl6WjBvYTJJR09Sdm1GRDdtbG91NXhTOGZmUV9KTi1wMWo3VlhSSHVCY3JlRmFSYWtMZ1d6Zk9iSHZVMEY1YlZycVYtNjFWQ3NuZ3I2R2JWU0ZxMjBuRTdBUWxHWlJo",
+   "source": "GrepBeat",
+   "source_url": "https://grepbeat.com",
+   "published": "2026-05-18T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:48%",
+    "about:social+money+builder",
+    "charlotte-in-title",
+    "local-publisher"
+   ],
+   "first_seen": "2026-12-02T08:02:46.301Z"
   },
   {
    "company": "CLT Startup House",
@@ -3816,6 +3978,27 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
+   "company": "Fixxr",
+   "companies": [
+    "Fixxr"
+   ],
+   "title": "New app 'Fixxr' puts drivers in the driver's seat on repair costs",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxON2gxekJGalR4Zk9WY280UXhMTkpMY0kzdGd2OEI1eUZjWWkyRTFrZWdTRUNFSm1wN1oxMW5wT2FmaXFrbkFzZGtnaWVBamJHRHVXclhJLWNXelpUenlORDFPTkZTYUlSUUlvV3ZsemxVbGZYZThtTjB0QmZwS1oyRl92aHNJdTIyajhmbjV4eFU1SXVBeHFMUmdaTVlsZmd5RVlscERYS2h6WHMzdVdJclRJX05Ob0dVcl85R0l3TVl3NFpqcHFuVG5lN25qNW83",
+   "source": "WCNC",
+   "source_url": "https://www.wcnc.com",
+   "published": "2026-04-27T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:63%",
+    "custom-search",
+    "context-search",
+    "about:repair+drivers",
+    "local-publisher",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-02T08:02:46.301Z"
+  },
+  {
    "company": "AvidXchange",
    "companies": [
     "AvidXchange"
@@ -3903,6 +4086,24 @@
     "local-publisher"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "Lucid Bots",
+   "companies": [
+    "Lucid Bots"
+   ],
+   "title": "GrepBeat Newsletter: Lucid Bots in the Bazaar and Launch/KPMG Demo Day",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNNlJDaWd1OWxycndYUWdOSzNaS3FCZTdZUHRYczhZeUZ2Wm1EdTZVVUhUUmlRalZmYlBHOXljNkJBdXcxdlEzWUZSRDhKeGxkMndCMkVoUUw0RlBpanFweE1RNzI0S2JWX2Q0ekkwWk45M1VlcG8xUER0bW90WE1XV0h1eGFja29ZTXNRQkI4ZVJGOG9JakJNRXJrRlhGY1hOdS1wZQ",
+   "source": "GrepBeat",
+   "source_url": "https://grepbeat.com",
+   "published": "2026-04-14T07:00:00.000Z",
+   "score": 78,
+   "why": [
+    "name:100%",
+    "local-publisher",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-02T08:02:46.301Z"
   },
   {
    "company": "Aiwyn",
@@ -4235,9 +4436,9 @@
    "source": "Australasian Lawyer",
    "source_url": "https://www.thelawyermag.com",
    "published": "2026-03-20T07:00:00.000Z",
-   "score": 64,
+   "score": 63,
    "why": [
-    "name:10%",
+    "name:8%",
     "keyword:accel-kkr"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -4266,7 +4467,7 @@
    ],
    "title": "The unexpected growth story following Phoozy's Shark Tank appearance",
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPRThacXR0dW5PWElJcDd1SVljLXl6dmVrNllhMDgzTnZETW16bW84SnpaWVpqZEVfZV96ZDdEbmx4Ri1HQUlxRmdTYkZBbTV2eDVHXy1HYzJLemxfdDltT1pIZXNwRm9fdUZwYjlKVTNvcy1zUzdxMnV5Nnp5RnRmbWphN0ZTY1pxRk1uci1MZ1JTTVdGRndTdVRQSEF6R3NxamxhVG8zYUY5d05ydEx2alh2M2tMaTVDX1diTw",
-   "source": "Legit.ng",
+   "source": "Legit News",
    "source_url": "https://www.legit.ng",
    "published": "2026-03-17T07:00:00.000Z",
    "score": 93,
@@ -4456,9 +4657,9 @@
    "source": "PEI Private Equity",
    "source_url": "https://www.privateequityinternational.com",
    "published": "2026-03-03T08:00:00.000Z",
-   "score": 72,
+   "score": 71,
    "why": [
-    "name:10%",
+    "name:8%",
     "keyword:fleet maintenance+accel-kkr"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -4475,7 +4676,7 @@
    "published": "2026-03-03T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:10%",
+    "name:8%",
     "domain-search",
     "context-search",
     "keyword:accel-kkr",
@@ -4515,7 +4716,7 @@
    "published": "2026-02-25T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:30%",
+    "name:40%",
     "context-search",
     "keyword:franchise",
     "headline-subject"
@@ -4702,9 +4903,9 @@
    "source": "PR Newswire",
    "source_url": "https://www.prnewswire.com",
    "published": "2026-01-29T08:00:00.000Z",
-   "score": 58,
+   "score": 56,
    "why": [
-    "name:71%",
+    "name:67%",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -4816,6 +5017,7 @@
    "why": [
     "name:100%",
     "context-search",
+    "local-search",
     "keyword:grant",
     "local-publisher",
     "not-charlotte"
