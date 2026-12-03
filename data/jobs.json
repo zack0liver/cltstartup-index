@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-02T08:15:48.370Z",
+ "generated": "2026-12-03T12:53:06.571Z",
  "algorithm": "jobs-1",
  "companies": [
   {
    "company": "AvidXchange",
    "ecosystem": false,
    "status": "board",
-   "open": 20,
+   "open": 19,
    "ats": "greenhouse",
    "board_url": "https://job-boards.greenhouse.io/avidxchangeinc"
   },
@@ -63,20 +63,36 @@
    "board_url": "https://www.botsplash.com/careers"
   },
   {
-   "company": "FastBreak.ai",
-   "ecosystem": false,
-   "status": "board",
-   "open": 5,
-   "ats": "workable",
-   "board_url": "https://apply.workable.com/fastbreak-ai"
-  },
-  {
    "company": "Aiwyn",
    "ecosystem": false,
    "status": "board",
    "open": 4,
    "ats": "ashby",
    "board_url": "https://jobs.ashbyhq.com/aiwyn"
+  },
+  {
+   "company": "LeanTaaS",
+   "ecosystem": false,
+   "status": "board",
+   "open": 4,
+   "ats": "lever",
+   "board_url": "https://jobs.lever.co/leantaas"
+  },
+  {
+   "company": "FastBreak.ai",
+   "ecosystem": false,
+   "status": "board",
+   "open": 3,
+   "ats": "workable",
+   "board_url": "https://apply.workable.com/fastbreak-ai"
+  },
+  {
+   "company": "Pet Screening",
+   "ecosystem": false,
+   "status": "board",
+   "open": 3,
+   "ats": "rippling",
+   "board_url": "https://ats.rippling.com/pet-screening-job-board/jobs"
   },
   {
    "company": "Craftwork",
@@ -87,28 +103,12 @@
    "board_url": "https://www.ycombinator.com/companies/craftwork/jobs"
   },
   {
-   "company": "LeanTaaS",
-   "ecosystem": false,
-   "status": "board",
-   "open": 2,
-   "ats": "lever",
-   "board_url": "https://jobs.lever.co/leantaas"
-  },
-  {
    "company": "Old Well Labs",
    "ecosystem": false,
    "status": "board",
    "open": 2,
    "ats": "ashby",
    "board_url": "https://jobs.ashbyhq.com/old-well-labs"
-  },
-  {
-   "company": "Pet Screening",
-   "ecosystem": false,
-   "status": "board",
-   "open": 2,
-   "ats": "rippling",
-   "board_url": "https://ats.rippling.com/pet-screening-job-board/jobs"
   },
   {
    "company": "CLT Startup House",
@@ -974,6 +974,58 @@
  ],
  "jobs": [
   {
+   "key": "greenhouse:5234647007",
+   "company": "AvidXchange",
+   "title": "Principal Data Engineer",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5234647007",
+   "location": "Remote · Charlotte, North Carolina, United States; Virtual",
+   "charlotte": true,
+   "remote": true,
+   "team": "Engineering",
+   "type": "",
+   "posted": "2026-09-23T15:56:04.000Z",
+   "first_seen": "2026-12-03T12:53:06.571Z"
+  },
+  {
+   "key": "lever:33320ca0-9742-41fc-a86e-78f7f2785534",
+   "company": "LeanTaaS",
+   "title": "Product Implementation Manager, iQueue for Inpatient Flow",
+   "url": "https://jobs.lever.co/leantaas/33320ca0-9742-41fc-a86e-78f7f2785534",
+   "location": "Remote",
+   "charlotte": false,
+   "remote": true,
+   "team": "Customer",
+   "type": "Full-time",
+   "posted": "2026-12-02T16:55:06.450Z",
+   "first_seen": "2026-12-03T12:53:06.571Z"
+  },
+  {
+   "key": "lever:23dbb1ef-8fad-4ace-8522-0eb412bd313c",
+   "company": "LeanTaaS",
+   "title": "Senior Clinical Workflow Implementation Manager, iQueue for Inpatient Flow",
+   "url": "https://jobs.lever.co/leantaas/23dbb1ef-8fad-4ace-8522-0eb412bd313c",
+   "location": "Remote",
+   "charlotte": false,
+   "remote": true,
+   "team": "Customer",
+   "type": "Full-time",
+   "posted": "2026-12-02T23:34:02.300Z",
+   "first_seen": "2026-12-03T12:53:06.571Z"
+  },
+  {
+   "key": "rippling:827e9336-11db-4433-a67e-23019b9c89a7",
+   "company": "Pet Screening",
+   "title": "Vice President of Growth Marketing & Adoption",
+   "url": "https://ats.rippling.com/pet-screening-job-board/jobs/827e9336-11db-4433-a67e-23019b9c89a7",
+   "location": "Mooresville, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Marketing",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-12-03T12:53:06.571Z"
+  },
+  {
    "key": "greenhouse:4759274005",
    "company": "Monetary",
    "title": "Treasury Customer Success Associate",
@@ -1364,19 +1416,6 @@
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
-   "key": "greenhouse:5299146007",
-   "company": "AvidXchange",
-   "title": "Customer Success Manager II",
-   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5299146007",
-   "location": "Charlotte, North Carolina, United States",
-   "charlotte": true,
-   "remote": false,
-   "team": "Customer",
-   "type": "",
-   "posted": "2026-11-18T17:11:44.000Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
    "key": "greenhouse:5281414007",
    "company": "AvidXchange",
    "title": "PA (Payment Accelerator) Account Manager",
@@ -1485,25 +1524,12 @@
    "company": "AvidXchange",
    "title": "Senior Software Engineer",
    "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5264558007",
-   "location": "Charlotte, North Carolina, United States",
+   "location": "Remote · Charlotte, North Carolina, United States; Virtual",
    "charlotte": true,
-   "remote": false,
+   "remote": true,
    "team": "Engineering",
    "type": "",
    "posted": "2026-11-17T15:37:21.000Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
-   "key": "greenhouse:5289259007",
-   "company": "AvidXchange",
-   "title": "Senior Software Engineer",
-   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5289259007",
-   "location": "Charlotte, North Carolina, United States",
-   "charlotte": true,
-   "remote": false,
-   "team": "Engineering",
-   "type": "",
-   "posted": "2026-11-17T15:45:58.000Z",
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
@@ -1572,19 +1598,6 @@
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
-   "key": "workable:E0EA69689D",
-   "company": "FastBreak.ai",
-   "title": "Hotel Procurement Specialist",
-   "url": "https://apply.workable.com/j/E0EA69689D",
-   "location": "Charlotte, North Carolina, United States",
-   "charlotte": true,
-   "remote": false,
-   "team": "Operations",
-   "type": "",
-   "posted": "2026-10-26T00:00:00.000Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
    "key": "workable:FF36636286",
    "company": "FastBreak.ai",
    "title": "QA Engineer",
@@ -1595,19 +1608,6 @@
    "team": "Engineering",
    "type": "Full-time",
    "posted": "2026-11-17T00:00:00.000Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
-   "key": "workable:CE0E13D2F1",
-   "company": "FastBreak.ai",
-   "title": "Senior Graphic Designer: Digital Marketing",
-   "url": "https://apply.workable.com/j/CE0E13D2F1",
-   "location": "Charlotte, North Carolina, United States",
-   "charlotte": true,
-   "remote": false,
-   "team": "Marketing",
-   "type": "Full-time",
-   "posted": "2026-10-05T00:00:00.000Z",
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
@@ -2061,6 +2061,24 @@
    "Aiwyn": 4,
    "Field Materials": 7,
    "LeanTaaS": 2,
+   "Old Well Labs": 2,
+   "Siftwell Analytics": 1
+  },
+  "2026-12-03": {
+   "AvidXchange": 19,
+   "LeanTaaS": 4,
+   "Pet Screening": 3,
+   "Monetary": 14,
+   "PairPEO": 1,
+   "Craftwork": 2,
+   "Botsplash": 5,
+   "CLT Startup House": 1,
+   "Tradier": 1,
+   "FastBreak.ai": 3,
+   "Laundry2U/Laundrolabs": 6,
+   "Skiptown": 8,
+   "Aiwyn": 4,
+   "Field Materials": 7,
    "Old Well Labs": 2,
    "Siftwell Analytics": 1
   }

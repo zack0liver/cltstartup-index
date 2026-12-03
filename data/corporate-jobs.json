@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-02T08:16:15.108Z",
+ "generated": "2026-12-03T12:53:23.401Z",
  "employers": [
   {
    "company": "Intuit / Credit Karma",
    "status": "ok",
    "open": 12,
    "sources": [
-    "radancy: 48 listed, 1 request(s)"
+    "radancy: 49 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-02T08:16:15.108Z"
+   "last_ok": "2026-12-03T12:53:23.401Z"
   },
   {
    "company": "Scout Motors",
    "status": "ok",
    "open": 15,
    "sources": [
-    "greenhouse: 196 listed, 1 request(s)"
+    "greenhouse: 198 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-02T08:16:15.108Z"
+   "last_ok": "2026-12-03T12:53:23.401Z"
   },
   {
    "company": "LendingTree",
@@ -27,25 +27,25 @@
     "greenhouse: 20 listed, 1 request(s)",
     "smartrecruiters: 9 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-02T08:16:15.108Z"
+   "last_ok": "2026-12-03T12:53:23.401Z"
   },
   {
    "company": "Lowe's",
    "status": "ok",
-   "open": 15,
+   "open": 16,
    "sources": [
-    "phenomsearch: 169 listed, 2 request(s)"
+    "phenomsearch: 166 listed, 2 request(s)"
    ],
-   "last_ok": "2026-12-02T08:16:15.108Z"
+   "last_ok": "2026-12-03T12:53:23.401Z"
   },
   {
    "company": "Vanguard",
    "status": "ok",
    "open": 25,
    "sources": [
-    "mcloud: 320 listed, 4 request(s)"
+    "mcloud: 316 listed, 4 request(s)"
    ],
-   "last_ok": "2026-12-02T08:16:15.108Z"
+   "last_ok": "2026-12-03T12:53:23.401Z"
   },
   {
    "company": "Microsoft",
@@ -58,6 +58,26 @@
   }
  ],
  "jobs": [
+  {
+   "key": "Lowe's:JR-02677184",
+   "company": "Lowe's",
+   "title": "Lead Product Manager, Retail Media – Yield, Pricing & Monetization",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Lead-Product-Manager--Omnichannel-Personalization_JR-02677184",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Product",
+   "posted": "2026-12-02T00:00:00.000Z",
+   "first_seen": "2026-12-03T12:53:23.401Z"
+  },
+  {
+   "key": "Lowe's:JR-02711641",
+   "company": "Lowe's",
+   "title": "Lead Software Engineer- Full Stack",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Lead-Software-Engineer--Full-Stack_JR-02711641",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Software Engineering",
+   "posted": "2026-12-02T00:00:00.000Z",
+   "first_seen": "2026-12-03T12:53:23.401Z"
+  },
   {
    "key": "Lowe's:JR-02710256",
    "company": "Lowe's",
@@ -96,16 +116,6 @@
    "location": "Charlotte, North Carolina, United States of America",
    "role": "Software Engineering",
    "posted": "2026-09-14T00:00:00.000Z",
-   "first_seen": "2026-11-30T13:56:07.457Z"
-  },
-  {
-   "key": "Lowe's:JR-02656088",
-   "company": "Lowe's",
-   "title": "Lead Analyst, Cybersecurity Operations Incident Response",
-   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Lead-Analyst--Information-Security_JR-02656088-1",
-   "location": "Charlotte, North Carolina, United States of America",
-   "role": "Security",
-   "posted": "2026-11-09T00:00:00.000Z",
    "first_seen": "2026-11-30T13:56:07.457Z"
   },
   {
