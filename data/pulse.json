@@ -1,8 +1,83 @@
 {
- "generated": "2026-12-02T08:02:46.301Z",
+ "generated": "2026-12-03T12:40:55.954Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "articles": [
+  {
+   "company": "The Pearl",
+   "companies": [
+    "The Pearl"
+   ],
+   "title": "Atrium Health adds Chapel Hill partner at The Pearl to turn digital health ideas into scalable companies",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQS0Ryd1N6ckdfdFhjbVFIMUdHRnh4QWNjc2xJcVlZMTVQQy1YQTZKb0tVTld1aE5rMkVhbHkxSWhBUDZXM1FYeHJHNTNaaGxFeldrMWJrQ3VpN2JnQ3Nxc01QdnpDTEFuRVBUbWY5R3Y4dEJoZno3cjNINzVGZzFYaFV3aFM4WkRSbG9pQ2FWSXhJeDQ2R05CNDR0WHlSVkFNbVBWSQ",
+   "source": "The Business Journals",
+   "source_url": "https://www.bizjournals.com",
+   "published": "2026-12-02T19:06:00.000Z",
+   "score": 89,
+   "why": [
+    "name:10%",
+    "context-search",
+    "keyword:atrium health"
+   ],
+   "first_seen": "2026-12-03T12:40:55.954Z"
+  },
+  {
+   "company": "Skiptown",
+   "companies": [
+    "Skiptown"
+   ],
+   "title": "Skiptown Marks One Year of Franchising with Strong Growth and 12 Franchise Agreements Sold",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQNWd2ZVUyeWxCLVBkcE53a1JsQUpGUU8yYmE0dGxhS3RsY256UEdOd19PNjE1NUZQcy1vc3U0MnhFcVpUbjRmYmNNd2lLVWhnMnE2RVFsRzlia3piQ1B3WHU2NWtiV3BWTTVPZC1wNUxscG1xV2dBUkJ6dV90cEcwSmhEaFlGUUthN1lTNWptSzRnalE3c29oSjRDODBKWjZSRWJPb1p1cWp0QVBWNWZZdUxCTm5xa3R0eXRNZy1fMEwyUzNNTi01VHJZZEc3c3JKMlRzTkJFNWc5d3psbkE",
+   "source": "StreetInsider",
+   "source_url": "https://www.streetinsider.com",
+   "published": "2026-12-02T16:30:42.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "keyword:franchise",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-03T12:40:55.954Z"
+  },
+  {
+   "company": "Path",
+   "companies": [
+    "Path"
+   ],
+   "title": "A Path to Mississauga Part 2: The Families, Homes, Property and Workplaces",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWDVGR2g0Y2x4VWx4MmxweWJZTVdwaGY5c0MxMXp1YVhDNi1hQUc1c3hrRUpPYVNQVWlMa0swbjlRTHFDQUxTZ2FtbWN1UnRCZHQ0dEZ1VVhYQk9uYlFBNHVaVGJzY1MtcGMxQzk5WXJ0bnItSC1aWjJwcG1XYkY3XzYtYWlYUGNWZVFieE9FZ3RHRW1RVU5LdTVoU1Y0Um83NEhJVFhkR1Noall4bG9jaEVyWU9FM2Rsbjc4NQ",
+   "source": "Modern Mississauga Media",
+   "source_url": "https://www.modernmississauga.com",
+   "published": "2026-12-02T15:38:50.000Z",
+   "score": 59,
+   "why": [
+    "name:1%",
+    "context-search",
+    "about:property",
+    "needs-proof"
+   ],
+   "first_seen": "2026-12-03T12:40:55.954Z"
+  },
+  {
+   "company": "Path",
+   "companies": [
+    "Path"
+   ],
+   "title": "Sleep Cycle AB (publ) (SLEEP) Study Meets Targets; FDA 510(k) Path Advances",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQSENseEpGUm8wVUcxMTRNb0JoSDhqNjJBUXJxWElpOW55ekpicGhza2FzSno2Qmw4MHRhRFROT1JYaGcyZlRITUlMUnpGOThSZzNBOFhOeXJaaFNPM2VaN05yejBpV2gwclM4RnJsSWM5ckhySGFQTnppVTVJQnBrS1JTZXo1d21rWUNwb2x0RGFTaDExUDVXZlloOVJveGRyUEx1anM1VlduVm5rMEx0aW5GNlZIck1qRzRzako3OUpMd3FiekU1QnZYaw",
+   "source": "TradingView",
+   "source_url": "https://www.tradingview.com",
+   "published": "2026-12-02T07:00:00.000Z",
+   "score": 59,
+   "why": [
+    "name:1%",
+    "context-search",
+    "about:sleep",
+    "needs-proof"
+   ],
+   "first_seen": "2026-12-03T12:40:55.954Z"
+  },
   {
    "company": "NC IDEA",
    "companies": [
@@ -267,11 +342,10 @@
    "source": "Uprise RI",
    "source_url": "https://upriseri.com",
    "published": "2026-11-20T08:00:00.000Z",
-   "score": 100,
+   "score": 86,
    "why": [
     "name:2%",
     "context-search",
-    "local-search",
     "keyword:parking"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -374,6 +448,26 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
+   "company": "NC IDEA",
+   "companies": [
+    "NC IDEA"
+   ],
+   "title": "NC IDEA awards $500K to 22 NC startups, $210K to the Triangle",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPbGdBb3RYTHpMbEpJSmpMdm1IOEhlOXM5NXNJTjNyMzNvNEU4d0ZIQXl4REZCR25idjR3cUZJNU5uUGZMdmR1V21WcXlDU1NZaHBsRVNhRWpIS2VadzNHVjYtOUdVbFJ5d3l5VDY0c1NqcDRFLV85cmJucGhuRW9zR0ViemtJSTVHVTFBQVZZc1RSOVlNQXhz",
+   "source": "Dealroom",
+   "source_url": "https://app.dealroom.co",
+   "published": "2026-11-18T13:16:46.000Z",
+   "score": 59,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "headline-subject",
+    "not-charlotte"
+   ],
+   "first_seen": "2026-11-30T03:34:00.706Z"
+  },
+  {
    "company": "AvidXchange",
    "companies": [
     "AvidXchange"
@@ -409,26 +503,6 @@
     "needs-proof"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
-  },
-  {
-   "company": "NC IDEA",
-   "companies": [
-    "NC IDEA"
-   ],
-   "title": "NC IDEA awards $500K to 22 NC startups, $210K to the Triangle",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPbGdBb3RYTHpMbEpJSmpMdm1IOEhlOXM5NXNJTjNyMzNvNEU4d0ZIQXl4REZCR25idjR3cUZJNU5uUGZMdmR1V21WcXlDU1NZaHBsRVNhRWpIS2VadzNHVjYtOUdVbFJ5d3l5VDY0c1NqcDRFLV85cmJucGhuRW9zR0ViemtJSTVHVTFBQVZZc1RSOVlNQXhz",
-   "source": "Dealroom",
-   "source_url": "https://app.dealroom.co",
-   "published": "2026-11-18T00:43:28.000Z",
-   "score": 59,
-   "why": [
-    "name:100%",
-    "domain-search",
-    "context-search",
-    "headline-subject",
-    "not-charlotte"
-   ],
-   "first_seen": "2026-11-30T03:34:00.706Z"
   },
   {
    "company": "REBEL",
@@ -555,7 +629,7 @@
    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOaDE4U3paVUVBTjdPTFJhUmtzU1RXc2xkVTd0WUdVTHVVR0pSQzJxa3pJUlY0RzF4S2JacmdRbWdfeUlUOUN0cjVNaWVPNW1pZVJpMlBGNFlENkZrenJmaU13QmRVb21TVk1MZS1rcFhBb3NiMnhKMTA1bm4zdWxuOC1wNkFZdG1yZ1NZLWdIZ1EwRmxoSVJLY3YtOENVRXNO",
    "source": "Youth Sports Business Report",
    "source_url": "https://youthsportsbusinessreport.com",
-   "published": "2026-11-16T00:38:00.000Z",
+   "published": "2026-11-15T08:00:00.000Z",
    "score": 100,
    "why": [
     "name:100%",
@@ -612,9 +686,9 @@
    "source": "Short Term Rentalz",
    "source_url": "https://shorttermrentalz.com",
    "published": "2026-11-13T08:00:00.000Z",
-   "score": 97,
+   "score": 95,
    "why": [
-    "name:54%",
+    "name:49%",
     "context-search",
     "brand-spelling",
     "headline-subject"
@@ -766,9 +840,9 @@
    "source": "PEI Private Equity",
    "source_url": "https://www.privateequityinternational.com",
    "published": "2026-11-03T16:15:48.000Z",
-   "score": 91,
+   "score": 92,
    "why": [
-    "name:67%",
+    "name:69%",
     "keyword:invests",
     "headline-subject"
    ],
@@ -912,6 +986,25 @@
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "The Payment Strategy Gap: 47% of Mid-Market Businesses Lack a Formal Payment Strategy, New AvidXchange Survey Finds",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPRDBOOWNTWHBYSDFuM1Q5eDdScjhNd25TMzAySXBqandEVE9uMnMxcnFfRDZQeXY4RHJQNThkcWxvVF9GNmw5YkZMOUFiS3JDSlB5MjRjR2lxclI1eFEtdWRDbm5lYmdDaXJGMW9ZNHZUOHg1TDR6Ri1CVktGd3N3d0ZMTk9BLTdfOXVXQkZhQVF2TDVKYUVJ",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com",
+   "published": "2026-10-30T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "keyword:payments",
+    "brand-spelling"
+   ],
+   "first_seen": "2026-12-03T12:40:55.954Z"
   },
   {
    "company": "Skiptown",
@@ -1066,9 +1159,9 @@
    "source": "TicketNews",
    "source_url": "https://www.ticketnews.com",
    "published": "2026-10-21T07:00:00.000Z",
-   "score": 85,
+   "score": 84,
    "why": [
-    "name:71%",
+    "name:69%",
     "keyword:investment from"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -1085,7 +1178,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:67%",
+    "name:69%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -1104,7 +1197,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:67%",
+    "name:69%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -1121,11 +1214,9 @@
    "source": "PR Newswire",
    "source_url": "https://www.prnewswire.com",
    "published": "2026-10-21T07:00:00.000Z",
-   "score": 100,
+   "score": 62,
    "why": [
-    "name:54%",
-    "domain-search",
-    "context-search",
+    "name:49%",
     "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -1180,8 +1271,9 @@
    "published": "2026-10-14T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:7%",
+    "name:6%",
     "domain-search",
+    "context-search",
     "keyword:municipal",
     "headline-subject"
    ],
@@ -1197,9 +1289,9 @@
    "source": "Bond Buyer",
    "source_url": "https://www.bondbuyer.com",
    "published": "2026-10-14T07:00:00.000Z",
-   "score": 79,
+   "score": 80,
    "why": [
-    "name:4%",
+    "name:6%",
     "context-search",
     "brand-spelling",
     "headline-subject"
@@ -1274,7 +1366,7 @@
    "published": "2026-10-12T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:7%",
+    "name:6%",
     "domain-search",
     "context-search",
     "local-search",
@@ -1374,7 +1466,6 @@
    "why": [
     "name:100%",
     "context-search",
-    "local-search",
     "keyword:dog+franchise+care",
     "headline-subject"
    ],
@@ -1628,6 +1719,26 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
+   "company": "Passport",
+   "companies": [
+    "Passport"
+   ],
+   "title": "Passport Helps Host Cities Keep Parking and Curb Operations Moving During FIFA World Cup 2026",
+   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPZExPYWZ4QzlFNkFXZENUS0JHUFY4MmlLUkVkZ05aMmpYR0tFanJJaFU4MXdlenRnSW5OZGx1UFhMVzloU1dubzNkMG5INEZBUjNtXzlWWGQ3cnFObjV4QVYyeGp0c0Y4Yjl1emxTUVh3QlVpdlNhQUpORFJVeVJwNFJ4dWJjRlpFY1dXY3NYNnh6M3JCX0twOE1tRFZBRVZZQ1BwX2Y1TFdVWjJfYjVsRnZBM3pBcm9kN3hZMjU2S3UwSnJ4R09EZ2s1SzFyUl9peGNmYXBuYnlKWlA0MkVfSXFjQQ",
+   "source": "PR Newswire",
+   "source_url": "https://www.prnewswire.com",
+   "published": "2026-09-28T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:2%",
+    "domain-search",
+    "context-search",
+    "keyword:parking+curb",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-03T12:40:55.954Z"
+  },
+  {
    "company": "Siftwell Analytics",
    "companies": [
     "Siftwell Analytics"
@@ -1644,27 +1755,6 @@
     "context-search",
     "local-search",
     "keyword:health plans"
-   ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
-  },
-  {
-   "company": "Passport",
-   "companies": [
-    "Passport"
-   ],
-   "title": "Passport Helps Host Cities Keep Parking and Curb Operations Moving During FIFA World Cup 2026",
-   "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPeEdsMVYzQjYyNWYyU1BZVnk2S3ByOV93QzhpaGgwR2VYSDJ4REdDc2Z0a1gxQW1MakJSUVBNUUdTNkc3Nm1HUm9faXhrSThaRTBEc3NmbDhwRlZ4YkJoandnZ2ZNYmg0QkhBZlJhb2dHR1lBMnJ4WlVxeG1GZG9TUE9La2JOUl9UQTNiYnZoMGUzRlotekxFcUxrQW5UcXpxRlZVd3h2dFdfU3BBYl95alVDNmNobXV0N1drSkxEdHdpVW5ST1RQVm01a3RNYTV2OEthSDFfdGpHMmNMcld2TW92NjVWcHFQWnZiRldvSUJzNERzTVQ2eE5ibU5uZUk5UWhHSXJB",
-   "source": "Eastern Progress",
-   "source_url": "https://www.easternprogress.com",
-   "published": "2026-09-28T07:00:00.000Z",
-   "score": 100,
-   "why": [
-    "name:2%",
-    "domain-search",
-    "context-search",
-    "local-search",
-    "keyword:parking+curb",
-    "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
@@ -1722,7 +1812,7 @@
    "published": "2026-09-25T23:20:05.000Z",
    "score": 100,
    "why": [
-    "name:67%",
+    "name:69%",
     "context-search",
     "keyword:series b+led by"
    ],
@@ -1740,7 +1830,7 @@
    "published": "2026-09-25T23:11:59.000Z",
    "score": 100,
    "why": [
-    "name:67%",
+    "name:69%",
     "context-search",
     "keyword:series b+investment from"
    ],
@@ -1758,7 +1848,7 @@
    "published": "2026-09-25T23:03:59.000Z",
    "score": 100,
    "why": [
-    "name:67%",
+    "name:69%",
     "context-search",
     "keyword:series a+led by"
    ],
@@ -1774,9 +1864,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T23:03:58.000Z",
-   "score": 91,
+   "score": 92,
    "why": [
-    "name:67%",
+    "name:69%",
     "keyword:series a+investment from"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -1791,9 +1881,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T22:53:57.000Z",
-   "score": 91,
+   "score": 92,
    "why": [
-    "name:67%",
+    "name:69%",
     "keyword:series a+led by"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -1810,7 +1900,7 @@
    "published": "2026-09-25T22:45:53.000Z",
    "score": 100,
    "why": [
-    "name:67%",
+    "name:69%",
     "context-search",
     "keyword:investment from+equity"
    ],
@@ -1828,7 +1918,7 @@
    "published": "2026-09-25T22:33:47.000Z",
    "score": 100,
    "why": [
-    "name:67%",
+    "name:69%",
     "keyword:growth equity+vertical saas",
     "charlotte-in-title",
     "headline-subject"
@@ -1967,6 +2057,24 @@
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
+  },
+  {
+   "company": "Stork Exchange",
+   "companies": [
+    "Stork Exchange"
+   ],
+   "title": "Stork Exchange Announces Acquisition By Goodbuy Gear, Bringing Together Two Leaders In Trusted Baby Gear Recommerce",
+   "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOaHN3YTl4b2JScFY0MFNWVkg4X3NhSm1QR0FTRWlNQzB1UnB2WEEwQ2xTYm1SUWJBVVNWOVFHR2sxcEVjdVdIYV9SR2R3TmN2VmY1bDgzaGdMV1BBQVFhaHQ1RFUtdzVSd05paVNLcm5JTElBNDJEdVR0YlJHQUxzMDI5eVhWdUk5dFBlZFR0XzJKVzgyY01JeWx0ZXQ2X1Z0WUtCRkpMd3RrdUV0WExtYlQ5ZWM3TDBGandGbXRTTXRJLTdBUkhITURDU2N2UHBKYmZtVnY3SjFXR2RvYUhyT1FIZjQ3dHBNd20wcEpaZkY4azg",
+   "source": "EIN Presswire",
+   "source_url": "https://www.einpresswire.com",
+   "published": "2026-09-15T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "keyword:baby gear",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-03T12:40:55.954Z"
   },
   {
    "company": "Stork Exchange",
@@ -2510,9 +2618,10 @@
    "published": "2026-08-28T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:4%",
+    "name:6%",
     "context-search",
-    "headline-subject"
+    "headline-subject",
+    "needs-proof"
    ],
    "first_seen": "2026-11-30T05:32:04.528Z"
   },
@@ -2623,6 +2732,7 @@
    "score": 100,
    "why": [
     "name:100%",
+    "local-search",
     "keyword:payments",
     "headline-subject"
    ],
@@ -2759,6 +2869,26 @@
     "context-search"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "The Pearl",
+   "companies": [
+    "The Pearl"
+   ],
+   "title": "The Pearl District Culinary Farmers Market",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxON2xmWE9hZHNIaENMTFVZQW56OGUtMGpIc3p0MXFZQURFemM0RGJXQ1hld1Z1YXJyZ3p4c3hWOGFRNDc0elE2Uk5wckFrVGZKSWQ3N1RNTmY5d25lMG5INFJiZ2lHcmhnRE5uRGh5VGhOeXozR3podGRaSDdkdzN6TzFzSG9LN0NvaXVtcUtXNjNJVnRORkJka2ZpejhaWXhSRXpkYV81RlBDMTR0SVQ2dVltZDNsXzBaU3lHVUkwdGtNRlpNM0EzbFZ2S3luTTA",
+   "source": "KGW",
+   "source_url": "https://www.kgw.com",
+   "published": "2026-08-07T07:00:00.000Z",
+   "score": 59,
+   "why": [
+    "name:10%",
+    "context-search",
+    "about:district",
+    "headline-subject",
+    "needs-proof"
+   ],
+   "first_seen": "2026-12-03T12:40:55.954Z"
   },
   {
    "company": "StreetFair",
@@ -3066,6 +3196,25 @@
    "first_seen": "2026-11-30T03:45:46.262Z"
   },
   {
+   "company": "Zinnia",
+   "companies": [
+    "Zinnia"
+   ],
+   "title": "Inside India’s GCC rise with Zinnia’s Josh Everett",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPemllMzZnMjQxTmFES2NnbDRua1VPUDJZOFRiTWZlS2paTkFPZVlnQ1JDdTNoS194eXdNbHhMRDNYYU0zZnFqRmFXd1dTVXhfMDIyRVd4UnFHOWtJRmVBNGFVNVp4UGIyUkxyZ3BxWW53OWp6YVpZQ2oxVk10M1RYMVJ2eXFuT3J2QTF4S1lEWEtBY29WZFNpUlhpSlpwWE0",
+   "source": "Express Computer",
+   "source_url": "https://www.expresscomputer.in",
+   "published": "2026-07-13T07:00:00.000Z",
+   "score": 59,
+   "why": [
+    "name:10%",
+    "context-search",
+    "headline-subject",
+    "needs-proof"
+   ],
+   "first_seen": "2026-12-03T12:40:55.954Z"
+  },
+  {
    "company": "RYSE",
    "companies": [
     "RYSE"
@@ -3289,7 +3438,7 @@
    "published": "2026-06-25T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:7%",
+    "name:6%",
     "context-search",
     "local-search",
     "keyword:public finance+treasury",
@@ -3460,9 +3609,11 @@
    "source": "GlobeNewswire",
    "source_url": "https://www.globenewswire.com",
    "published": "2026-06-09T07:00:00.000Z",
-   "score": 88,
+   "score": 100,
    "why": [
     "name:100%",
+    "domain-search",
+    "context-search",
     "brand-spelling",
     "headline-subject"
    ],
@@ -3607,9 +3758,9 @@
    "source": "StreetInsider",
    "source_url": "https://www.streetinsider.com",
    "published": "2026-05-28T07:00:00.000Z",
-   "score": 99,
+   "score": 97,
    "why": [
-    "name:54%",
+    "name:49%",
     "keyword:renters",
     "brand-spelling"
    ],
@@ -3799,9 +3950,9 @@
    "source": "Work Truck Online",
    "source_url": "https://www.worktruckonline.com",
    "published": "2026-05-11T03:10:35.000Z",
-   "score": 64,
+   "score": 63,
    "why": [
-    "name:10%",
+    "name:8%",
     "keyword:fleet"
    ],
    "first_seen": "2026-11-30T03:48:50.180Z"
@@ -3992,6 +4143,7 @@
     "name:63%",
     "custom-search",
     "context-search",
+    "local-search",
     "about:repair+drivers",
     "local-publisher",
     "headline-subject"
@@ -4174,7 +4326,7 @@
    "published": "2026-04-07T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:10%",
+    "name:8%",
     "context-search",
     "brand-capitals",
     "needs-proof"
@@ -4211,9 +4363,10 @@
    "source": "Brewbound",
    "source_url": "https://www.brewbound.com",
    "published": "2026-04-01T07:00:00.000Z",
-   "score": 72,
+   "score": 97,
    "why": [
     "name:10%",
+    "context-search",
     "keyword:paysmart",
     "headline-subject"
    ],
@@ -4532,6 +4685,7 @@
    "why": [
     "name:100%",
     "context-search",
+    "local-search",
     "headline-subject",
     "not-charlotte"
    ],
@@ -4888,7 +5042,6 @@
    "why": [
     "name:100%",
     "context-search",
-    "local-search",
     "keyword:pet care"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -4903,9 +5056,9 @@
    "source": "PR Newswire",
    "source_url": "https://www.prnewswire.com",
    "published": "2026-01-29T08:00:00.000Z",
-   "score": 56,
+   "score": 57,
    "why": [
-    "name:67%",
+    "name:69%",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -4920,11 +5073,10 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-01-26T08:00:00.000Z",
-   "score": 100,
+   "score": 89,
    "why": [
     "name:10%",
     "context-search",
-    "local-search",
     "keyword:midtown"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -5117,7 +5269,6 @@
     "name:100%",
     "domain-search",
     "context-search",
-    "local-search",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
