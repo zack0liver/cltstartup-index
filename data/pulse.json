@@ -1,8 +1,88 @@
 {
- "generated": "2026-12-03T12:40:55.954Z",
+ "generated": "2026-12-04T19:10:50.216Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "articles": [
+  {
+   "company": "GrepBeat",
+   "companies": [
+    "GrepBeat"
+   ],
+   "title": "Friday Fix: Introducing the GrepBeat Awards, “The Download” with Emil Runge, and More!",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPVjVmNzVGMW5hdmUzSVE2N3dFM1ptTVdsRlU5Uk5GSDBOLWpweU9EdkdmZnRiWmVTZ2RqY0JBV19xUUFEeGt1RUtFSzVxRGNzcUtoNEFWcnVjRW5oNkc2Z29QVDB6MHdUdU9Yb1k5TjZMdUhlMDVxNUp3OUltS3NISGRZNHlyNFU0U3pzclkyV0dpelVORDhoQVZ2d01KNldlY1dlRHdRUzJURWtwRFB0b1YwUQ",
+   "source": "GrepBeat",
+   "source_url": "https://grepbeat.com",
+   "published": "2026-12-04T15:57:05.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "own-site",
+    "local-publisher",
+    "brand-spelling"
+   ],
+   "first_seen": "2026-12-04T19:10:50.216Z"
+  },
+  {
+   "company": "NC IDEA",
+   "companies": [
+    "NC IDEA"
+   ],
+   "title": "NC IDEA grant cycle opens Jan. 25 for North Carolina startups",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOMndpR2QwMzRMRU5oSWRybGg4MmZaV1R4ZWo2SXJkWjlLWXlXQW5pc01VUUI2YUIzVlhUOXduNmdkT3dZSFRHWkdKWjdHQjFXcEozQnlnNWs0OFVCbG5Ed0JWUVBRY2VsVnh6a21NS0pBZFJqb0FDdVlnNE5iN2ZmUE9GTk9PRVc0TC1MMWgtOUFQandCQzQwSnZ5S2dtUkpyRjFta0NtaUhhUS1IejBRa2xiZEx0NmpnZzZyeWdYTXRvRklqMG5Ia0xZQXEzYS1rV2pDWVJSWUtvNllqejZWck45Q0c1aTVq",
+   "source": "Lexington Dispatch",
+   "source_url": "https://www.the-dispatch.com",
+   "published": "2026-12-04T09:45:00.000Z",
+   "score": 59,
+   "why": [
+    "name:100%",
+    "context-search",
+    "local-search",
+    "keyword:grant",
+    "headline-subject",
+    "not-charlotte"
+   ],
+   "first_seen": "2026-12-04T19:10:50.216Z"
+  },
+  {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "AvidXchange Research Reveals 75% of ERP Providers Rushing to Embed Accounts Payable Payments",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPNEFCZENTd1FPdjhZZU9KRXI3aWlrM0VsRTdLSzdKZEs4MXdsaDZyVXhmR3p0WnJMVUg5VDlVMFVCUy1zaENuRXZBa1pCWDRvcjRLb2lJQVFXYWlqZzdMRHhSeXVBekctRlNQYUt4TWFMcXFqQnlQVWdydE5ZWVlCYUpKVEV2VTNJV240aVNISjdmNm8xbDlid1BtZHZGRi1CUHg0dzdEVjYybFE",
+   "source": "FF News",
+   "source_url": "https://ffnews.com",
+   "published": "2026-12-03T22:08:47.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "context-search",
+    "keyword:accounts payable+payments",
+    "brand-spelling",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-12-04T19:10:50.216Z"
+  },
+  {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "New AvidXchange Study Shows ERP Providers Are Racing to Embed AP Payments",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOM0FXenBNUVdid0J0NmZ3QmFvckp1akNybU1qRDVKNjJ2bTlQYWpoSzNtRFFPdlQtQW9hek53VUhWQU5OQkp5Tm84MURUSmxQYy0zMmxJbTdoYzNpa2J6akNiTU9LOS1qLUpmem9qWXJXMUJIZWRPb2owY1ZTVG1fRTE3OFVnQlhzYUZOR0trb1pVMGlIcFNFc0FIR3p4SXRmSFdF",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com",
+   "published": "2026-12-03T18:08:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "keyword:payments",
+    "brand-spelling",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-12-04T19:10:50.216Z"
+  },
   {
    "company": "The Pearl",
    "companies": [
@@ -13,10 +93,11 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-12-02T19:06:00.000Z",
-   "score": 89,
+   "score": 100,
    "why": [
     "name:10%",
     "context-search",
+    "local-search",
     "keyword:atrium health"
    ],
    "first_seen": "2026-12-03T12:40:55.954Z"
@@ -333,6 +414,24 @@
    "first_seen": "2026-11-30T03:34:00.706Z"
   },
   {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "AvidXchange Announces Winners of 2026 Change Maker Awards",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPQVRlRDZOUE5JTUVLdzdJUmNkZVctZW1YOUlFaHVjbGIxcnVoS0Y0QW1rRExZOGN1VFNpb3FHT2doVzZrM2E2NHFEM3h4cjRpNC1nNUdsc1pUTEZ0ZW5DVlpsU1ljdWpzSURqZ0ZORjhJaEdFM1k2Ulc2MmNhZmdteXV6NXJMQmpoVTZrZnJfdmVrWXR2R3FHblA5VFZ4OUszTEM0RkNaM3IxUG12THFfaFlmX1NGRGQ4YXl5anZvRGVmWWMtZG9XMlRZVl9nQQ",
+   "source": "GlobeNewswire",
+   "source_url": "https://www.globenewswire.com",
+   "published": "2026-11-20T15:35:21.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "brand-spelling",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-04T19:10:50.216Z"
+  },
+  {
    "company": "Passport",
    "companies": [
     "Passport"
@@ -342,10 +441,11 @@
    "source": "Uprise RI",
    "source_url": "https://upriseri.com",
    "published": "2026-11-20T08:00:00.000Z",
-   "score": 86,
+   "score": 100,
    "why": [
     "name:2%",
     "context-search",
+    "local-search",
     "keyword:parking"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -369,24 +469,25 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
-   "company": "AvidXchange",
+   "company": "ekos",
    "companies": [
-    "AvidXchange"
+    "ekos"
    ],
-   "title": "AvidXchange Announces Winners of 2026 Change Maker Awards",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORHNvQUpXNEZ4QTRuRkdPb2NTOEtKYWlFckhXLVk2RzhhODNib3NLLWQ5NTVrV09jVUE3SlZsR2UzMkdzRmVILTNkZk1qaGVqSGwxRFhGalVNVkx6WnctMHBzRmpVNVNvOG5qNXFvUFlUNW1TNTI4YTFVMkVqSWpsQ0tCeUt4RDhHZ0F1MV9tWk1mcjMycGgtdlFKZ01LTkZ4djJaSldUSjM",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com",
-   "published": "2026-11-20T08:00:00.000Z",
+   "title": "Ekos Launches Co-Packer Portal, Giving Contract Brewers and Beverage Producers a Live Client View of Every Run",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNcWdjVzZjX1RJeW16Wk9tWDc5ckJkR0ttMVJMSVEyVEs2UHl1SUVSMmZDbzRrM2RtQWJYZUVLa1J3VUladjdaTUNqV21RS2VJQk9acDdtUUVtUmU1SWdwZ1BwWmE4RlE4ZUFUb0YzS3ZHTVRveEx4RXJSdDdiZVlhaUdGRjl5NFdoaEp0MV9LeHVtZXQ0WGdkNllGMWZZYVBwSXhpTzVQekVKY0wwZXg0cDZVTktMcGF2akdwTjhNdkVscERvOTNvQzdRenFKRFJ0WjNHXzBtTklqWHVXOG9STkhB",
+   "source": "Brewbound",
+   "source_url": "https://www.brewbound.com",
+   "published": "2026-11-19T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:100%",
+    "name:10%",
     "domain-search",
+    "context-search",
     "local-search",
-    "brand-spelling",
+    "keyword:co-packer+brewery+beverage",
     "headline-subject"
    ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
+   "first_seen": "2026-12-04T19:10:50.216Z"
   },
   {
    "company": "AvidXchange",
@@ -394,40 +495,17 @@
     "AvidXchange"
    ],
    "title": "AvidXchange Research Identifies Seven Trends That Will Shape Finance in 2027",
-   "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOMzZiTWo5SUpaamNTX2VJbVZ5ZnZRTWlTMC16SEE4Zk9PczhkV3IwTDlrNmZOOVMzeFpVUEc5SXZheVBkRnd5OURqcDNKWGRsNFdqbWFyNXdnMnY5WHNaVXNjbk1VVldsRk91ZXdYVHlJRW5LR05qdWQ4Wk1mQVdoN241M1lUSnpzdGRhNmhuZTAtUlZ0N2Y5am9VVU00d2pCUnVBQTdiRGdlVUtmU25FMkpwNkx6NVByNWcwaFZ0WnE0aVlRUFp5dFEzRUZoVG1VaDZBbmZjOW5Ia3E4Z1d3NTJOdW9xUU1wSU9JeGE0MmhrdEVpdXBiRlFLOFd2NEdKRkM4TU9VdzUyUQ",
-   "source": "WBOC TV",
-   "source_url": "https://www.wboc.com",
-   "published": "2026-11-19T22:42:18.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
-    "brand-spelling",
-    "maybe-other-name"
-   ],
-   "first_seen": "2026-12-02T08:02:46.301Z"
-  },
-  {
-   "company": "ekos",
-   "companies": [
-    "ekos"
-   ],
-   "title": "Ekos Launches Co-Packer Portal, Giving Contract Brewers and Beverage Producers a Live Client View of Every Run",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPR2MyUlkwY2oySHNJTkUySEVOdnd6Nmt0ckpQUDB0SExIdXlVbHBaNVozNi1DVzF5dmhEZ1FnTFotcFg4NU1iclNBNzRMSjRvczJCaTFmUW03d3Q0UkF5TlcyVXRfY0ZNdFRoM1pKRmo4R0NHNllYTDBqNlJRQVZFNmt3ZnFkUDFHaEhKcHZoMlgwTl9MVTlsUEVyYzFSbS16ZzZHSlNKNVQtNEl3QUNLZFppMU14aW9GVzF2ZHdhdko1R3JzU082OVkxUVk5YTBZbmwtVjN4S0NkWnlpZkE",
-   "source": "BevNET.com",
-   "source_url": "https://www.bevnet.com",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNMzNlbUE0ZDZYakdBSlJiVGgtZ0htZi1zZDBERmZxVlQzdDZPT1AxalZCR3dya216X0JSQnZKOEpfTldQbW52djctME9QV1kxLVkwWHhGV3FvRjRJMzBvdFNrTFNUQTdYM3JCUDVfRGc4UmFDTVY2VnR6Z1FRdExqUWZsS216RDAyc0JMRllmRFpQekt1UWNoRmV1bU51bFRORmtoeXpPVENTOXY2Z3phUkhtUkVodHlNTkhhLUR5cHBVb284X3dYTFhfNW5FbVc5eV9DQWdOMjhKbk1CZFBuZFlkbnk0TWM",
+   "source": "GlobeNewswire",
+   "source_url": "https://www.globenewswire.com",
    "published": "2026-11-19T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:10%",
-    "domain-search",
-    "local-search",
-    "keyword:co-packer+brewery+beverage",
-    "headline-subject"
+    "name:100%",
+    "brand-spelling",
+    "maybe-other-name"
    ],
-   "first_seen": "2026-11-30T23:26:21.903Z"
+   "first_seen": "2026-12-04T19:10:50.216Z"
   },
   {
    "company": "AvidXchange",
@@ -448,6 +526,25 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
+   "company": "Frontier Growth",
+   "companies": [
+    "Frontier Growth"
+   ],
+   "title": "Hive Secures $27 Million Investment From Frontier Growth to Expand Live Events Marketing Platform",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNX2tJcU9Rc3d6eHJ3aWt0ZWtCREpCSTNoWFpHN1V5MlF6MkFGRWI5b2Z6bGJTUnAtRXVQSmdoRUNHYVM0ckdvYUFQWU9uS3V6ajBhV21BQVlKdHlVOGpfVTh1QzVqWlBNazZzdDZFN1ByQTI2RFNZamlHQlhER3FDWk5saXlUOW01bVAya1ctVDF6LU1oVk1yb0lHWnVSMmJCTi1kSGZFbFB5N1E4QXdYZGt3ZnFSS3UtMjBr",
+   "source": "TicketNews",
+   "source_url": "https://www.ticketnews.com",
+   "published": "2026-11-19T05:01:46.000Z",
+   "score": 100,
+   "why": [
+    "name:67%",
+    "context-search",
+    "local-search",
+    "keyword:investment from"
+   ],
+   "first_seen": "2026-12-04T19:10:50.216Z"
+  },
+  {
    "company": "NC IDEA",
    "companies": [
     "NC IDEA"
@@ -456,7 +553,7 @@
    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPbGdBb3RYTHpMbEpJSmpMdm1IOEhlOXM5NXNJTjNyMzNvNEU4d0ZIQXl4REZCR25idjR3cUZJNU5uUGZMdmR1V21WcXlDU1NZaHBsRVNhRWpIS2VadzNHVjYtOUdVbFJ5d3l5VDY0c1NqcDRFLV85cmJucGhuRW9zR0ViemtJSTVHVTFBQVZZc1RSOVlNQXhz",
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
-   "published": "2026-11-18T13:16:46.000Z",
+   "published": "2026-11-18T16:26:43.000Z",
    "score": 59,
    "why": [
     "name:100%",
@@ -516,7 +613,7 @@
    "published": "2026-11-17T14:00:00.000Z",
    "score": 100,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "keyword:deal hunting+shopping app+consumer",
     "brand-capitals",
@@ -648,7 +745,7 @@
    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQVFRKZG1BYnl1Nno0aFpKX1ZKUklSQ21Nc3pKaFJsVVVLVDB3dGZmMUtjcGZvd043TUh6OHBoUWpsM3VjRjZsNXc4WjlYNXRjMjRfa2Y1WjlBTWswdk1ncW9xMjFqNks1RXo3Y0swY0tqdDRZeXo3Zy1PNWIyTVRQaEhRVU0tMlR1Qnpia0w0TUktNFU",
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
-   "published": "2026-11-14T13:24:31.000Z",
+   "published": "2026-11-14T06:48:11.000Z",
    "score": 59,
    "why": [
     "name:100%",
@@ -668,9 +765,9 @@
    "source": "Physics World",
    "source_url": "https://physicsworld.com",
    "published": "2026-11-14T04:11:48.000Z",
-   "score": 58,
+   "score": 59,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "headline-subject"
    ],
@@ -686,9 +783,9 @@
    "source": "Short Term Rentalz",
    "source_url": "https://shorttermrentalz.com",
    "published": "2026-11-13T08:00:00.000Z",
-   "score": 95,
+   "score": 93,
    "why": [
-    "name:49%",
+    "name:43%",
     "context-search",
     "brand-spelling",
     "headline-subject"
@@ -840,9 +937,9 @@
    "source": "PEI Private Equity",
    "source_url": "https://www.privateequityinternational.com",
    "published": "2026-11-03T16:15:48.000Z",
-   "score": 92,
+   "score": 91,
    "why": [
-    "name:69%",
+    "name:67%",
     "keyword:invests",
     "headline-subject"
    ],
@@ -1016,9 +1113,12 @@
    "source": "WCCB Charlotte",
    "source_url": "https://www.wccbcharlotte.com",
    "published": "2026-10-29T07:00:00.000Z",
-   "score": 70,
+   "score": 100,
    "why": [
     "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
     "local-publisher"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -1105,9 +1205,10 @@
    "source": "CelebrityAccess",
    "source_url": "https://celebrityaccess.com",
    "published": "2026-10-24T07:00:00.000Z",
-   "score": 85,
+   "score": 100,
    "why": [
-    "name:71%",
+    "name:67%",
+    "context-search",
     "keyword:investment from"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -1154,23 +1255,6 @@
    "companies": [
     "Frontier Growth"
    ],
-   "title": "Hive Secures $27 Million Investment From Frontier Growth to Expand Live Events Marketing Platform",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPRHhSMm9GcDAxZUxldHRWRnJBTmdiaVM5TS1NNU53dzNnbjVyY2NYTV9wdHd6THB3eHI3MnFJcTE2YkktbENfYXBWVWkyejZDOFdXYXdxQ3hfdXRnaDNBNU1TdlphZGp3cDVvMVFCYVlxZ0Q2QUJKcTI0TmphRXppVGk1YnE",
-   "source": "TicketNews",
-   "source_url": "https://www.ticketnews.com",
-   "published": "2026-10-21T07:00:00.000Z",
-   "score": 84,
-   "why": [
-    "name:69%",
-    "keyword:investment from"
-   ],
-   "first_seen": "2026-11-30T03:45:46.262Z"
-  },
-  {
-   "company": "Frontier Growth",
-   "companies": [
-    "Frontier Growth"
-   ],
    "title": "Live event marketing tech startup Hive brings on Frontier Growth with Series B",
    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxONG9BTGh6T1RJQ2gtdDRpejFEc3R1NHQySEkyR1M0YVV4LUNUeHRmLWozZ2tzQkJnLXNnNlFTc0ZtNjZIM0F3UzVLSDZQR3pVSlZEU29RcElsZ1pNbXMyN24yX2xObHJWRlVsUzR2T19laWp2b29QRHJHc3RFUEJ2V3JITnVyUkE0YmdWR21ockVqdkExUEQyVUVYbHdpbTlR",
    "source": "BetaKit",
@@ -1178,7 +1262,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:69%",
+    "name:67%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -1197,7 +1281,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:69%",
+    "name:67%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -1271,9 +1355,8 @@
    "published": "2026-10-14T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:6%",
+    "name:10%",
     "domain-search",
-    "context-search",
     "keyword:municipal",
     "headline-subject"
    ],
@@ -1366,7 +1449,7 @@
    "published": "2026-10-12T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:6%",
+    "name:10%",
     "domain-search",
     "context-search",
     "local-search",
@@ -1394,6 +1477,25 @@
     "needs-proof"
    ],
    "first_seen": "2026-11-30T04:11:57.149Z"
+  },
+  {
+   "company": "Path",
+   "companies": [
+    "Path"
+   ],
+   "title": "Hurricane Isaias Puts More Than $40B In Multifamily Property In Its Path",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQdWdONUhucjA2NzRJbTBNQkF4TW8wSmh6bGFmUkxUTjhBSWZWNW9CRDNsT1lDZ2cyT1FDM2JHM2dQUUY0U2IxY0FvWnZsZXFyUHJjd3dkdnVrRHRXRHdLUHo3aFU5bUxwYm8wa0w5YlB1cW1uc1ZkTkVOcUVKbktQQ21JR2dlUi1XR0tGemFRUmUzQkdzRmpaQkcxd3FYQm9xYjVDaEtYVDNzYXJicGhybV83N1FaUGZ2VXhqcS1YVlpuVEY2UXdBTkJ2MXdKdVcxZkw4",
+   "source": "Bisnow",
+   "source_url": "https://www.bisnow.com",
+   "published": "2026-10-09T07:00:00.000Z",
+   "score": 59,
+   "why": [
+    "name:1%",
+    "context-search",
+    "about:property",
+    "needs-proof"
+   ],
+   "first_seen": "2026-12-04T19:10:50.216Z"
   },
   {
    "company": "Lucid Bots",
@@ -1481,9 +1583,9 @@
    "source": "Commercial Carrier Journal",
    "source_url": "https://www.ccjdigital.com",
    "published": "2026-10-06T07:00:00.000Z",
-   "score": 88,
+   "score": 89,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "keyword:fleet"
    ],
@@ -1502,27 +1604,10 @@
    "score": 100,
    "why": [
     "name:100%",
-    "keyword:sports",
-    "headline-subject"
-   ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
-  },
-  {
-   "company": "Whip Around",
-   "companies": [
-    "Whip Around"
-   ],
-   "title": "Whip Around Launches Advanced Maintenance, Connecting Fleet Inspections with AI-Powered Shop-Floor Execution",
-   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNSVJlTjd4RUFKTndVMmZIN2pOSEp4QndkN011dkpkazdMSDRaajEtZzh6Ty00MURzRFVZUmhDeWNSSkhwdVFoVmZoUk00MVpZU0hWOUVnWW1oSW1Tc2tXRkVHWDJYMHB6a0hyRndVdTFPTnRRaGRPaFZaUzhjakVhcjZlQ21zUUpCdWkzRGxoTnE1cFBnMHNjMWtMQkMzLW9adVlLODd4LW96X1JrdkRSdjVON0prR2p4YVhuVVhVYjVKdmp0ZlN0Q1FRYWhzTzJYTXloS0cxV0pfeks5bjdfTmxJUVJSZjdtRG9vUGRHVDhyWEZiY1E",
-   "source": "PR Newswire",
-   "source_url": "https://www.prnewswire.com",
-   "published": "2026-10-06T07:00:00.000Z",
-   "score": 100,
-   "why": [
-    "name:8%",
+    "domain-search",
     "context-search",
     "local-search",
-    "keyword:fleet+inspections+maintenance",
+    "keyword:sports",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -1537,14 +1622,34 @@
    "source": "Truck News",
    "source_url": "https://www.trucknews.com",
    "published": "2026-10-06T07:00:00.000Z",
-   "score": 96,
+   "score": 97,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "keyword:maintenance",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "Whip Around",
+   "companies": [
+    "Whip Around"
+   ],
+   "title": "Whip Around Launches Advanced Maintenance, Connecting Fleet Inspections with AI-Powered Shop-Floor Execution",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOaHl0eGRZVnZablp0SDY1Q29MVmdPdXRyNEVxLXBBdjNRQzJibWVNVHVKYlQ4QXJkWk1rN3BXYWd2b2xOVGN6Rkw1eXA2TGdpd1BYNGJmWi01NjVVNHpWZHFGU3MwQy1MbFAzMXRqNzQxMVZQVmhnVUhJdnJDRFk4c05md3lVYkFIZUFaLUlEQ2hBY3NoM2o0WDRfVkkyUFhBM1hBMnZjd2k",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com",
+   "published": "2026-10-06T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:10%",
+    "context-search",
+    "local-search",
+    "keyword:fleet+inspections+maintenance",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-04T19:10:50.216Z"
   },
   {
    "company": "Finzly",
@@ -1812,7 +1917,7 @@
    "published": "2026-09-25T23:20:05.000Z",
    "score": 100,
    "why": [
-    "name:69%",
+    "name:67%",
     "context-search",
     "keyword:series b+led by"
    ],
@@ -1830,7 +1935,7 @@
    "published": "2026-09-25T23:11:59.000Z",
    "score": 100,
    "why": [
-    "name:69%",
+    "name:67%",
     "context-search",
     "keyword:series b+investment from"
    ],
@@ -1848,7 +1953,7 @@
    "published": "2026-09-25T23:03:59.000Z",
    "score": 100,
    "why": [
-    "name:69%",
+    "name:67%",
     "context-search",
     "keyword:series a+led by"
    ],
@@ -1864,9 +1969,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T23:03:58.000Z",
-   "score": 92,
+   "score": 91,
    "why": [
-    "name:69%",
+    "name:67%",
     "keyword:series a+investment from"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -1881,9 +1986,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T22:53:57.000Z",
-   "score": 92,
+   "score": 91,
    "why": [
-    "name:69%",
+    "name:67%",
     "keyword:series a+led by"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -1900,7 +2005,7 @@
    "published": "2026-09-25T22:45:53.000Z",
    "score": 100,
    "why": [
-    "name:69%",
+    "name:67%",
     "context-search",
     "keyword:investment from+equity"
    ],
@@ -1918,7 +2023,7 @@
    "published": "2026-09-25T22:33:47.000Z",
    "score": 100,
    "why": [
-    "name:69%",
+    "name:67%",
     "keyword:growth equity+vertical saas",
     "charlotte-in-title",
     "headline-subject"
@@ -1931,17 +2036,17 @@
     "Rabbu"
    ],
    "title": "Rabbu and SMF Cost Segregation Advisors Announce Exclusive Partnership for Short-Term Rental Investors",
-   "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNZ3VEVmdsTklhSXNGLWRmaTFPTFBWT3NSZVVoUmRtNVVmemM0dDFlQ3VCRnVra01JRzVsZW5jVGdaTzNJVC1UVkdhOVNVNGdGN3Qwek1NM3NjSkdUXzF1ZldGQ2lFNm93cEJMQTh1U19Pem55bFk0NnFnLXBGenBFLUJjdmhEb00tOWxrZURlcWlFdm9SaHkxOVVMb0YwYUNva0lYcTdjYnBvWUZLVG9VU0ZCekpNbVhQdC1FdE9YeHlGYVhzUWQzNGtrTnMzQVFVbnZIWU1qVjY1UnBLVG1PSXVuWjVCR2Q5TTVuTjhEVlJWbUpG",
-   "source": "The Courier-Journal",
-   "source_url": "https://www.courier-journal.com",
-   "published": "2026-09-22T07:00:00.000Z",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPYUNnR2U3c294LVVjbWMwMXp0MDVITkhEMDRfRW0zMmZQZWtHRHpJcE5mRE5MWU1rZ1pvd0lVRUR3eDNTV2FmOVh0bVQ3dDY5N3AwQ0QxdWNvaGZjeVg4cFRMQS1ScE92bmFCYTlCdjZaSDRRdGl2d0p2aFRjdWRDcFZ4WE1GVUx3ZXVCbmRRRk8wdm1fRmpHYUkyTkJCUmxSellicmxuVzVIQnhBVzF6MDlSTVpxdmM",
+   "source": "The National Law Review",
+   "source_url": "https://natlawreview.com",
+   "published": "2026-09-22T14:31:12.000Z",
    "score": 100,
    "why": [
     "name:63%",
     "keyword:short-term rental+rental investors+short term",
     "headline-subject"
    ],
-   "first_seen": "2026-12-02T08:02:46.301Z"
+   "first_seen": "2026-12-04T19:10:50.216Z"
   },
   {
    "company": "Finzly",
@@ -1956,8 +2061,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
-    "local-search",
     "keyword:payments",
     "headline-subject"
    ],
@@ -2034,7 +2137,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
     "keyword:subscription",
     "local-publisher",
     "headline-subject"
@@ -2075,6 +2177,26 @@
     "headline-subject"
    ],
    "first_seen": "2026-12-03T12:40:55.954Z"
+  },
+  {
+   "company": "Whip Around",
+   "companies": [
+    "Whip Around"
+   ],
+   "title": "Whip Around Bolsters C-Suite with Fleet Tech and B2B SaaS Veterans to Power Next Phase of Growth in $122 Billion Fleet Tech Market",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNaDU1TlhRbGpWT0VMVXFZNDZGWFpYQUJaSFM3SzBrTnRhQTA3WmcwdEtYam85Q0o1TGZHRzE0bzMxZ0lnMGFiQm01aFVMd0YwNXl2XzlXTl9abFhjT3B0UFkzNExNcHZMbW9DaXJWeEVUbUFQeUpoVXZlUjE2aWxVYlE3R2M1MU56dWVIVWZZaDBLYVU",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com",
+   "published": "2026-09-15T07:00:00.000Z",
+   "score": 94,
+   "why": [
+    "name:10%",
+    "context-search",
+    "local-search",
+    "keyword:fleet",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-12-04T19:10:50.216Z"
   },
   {
    "company": "Stork Exchange",
@@ -2284,7 +2406,6 @@
     "name:10%",
     "domain-search",
     "context-search",
-    "local-search",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2675,9 +2796,9 @@
    "source": "Inquirer.net",
    "source_url": "https://newsinfo.inquirer.net",
    "published": "2026-08-23T07:00:00.000Z",
-   "score": 58,
+   "score": 59,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "headline-subject"
    ],
@@ -2732,7 +2853,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "local-search",
     "keyword:payments",
     "headline-subject"
    ],
@@ -3207,7 +3327,7 @@
    "published": "2026-07-13T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:10%",
+    "name:8%",
     "context-search",
     "headline-subject",
     "needs-proof"
@@ -3288,7 +3408,6 @@
    "score": 59,
    "why": [
     "name:100%",
-    "context-search",
     "not-charlotte"
    ],
    "first_seen": "2026-11-30T03:34:00.706Z"
@@ -3438,7 +3557,7 @@
    "published": "2026-06-25T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:6%",
+    "name:10%",
     "context-search",
     "local-search",
     "keyword:public finance+treasury",
@@ -3571,9 +3690,9 @@
    "source": "Modern Retail",
    "source_url": "https://www.modernretail.co",
    "published": "2026-06-12T07:00:00.000Z",
-   "score": 93,
+   "score": 94,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "keyword:open-box",
     "headline-subject"
@@ -3614,6 +3733,7 @@
     "name:100%",
     "domain-search",
     "context-search",
+    "local-search",
     "brand-spelling",
     "headline-subject"
    ],
@@ -3648,6 +3768,8 @@
    "score": 100,
    "why": [
     "name:100%",
+    "domain-search",
+    "context-search",
     "keyword:scheduling",
     "headline-subject"
    ],
@@ -3758,9 +3880,9 @@
    "source": "StreetInsider",
    "source_url": "https://www.streetinsider.com",
    "published": "2026-05-28T07:00:00.000Z",
-   "score": 97,
+   "score": 95,
    "why": [
-    "name:49%",
+    "name:43%",
     "keyword:renters",
     "brand-spelling"
    ],
@@ -3779,9 +3901,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
     "keyword:payments",
     "brand-spelling",
     "headline-subject"
@@ -3837,13 +3956,11 @@
    "source": "GrepBeat",
    "source_url": "https://grepbeat.com",
    "published": "2026-05-21T07:00:00.000Z",
-   "score": 59,
+   "score": 55,
    "why": [
     "name:100%",
-    "context-search",
     "local-publisher",
-    "maybe-other-name",
-    "not-charlotte"
+    "maybe-other-name"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
   },
@@ -3950,9 +4067,9 @@
    "source": "Work Truck Online",
    "source_url": "https://www.worktruckonline.com",
    "published": "2026-05-11T03:10:35.000Z",
-   "score": 63,
+   "score": 64,
    "why": [
-    "name:8%",
+    "name:10%",
     "keyword:fleet"
    ],
    "first_seen": "2026-11-30T03:48:50.180Z"
@@ -3988,7 +4105,7 @@
    "published": "2026-05-07T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "about:consumer",
     "needs-proof"
@@ -4178,9 +4295,9 @@
    "source": "Big Rigs",
    "source_url": "https://bigrigs.com.au",
    "published": "2026-04-24T07:00:00.000Z",
-   "score": 58,
+   "score": 59,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "headline-subject"
    ],
@@ -4326,7 +4443,7 @@
    "published": "2026-04-07T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "brand-capitals",
     "needs-proof"
@@ -4418,9 +4535,10 @@
    "source": "International Accounting Bulletin",
    "source_url": "https://www.internationalaccountingbulletin.com",
    "published": "2026-03-31T07:00:00.000Z",
-   "score": 95,
+   "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "keyword:accounting"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -4589,9 +4707,9 @@
    "source": "Australasian Lawyer",
    "source_url": "https://www.thelawyermag.com",
    "published": "2026-03-20T07:00:00.000Z",
-   "score": 63,
+   "score": 64,
    "why": [
-    "name:8%",
+    "name:10%",
     "keyword:accel-kkr"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -4606,9 +4724,9 @@
    "source": "IT Brief New Zealand",
    "source_url": "https://itbrief.co.nz",
    "published": "2026-03-18T07:00:00.000Z",
-   "score": 63,
+   "score": 64,
    "why": [
-    "name:8%",
+    "name:10%",
     "keyword:accel-kkr"
    ],
    "first_seen": "2026-11-30T05:06:23.869Z"
@@ -4684,7 +4802,6 @@
    "score": 59,
    "why": [
     "name:100%",
-    "context-search",
     "local-search",
     "headline-subject",
     "not-charlotte"
@@ -4802,6 +4919,25 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "AvidXchange Announces Embedded Supplier Payment Automation Solution for the AppFolio Performance Platform",
+   "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPRklhVmNqa3FDT1NJT0Q4QlNCMlRjUEpITHFJc19jNUltVldPR3ZfYlpkdDRtZzVJc3BlY0RvQS1YZGczSzN3OE5Hd1NLQnVNbnFqdkhRS2JySEE5UTRDYzVPY0JVai14SXN3OF9tOE9IbzZvMDBJVlRhTTY1UUQ3UndraE1kc0VVSUlZeFlTTU01OE5XM251MTJBTlVOZnRNaG1kR0QwckFvVGxMS0VldWVFa29QaDhIaGFGbTc5YnZfZmFqN3NMZFFWQ2hOdTRpSnhxZEpZdXNOS215MUkzbWpKQkdCZ2FWdi1sVy1qb0lCQllHeUE1bkNTQUpxbUhnMElsV0djYlEtRjhyZUE",
+   "source": "GlobeNewswire",
+   "source_url": "https://www.globenewswire.com",
+   "published": "2026-03-03T08:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "keyword:payments",
+    "brand-spelling",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-04T19:10:50.216Z"
+  },
+  {
    "company": "Whip Around",
    "companies": [
     "Whip Around"
@@ -4830,7 +4966,7 @@
    "published": "2026-03-03T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:8%",
+    "name:10%",
     "domain-search",
     "context-search",
     "keyword:accel-kkr",
@@ -5056,9 +5192,9 @@
    "source": "PR Newswire",
    "source_url": "https://www.prnewswire.com",
    "published": "2026-01-29T08:00:00.000Z",
-   "score": 57,
+   "score": 56,
    "why": [
-    "name:69%",
+    "name:67%",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -5073,10 +5209,11 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-01-26T08:00:00.000Z",
-   "score": 89,
+   "score": 100,
    "why": [
     "name:10%",
     "context-search",
+    "local-search",
     "keyword:midtown"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -5169,7 +5306,6 @@
    "why": [
     "name:100%",
     "context-search",
-    "local-search",
     "keyword:grant",
     "local-publisher",
     "not-charlotte"
@@ -5260,18 +5396,16 @@
     "Aiwyn"
    ],
    "title": "Aiwyn Seeks 100 Firms for Groundbreaking Tax Pilot Following Column Tax Acquisition",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOa0c1UFlNZHMxdGhibXNHdjZLR091S0c5MVFOaUpBTnMtZTdEWTNQQ2dYRXR3TVhraFlTQVJSX09Lc3FhS3RQaWkwUUkwTVdLUEtPQjJYOEtVc0V2UU9ieHgyclQwMXNsRWpUbnhQMEdMMkRGa0lwNHp0T0hRZGljSm1DbVRwbU5xX3lVOHhQbDhLeUNSSFFKYnhxeUt3eTI5cnptOXpoV3hwd1BJek5TNXZEdjlrblltYnEzc3JQOHNUejJFTUV3WUdlLV9GNk5UMFoxNkp3",
-   "source": "PR Newswire",
-   "source_url": "https://www.prnewswire.com",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOLTBxbmJxQVdqckRURHQ3TUJqWjRWWFVoNU5GbV9vUV9XTW1uOG0zWE9DVXgzWlg5RTBOZXUzU2EtajlMNGtqdFEwV2JMNW9qT3JFSm5xZVBSRjVTd0NibzhHLVhMWWJQWG1qSlNHcjJPa2RfUGZHdUtvek5ZbThEaUh1ckgtNTdCTE9yV002M3BxQVZlbnpDRVZEVzRYVGIxZ0wtcElpZEgtQ0dLSER6NWVQOG9GempDS19kazk0X2tYUlZDRHJNZkdybGk0Y1BoeHc",
+   "source": "PR Newswire Canada",
+   "source_url": "https://www.newswire.ca",
    "published": "2025-12-16T08:00:00.000Z",
-   "score": 100,
+   "score": 68,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
     "headline-subject"
    ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
+   "first_seen": "2026-12-04T19:10:50.216Z"
   }
  ]
 }
