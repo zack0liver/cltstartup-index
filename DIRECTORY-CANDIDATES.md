@@ -8,18 +8,33 @@ Checked against the 79 companies in `data/jobs.json`. Locations come from web se
 press releases and news. The source pages themselves could not be opened from the build
 environment, so **confirm each website before approving**.
 
-## Charlotte location confirmed by a source
+## Checked 2026-12-04
 
-| Company | What it does | Website | Why it's a candidate | Source |
-|---|---|---|---|---|
-| SetSale | AI sales platform for residential HVAC contractors and distributors | setsale.ai (confirm) | $2M seed led by York IE, Mar 2026; founded 2024 | [Pulse 2.0](https://pulse2.com/setsale-2-million-raised-for-ai-powered-hvac-sales-platform), [The SaaS News](https://www.thesaasnews.com/news/setsale-raises-2-million-seed-round/) |
-| Sevii | Autonomous cyber defense and remediation (ADR) platform | sevii.ai | Pre-seed led by Overline with 10VC and SaaS Ventures; HQ Charlotte | [PR Newswire](https://www.prnewswire.com/news-releases/sevii-raises-pre-seed-round-to-launch-autonomous-defense-and-remediation-adr-platform-for-real-time-cyber-threat-response-302436996.html), [Dealroom](https://app.dealroom.co/companies/sevii) |
-| Petfolk | Tech-enabled veterinary clinics | petfolk.com (confirm) | Series C led by Deerfield, Oct 2024; ~19 clinics. Later stage and a services business: a policy call | [PR Newswire](https://prnewswire.com/news-releases/petfolk-receives-series-c-investment-led-by-deerfield-management-to-advance-the-evolution-of-veterinary-care-302289240.html), [WRAL TechWire](https://wraltechwire.com/2023/10/19/charlotte-veterinary-care-provider-raises-40m-in-new-funding-plans-more-expansion/) |
-| Amissa | Menopause care | — | NIH-backed, finalizing pre-seed (GrepBeat, Jul 2026) | [GrepBeat](https://grepbeat.com/2026/07/21/charlottes-amissa-is-bridging-the-menopause-care-gap/) |
-| Genesis 1 Technologies | Recycling hardware ("Topper Stopper") | — | Bootstrapped, raising seed (GrepBeat, Apr 2026) | [GrepBeat](https://grepbeat.com/2026/04/08/charlotte-startup-aims-to-cut-recycling-waste-with-the-topper-stopper/) |
-| 24HRPR | Press release and AI-search visibility tool for startups | — | Founded 2026, bootstrapped | [GrepBeat](https://grepbeat.com/2026/09/15/charlottes-24hrpr-helps-startups-generate-press-and-boost-aeo-visibility/) |
-| Capwave | Tools for founders raising seed | — | Pre-seed funded (2025 article) | [GrepBeat](https://grepbeat.com/2025/08/18/charlottes-capwave-helps-founders-secure-seed-funding/) |
-| Inolyt | Antimicrobial platform; UNC Charlotte (Afonin Lab) spinout | — | gBETA Charlotte Health, spring 2026 | [UNC Charlotte](https://science.charlotte.edu/2026/04/14/afonin-lab-selected-for-gbeta-health-innovation-program-at-the-pearl/) |
+Each company's own website was opened (where it allowed it) and its location checked against news
+or company-data sources.
+
+### Ready to add
+
+| Company | Website | Charlotte evidence | Notes |
+|---|---|---|---|
+| SetSale | setsale.ai | PitchBook: 418 Atherton St, Charlotte 28203; covered by Charlotte Business Journal (listed on its site) | AI sales platform for residential HVAC. $2M seed (York IE), Mar 2026. No careers page yet |
+| Sevii | sevii.com (sevii.ai redirects there) | PR Newswire pre-seed release: HQ Charlotte | Autonomous cyber defense. Site not opened: the new domain wasn't reachable from the build environment |
+| Amissa | amissa.com | LinkedIn HQ: 9313 Robert D. Snyder Rd (UNC Charlotte's PORTAL building); GrepBeat, Jul 2026 | AI menopause-care platform, NIH SBIR-funded. Its site turns away automated visits (bot checkpoint), so the feeds may not read it |
+| Genesis 1 Technologies (Waste Wise Innovation) | wastewiseinnovation.com | GrepBeat, Apr 2026 ("Charlotte startup"); won the 2025 Hornets Innovation Summit | Topper Stopper smart recycling lid; pilot at USC Upstate. List under the brand on its website, Waste Wise Innovation, so the feeds match it |
+| 24HRPR | 24hrpr.com | GrepBeat, Sep 2026 ("Charlotte's 24HRPR") | PR and AI-search visibility platform for startups; site active (© 2026). Site doesn't state a location |
+
+### Your call
+
+| Company | Website | Question |
+|---|---|---|
+| Petfolk | petfolk.com | Charlotte-headquartered, but a later-stage (Series C) chain of vet clinics in several states. Its careers page links a Rippling board (`ats.rippling.com/petfolk`), which the feed reads, so it would bring many clinic roles outside Charlotte, plus Charlotte headquarters roles |
+
+### Not ready
+
+| Company | Why |
+|---|---|
+| Capwave | Its own site now gives its address as San Francisco, CA, and it has pivoted to software for VC firms. GrepBeat called it a Charlotte startup in Aug 2025 |
+| Inolyt | Real Charlotte company (UNC Charlotte spinout, gBETA Charlotte Health spring 2026), but no website yet: add it once it has one |
 
 ## Probably Charlotte: confirm location first
 
