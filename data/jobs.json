@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-04T19:26:57.716Z",
+ "generated": "2026-12-04T23:53:05.613Z",
  "algorithm": "jobs-1",
  "companies": [
   {
    "company": "AvidXchange",
    "ecosystem": false,
    "status": "board",
-   "open": 19,
+   "open": 21,
    "ats": "greenhouse",
    "board_url": "https://job-boards.greenhouse.io/avidxchangeinc"
   },
@@ -71,14 +71,6 @@
    "board_url": "https://jobs.ashbyhq.com/aiwyn"
   },
   {
-   "company": "Craftwork",
-   "ecosystem": false,
-   "status": "board",
-   "open": 4,
-   "ats": "yc",
-   "board_url": "https://www.ycombinator.com/companies/craftwork/jobs"
-  },
-  {
    "company": "LeanTaaS",
    "ecosystem": false,
    "status": "board",
@@ -93,6 +85,23 @@
    "open": 4,
    "ats": "rippling",
    "board_url": "https://ats.rippling.com/pet-screening-job-board/jobs"
+  },
+  {
+   "company": "Craftwork",
+   "ecosystem": false,
+   "status": "board",
+   "open": 3,
+   "ats": "yc",
+   "board_url": "https://www.ycombinator.com/companies/craftwork/jobs"
+  },
+  {
+   "company": "Petfolk",
+   "ecosystem": false,
+   "status": "board",
+   "open": 3,
+   "local_only": true,
+   "ats": "rippling",
+   "board_url": "https://ats.rippling.com/petfolk/jobs"
   },
   {
    "company": "FastBreak.ai",
@@ -166,6 +175,35 @@
    "careers_url": "https://tradier.com/company/careers",
    "ats": "site",
    "board_url": "https://tradier.com/company/careers"
+  },
+  {
+   "company": "24HRPR",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "version": 3,
+    "checked": "2026-12-04T23:53:33.473Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "Amissa",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "version": 3,
+    "checked": "2026-12-04T23:53:31.273Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": [],
+    "note": "website did not load"
+   }
   },
   {
    "company": "BarTopTV",
@@ -431,6 +469,20 @@
    "status": "none",
    "open": 0,
    "note": "skipped in config"
+  },
+  {
+   "company": "Genesis 1 Technologies",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "version": 3,
+    "checked": "2026-12-04T23:53:27.104Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
   },
   {
    "company": "Graphene Integrations",
@@ -746,6 +798,34 @@
    }
   },
   {
+   "company": "SetSale",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "version": 3,
+    "checked": "2026-12-04T23:53:21.187Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "Sevii",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "version": 3,
+    "checked": "2026-12-04T23:53:24.105Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
    "company": "Skillpop",
    "ecosystem": false,
    "status": "none",
@@ -974,6 +1054,71 @@
  ],
  "jobs": [
   {
+   "key": "greenhouse:5314492007",
+   "company": "AvidXchange",
+   "title": "Senior Manager of Sales",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5314492007",
+   "location": "Remote · Virtual",
+   "charlotte": false,
+   "remote": true,
+   "team": "Sales",
+   "type": "",
+   "posted": "2026-12-04T20:06:56.000Z",
+   "first_seen": "2026-12-04T23:53:05.613Z"
+  },
+  {
+   "key": "greenhouse:5314494007",
+   "company": "AvidXchange",
+   "title": "Strategic Account Executive",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5314494007",
+   "location": "Remote · Virtual",
+   "charlotte": false,
+   "remote": true,
+   "team": "Sales",
+   "type": "",
+   "posted": "2026-12-04T21:03:13.000Z",
+   "first_seen": "2026-12-04T23:53:05.613Z"
+  },
+  {
+   "key": "rippling:0307d01a-1dc0-407f-9a11-fa44be80f9cf",
+   "company": "Petfolk",
+   "title": "Associate Veterinarian",
+   "url": "https://ats.rippling.com/petfolk/jobs/0307d01a-1dc0-407f-9a11-fa44be80f9cf",
+   "location": "Fort Mill, SC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Operations",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-12-04T23:53:05.613Z"
+  },
+  {
+   "key": "rippling:d5ef9e86-cccb-4f78-9015-4e80431eb2c3",
+   "company": "Petfolk",
+   "title": "Partner Veterinarian",
+   "url": "https://ats.rippling.com/petfolk/jobs/d5ef9e86-cccb-4f78-9015-4e80431eb2c3",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Other",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-12-04T23:53:05.613Z"
+  },
+  {
+   "key": "rippling:da516ab3-5727-4927-8140-3c9c25c0693d",
+   "company": "Petfolk",
+   "title": "Partner Veterinarian",
+   "url": "https://ats.rippling.com/petfolk/jobs/da516ab3-5727-4927-8140-3c9c25c0693d",
+   "location": "Concord, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Other",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-12-04T23:53:05.613Z"
+  },
+  {
    "key": "greenhouse:5311544007",
    "company": "AvidXchange",
    "title": "Revenue Enablement Manager II, Supplier",
@@ -1154,19 +1299,6 @@
    "type": "Full-time",
    "posted": "",
    "first_seen": "2026-11-30T14:10:07.243Z"
-  },
-  {
-   "key": "yc:120531",
-   "company": "Craftwork",
-   "title": "Head of Marketing",
-   "url": "https://www.ycombinator.com/companies/craftwork/jobs/LIGeaVt-head-of-marketing",
-   "location": "Charlotte, NC, US",
-   "charlotte": true,
-   "remote": false,
-   "team": "Marketing",
-   "type": "Full-time",
-   "posted": "",
-   "first_seen": "2026-11-30T05:34:03.113Z"
   },
   {
    "key": "rippling:918da39b-3066-42c9-9c33-9dc43c129e8f",
@@ -2083,8 +2215,9 @@
    "Siftwell Analytics": 1
   },
   "2026-12-04": {
-   "AvidXchange": 19,
-   "Craftwork": 4,
+   "AvidXchange": 21,
+   "Petfolk": 3,
+   "Craftwork": 3,
    "Monetary": 14,
    "Pet Screening": 4,
    "LeanTaaS": 4,
