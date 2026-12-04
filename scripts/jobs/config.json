@@ -36,6 +36,7 @@
     "Digitize.AI": { "none": true, "_why": "acquired by Waystar, whose offices (Atlanta, Duluth, Lehi) do not include Charlotte; revisit with localOnly if that changes (2026-11-30)" },
     "Zinnia": { "none": true, "_why": "shut down (owner, 2026-11-30)" },
     "Defiance Ventures": { "none": true, "_why": "venture firm; its site links to portfolio companies' job boards" },
+    "Petfolk": { "ats": "rippling", "slug": "petfolk", "localOnly": true, "_why": "vet clinics in several states: only Charlotte-area roles (headquarters and Charlotte clinics), 2026-12-04" },
     "StreetFair": { "ats": "ashby", "slug": "thumbtack", "localOnly": true, "_why": "acquired by Thumbtack; only its Charlotte-area roles" },
     "Stork Exchange": { "localOnly": true, "_why": "acquired by Good Buy Gear, whose site blocks automated visits; only Charlotte-area roles" },
     "ekos": { "localOnly": true, "_why": "acquired by Next Glass (Paycom board, not readable); only Charlotte-area roles" },

@@ -10,6 +10,8 @@ environment, so **confirm each website before approving**.
 
 ## Checked 2026-12-04
 
+**Added to the sheet 2026-12-04:** SetSale, Sevii and Genesis 1 Technologies (existing rows, approved); Amissa, 24HRPR and Petfolk (new rows, approved; Petfolk shows only Charlotte-area roles, see ENH-030). Capwave's row stays PENDING.
+
 Each company's own website was opened (where it allowed it) and its location checked against news
 or company-data sources.
 

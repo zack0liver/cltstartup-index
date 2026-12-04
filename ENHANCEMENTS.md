@@ -1,6 +1,6 @@
 # CLT Startup Index — Enhancements
 
-## Careers page — closing gaps in coverage (ENH-008 to ENH-029)
+## Careers page — closing gaps in coverage (ENH-008 to ENH-030)
 
 Filed 2026-11-30 after the Careers page (Startups + Corporate tech) went live. Each entry is
 a known way the feed misses real openings, with the fix. How the feed works:
@@ -285,6 +285,37 @@ Engagement", "Analyst - Pricing Analytics", "Risk Finance & Analytics Lead"; at 
 "Senior Analyst, Operations Analytics". Decide once for every employer (banks in ENH-016 will
 add many more such titles): leave out, add to Data & AI, or add a separate "Analytics & Digital"
 role chip. ENH-009's near-miss list would show how many roles each choice adds.
+
+
+---
+
+## ENH-030: Startups with storefronts: on-site location jobs vs. company jobs
+
+Some directory companies run physical locations: Skiptown (dog daycare campuses in Charlotte and
+Atlanta) and, from 2026-12-04, Petfolk (vet clinics in several states). Their boards mix company
+roles (marketing, product, engineering, operations leadership) with on-site location jobs (groomers,
+bathers, daycare attendants, cleaners, veterinarians, vet techs). Today the Careers page shows them
+all alike:
+- Skiptown: 7 roles, 5 of them on-site (Dog Bather, Groomer, Daycare Attendant, Overnight
+  Cleaning, Support Desk), 4 of the 7 in Atlanta. Only the Field Marketing Manager is a
+  company role.
+- Petfolk: read with `localOnly` (Charlotte-area roles only): 3 of its 20 roles today, all
+  veterinarians at clinics (Charlotte, Concord, Fort Mill). Its headquarters roles will show
+  when posted. Side effect of `localOnly`: no careers link is shown when there are no Charlotte
+  roles, because the setting was built for acquired companies.
+
+Options, to decide once for every company like this:
+1. **Tag, don't drop:** label on-site jobs "On-site / location" (a new team value from titles
+   such as groomer, bather, attendant, technician, veterinarian, cashier, cleaner, driver, or the
+   board's own department), and add a filter chip so job seekers can hide them. Nothing is lost.
+2. **Company roles only:** a per-company `storefront: true` setting in `scripts/jobs/config.json`
+   that keeps company roles and drops on-site ones, with an "Also hiring at its locations" link to
+   the board. This fits the site's startup focus best.
+3. **Charlotte only, everything:** what Petfolk does now (`localOnly`). Simple, but it keeps
+   on-site jobs and drops out-of-town company roles that are often remote-friendly.
+Suggested: 2, plus a `localOnly`-style switch that keeps Charlotte-area **and** remote roles, and
+a careers link regardless. Count first: ENH-009's near-miss idea (a list in the run summary of
+what would be dropped) would show what each choice removes before anything is hidden.
 
 ---
 
