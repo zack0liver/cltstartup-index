@@ -3,7 +3,6 @@
 // Key tech roles at Charlotte's large employers, shown in the Careers
 // page's "Corporate tech" view. Kept apart from the startup feed: its
 // own config (corporates.json), runner (fetch-corporate.js) and data file.
-// See CORPORATE-JOBS-PLAN.md.
 // ============================================================
 'use strict';
 

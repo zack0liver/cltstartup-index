@@ -1,5 +1,5 @@
 // Run with:  node --test scripts/jobs/corporate-test.js
-// Fixtures are trimmed live responses from the 2026-11-30 survey (CORPORATE-JOBS-PLAN.md),
+// Fixtures are trimmed live responses from the 2026-11-30 survey of employers,
 // and corporate-titles.json holds every Charlotte-area title the survey saw.
 'use strict';
 const test = require('node:test');

@@ -1,8 +1,7 @@
 # Careers feed
 
 The Careers page has two views. **Startups** (this file) and **Corporate tech**
-(`corporate.js`, `fetch-corporate.js`, `corporates.json` → `data/corporate-jobs.json`;
-see `CORPORATE-JOBS-PLAN.md`): key tech roles at large Charlotte employers, filtered
+(`corporate.js`, `fetch-corporate.js`, `corporates.json` → `data/corporate-jobs.json`): key tech roles at large Charlotte employers, filtered
 by role title to Charlotte-area software, product, solutions/forward-deployed,
 customer success, data & AI, security and technical program management, at most 25
 per employer, within a request limit of a few calls per employer per day.

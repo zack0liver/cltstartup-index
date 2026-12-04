@@ -1,0 +1,5 @@
+# Pages are welcome to be indexed. Bulk copying of the site's data is not permitted (see /terms.html).
+User-agent: *
+Disallow: /data/
+Disallow: /scripts/
+Disallow: /.github/

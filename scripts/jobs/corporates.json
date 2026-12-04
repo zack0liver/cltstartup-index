@@ -1,5 +1,5 @@
 {
-  "_help": "Corporate tech employers (CORPORATE-JOBS-PLAN.md). Each employer has one or more sources. system is workday, eightfold, radancy, phenom, phenomsearch, mcloud, greenhouse or smartrecruiters. maxRequests caps calls per source per run: big employers rate-limit quickly. Only Charlotte-area roles matching a role filter in corporate.js are kept, at most capPerEmployer per employer.",
+  "_help": "Corporate tech employers. Each employer has one or more sources. system is workday, eightfold, radancy, phenom, phenomsearch, mcloud, greenhouse or smartrecruiters. maxRequests caps calls per source per run: big employers rate-limit quickly. Only Charlotte-area roles matching a role filter in corporate.js are kept, at most capPerEmployer per employer.",
 
   "capPerEmployer": 25,
   "requestDelayMs": 2500,

@@ -54,7 +54,7 @@ jobs:
         if: github.event_name != 'pull_request'
         run: node scripts/jobs/fetch.js
 
-      # Corporate tech (CORPORATE-JOBS-PLAN.md). Separate step: if every employer
+      # Corporate tech. Separate step: if every employer
       # fails, this step goes red but the startup feed above is still committed.
       - name: Build the corporate tech feed
         if: github.event_name != 'pull_request'
