@@ -34,6 +34,8 @@ feed:
 | Workable, Breezy | their public job lists | yes (live boards in use) |
 | ADP Workforce Now | `…/careercenter/public/events/staffing/v1/job-requisitions` | empty board only |
 | BambooHR, Recruitee | their public job lists | not yet |
+| Gem | `api.gem.com/job_board/v0/{board}/job_posts/` | yes |
+| Teamtailor | `{board}.teamtailor.com/jobs.rss` | yes |
 
 The board for each company is found one of two ways:
 

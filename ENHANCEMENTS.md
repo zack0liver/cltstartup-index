@@ -111,6 +111,16 @@ NextGlass on Paycom, whose page renders in the browser only). Add readers as sys
 among directory companies: Paycom, JazzHR, Dover, Gem, Pinpoint, Teamtailor. A Workday reader
 already exists (`scripts/jobs/corporate.js`) and could serve startups too.
 
+**Partly done 2026-12-04:** readers for **Gem** (public job board API) and **Teamtailor** (each
+career site's `jobs.rss`), both checked against live boards (fixtures in `scripts/jobs/fixtures/`);
+a company whose website links to either is now read, not just linked. Not read, and still listed as
+"More careers pages":
+- **Paycom**: the board page builds its job list in the browser from an internal API; no public
+  feed. NextGlass's board link works but can't be read this way (ENH-023 for ekos).
+- **Dover**: boards moved to `jobs.dover.com`, and its pages load jobs in the browser.
+- **JazzHR** (`applytojob.com`) and **Pinpoint**: no live board found to confirm a feed against.
+No directory company uses Gem or Teamtailor today: the gain is for companies found later (ENH-020).
+
 ---
 
 ## ENH-015: "Always hiring" note for standing applications

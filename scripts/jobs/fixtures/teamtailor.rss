@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:tt="https://teamtailor.com/locations">
+  <channel>
+    <title>Teamtailor</title>
+    <description>(trimmed)</description>
+    <link>https://career.teamtailor.com/jobs</link>
+    <item>
+      <title>Sales Development Representative - North America</title>
+      <description>(trimmed)</description>
+      <pubDate>Fri, 04 Dec 2026 22:43:09 +0100</pubDate>
+      <link>https://career.teamtailor.com/jobs/8845258-sales-development-representative-north-america</link>
+      <remoteStatus>hybrid</remoteStatus>
+      <guid>6c05907f-9f6e-41ee-a0a3-4083ed2cc38d</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>Chicago</tt:name>
+          <tt:address>125 S Clark St</tt:address>
+          <tt:zip>60603</tt:zip>
+          <tt:city>Chicago</tt:city>
+          <tt:country>United States</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Sales</tt:department>
+      <tt:role>Sales Development Representative</tt:role>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Customer Success Manager - Danish Speaking</title>
+      <description>(trimmed)</description>
+      <pubDate>Fri, 04 Dec 2026 14:04:32 +0100</pubDate>
+      <link>https://career.teamtailor.com/jobs/8843334-customer-success-manager-danish-speaking</link>
+      <remoteStatus>hybrid</remoteStatus>
+      <guid>268c8ab4-a151-489b-b83a-fc0fb1517682</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>Copenhagen</tt:name>
+          <tt:address>Matrikel1</tt:address>
+          <tt:zip>1200</tt:zip>
+          <tt:city>København</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>Stockholm</tt:name>
+          <tt:address>Östgötagatan 16</tt:address>
+          <tt:zip>116 21</tt:zip>
+          <tt:city>Stockholm</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Customer Success</tt:department>
+      <tt:role>Customer Success Manager</tt:role>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Revenue Operations Internship (Winter 2027) - Chicago</title>
+      <description>(trimmed)</description>
+      <pubDate>Wed, 02 Dec 2026 21:10:34 +0100</pubDate>
+      <link>https://career.teamtailor.com/jobs/8833785-revenue-operations-internship-winter-2027-chicago</link>
+      <remoteStatus>hybrid</remoteStatus>
+      <guid>01088928-40a4-4115-a357-3821f06a6b99</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>Chicago</tt:name>
+          <tt:address>125 S Clark St</tt:address>
+          <tt:zip>60603</tt:zip>
+          <tt:city>Chicago</tt:city>
+          <tt:country>United States</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Revenue Operations</tt:department>
+      <tt:role/>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Customer Success Manager - Dutch Speaking</title>
+      <description>(trimmed)</description>
+      <pubDate>Mon, 16 Nov 2026 10:25:07 +0100</pubDate>
+      <link>https://career.teamtailor.com/jobs/8746132-customer-success-manager-dutch-speaking</link>
+      <remoteStatus>hybrid</remoteStatus>
+      <guid>fb8cc63f-b262-44e6-94c2-ae6d551d3cce</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>Stockholm</tt:name>
+          <tt:address>Östgötagatan 16</tt:address>
+          <tt:zip>116 21</tt:zip>
+          <tt:city>Stockholm</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Customer Success</tt:department>
+      <tt:role/>
+      <tt:division/>
+    </item>
+  </channel>
+</rss>

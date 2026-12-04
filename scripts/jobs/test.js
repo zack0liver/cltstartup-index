@@ -246,3 +246,28 @@ test('single-role careers page (PairPEO): badges above the title, and nothing on
   assert.deepEqual(lib.parseSingleJobPage('<h1>Careers</h1><p>No openings right now.</p>', 'u'), []);
   assert.deepEqual(lib.parseSingleJobPage('<h1>Sales Representative</h1><p>Position filled.</p>', 'u'), []);
 });
+
+test('Gem reader: public job board API (live response, 2026-12-04)', () => {
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'gem.json'), 'utf8'));
+  const jobs = lib.SYSTEMS.gem.parse(data, 'gem');
+  assert.equal(jobs.length, 1);
+  assert.deepEqual([jobs[0].title, jobs[0].team, jobs[0].type, jobs[0].workplace], ['Engineering Manager (AI Products)', 'Engineering', 'full-time', 'Hybrid']);
+  assert.deepEqual(jobs[0].locations, ['San Francisco, United States']);   // office and location named once
+  assert.match(jobs[0].url, /^https:\/\/jobs\.gem\.com\/gem\//);
+  assert.deepEqual(lib.findBoards('<a href="https://jobs.gem.com/acme">Open roles</a>'), [{ ats: 'gem', slug: 'acme' }]);
+});
+
+test('Teamtailor reader: the career site\'s jobs.rss (live response, 2026-12-04)', () => {
+  const xml = fs.readFileSync(path.join(__dirname, 'fixtures', 'teamtailor.rss'), 'utf8');
+  const jobs = lib.SYSTEMS.teamtailor.parse(xml, 'career');
+  assert.equal(jobs.length, 4);
+  assert.deepEqual(jobs[1].locations, ['København, Denmark', 'Stockholm, Sweden']);
+  assert.equal(jobs[0].team, 'Sales');
+  assert.equal(jobs[0].workplace, 'Hybrid');
+  assert.equal(jobs[0].posted, '2026-12-04T21:43:09.000Z');
+  assert.ok(jobs.every(j => /^https:\/\/career\.teamtailor\.com\/jobs\//.test(j.url) && j.title && j.id));
+  // A company's board is found; Teamtailor's own app, script and asset hosts are not boards.
+  assert.deepEqual(lib.findBoards('<a href="https://acme.teamtailor.com/jobs">Jobs</a>' +
+    '<script src="https://scripts.teamtailor.com/x.js"></script> https://app.teamtailor.com/login'),
+    [{ ats: 'teamtailor', slug: 'acme' }]);
+});

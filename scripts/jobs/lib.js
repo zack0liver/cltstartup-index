@@ -180,6 +180,52 @@ const SYSTEMS = {
       workplace: '', posted: j.postDate || ''
     }))
   },
+  gem: {
+    tested: true,
+    // Gem's public job board API (the same list jobs.gem.com/<board> shows).
+    link: [/jobs\.gem\.com\/([a-z0-9_-]+)/i, /api\.gem\.com\/job_board\/v0\/([a-z0-9_-]+)/i],
+    feed: s => 'https://api.gem.com/job_board/v0/' + s + '/job_posts/',
+    board: s => 'https://jobs.gem.com/' + s,
+    parse: (d) => (Array.isArray(d) ? d : []).map(j => ({
+      id: String(j.id), title: j.title, url: j.absolute_url,
+      locations: Array.from(new Set((j.offices || []).map(o => o.location && o.location.name)
+        .concat([j.location && j.location.name]).filter(Boolean))),
+      team: ((j.departments || [])[0] || {}).name || '',
+      type: String(j.employment_type || '').replace(/_/g, '-'),
+      workplace: /remote/i.test(j.location_type || '') ? 'Remote' : /hybrid/i.test(j.location_type || '') ? 'Hybrid' : '',
+      posted: j.first_published_at || j.created_at || ''
+    }))
+  },
+  teamtailor: {
+    tested: true,
+    // Every Teamtailor career site publishes its openings as RSS at /jobs.rss.
+    html: true,
+    link: [/(?<![a-z0-9-])(?!(?:app|www|api|career|scripts|assets|cdn)\.)([a-z0-9-]+)\.teamtailor\.com/i],
+    feed: s => 'https://' + s + '.teamtailor.com/jobs.rss',
+    board: s => 'https://' + s + '.teamtailor.com/jobs',
+    parse: (xml) => {
+      const tag = (t, x) => { const m = new RegExp('<' + t + '>([\\s\\S]*?)</' + t + '>').exec(x); return m ? pulse.decodeEntities(m[1].replace(/^<!\[CDATA\[|\]\]>$/g, '')).trim() : ''; };
+      const out = [];
+      const re = /<item>([\s\S]*?)<\/item>/g;
+      let m;
+      while ((m = re.exec(String(xml || '')))) {
+        const it = m[1].replace(/<description>[\s\S]*?<\/description>/, '');
+        const locs = [];
+        const lr = /<tt:location>([\s\S]*?)<\/tt:location>/g;
+        let l;
+        while ((l = lr.exec(it))) locs.push([tag('tt:city', l[1]) || tag('tt:name', l[1]), tag('tt:country', l[1])].filter(Boolean).join(', '));
+        const remote = tag('remoteStatus', it);
+        const pub = tag('pubDate', it);
+        out.push({
+          id: tag('guid', it) || tag('link', it), title: tag('title', it), url: tag('link', it),
+          locations: locs, team: tag('tt:department', it), type: '',
+          workplace: /fully|remote/i.test(remote) && !/hybrid|none/i.test(remote) ? 'Remote' : /hybrid/i.test(remote) ? 'Hybrid' : '',
+          posted: pub && !isNaN(Date.parse(pub)) ? new Date(pub).toISOString() : ''
+        });
+      }
+      return out;
+    }
+  },
   recruitee: {
     link: [/([a-z0-9-]+)\.recruitee\.com/i],
     feed: s => 'https://' + s + '.recruitee.com/api/offers/',
@@ -200,7 +246,9 @@ const LINK_ONLY = [
   /wellfound\.com\/company\/[a-z0-9_-]+/i, /angel\.co\/company\/[a-z0-9_-]+/i,
   /[a-z0-9-]+\.applytojob\.com/i, /recruiting\.paylocity\.com\/[^"'\s<>]+/i,
   /[a-z0-9-]+\.wd\d+\.myworkdayjobs\.com\/[^"'\s<>]+/i, /jobs\.jobvite\.com\/[a-z0-9_-]+/i,
-  /[a-z0-9-]+\.teamtailor\.com/i, /jobs\.gem\.com\/[a-z0-9_-]+/i, /[a-z0-9-]+\.pinpointhq\.com/i,
+  // Not read (ENH-014, 2026-12-04): Dover and Paycom load their job lists in the browser from
+  // internal APIs; JazzHR (applytojob) and Pinpoint have no public feed confirmed against a live board.
+  /[a-z0-9-]+\.pinpointhq\.com/i, /jobs\.dover\.com\/[a-z0-9_-]+/i,
   /recruiting\.ultipro\.com\/[^"'\s<>]+/i,
   /www\.paycomonline\.net\/v4\/ats\/[^"'\s<>]+/i,
   /careers-[a-z0-9-]+\.icims\.com/i
