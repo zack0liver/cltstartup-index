@@ -180,3 +180,43 @@ test('Charlotte-area towns in other states are not Charlotte', () => {
   assert.equal(lib.placeOf({ locations: ['Dallas, TX; Charlotte, NC'] }).charlotte, true);
   assert.equal(corp.roleOf('Technology Leadership Program - Application Development (NC)'), 'Software Engineering');
 });
+
+test('nearMisses: Charlotte titles that look technical but are left out, with why', () => {
+  const raw = [
+    { id: 1, title: 'Technology Analyst', url: 'u1', locations: ['Charlotte, NC'] },
+    { id: 2, title: 'Applications Engineer', url: 'u2', locations: ['Charlotte, NC'] },
+    { id: 3, title: 'Senior Software Engineer', url: 'u3', locations: ['Charlotte, NC'] },   // kept: not a miss
+    { id: 4, title: 'Applications Engineer', url: 'u4', locations: ['Seattle, WA'] },        // not Charlotte
+    { id: 5, title: 'General Counsel', url: 'u5', locations: ['Charlotte, NC'] },            // not technical
+    { id: 6, title: 'Director, Software Engineering', url: 'u6', locations: ['Charlotte, NC'] },
+    { id: 7, title: 'Salesforce Developer', url: 'u7', locations: [], inArea: true },
+    { id: 8, title: 'Technology  Analyst', url: 'u8', locations: ['Charlotte, NC'] }        // same title twice
+  ];
+  const out = corp.nearMisses(raw, 'X');
+  assert.deepEqual(out.map(m => [m.title, m.reason]), [
+    ['Applications Engineer', 'no-match'],
+    ['Director, Software Engineering', 'leadership'],
+    ['Salesforce Developer', 'it-business'],
+    ['Technology Analyst', 'no-match']
+  ]);
+  assert.equal(corp.classify('ADAS Calibration and Validation Engineer').reason, 'vehicle');
+});
+
+test('mergeNearMisses: remembers first and last seen, keeps unread employers, forgets old titles', () => {
+  const day = d => Date.parse('2026-12-' + d + 'T12:00:00Z');
+  const prev = [
+    { company: 'A', title: 'Engineer II', url: 'u', reason: 'no-match', first_seen: '2026-11-20', last_seen: '2026-12-03', open: true },
+    { company: 'A', title: 'Gone Analyst', url: 'u', reason: 'no-match', first_seen: '2026-11-20', last_seen: '2026-12-03', open: true },
+    { company: 'B', title: 'Data Steward', url: 'u', reason: 'no-match', first_seen: '2026-11-20', last_seen: '2026-12-03', open: true },
+    { company: 'A', title: 'Ancient Title', url: 'u', reason: 'no-match', first_seen: '2026-01-01', last_seen: '2026-07-01', open: false }
+  ];
+  const fresh = [{ company: 'A', title: 'Engineer II', url: 'u2', reason: 'no-match' },
+                 { company: 'A', title: 'Technology Analyst', url: 'u3', reason: 'no-match' }];
+  const out = corp.mergeNearMisses(fresh, prev, ['A'], day('04'), 120);
+  const by = Object.fromEntries(out.map(m => [m.company + ':' + m.title, m]));
+  assert.equal(out.length, 4);                                    // the July title is forgotten
+  assert.deepEqual([by['A:Engineer II'].first_seen, by['A:Engineer II'].last_seen, by['A:Engineer II'].open], ['2026-11-20', '2026-12-04', true]);
+  assert.equal(by['A:Gone Analyst'].open, false);                 // A was read and no longer lists it
+  assert.equal(by['B:Data Steward'].open, true);                  // B not read this run: left as it was
+  assert.equal(by['A:Technology Analyst'].first_seen, '2026-12-04');
+});

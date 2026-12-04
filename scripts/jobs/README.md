@@ -6,6 +6,8 @@ see `CORPORATE-JOBS-PLAN.md`): key tech roles at large Charlotte employers, filt
 by role title to Charlotte-area software, product, solutions/forward-deployed,
 customer success, data & AI, security and technical program management, at most 25
 per employer, within a request limit of a few calls per employer per day.
+Titles the role filter leaves out that still look technical are listed in each
+run's summary and kept in `data/corporate-near-misses.json`, for tuning the filter.
 
 Builds `data/jobs.json`, which `jobs.html` displays. Runs once a day on GitHub
 Actions (`.github/workflows/jobs.yml`, 10:43 UTC). No dependencies, no API keys.

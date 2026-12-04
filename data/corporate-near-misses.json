@@ -1,0 +1,987 @@
+{
+ "_help": "Near misses for the Corporate tech role filter (ENH-009): Charlotte-area titles left out that look technical. reason: no-match (no role type fits: tune ROLES in scripts/jobs/corporate.js), or leadership / it-business / vehicle (out by policy, ENH-024). open: still listed at the last successful read. Forgotten 120 days after last seen.",
+ "updated": "2026-12-04T23:38:05.396Z",
+ "titles": [
+  {
+   "company": "Intuit / Credit Karma",
+   "title": "Digital Procurement Operations Lead",
+   "url": "https://jobs.intuit.com/job/charlotte/digital-procurement-operations-lead/27595/101960980944",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Intuit / Credit Karma",
+   "title": "Lead, IES Mid-Market Product Support",
+   "url": "https://jobs.intuit.com/job/arizona-city/lead-ies-mid-market-product-support/27595/103578254752",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Intuit / Credit Karma",
+   "title": "Mid-Market Senior Digital Sales Consultant",
+   "url": "https://jobs.intuit.com/job/atlanta/mid-market-senior-digital-sales-consultant/27595/99304118416",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Intuit / Credit Karma",
+   "title": "Principal Engineer - Credit Karma",
+   "url": "https://jobs.intuit.com/job/mountain-view/principal-engineer-credit-karma/27595/103523577776",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Intuit / Credit Karma",
+   "title": "Staff Business Development Manager - Growth Partnerships",
+   "url": "https://jobs.intuit.com/job/charlotte/staff-business-development-manager-growth-partnerships/27595/102345437776",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Intuit / Credit Karma",
+   "title": "Staff Business Development Representative",
+   "url": "https://jobs.intuit.com/job/charlotte/staff-business-development-representative/27595/103523578256",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Intuit / Credit Karma",
+   "title": "Staff Financial Analyst: Product Engagement & Lifecycle Strategy",
+   "url": "https://jobs.intuit.com/job/oakland/staff-financial-analyst-product-engagement-and-lifecycle-strategy/27595/102258941968",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Intuit / Credit Karma",
+   "title": "Staff Growth Technology Manager",
+   "url": "https://jobs.intuit.com/job/oakland/staff-growth-technology-manager/27595/103437308992",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "LendingTree",
+   "title": "Director of Engineering",
+   "url": "https://job-boards.greenhouse.io/lendingtree/jobs/8130007",
+   "reason": "leadership",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "LendingTree",
+   "title": "Native Advertising Campaign Analyst",
+   "url": "https://jobs.smartrecruiters.com/lendingtree/743999658623872",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "LendingTree",
+   "title": "Optimization Analyst",
+   "url": "https://job-boards.greenhouse.io/lendingtree/jobs/8327362",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "LendingTree",
+   "title": "Salesforce - Staff Engineer",
+   "url": "https://jobs.smartrecruiters.com/lendingtree/743999659962385",
+   "reason": "it-business",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "LendingTree",
+   "title": "Senior Designer with Development Skills",
+   "url": "https://jobs.smartrecruiters.com/lendingtree/84913263",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Analyst - Lowe's Retail Media Ad Tech Operations",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Analyst--Lowe-s-Retail-Media-Business-Operations_JR-02711136",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Analyst - Pricing Analytics",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Analyst---Pricing-Analytics_JR-02687179",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Analyst-Digital Brand Advocate",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Analyst-Digital-Brand-Advocate_JR-02678489",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Analyst-Merchandising",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Analyst-Merchandising_JR-02661596",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Analyst-Merchandising Kitchen & Bath",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Analyst-Merchandising-Kitchen---Bath_JR-02684802",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Analyst-Planogram",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Analyst-Planogram_JR-02701823",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Analyst, Customer Analytics",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Analyst--Customer-Analytics_JR-02711852",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Communications Analyst",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Communications-Analyst_JR-02699681",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Director - Marketing & Media Analytics",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Director---Marketing---Media-Analytics_JR-02708185",
+   "reason": "leadership",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Director, Product Management - Search and Category Experience",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Director--Product-Management---Search-and-Category-Experience_JR-02662241",
+   "reason": "leadership",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Director, Software Engineering - Supply Chain Control Tower",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Director--Software-Engineering---Supply-Chain-Control-Tower_JR-02679937",
+   "reason": "leadership",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Industrial Engineer Intern – Undergrad Internship – Summer 2027 - Field",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Industrial-Engineer-Intern---Undergrad-Internship---Summer-2027---Field_JR-02681866",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Lead Analyst - Product Compliance",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Sr-Analyst-Product-Compliance_JR-02679740",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Lead Analyst-Digital Category Optimization",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Lead-Analyst-Digital-Category-Optimization_JR-02679193-1",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Lead Analyst-Digital Commerce (Marketplace)",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Lead-Analyst-Digital-Commerce--Marketplace-_JR-02570235",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Lead Analyst-Digital Engagement",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Lead-Analyst-Digital-Engagement_JR-02711104",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Lead Analyst-Digital SEO",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Lead-Analyst-Digital-SEO_JR-02700497",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Lead Analyst-Marketplace Business Development",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Lead-Analyst-Marketplace-Business-Development_JR-02678890",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Legal Operations Analyst",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Legal-Operations---Data-Analyst_JR-02687987-1",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Manager ProServices-Program & Technology Management",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Manager-ProServices-Program---Technology-Management_JR-02684745",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Manager, Emerging Media & Technology - Lowe's Media Network",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Manager--Emerging-Media---Technology---Lowe-s-Media-Network_JR-02675425-1",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Merchandising Analyst - Hard Surface",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Merchandising-Analyst---Hard-Surface_JR-02697610",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Mgr-Digital Brand Advocate",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Mgr-Digital-Brand-Advocate_JR-02612445",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Online Merchandising Analyst",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Online-Merchandising-Analyst_JR-02697998",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "ProServices Program Analyst",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/ProServices-Program-Analyst_JR-02701911",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Quality Assurance Engineer",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Quality-Assurance-Engineer_JR-02649881",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Risk Finance & Analytics Lead",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Risk-Finance---Analytics-Lead_JR-02661951",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Sales Tools & Technology Intern – Undergrad Internship – Summer 2027",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Sales-Tools---Technology-Intern---Undergrad-Internship---Summer-2027_JR-02672870-1",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Senior Analyst-Marketplace Seller Management",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Senior-Analyst-Marketplace-Seller-Management_JR-02647724",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Services Technology & Enablement – Undergraduate Internship – Summer 2027",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Services-Technology---Enablement---Undergraduate-Internship---Summer-2027_JR-02672664",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Sr Analyst - Pricing Business Partner",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Sr-Analyst---Pricing-Business-Partner_JR-02723800",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Sr Analyst- Customer Insights - Lowe's Media Network",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Sr-Analyst-Customer-Insights_JR-02701963",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Sr Analyst-Corporate Event Operations",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Sr-Analyst-Corporate-Event-Operations_JR-02702938",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Sr Analyst-Digital Brand Advocate",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Sr-Analyst-Digital-Brand-Advocate_JR-02684812",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Sr Analyst-Digital Commerce",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Sr-Analyst-Digital-Commerce_JR-02655973",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Sr Analyst-Digital SEO",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Sr-Analyst-Digital-SEO_JR-02661660",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Sr Analyst-Global Navigation",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Sr-Analyst-Global-Navigation_JR-02584374",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Sr Analyst-Merchandising Support",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Sr-Analyst-Merchandising-Support_JR-02705121",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Sr Analyst, Data Management",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Sr-Analyst--Data-Management_JR-02722290",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Sr Analyst, Merchandising Operations - Pro Selling - Vendor Engagement",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Sr-Analyst--Merchandising-Operations---Pro-Selling---Vendor-Engagement_JR-02708482",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Sr Analyst, Pro Extended Aisle Business Optimization",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Sr-Analyst--Pro-Extended-Aisle-Business-Optimization_JR-02706374",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Sr Engineer-Packaging Innovation & Development",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Sr-Engineer-Packaging-Innovation---Development_JR-02651369",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Sr Financial Analyst - Building Products",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Sr-Financial-Analyst---Building-Products_JR-02705766",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Sr Financial Analyst - FP&A",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Sr-Financial-Analyst---FP-A_JR-02698422",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Sr Financial Analyst - PRO Services",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Sr-Financial-Analyst---PRO-Services_JR-02682007",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Sr Financial Analyst - Reporting & Insights",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Sr-Financial-Analyst---Reporting---Insights_JR-02710810",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Sr Financial Analyst - Supply Chain",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Sr-Financial-Analyst---Supply-Chain_JR-02702990",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Sr. Financial Analyst - Marketing",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Sr-Financial-Analyst---Marketing_JR-02707218",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "ADAS Calibration and Validation Engineer",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5158567007",
+   "reason": "vehicle",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "CAE Sr Engineer – Energy Consumption",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5163179007",
+   "reason": "vehicle",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Engineer, Exterior Trim/Options",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5300627007",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Engineering Manager, Body Main Systems Leader (MSL) – Body Metals",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5260004007",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Lead Engineer - Automation Tooling",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5155574007",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Lead Engineer - IID Infotainment Integration",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5155572007",
+   "reason": "vehicle",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Lead Engineer - ME Integration",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5155560007",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Lead Engineer - Vehicle SW Package + SW Builds",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5155604007",
+   "reason": "vehicle",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Lead Engineer – L1 Integration",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5160792007",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Lead Engineer – Secondary ECU releases (Artifacts & Binaries)",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5155596007",
+   "reason": "vehicle",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Lead, Sales Technology",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5254677007",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Lead, TPL - E/E & Software",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5300713007",
+   "reason": "vehicle",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Main System Engineer, Body Systems – Exteriors & Interiors",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5247260007",
+   "reason": "vehicle",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Main System Engineer, Body Systems – Metals",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5247263007",
+   "reason": "vehicle",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Manager, Body Exterior Vision Systems",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5189049007",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Manager, Data Driven Quality",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5204863007",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Manager, Embedded Platform Engineering",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5262552007",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Senior Engineering Process & Digital Solutions Specialist",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5291427007",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Senior Manager, Thermal Systems",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5261097007",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Senior Manager, Whole Vehicle Science Attributes",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5249760007",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Senior Specialist, Commercial Operations Technology",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5190691007",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Senior Specialist, Customer Technology",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5190689007",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Senior Specialist, Product Management – E/E Architecture, Features & Requirements Management",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5275559007",
+   "reason": "vehicle",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Specialist, Controlling Main System Teams",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5249693007",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Specialist, Procurement Systems and Processes",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5160758007",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Sr. Director, Software Engineering - Digital Product Engineering",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5260185007",
+   "reason": "leadership",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Sr. Integration Engineer",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5273721007",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Sr. IT Business Partner",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5212202007",
+   "reason": "it-business",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Sr. Specialist – Security & FuSa. Integration",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5155576007",
+   "reason": "vehicle",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Sr. Specialist, Product Management – Complete Vehicle and Pre-Series",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5273815007",
+   "reason": "vehicle",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Sr. Technical Training Manager",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5254463007",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "System Engineer, Infotainment Systems",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5155582007",
+   "reason": "vehicle",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Technical Specialist, Vehicle Systems",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5306827007",
+   "reason": "vehicle",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Vanguard",
+   "title": "Cloud Infrastructure Operations Manager",
+   "url": "https://www.vanguardjobs.com/job/24103246/cloud-infrastructure-operations-manager-charlotte-nc/",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Vanguard",
+   "title": "Data Risk Advisor, Senior Specialist",
+   "url": "https://www.vanguardjobs.com/job/23738139/data-risk-advisor-senior-specialist-malvern-pa/",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Vanguard",
+   "title": "Director, Mobility & Executive Concierge Solutions Engineering",
+   "url": "https://www.vanguardjobs.com/job/23579836/director-mobility-executive-concierge-solutions-engineering-dallas-tx/",
+   "reason": "leadership",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Vanguard",
+   "title": "Domain Data Steward",
+   "url": "https://www.vanguardjobs.com/job/24085351/domain-data-steward-dallas-tx/",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Vanguard",
+   "title": "Lead Data Loss Prevention (DLP) Engineer",
+   "url": "https://www.vanguardjobs.com/job/24019790/lead-data-loss-prevention-dlp-engineer-dallas-tx/",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Vanguard",
+   "title": "Network Engineer, Specialist",
+   "url": "https://www.vanguardjobs.com/job/23667609/network-engineer-specialist-charlotte-nc/",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Vanguard",
+   "title": "Senior Analyst, Operations Analytics",
+   "url": "https://www.vanguardjobs.com/job/24078260/senior-analyst-operations-analytics-charlotte-nc/",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Vanguard",
+   "title": "Senior Data Reporting Associate",
+   "url": "https://www.vanguardjobs.com/job/24283176/senior-data-reporting-associate-charlotte-nc/",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Vanguard",
+   "title": "Senior Director, Fraud Product Strategy & Governance",
+   "url": "https://www.vanguardjobs.com/job/23935094/senior-director-fraud-product-strategy-governance-charlotte-nc/",
+   "reason": "leadership",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Vanguard",
+   "title": "Senior Domain Data Steward",
+   "url": "https://www.vanguardjobs.com/job/24085352/senior-domain-data-steward-dallas-tx/",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Vanguard",
+   "title": "Senior Purple Team Analyst",
+   "url": "https://www.vanguardjobs.com/job/24256478/senior-purple-team-analyst-malvern-pa/",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Vanguard",
+   "title": "Senior Strategy Analyst, Debit Card",
+   "url": "https://www.vanguardjobs.com/job/24246968/senior-strategy-analyst-debit-card-charlotte-nc/",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Vanguard",
+   "title": "Senior Technical Lead – Adobe Experience Manager (AEM) & Web",
+   "url": "https://www.vanguardjobs.com/job/23892357/senior-technical-lead-adobe-experience-manager-aem-web-charlotte-nc/",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Vanguard",
+   "title": "Technical Lead, MarTech Customer Data & Personalization Platforms",
+   "url": "https://www.vanguardjobs.com/job/23849044/technical-lead-martech-customer-data-personalization-platforms-malvern-pa/",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  },
+  {
+   "company": "Vanguard",
+   "title": "Vulnerability Management Analyst",
+   "url": "https://www.vanguardjobs.com/job/24056419/vulnerability-management-analyst-malvern-pa/",
+   "reason": "no-match",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "open": true
+  }
+ ]
+}

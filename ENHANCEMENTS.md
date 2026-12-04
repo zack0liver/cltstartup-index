@@ -32,6 +32,16 @@ The role filter matches titles against seven role types, so unusual titles are d
 should list excluded Charlotte titles that contain words like engineer, developer, product, data,
 analyst or architect in the run summary, so the filter can be tuned from real misses, not guesses.
 
+**Done 2026-12-04:** each corporate run lists, in its summary, Charlotte-area titles that look
+technical but match no role type, by employer, plus counts of titles left out by policy (leadership,
+vehicle, IT business systems). The running record is saved in `data/corporate-near-misses.json`
+(first and last day seen, whether still open, why it was left out; kept 120 days after last seen),
+committed with the feed. First run: 87 near misses, 22 left out by policy. ("Engineer II" was
+already kept.) Clear misses to consider: "Principal Engineer - Credit Karma", "Quality Assurance
+Engineer", "Network Engineer, Specialist", "Lead Data Loss Prevention (DLP) Engineer", "Senior
+Purple Team Analyst", "Vulnerability Management Analyst", "Manager, Embedded Platform Engineering".
+Most of the rest are Lowe's business analysts (ENH-029's question).
+
 ---
 
 ## ENH-010: Confirm job boards for sites that block automated visits

@@ -9,6 +9,10 @@
 //   node scripts/jobs/fetch-corporate.js --dry-run   build and report, write nothing
 //   node scripts/jobs/fetch-corporate.js --only "Lowe's"
 //   node scripts/jobs/fetch-corporate.js --out f.json --report f.md
+//
+// Also keeps data/corporate-near-misses.json (ENH-009): Charlotte-area titles the
+// role filter left out that still look technical, with the days first and last seen,
+// for tuning the filter in corporate.js. --near-misses f.json writes it elsewhere.
 // ============================================================
 'use strict';
 const fs = require('fs');
@@ -20,6 +24,9 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const UA = 'Mozilla/5.0 (compatible; careers-feed/1.0)';
 // An employer that can't be read keeps its last roles for at most this long.
 const KEEP_DAYS = 7;
+// Near misses not seen for this long are forgotten.
+const NEAR_MISS_DAYS = 120;
+const REASONS = { leadership: 'leadership', 'it-business': 'IT business systems', vehicle: 'vehicle engineering' };
 
 function args() {
   const a = process.argv.slice(2), o = {};
@@ -75,7 +82,9 @@ async function main() {
     employers = employers.filter(e => only.indexOf(e.name.toLowerCase()) !== -1);
   }
 
-  const fresh = [], failed = [], rows = [];
+  const nearFile = opt['near-misses'] ? path.resolve(opt['near-misses']) : path.join(ROOT, 'data', 'corporate-near-misses.json');
+  const prevNear = readJson(nearFile, { titles: [] });
+  const fresh = [], failed = [], rows = [], near = [], readOk = [];
   for (const e of employers) {
     const row = { company: e.name, status: 'ok', open: 0, sources: [] };
     let raw = [], broken = false;
@@ -107,6 +116,8 @@ async function main() {
     } else {
       row.last_ok = new Date(now).toISOString();
       const jobs = corp.selectJobs(raw, e.name, cfg.capPerEmployer);
+      corp.nearMisses(raw, e.name).forEach(m => near.push(m));
+      readOk.push(e.name);
       jobs.forEach(j => fresh.push(j));
       row.open = jobs.length;
       if (broken) row.status = 'partial';
@@ -127,7 +138,7 @@ async function main() {
     allRows.some(r => r.status === 'stale') ? '- **Not read for over ' + KEEP_DAYS + ' days, roles dropped:** ' + allRows.filter(r => r.status === 'stale').map(r => r.company).join(', ') : '',
     '', '| Employer | Status | Roles | Sources |', '|---|---|---|---|']
     .concat(allRows.map(r => '| ' + r.company + ' | ' + r.status + ' | ' + r.open + ' | ' + r.sources.join('; ') + ' |'))
-    .join('\n') + '\n';
+    .join('\n') + '\n' + nearMissReport(near);
   if (opt.report) fs.writeFileSync(opt.report, report);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
   console.log('\n' + jobs.length + ' corporate tech roles.');
@@ -135,7 +146,20 @@ async function main() {
   if (rows.length && rows.every(r => r.status === 'error')) {
     throw new Error('Every employer failed — feed left unchanged.');
   }
+  console.log(near.filter(m => m.reason === 'no-match').length + ' near-miss titles (no role type fits), ' +
+    near.filter(m => m.reason !== 'no-match').length + ' left out by policy.');
   if (opt.dryRun) { console.log('Dry run — nothing written.'); return; }
+
+  const titles = corp.mergeNearMisses(near, prevNear.titles, readOk, now, NEAR_MISS_DAYS);
+  if (JSON.stringify(titles) !== JSON.stringify(prevNear.titles)) {
+    fs.mkdirSync(path.dirname(nearFile), { recursive: true });
+    fs.writeFileSync(nearFile, JSON.stringify({
+      _help: 'Near misses for the Corporate tech role filter (ENH-009): Charlotte-area titles left out that look technical. ' +
+        'reason: no-match (no role type fits: tune ROLES in scripts/jobs/corporate.js), or leadership / it-business / vehicle (out by policy, ENH-024). ' +
+        'open: still listed at the last successful read. Forgotten ' + NEAR_MISS_DAYS + ' days after last seen.',
+      updated: new Date(now).toISOString(), titles: titles }, null, 1) + '\n');
+    console.log('Wrote ' + path.relative(ROOT, nearFile));
+  }
 
   const out = { generated: new Date(now).toISOString(), employers: allRows, jobs: jobs };
   const same = previous.generated && JSON.stringify(previous.jobs) === JSON.stringify(jobs) &&
@@ -144,6 +168,25 @@ async function main() {
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, JSON.stringify(out, null, 1) + '\n');
   console.log('Wrote ' + path.relative(ROOT, outFile));
+}
+
+// Run summary section: titles to look at for tuning, by employer; policy exclusions as counts.
+function nearMissReport(near) {
+  const miss = near.filter(m => m.reason === 'no-match');
+  const lines = ['', '### Near misses', '',
+    'Charlotte-area titles that look technical but match no role type. Tune `ROLES` in `scripts/jobs/corporate.js` from these; the running list is in `data/corporate-near-misses.json`.', ''];
+  if (!miss.length) lines.push('_None this run._');
+  const byCo = {};
+  miss.forEach(m => (byCo[m.company] = byCo[m.company] || []).push(m));
+  Object.keys(byCo).forEach(c => {
+    lines.push('- **' + c + '** (' + byCo[c].length + '): ' + byCo[c].map(m => m.title.replace(/\|/g, '/')).join('; '));
+  });
+  const policy = {};
+  near.filter(m => m.reason !== 'no-match').forEach(m => { policy[m.reason] = (policy[m.reason] || 0) + 1; });
+  if (Object.keys(policy).length) {
+    lines.push('', 'Left out by policy (ENH-024): ' + Object.keys(policy).map(r => (REASONS[r] || r) + ' ' + policy[r]).join(', ') + '.');
+  }
+  return lines.join('\n') + '\n';
 }
 
 main().catch(e => { console.error('FAILED: ' + (e && e.message ? e.message : e)); process.exit(1); });

@@ -30,15 +30,28 @@ const VEHICLE = /\b(adas|cae|e\/e|complete vehicle|pre-series|vehicle (systems|e
 const IT_BUSINESS = /\b(salesforce|sap|servicenow|workday|erp|crm|it business partner|business systems)\b/i;
 
 function roleOf(title) {
+  return classify(title).role;
+}
+
+// { role } for a kept title, else { role: '', reason } saying why it was left out:
+// 'leadership', 'it-business', 'vehicle' (out by policy) or 'no-match' (no role type fits).
+function classify(title) {
   const t = String(title || '');
-  if (!t || LEADERSHIP.test(t) || IT_BUSINESS.test(t)) return '';
-  const hit = ROLES.find(([, re]) => re.test(t));
-  if (!hit) return '';
+  if (!t) return { role: '', reason: 'no-match' };
+  if (LEADERSHIP.test(t)) return { role: '', reason: 'leadership' };
+  if (IT_BUSINESS.test(t)) return { role: '', reason: 'it-business' };
   // Vehicle engineering is out, product roles about vehicle hardware included;
   // digital products that merely mention vehicles ("Vehicle Transaction Platform") stay.
-  if (VEHICLE.test(t)) return '';
-  return hit[0];
+  if (VEHICLE.test(t)) return { role: '', reason: 'vehicle' };
+  const hit = ROLES.find(([, re]) => re.test(t));
+  if (!hit) return { role: '', reason: 'no-match' };
+  return { role: hit[0] };
 }
+
+// ── Near misses (ENH-009) ────────────────────────────────────
+// Charlotte-area titles the role filter left out that still look technical, so the
+// filter can be tuned from real misses ("Technology Analyst", "Engineer II").
+const TECHISH = /\b(engineer(ing)?|developer|development|product|data|analyst|analytics|architect(ure)?|scien(ce|tist)|technolog(y|ist)|technical|software|cloud|digital|devops|systems?|programmer|cyber|security|ai|ml|automation)\b|\bIT\b/i;
 
 // ── Readers ──────────────────────────────────────────────────
 // Each returns { jobs: [{ id, title, url, locations, posted, inArea }], requests }.
@@ -216,6 +229,48 @@ function phenomSearch(html) {
 // ── Normalising ──────────────────────────────────────────────
 
 // Charlotte-area key tech roles only, newest first, at most `cap` per employer.
+function inArea(j) {
+  return lib.placeOf({ locations: j.locations }).charlotte || !!j.inArea;
+}
+
+// [{ company, title, url, reason }], one per distinct title, sorted by title.
+function nearMisses(raw, employer) {
+  const seen = new Set();
+  const out = [];
+  raw.forEach(j => {
+    const title = String(j.title || '').replace(/\s+/g, ' ').trim();
+    if (!title || !TECHISH.test(title) || !inArea(j)) return;
+    const c = classify(title);
+    if (c.role) return;
+    const k = title.toLowerCase();
+    if (seen.has(k)) return;
+    seen.add(k);
+    out.push({ company: employer, title: title, url: j.url || '', reason: c.reason });
+  });
+  return out.sort((a, b) => a.title.localeCompare(b.title));
+}
+
+// Keeps a running record across runs: first and last day each near miss was seen,
+// dropping titles not seen for `keepDays`. Employers not read this run (failed or
+// left out with --only) keep their entries as they were.
+function mergeNearMisses(fresh, previous, readCompanies, now, keepDays) {
+  const today = new Date(now).toISOString().slice(0, 10);
+  const cutoff = new Date(now - (keepDays || 120) * 86400000).toISOString().slice(0, 10);
+  const key = m => (m.company + '|' + m.title).toLowerCase();
+  const byKey = new Map();
+  (previous || []).forEach(m => byKey.set(key(m), Object.assign({}, m)));
+  fresh.forEach(m => {
+    const old = byKey.get(key(m));
+    byKey.set(key(m), { company: m.company, title: m.title, url: m.url, reason: m.reason,
+      first_seen: (old && old.first_seen) || today, last_seen: today });
+  });
+  const read = new Set(readCompanies);
+  return Array.from(byKey.values())
+    .filter(m => m.last_seen >= cutoff)
+    .map(m => Object.assign(m, { open: m.last_seen === today || (!read.has(m.company) && !!m.open) }))
+    .sort((a, b) => a.company.localeCompare(b.company) || a.title.localeCompare(b.title));
+}
+
 function selectJobs(raw, employer, cap) {
   const seen = new Set();
   const out = [];
@@ -224,8 +279,7 @@ function selectJobs(raw, employer, cap) {
     if (!title || !j.url) return;
     const role = roleOf(title);
     if (!role) return;
-    const place = lib.placeOf({ locations: j.locations });
-    if (!place.charlotte && !j.inArea) return;
+    if (!inArea(j)) return;
     const key = employer + ':' + (j.id || j.url);
     const dupe = (title + '|' + (j.locations || []).join(',')).toLowerCase();
     if (seen.has(key) || seen.has(dupe)) return;
@@ -244,4 +298,4 @@ function selectJobs(raw, employer, cap) {
     .slice(0, cap || 25);
 }
 
-module.exports = { ROLES, roleOf, READERS, workdayPosted, selectJobs };
+module.exports = { ROLES, roleOf, classify, READERS, workdayPosted, selectJobs, nearMisses, mergeNearMisses };
