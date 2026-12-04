@@ -174,6 +174,10 @@ ceiling on the startup view. Growing the directory (outreach, the submit form, s
 lists such as NC IDEA grant recipients, accelerator cohorts and GrepBeat's coverage for Charlotte
 companies not yet listed) grows the Careers page automatically.
 
+
+**Started 2026-12-04:** first sweep in `DIRECTORY-CANDIDATES.md`: 8 Charlotte startups with a
+source for the location (SetSale, Sevii, Petfolk, Amissa, Genesis 1 Technologies, 24HRPR, Capwave,
+Inolyt), 9 more to confirm, and the lists still to sweep. Approve in the sheet; the feeds follow.
 ---
 
 ## ENH-021: Limits of the plain careers-page reader
