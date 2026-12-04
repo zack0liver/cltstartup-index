@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T12:53:06.571Z",
+ "generated": "2026-12-04T19:26:57.716Z",
  "algorithm": "jobs-1",
  "companies": [
   {
@@ -22,7 +22,7 @@
    "company": "Skiptown",
    "ecosystem": false,
    "status": "board",
-   "open": 8,
+   "open": 7,
    "ats": "breezy",
    "board_url": "https://skipper.breezy.hr"
   },
@@ -30,7 +30,7 @@
    "company": "Field Materials",
    "ecosystem": false,
    "status": "board",
-   "open": 7,
+   "open": 6,
    "ats": "ashby",
    "board_url": "https://jobs.ashbyhq.com/fieldmaterials"
   },
@@ -71,6 +71,14 @@
    "board_url": "https://jobs.ashbyhq.com/aiwyn"
   },
   {
+   "company": "Craftwork",
+   "ecosystem": false,
+   "status": "board",
+   "open": 4,
+   "ats": "yc",
+   "board_url": "https://www.ycombinator.com/companies/craftwork/jobs"
+  },
+  {
    "company": "LeanTaaS",
    "ecosystem": false,
    "status": "board",
@@ -79,28 +87,20 @@
    "board_url": "https://jobs.lever.co/leantaas"
   },
   {
-   "company": "FastBreak.ai",
-   "ecosystem": false,
-   "status": "board",
-   "open": 3,
-   "ats": "workable",
-   "board_url": "https://apply.workable.com/fastbreak-ai"
-  },
-  {
    "company": "Pet Screening",
    "ecosystem": false,
    "status": "board",
-   "open": 3,
+   "open": 4,
    "ats": "rippling",
    "board_url": "https://ats.rippling.com/pet-screening-job-board/jobs"
   },
   {
-   "company": "Craftwork",
+   "company": "FastBreak.ai",
    "ecosystem": false,
    "status": "board",
    "open": 2,
-   "ats": "yc",
-   "board_url": "https://www.ycombinator.com/companies/craftwork/jobs"
+   "ats": "workable",
+   "board_url": "https://apply.workable.com/fastbreak-ai"
   },
   {
    "company": "Old Well Labs",
@@ -974,6 +974,110 @@
  ],
  "jobs": [
   {
+   "key": "greenhouse:5311544007",
+   "company": "AvidXchange",
+   "title": "Revenue Enablement Manager II, Supplier",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5311544007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "2026-12-04T13:55:02.000Z",
+   "first_seen": "2026-12-04T19:26:57.716Z"
+  },
+  {
+   "key": "yc:127445",
+   "company": "Craftwork",
+   "title": "Inbound Sales Representative",
+   "url": "https://www.ycombinator.com/companies/craftwork/jobs/4gJLnLo-inbound-sales-representative",
+   "location": "MX / Remote (MX)",
+   "charlotte": false,
+   "remote": true,
+   "team": "Sales",
+   "type": "Full-time",
+   "posted": "",
+   "first_seen": "2026-12-04T19:26:57.716Z"
+  },
+  {
+   "key": "yc:127428",
+   "company": "Craftwork",
+   "title": "Project Coordinator",
+   "url": "https://www.ycombinator.com/companies/craftwork/jobs/LxlH1nl-project-coordinator",
+   "location": "MX / Remote (MX)",
+   "charlotte": false,
+   "remote": true,
+   "team": "Customer",
+   "type": "Full-time",
+   "posted": "",
+   "first_seen": "2026-12-04T19:26:57.716Z"
+  },
+  {
+   "key": "yc:127447",
+   "company": "Craftwork",
+   "title": "Weekend Sales & Support",
+   "url": "https://www.ycombinator.com/companies/craftwork/jobs/jhkxHf3-weekend-sales-support",
+   "location": "MX / Remote (MX)",
+   "charlotte": false,
+   "remote": true,
+   "team": "Sales",
+   "type": "Contract",
+   "posted": "",
+   "first_seen": "2026-12-04T19:26:57.716Z"
+  },
+  {
+   "key": "greenhouse:4760381005",
+   "company": "Monetary",
+   "title": "Customer Support Associate",
+   "url": "https://job-boards.greenhouse.io/monetary/jobs/4760381005",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Customer",
+   "type": "",
+   "posted": "2026-12-03T15:18:06.000Z",
+   "first_seen": "2026-12-04T19:26:57.716Z"
+  },
+  {
+   "key": "greenhouse:4760380005",
+   "company": "Monetary",
+   "title": "Sales Development Representative",
+   "url": "https://job-boards.greenhouse.io/monetary/jobs/4760380005",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "2026-12-03T15:17:23.000Z",
+   "first_seen": "2026-12-04T19:26:57.716Z"
+  },
+  {
+   "key": "rippling:eebe4f26-e726-43fb-819b-418898ef863e",
+   "company": "Pet Screening",
+   "title": "Copy of Product Designer",
+   "url": "https://ats.rippling.com/pet-screening-job-board/jobs/eebe4f26-e726-43fb-819b-418898ef863e",
+   "location": "Mooresville, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Product & Design",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-12-04T19:26:57.716Z"
+  },
+  {
+   "key": "rippling:15f1a8d5-c9a0-43fd-8cfd-90583681c84a",
+   "company": "Pet Screening",
+   "title": "Revenue Strategy Analyst",
+   "url": "https://ats.rippling.com/pet-screening-job-board/jobs/15f1a8d5-c9a0-43fd-8cfd-90583681c84a",
+   "location": "Remote (United States)",
+   "charlotte": false,
+   "remote": true,
+   "team": "Marketing",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-12-04T19:26:57.716Z"
+  },
+  {
    "key": "greenhouse:5234647007",
    "company": "AvidXchange",
    "title": "Principal Data Engineer",
@@ -1052,19 +1156,6 @@
    "first_seen": "2026-11-30T14:10:07.243Z"
   },
   {
-   "key": "yc:118231",
-   "company": "Craftwork",
-   "title": "Brand Design Intern",
-   "url": "https://www.ycombinator.com/companies/craftwork/jobs/ZHGXyxX-brand-design-intern",
-   "location": "Charlotte, NC, US",
-   "charlotte": true,
-   "remote": false,
-   "team": "Product & Design",
-   "type": "Internship",
-   "posted": "",
-   "first_seen": "2026-11-30T05:34:03.113Z"
-  },
-  {
    "key": "yc:120531",
    "company": "Craftwork",
    "title": "Head of Marketing",
@@ -1074,19 +1165,6 @@
    "remote": false,
    "team": "Marketing",
    "type": "Full-time",
-   "posted": "",
-   "first_seen": "2026-11-30T05:34:03.113Z"
-  },
-  {
-   "key": "rippling:00c3ec0a-c60f-46a7-8899-9bcd07579267",
-   "company": "Pet Screening",
-   "title": "Multimedia Designer",
-   "url": "https://ats.rippling.com/pet-screening-job-board/jobs/00c3ec0a-c60f-46a7-8899-9bcd07579267",
-   "location": "Mooresville, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Marketing",
-   "type": "",
    "posted": "",
    "first_seen": "2026-11-30T05:34:03.113Z"
   },
@@ -1208,19 +1286,6 @@
    "first_seen": "2026-11-30T05:07:31.071Z"
   },
   {
-   "key": "greenhouse:4747553005",
-   "company": "Monetary",
-   "title": "Customer Support Associate",
-   "url": "https://job-boards.greenhouse.io/monetary/jobs/4747553005",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Customer",
-   "type": "",
-   "posted": "2026-10-26T14:09:52.000Z",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
    "key": "greenhouse:4747839005",
    "company": "Monetary",
    "title": "Enterprise Account Executive",
@@ -1257,19 +1322,6 @@
    "team": "Sales",
    "type": "",
    "posted": "2026-10-26T20:50:58.000Z",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "greenhouse:4747833005",
-   "company": "Monetary",
-   "title": "Sales Development Representative",
-   "url": "https://job-boards.greenhouse.io/monetary/jobs/4747833005",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Sales",
-   "type": "",
-   "posted": "2026-10-26T20:45:39.000Z",
    "first_seen": "2026-11-30T05:07:31.071Z"
   },
   {
@@ -1413,19 +1465,6 @@
    "team": "Customer",
    "type": "",
    "posted": "2026-11-13T18:00:24.000Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
-   "key": "greenhouse:5281414007",
-   "company": "AvidXchange",
-   "title": "PA (Payment Accelerator) Account Manager",
-   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5281414007",
-   "location": "Charlotte, North Carolina, United States",
-   "charlotte": true,
-   "remote": false,
-   "team": "Sales",
-   "type": "",
-   "posted": "2026-11-16T20:25:02.000Z",
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
@@ -1624,19 +1663,6 @@
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
-   "key": "workable:69DF1CC34F",
-   "company": "FastBreak.ai",
-   "title": "Vice President, Marketing",
-   "url": "https://apply.workable.com/j/69DF1CC34F",
-   "location": "Charlotte, North Carolina, United States",
-   "charlotte": true,
-   "remote": false,
-   "team": "Marketing",
-   "type": "",
-   "posted": "2026-11-17T00:00:00.000Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
    "key": "breezy:33df9c98cb43",
    "company": "Laundry2U/Laundrolabs",
    "title": "Clothing Care Associate (Mon-Thurs) 4:00p-12:00p",
@@ -1724,7 +1750,7 @@
    "remote": false,
    "team": "Operations",
    "type": "Full-time",
-   "posted": "2026-11-24T15:58:24.552Z",
+   "posted": "2026-12-04T15:47:14.894Z",
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
@@ -1738,19 +1764,6 @@
    "team": "Operations",
    "type": "Full-time",
    "posted": "2026-07-21T13:53:52.151Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
-   "key": "breezy:90eeb94db3a3",
-   "company": "Skiptown",
-   "title": "Dog Daycare Attendant",
-   "url": "https://skipper.breezy.hr/p/90eeb94db3a3-dog-daycare-attendant",
-   "location": "Denver, CO",
-   "charlotte": false,
-   "remote": false,
-   "team": "Operations",
-   "type": "Part-time",
-   "posted": "2026-11-19T20:44:07.285Z",
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
@@ -1815,7 +1828,7 @@
    "remote": false,
    "team": "Customer",
    "type": "Part-time",
-   "posted": "2026-11-16T15:48:58.936Z",
+   "posted": "2026-12-03T14:55:04.817Z",
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
@@ -1907,19 +1920,6 @@
    "team": "Customer",
    "type": "Full-time",
    "posted": "2026-10-29T20:51:42.042Z",
-   "first_seen": "2026-11-30T04:29:43.646Z"
-  },
-  {
-   "key": "ashby:c5b85820-2780-441f-9a05-f46ac275920c",
-   "company": "Field Materials",
-   "title": "Event Marketing Manager",
-   "url": "https://jobs.ashbyhq.com/fieldmaterials/c5b85820-2780-441f-9a05-f46ac275920c",
-   "location": "Remote · United States",
-   "charlotte": false,
-   "remote": true,
-   "team": "Marketing",
-   "type": "Full-time",
-   "posted": "2026-09-03T21:50:41.225Z",
    "first_seen": "2026-11-30T04:29:43.646Z"
   },
   {
@@ -2079,6 +2079,24 @@
    "Skiptown": 8,
    "Aiwyn": 4,
    "Field Materials": 7,
+   "Old Well Labs": 2,
+   "Siftwell Analytics": 1
+  },
+  "2026-12-04": {
+   "AvidXchange": 19,
+   "Craftwork": 4,
+   "Monetary": 14,
+   "Pet Screening": 4,
+   "LeanTaaS": 4,
+   "PairPEO": 1,
+   "Botsplash": 5,
+   "CLT Startup House": 1,
+   "Tradier": 1,
+   "FastBreak.ai": 2,
+   "Laundry2U/Laundrolabs": 6,
+   "Skiptown": 7,
+   "Aiwyn": 4,
+   "Field Materials": 6,
    "Old Well Labs": 2,
    "Siftwell Analytics": 1
   }
