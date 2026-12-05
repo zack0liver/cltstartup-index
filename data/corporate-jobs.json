@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-04T23:53:37.020Z",
+ "generated": "2026-12-05T18:58:09.184Z",
  "employers": [
   {
    "company": "Intuit / Credit Karma",
    "status": "ok",
    "open": 13,
    "sources": [
-    "radancy: 53 listed, 1 request(s)"
+    "radancy: 52 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-04T23:53:37.020Z"
+   "last_ok": "2026-12-05T18:58:09.184Z"
   },
   {
    "company": "Scout Motors",
@@ -17,7 +17,7 @@
    "sources": [
     "greenhouse: 200 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-04T23:53:37.020Z"
+   "last_ok": "2026-12-05T18:58:09.184Z"
   },
   {
    "company": "LendingTree",
@@ -27,7 +27,7 @@
     "greenhouse: 22 listed, 1 request(s)",
     "smartrecruiters: 9 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-04T23:53:37.020Z"
+   "last_ok": "2026-12-05T18:58:09.184Z"
   },
   {
    "company": "Lowe's",
@@ -36,7 +36,7 @@
    "sources": [
     "phenomsearch: 163 listed, 2 request(s)"
    ],
-   "last_ok": "2026-12-04T23:53:37.020Z"
+   "last_ok": "2026-12-05T18:58:09.184Z"
   },
   {
    "company": "Vanguard",
@@ -45,7 +45,7 @@
    "sources": [
     "mcloud: 334 listed, 4 request(s)"
    ],
-   "last_ok": "2026-12-04T23:53:37.020Z"
+   "last_ok": "2026-12-05T18:58:09.184Z"
   },
   {
    "company": "Microsoft",
@@ -58,6 +58,16 @@
   }
  ],
  "jobs": [
+  {
+   "key": "Vanguard:24287361",
+   "company": "Vanguard",
+   "title": "Senior AI Engineer",
+   "url": "https://www.vanguardjobs.com/job/24287361/senior-ai-engineer-dallas-tx/",
+   "location": "Charlotte, NC",
+   "role": "Data & AI",
+   "posted": "2026-12-04T00:00:00.000Z",
+   "first_seen": "2026-12-05T18:58:09.184Z"
+  },
   {
    "key": "Lowe's:JR-02596329",
    "company": "Lowe's",
@@ -96,16 +106,6 @@
    "location": "Charlotte, North Carolina, United States",
    "role": "Software Engineering",
    "posted": "2026-12-04T10:17:37-05:00",
-   "first_seen": "2026-12-04T19:27:15.546Z"
-  },
-  {
-   "key": "Vanguard:23726834",
-   "company": "Vanguard",
-   "title": "Technology Leadership Program –Data Science and AI (Scientist) - NC",
-   "url": "https://www.vanguardjobs.com/job/23726834/technology-leadership-program-data-science-and-ai-scientist-nc-charlotte-nc/",
-   "location": "Charlotte, NC",
-   "role": "Data & AI",
-   "posted": "2026-08-27T00:00:00.000Z",
    "first_seen": "2026-12-04T19:27:15.546Z"
   },
   {
