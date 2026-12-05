@@ -1,8 +1,48 @@
 {
- "generated": "2026-12-04T19:10:50.216Z",
+ "generated": "2026-12-05T18:48:08.855Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "articles": [
+  {
+   "company": "NC IDEA",
+   "companies": [
+    "NC IDEA"
+   ],
+   "title": "Conover robotics startup Kathedra awarded $50,000 NC IDEA grant",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQVW42ankwd3k1MVJXa2VrRUlqOWxJYjFWTFlOOTZLMjVtMXVMWTY4OWx1SVVMTk11N3NjMy00aDk1bWVCZVZFekFCaXVjWEl2T21YU1k3dngyelM4V01kZC15OFNBbHhlS1lwN1NGWVVUNDFEeFphM0ZIc2FJaFdXT0xranBncUhtTlVfRy1xTzVONDNrQ1FCT1I3TQ",
+   "source": "Hickory Daily Record",
+   "source_url": "https://hickoryrecord.com",
+   "published": "2026-12-05T17:45:00.000Z",
+   "score": 59,
+   "why": [
+    "name:100%",
+    "context-search",
+    "keyword:grant",
+    "not-charlotte"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
+  },
+  {
+   "company": "NC IDEA",
+   "companies": [
+    "NC IDEA"
+   ],
+   "title": "NC IDEA to hold free Charlotte info session on Spring 2027 s...",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOVmR3Y0ZfV1MxTExRalZmNEtQcmZPaXBYTm0yZG5iVkpVM3NyLWpJOEVfWURBQkY1c2hhZnRZSmoxSnk0bFlaNHdWN1Q5N0t4NEhKSjRJSWtEb1RtOGg1NXpHUlhQWkZhMklsYzNoQlZiN0NybFFjNXVfbUQ0M3hJRUFxalNUV1o0bVQ0bWFzMHAwblMzSDJObFAwSUZ6Y0FxM1ROVGNybTZlc21SX3lPSzlBTkEzRjJ0UGpv",
+   "source": "QCity Metro",
+   "source_url": "https://www.qcitymetro.com",
+   "published": "2026-12-05T15:44:12.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "context-search",
+    "local-search",
+    "charlotte-in-title",
+    "local-publisher",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
+  },
   {
    "company": "GrepBeat",
    "companies": [
@@ -12,7 +52,7 @@
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPVjVmNzVGMW5hdmUzSVE2N3dFM1ptTVdsRlU5Uk5GSDBOLWpweU9EdkdmZnRiWmVTZ2RqY0JBV19xUUFEeGt1RUtFSzVxRGNzcUtoNEFWcnVjRW5oNkc2Z29QVDB6MHdUdU9Yb1k5TjZMdUhlMDVxNUp3OUltS3NISGRZNHlyNFU0U3pzclkyV0dpelVORDhoQVZ2d01KNldlY1dlRHdRUzJURWtwRFB0b1YwUQ",
    "source": "GrepBeat",
    "source_url": "https://grepbeat.com",
-   "published": "2026-12-04T15:57:05.000Z",
+   "published": "2026-12-04T21:46:57.000Z",
    "score": 100,
    "why": [
     "name:100%",
@@ -37,7 +77,6 @@
    "why": [
     "name:100%",
     "context-search",
-    "local-search",
     "keyword:grant",
     "headline-subject",
     "not-charlotte"
@@ -70,18 +109,19 @@
     "AvidXchange"
    ],
    "title": "New AvidXchange Study Shows ERP Providers Are Racing to Embed AP Payments",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOM0FXenBNUVdid0J0NmZ3QmFvckp1akNybU1qRDVKNjJ2bTlQYWpoSzNtRFFPdlQtQW9hek53VUhWQU5OQkp5Tm84MURUSmxQYy0zMmxJbTdoYzNpa2J6akNiTU9LOS1qLUpmem9qWXJXMUJIZWRPb2owY1ZTVG1fRTE3OFVnQlhzYUZOR0trb1pVMGlIcFNFc0FIR3p4SXRmSFdF",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com",
-   "published": "2026-12-03T18:08:00.000Z",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOdG1YR1FlQk9iQ1RvZUpzVktyNEdmd3R0V2pWVU03WldYcm52U2FLVHNYZldyaGZoSk1sckV1eWhrRXJFaTh2Yk44Mm95ZUI2aGlrS1RmaHhLRHg3NW5JNlM4Yk1qcW5pc0NRd2NCQjM3ZEtfQjBQWG5TRVdFS1R6LUYyUHlfNUdnRU1HeVE1ejlFTVZ3SGZwRTIxdlh3WVdKeVBLa1BWaG0xS3BHbGNPcnNacE9kbER6VlBwZ3dyWTVBQXd2Zk5zNXBHeXc",
+   "source": "StreetInsider",
+   "source_url": "https://www.streetinsider.com",
+   "published": "2026-12-03T18:09:44.000Z",
    "score": 100,
    "why": [
     "name:100%",
+    "domain-search",
     "keyword:payments",
     "brand-spelling",
     "maybe-other-name"
    ],
-   "first_seen": "2026-12-04T19:10:50.216Z"
+   "first_seen": "2026-12-05T18:48:08.855Z"
   },
   {
    "company": "The Pearl",
@@ -93,11 +133,10 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-12-02T19:06:00.000Z",
-   "score": 100,
+   "score": 89,
    "why": [
     "name:10%",
     "context-search",
-    "local-search",
     "keyword:atrium health"
    ],
    "first_seen": "2026-12-03T12:40:55.954Z"
@@ -168,7 +207,7 @@
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOcUd1LTA4TzdEMEZ6XzZTWE90RGczT0E4dkZDeEJ5ajNyaEk5Y0NoMEZ0UU84b0h3UzVHRHJVSG9sT3E2djA3TXdzdlRFN1pfd0RrYkRGNmVXUTBUNWRhMmNUVUU5LUdibjFvZnNlNXFsZDNHTjlGa3ptSHlhRzE5UlhSSzhaTV9WMThTZW9DdXlwUE9USHIzdXJueHhwY0MwZ2tjT2pKY1FTbDBrZGNqd1RR",
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
-   "published": "2026-12-02T01:52:27.000Z",
+   "published": "2026-12-02T01:56:27.000Z",
    "score": 59,
    "why": [
     "name:100%",
@@ -414,24 +453,6 @@
    "first_seen": "2026-11-30T03:34:00.706Z"
   },
   {
-   "company": "AvidXchange",
-   "companies": [
-    "AvidXchange"
-   ],
-   "title": "AvidXchange Announces Winners of 2026 Change Maker Awards",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPQVRlRDZOUE5JTUVLdzdJUmNkZVctZW1YOUlFaHVjbGIxcnVoS0Y0QW1rRExZOGN1VFNpb3FHT2doVzZrM2E2NHFEM3h4cjRpNC1nNUdsc1pUTEZ0ZW5DVlpsU1ljdWpzSURqZ0ZORjhJaEdFM1k2Ulc2MmNhZmdteXV6NXJMQmpoVTZrZnJfdmVrWXR2R3FHblA5VFZ4OUszTEM0RkNaM3IxUG12THFfaFlmX1NGRGQ4YXl5anZvRGVmWWMtZG9XMlRZVl9nQQ",
-   "source": "GlobeNewswire",
-   "source_url": "https://www.globenewswire.com",
-   "published": "2026-11-20T15:35:21.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "brand-spelling",
-    "headline-subject"
-   ],
-   "first_seen": "2026-12-04T19:10:50.216Z"
-  },
-  {
    "company": "Passport",
    "companies": [
     "Passport"
@@ -469,6 +490,24 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "AvidXchange Announces Winners of 2026 Change Maker Awards",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORHNvQUpXNEZ4QTRuRkdPb2NTOEtKYWlFckhXLVk2RzhhODNib3NLLWQ5NTVrV09jVUE3SlZsR2UzMkdzRmVILTNkZk1qaGVqSGwxRFhGalVNVkx6WnctMHBzRmpVNVNvOG5qNXFvUFlUNW1TNTI4YTFVMkVqSWpsQ0tCeUt4RDhHZ0F1MV9tWk1mcjMycGgtdlFKZ01LTkZ4djJaSldUSjM",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com",
+   "published": "2026-11-20T08:00:00.000Z",
+   "score": 88,
+   "why": [
+    "name:100%",
+    "brand-spelling",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
+  },
+  {
    "company": "ekos",
    "companies": [
     "ekos"
@@ -494,24 +533,6 @@
    "companies": [
     "AvidXchange"
    ],
-   "title": "AvidXchange Research Identifies Seven Trends That Will Shape Finance in 2027",
-   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNMzNlbUE0ZDZYakdBSlJiVGgtZ0htZi1zZDBERmZxVlQzdDZPT1AxalZCR3dya216X0JSQnZKOEpfTldQbW52djctME9QV1kxLVkwWHhGV3FvRjRJMzBvdFNrTFNUQTdYM3JCUDVfRGc4UmFDTVY2VnR6Z1FRdExqUWZsS216RDAyc0JMRllmRFpQekt1UWNoRmV1bU51bFRORmtoeXpPVENTOXY2Z3phUkhtUkVodHlNTkhhLUR5cHBVb284X3dYTFhfNW5FbVc5eV9DQWdOMjhKbk1CZFBuZFlkbnk0TWM",
-   "source": "GlobeNewswire",
-   "source_url": "https://www.globenewswire.com",
-   "published": "2026-11-19T08:00:00.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "brand-spelling",
-    "maybe-other-name"
-   ],
-   "first_seen": "2026-12-04T19:10:50.216Z"
-  },
-  {
-   "company": "AvidXchange",
-   "companies": [
-    "AvidXchange"
-   ],
    "title": "TPG and Corpay agree to take BILL private in a $6 billion deal, repeating their AvidXchange playbook",
    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9ZenhiMXRjVjRsekQtS1hpYWs2dFB6WE5KLVd0RGhOWmlXVHloZ1pCZldUWDJfM3VTeDQ5UGZBYXhJYndoeXFMOHFXU2dOb2ZwS2FsNWxSd1NsWG40WDhaTzhINHRmX2VMdlA4",
    "source": "CEO Economy",
@@ -524,6 +545,27 @@
     "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "AvidXchange Research Identifies Seven Trends That Will Shape Finance in 2027",
+   "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOMzZiTWo5SUpaamNTX2VJbVZ5ZnZRTWlTMC16SEE4Zk9PczhkV3IwTDlrNmZOOVMzeFpVUEc5SXZheVBkRnd5OURqcDNKWGRsNFdqbWFyNXdnMnY5WHNaVXNjbk1VVldsRk91ZXdYVHlJRW5LR05qdWQ4Wk1mQVdoN241M1lUSnpzdGRhNmhuZTAtUlZ0N2Y5am9VVU00d2pCUnVBQTdiRGdlVUtmU25FMkpwNkx6NVByNWcwaFZ0WnE0aVlRUFp5dFEzRUZoVG1VaDZBbmZjOW5Ia3E4Z1d3NTJOdW9xUU1wSU9JeGE0MmhrdEVpdXBiRlFLOFd2NEdKRkM4TU9VdzUyUQ",
+   "source": "WBOC TV",
+   "source_url": "https://www.wboc.com",
+   "published": "2026-11-19T08:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
+    "brand-spelling",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
   },
   {
    "company": "Frontier Growth",
@@ -613,7 +655,7 @@
    "published": "2026-11-17T14:00:00.000Z",
    "score": 100,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "keyword:deal hunting+shopping app+consumer",
     "brand-capitals",
@@ -678,6 +720,24 @@
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
+  },
+  {
+   "company": "Finzly",
+   "companies": [
+    "Finzly"
+   ],
+   "title": "Finzly Appoints Paul Finch to Board",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOVXdBWTNQeXZRMk03aFM1R05WMlFwb3dzeFZDbWhuZFBtempDNk5lZENrNTZuYUNnZnVSLUdEUV9yNEpaSXk0TzFFS0pGVEpwa0h6N1pjOFlSWlNvOHluN2N4VU5Bek9jX2hwMmtWVWF1QlEydnJnZGkya0haWVhOUDc2T0pOVmwxLWhHeg",
+   "source": "Wisevoter",
+   "source_url": "https://wisevoter.com",
+   "published": "2026-11-16T08:00:00.000Z",
+   "score": 93,
+   "why": [
+    "name:100%",
+    "context-search",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
   },
   {
    "company": "The Pearl",
@@ -765,9 +825,9 @@
    "source": "Physics World",
    "source_url": "https://physicsworld.com",
    "published": "2026-11-14T04:11:48.000Z",
-   "score": 59,
+   "score": 58,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "headline-subject"
    ],
@@ -861,7 +921,6 @@
    "score": 59,
    "why": [
     "name:100%",
-    "local-search",
     "about:ecosystem",
     "local-publisher",
     "headline-subject",
@@ -908,24 +967,22 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
-   "company": "LeanTaaS",
+   "company": "Petfolk",
    "companies": [
-    "LeanTaaS"
+    "Petfolk"
    ],
-   "title": "LeanTaaS buys LookDeep to bring vision AI to hospital rooms",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQQ0VhQTJNUWVmUmtRVy13TWpkRjF5eEdQUEcyaEVGT2pBeFFGcWxfS1gzMXMtLWpSb21Hb09FeDlxU1YwYWZBTkJoQmJ0ZUNlMWhsb1ZIZWNXZkFoaVgyZjBwT053U1Rvb2RfQzdsZHpzbG9PWS1naVk4N21UMU45WERYNHZsTnBWVlNNcVNtOS1HRk5qZWUyTw",
-   "source": "Dealroom",
-   "source_url": "https://app.dealroom.co",
-   "published": "2026-11-03T17:44:37.000Z",
-   "score": 100,
+   "title": "New-to-market vet Petfolk opening in Whole Foods-anchored Midlothian shopping center this week",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOUlR3d285T3RMNEIzT1JmUXM2ajBoQnZGeG1PT0dscERlN3NOa2poZnBlSlF2dURVQk5HSkp4b2ZYYzg2R25yYm9CcF9VajYzQ1AtaGs4RTVJT3d4WE5US3VCZ2pUeko2c1Q4d056YnRWWHQxYnNhZWpFWjlXWGdqejBHSExuYldlbVFjeGJPbTlJVUFVbkxaVmJXdDJBT0tvNWJHZXhuR0c1czNmNnhqNm1NXzZnQ3VrcGcyVW5rVTlCRUR1T043aDlHelI4ZmhO",
+   "source": "Richmond BizSense",
+   "source_url": "https://richmondbizsense.com",
+   "published": "2026-11-04T08:00:00.000Z",
+   "score": 96,
    "why": [
-    "name:100%",
+    "name:74%",
     "context-search",
-    "keyword:hospital",
-    "brand-spelling",
-    "headline-subject"
+    "local-search"
    ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
+   "first_seen": "2026-12-05T18:48:08.855Z"
   },
   {
    "company": "Frontier Growth",
@@ -978,6 +1035,26 @@
    "why": [
     "name:100%",
     "keyword:iqueue+healthcare",
+    "brand-spelling",
+    "headline-subject"
+   ],
+   "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "LeanTaaS",
+   "companies": [
+    "LeanTaaS"
+   ],
+   "title": "LeanTaaS buys LookDeep to bring vision AI to hospital rooms",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQQ0VhQTJNUWVmUmtRVy13TWpkRjF5eEdQUEcyaEVGT2pBeFFGcWxfS1gzMXMtLWpSb21Hb09FeDlxU1YwYWZBTkJoQmJ0ZUNlMWhsb1ZIZWNXZkFoaVgyZjBwT053U1Rvb2RfQzdsZHpzbG9PWS1naVk4N21UMU45WERYNHZsTnBWVlNNcVNtOS1HRk5qZWUyTw",
+   "source": "Dealroom",
+   "source_url": "https://app.dealroom.co",
+   "published": "2026-11-03T08:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "context-search",
+    "keyword:hospital",
     "brand-spelling",
     "headline-subject"
    ],
@@ -1113,12 +1190,9 @@
    "source": "WCCB Charlotte",
    "source_url": "https://www.wccbcharlotte.com",
    "published": "2026-10-29T07:00:00.000Z",
-   "score": 100,
+   "score": 70,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
     "local-publisher"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -1159,6 +1233,43 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
+   "company": "Sevii",
+   "companies": [
+    "Sevii"
+   ],
+   "title": "Carahsoft to Distribute Sevii’s Autonomous AI Cyber Defense Platform to Government",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPcEtZYUVSMHJabVJ0QU1xN1E5NlFFT1hIcExlZjZFWkN6ZHpLMEY4UFBEWVlzWjVBd1BuRHJTNFBPZWVLaXBTR2ZSOHd4VXc0QUtUX3BvaWdrckpmUHR0bTNSSHk3QUs2SGVnek5uX0xFMm1nckRVOTREM3hUQTlwRWxLeEM3RWlMZmtsWHAweTFuWXQ2RWlPRWJoUTQzUmlYN2hsWkxWbHpFdnI1eVRFRlFB",
+   "source": "ExecutiveBiz",
+   "source_url": "https://www.executivebiz.com",
+   "published": "2026-10-29T07:00:00.000Z",
+   "score": 67,
+   "why": [
+    "name:34%",
+    "context-search",
+    "about:autonomous+defense",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
+  },
+  {
+   "company": "Petfolk",
+   "companies": [
+    "Petfolk"
+   ],
+   "title": "Petfolk Joins Durbin Park Shopping Center in St. Johns County",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQdm9uX1dfa2Q3dUZUTXZJQ19seFlQRG5URE9jQlE3bVN1VWdZc2I5ZUJhSjBiUkstNEowVGZ3dG90dng0R2RjSVZMVW9sMkVxblB5Rzh5UnVpQjJXcE1mM3dqd1B4UTNBOER1TllRcEpyNzEzRUpGaGlDYkpmMmQxZ01uNGctRWxKdDBiQWJCemJDaEhiS3BVeDdKS05tM2k5aVpR",
+   "source": "WhatNow",
+   "source_url": "https://whatnow.com",
+   "published": "2026-10-28T07:00:00.000Z",
+   "score": 84,
+   "why": [
+    "name:74%",
+    "context-search",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
+  },
+  {
    "company": "The Pearl",
    "companies": [
     "The Pearl"
@@ -1194,6 +1305,25 @@
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "Petfolk",
+   "companies": [
+    "Petfolk"
+   ],
+   "title": "Petfolk Veterinary Clinic Coming to Webster, Texas",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPeTVwMDl5SjBCT1JYZEpRRU1ZV2M2YnR2cDd2ZkwycmlLblcyUkM5emlXeVo4dS1mYWV1NGxoLU1WaUxRRFFvblV5emJFVzNFLUJXS0xmNmdxd0o3RjhhQ0Vkdy16dHIxd19mWUNDTUtBVk0xWE8xR1B1Nm5XVjdDNzAwWU5Rd1F3bzhCTVRzTVRSdw",
+   "source": "Hoodline",
+   "source_url": "https://hoodline.com",
+   "published": "2026-10-27T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:74%",
+    "context-search",
+    "about:veterinary+clinics",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
   },
   {
    "company": "Frontier Growth",
@@ -1306,6 +1436,24 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
+   "company": "Sevii",
+   "companies": [
+    "Sevii"
+   ],
+   "title": "Sevii Named as Top 25 Most Innovative Cybersecurity Companies in the World, and a 2026 Top InfoSec Innovators Award Winner",
+   "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxOczZoWmN3dF8ta2Jkd0ZFTVlxamtkSURFeW5UYk91S0pSVTgwYUtwVnBLY2xudnQyWDBMSnRIaWpaNjRQeWpLbVVfRFRyQUFlX2NBYnFrYzdXYUV0d2prTlV2QnBsYTRuMHltY0NpblZXbHNYZjN5eVRmUW5vUkYtYVRIbGFNQnBPUzNUTm52UlpXZEJsUFpONmgtOUx1R2hERXFlRmdLX2wwSDFQYU1TSGVPYl81VHlXNmdIVDluSnRyTkZsOUlXVnBKN0FobUNTbE9aYm1rekRSb2FnRlRlaUdmd3FuVTBtSVU1UEJrYUw0N0h1clVmRWh4QWJkUnJ2dDl2SERYZ21KSFIxdWJR",
+   "source": "Morningstar",
+   "source_url": "https://www.morningstar.com",
+   "published": "2026-10-20T07:00:00.000Z",
+   "score": 80,
+   "why": [
+    "name:34%",
+    "keyword:cybersecurity",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
+  },
+  {
    "company": "Tradier",
    "companies": [
     "Tradier"
@@ -1355,8 +1503,9 @@
    "published": "2026-10-14T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:10%",
+    "name:6%",
     "domain-search",
+    "local-search",
     "keyword:municipal",
     "headline-subject"
    ],
@@ -1449,7 +1598,7 @@
    "published": "2026-10-12T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:10%",
+    "name:6%",
     "domain-search",
     "context-search",
     "local-search",
@@ -1583,9 +1732,9 @@
    "source": "Commercial Carrier Journal",
    "source_url": "https://www.ccjdigital.com",
    "published": "2026-10-06T07:00:00.000Z",
-   "score": 89,
+   "score": 88,
    "why": [
-    "name:10%",
+    "name:8%",
     "context-search",
     "keyword:fleet"
    ],
@@ -1622,9 +1771,9 @@
    "source": "Truck News",
    "source_url": "https://www.trucknews.com",
    "published": "2026-10-06T07:00:00.000Z",
-   "score": 97,
+   "score": 96,
    "why": [
-    "name:10%",
+    "name:8%",
     "context-search",
     "keyword:maintenance",
     "headline-subject"
@@ -1643,7 +1792,7 @@
    "published": "2026-10-06T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:10%",
+    "name:8%",
     "context-search",
     "local-search",
     "keyword:fleet+inspections+maintenance",
@@ -1951,10 +2100,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T23:03:59.000Z",
-   "score": 100,
+   "score": 91,
    "why": [
     "name:67%",
-    "context-search",
     "keyword:series a+led by"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -2003,10 +2151,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T22:45:53.000Z",
-   "score": 100,
+   "score": 91,
    "why": [
     "name:67%",
-    "context-search",
     "keyword:investment from+equity"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2188,9 +2335,9 @@
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com",
    "published": "2026-09-15T07:00:00.000Z",
-   "score": 94,
+   "score": 93,
    "why": [
-    "name:10%",
+    "name:8%",
     "context-search",
     "local-search",
     "keyword:fleet",
@@ -2215,6 +2362,24 @@
     "keyword:baby gear+good buy gear"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
+  },
+  {
+   "company": "Skiptown",
+   "companies": [
+    "Skiptown"
+   ],
+   "title": "Skiptown Relaunches Membership Program as \"The Skiptown Club,\" Supercharging Its VIP Plan Amid Growing Demand for Premium Pet Care",
+   "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxQcHE5QkNtVHYyUTJocHAyUjlnc19XQTd1bXlhaVhPR2FiZXNvOWlTOG5peklfdjlZMkVwWDVjVWhmcXVYMDdvQ3RMS1g3NVczdU5zdVZraFYzVmxhandSaXhhbjNKUlBMY1JIWHNlLWdaVVoxTk1vSDJLcGxHX0dGejNBU1hDTGVuQkJwaDgwZGVXYVFmTk0tVkFXMkphNldONUxrbzVCT1lLTy0zUC11U0tlNVQydGs4TVhsQUFDN0c3ZUNrYUo3bWtLLXRfNmJKcjhjSDZDeDlIbWtIdURVcU1EeXJJdDl2S2p1Z1RLcV9jNFVtUWR0SHRybXJLU3hmLUZnZlVMRVNRbk4wZVBCS3dua3lwYUU",
+   "source": "Prime Publishers, Inc.",
+   "source_url": "https://www.primepublishers.com",
+   "published": "2026-09-15T07:00:00.000Z",
+   "score": 80,
+   "why": [
+    "name:100%",
+    "keyword:pet care",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
   },
   {
    "company": "Path",
@@ -2248,6 +2413,8 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
+    "local-search",
     "keyword:privacy+secure",
     "headline-subject"
    ],
@@ -2406,6 +2573,7 @@
     "name:10%",
     "domain-search",
     "context-search",
+    "local-search",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2602,10 +2770,9 @@
    "source": "SaasRise",
    "source_url": "https://www.saasrise.com",
    "published": "2026-09-01T07:00:00.000Z",
-   "score": 100,
+   "score": 88,
    "why": [
     "name:100%",
-    "context-search",
     "brand-spelling",
     "headline-subject"
    ],
@@ -2648,6 +2815,24 @@
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "Sevii",
+   "companies": [
+    "Sevii"
+   ],
+   "title": "Sevii Targets AI-Speed Attacks With Preemptive Autonomous Defense",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOWS1UMDIxN2V6TjJqcWFRakMtbUxFd0ZkcTNMdERlR1VWejFRZzFPOWtqVTBWcUJNN2x2Y1JCRXpoMUhyQ3BJZFpmQ1ZCTGdSbXR5dmlqQjFFS1JQeUhMRC1paHFfdE4yUGh1VVVaUFhLVDgtMHlpUU5aRFN4YlgtNWJmZVdON0tyWDV2MENVdGZYNS1adXJOY3Zvaw",
+   "source": "SecurityWeek",
+   "source_url": "https://www.securityweek.com",
+   "published": "2026-09-01T07:00:00.000Z",
+   "score": 80,
+   "why": [
+    "name:34%",
+    "keyword:autonomous defense",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
   },
   {
    "company": "LeanTaaS",
@@ -2796,9 +2981,9 @@
    "source": "Inquirer.net",
    "source_url": "https://newsinfo.inquirer.net",
    "published": "2026-08-23T07:00:00.000Z",
-   "score": 59,
+   "score": 58,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "headline-subject"
    ],
@@ -2878,6 +3063,26 @@
    "first_seen": "2026-11-30T03:45:46.262Z"
   },
   {
+   "company": "Petfolk",
+   "companies": [
+    "Petfolk"
+   ],
+   "title": "Charlotte vet startup Petfolk closes $40M funding round",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOelgyN2hIZ0lmQmRhYjVfM1BsUkZOcEg0LU1VTlQ1ejFCcmMwOEV4RnlUQi1WS1FYWWVjLXFnZkRTSEJYdmh2aGV1YmxCUmN3YlFobHpkdnZLdE0yY1BVUW9PZ1JfZnpSeUZxSjYzZmpLTDFzOXJBY0FSMGdkZERjWHR1cnppcmRPc2JnV0FpTHV6MWdWSm5XNVgwd1c0eDFWMGJ3LTR3",
+   "source": "The Business Journals",
+   "source_url": "https://www.bizjournals.com",
+   "published": "2026-08-19T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:74%",
+    "context-search",
+    "local-search",
+    "charlotte-in-title",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
+  },
+  {
    "company": "REBEL",
    "companies": [
     "REBEL"
@@ -2914,6 +3119,25 @@
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "Petfolk",
+   "companies": [
+    "Petfolk"
+   ],
+   "title": "50+ Charlotte-area companies make Inc. 5000 list, led by Petfolk's 2,016% growth",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdHZ0X2lzNG40aGNCLXExTXJBY2RtYi0wd0FVWThIaWNpa3NsaTUxblJkVFFyMGRXWmNXWnVWelZHdUQ0U3pOeDl2S0FoYlBJSzVQdFhFT0ZZcl9zb2xDbldfeHF5WUdaTW83b2NLdHRaTnF1aVFsVlVzVDJxYWFnVjdRU0NCdTIwUk9ZVWRjdGpkTVZ3QjREVThsS2JDNTRJdTBoQzBOemdNSUE",
+   "source": "The Business Journals",
+   "source_url": "https://www.bizjournals.com",
+   "published": "2026-08-11T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:74%",
+    "local-search",
+    "charlotte-in-title",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
   },
   {
    "company": "Finzly",
@@ -3011,6 +3235,25 @@
    "first_seen": "2026-12-03T12:40:55.954Z"
   },
   {
+   "company": "Petfolk",
+   "companies": [
+    "Petfolk"
+   ],
+   "title": "Petfolk Winner Of 2026 Pet Innovation Award For “Pet Care Innovation of the Year”",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdnZGQU1xYmVrd3daSHJHT2RMWC1zRXZJR1A1OEx1a0VEZXFYcWlHeWNYalFDMEgyYVhWeHZFenVHOHhLVEV5Zk9LSnlES1Z1anlEaDNzSnluWW1YbVoyV21kVld4bGtQQ2dlZGpVZ25mYlFfckNZQWh5WUxxWVdrRWRxVWh5OEJ0R0tCVkw0d0dnZkJHbGpSZlR4WQ",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com",
+   "published": "2026-08-06T07:00:00.000Z",
+   "score": 73,
+   "why": [
+    "name:74%",
+    "context-search",
+    "about:care",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
+  },
+  {
    "company": "StreetFair",
    "companies": [
     "StreetFair"
@@ -3029,6 +3272,25 @@
     "needs-proof"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "Petfolk",
+   "companies": [
+    "Petfolk"
+   ],
+   "title": "Petfolk opens 5th Greater Houston location in Missouri City",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZWtDNzRDN3YzcGRaWDJXMHZSakFjWmNFM3ZiMUp1b2RmR0FfcGJ0eG1qTVg2NnUyUG9IQlREQVNlN05OWEpSbjJoV2c2TVYzOVR1SjFxQzhiZ0hUbDF1X2xiblNZb0s0OTloYmhVcHRwUVBFSjNDZ2hUVmp3aE5haG1FRnl4NVdHY0RDbTRnclVVV2RGWGVRMkpkSDJOT1B2VGZyQV9pbWhWc3NHWnpaN0ZraUtkdjBKeUNKcGVyMA",
+   "source": "Community Impact Newspaper",
+   "source_url": "https://communityimpact.com",
+   "published": "2026-08-03T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:74%",
+    "domain-search",
+    "context-search",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
   },
   {
    "company": "Craftwork",
@@ -3097,9 +3359,10 @@
    "source": "Hypepotamus",
    "source_url": "https://www.hypepotamus.com",
    "published": "2026-07-27T07:00:00.000Z",
-   "score": 84,
+   "score": 100,
    "why": [
     "name:2%",
+    "context-search",
     "local-search",
     "charlotte-in-title",
     "local-publisher"
@@ -3123,6 +3386,25 @@
     "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "Petfolk",
+   "companies": [
+    "Petfolk"
+   ],
+   "title": "Petfolk continues Greater Houston area expansion with Fulshear location",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOaml5X3JCMFk5emJ0TEJWenM0dUU3c2czYmg3WXdTc1lSRE5McXNiUXgzWjlYZHd0WXBNXzFuSEVGZ2dfQzVsWDYxaG5rckNwdnRZWHhnN0lwVGdUZjl0cDNXQjU1WDhyaTRlZnRkaUxDb1FWR2pnQngwbk1ULVpRczE4LVFzWi0yMWIwd2JXV1Bqd3pfVEtzV1drQkZTRGNHYi13azA4akNTUE40d0pBLTF2dDlSMGM2QUNPZGVBU3c",
+   "source": "Community Impact Newspaper",
+   "source_url": "https://communityimpact.com",
+   "published": "2026-07-24T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:74%",
+    "domain-search",
+    "context-search",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
   },
   {
    "company": "The Pearl",
@@ -3201,6 +3483,25 @@
     "headline-subject"
    ],
    "first_seen": "2026-11-30T23:26:21.903Z"
+  },
+  {
+   "company": "Amissa",
+   "companies": [
+    "Amissa"
+   ],
+   "title": "Charlotte’s Amissa is “Bridging the Menopause Care Gap”",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOWHJxRkdYdlpwczJ0ZEdzVHhfdzNYVWtOZUViVW5SaXRRMEg2QS1iaGtwQ0RwSTNldkVva2I1U21hcmItc0YwRkYtOURzVHh6M0I5TF9vUlZ2OXBnYWtxZXRiMWl6RXZtbGdFbzk3ZjRqdW5DZGVoaHpDeUFNejRFWGx0Q01FajFRZEVOeWZB",
+   "source": "GrepBeat",
+   "source_url": "https://grepbeat.com",
+   "published": "2026-07-21T07:00:00.000Z",
+   "score": 83,
+   "why": [
+    "name:23%",
+    "about:menopause care",
+    "charlotte-in-title",
+    "local-publisher"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
   },
   {
    "company": "Fixxr",
@@ -3408,6 +3709,7 @@
    "score": 59,
    "why": [
     "name:100%",
+    "context-search",
     "not-charlotte"
    ],
    "first_seen": "2026-11-30T03:34:00.706Z"
@@ -3490,6 +3792,24 @@
    "first_seen": "2026-12-02T08:02:46.301Z"
   },
   {
+   "company": "Petfolk",
+   "companies": [
+    "Petfolk"
+   ],
+   "title": "Petfolk Launches Pet Grooming Pod at Botanical Gardens, Kondapur",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNZkNXalZSd2V4RjZabjV0Nkg5LUZPdG5iMjBhYWJVb295NjNvM3B1VzNvdm5qNUFQeWMtNFZKZGNwVGQxak9TNFM0OGtwaU5mU1R5Q1VsX09HWWNXRy1NN20yWmJUUVBRb3ZIVTR6Zm9LTGlBM3pmT3UwcWFZaDZwQjZ1el9LM1FsV0JBV09IazRlcVdtX0VJQ3dORDlFUThnMUhRWE9DTTRadUdMZGYwY1pKU3FGRkF3Y0YxOVlWc9IBxAFBVV95cUxQaFVuQ0M5c3BXRXAxd3J2OEtJX0dKM0FOOVhrZVhKYzFseDBUTXBUMEp6OGVpb18zWFFmVDIxRjZVbFV3RzFVcTV5WUd6cHFhMjMwQjk0dkJsODhZb1JNaXJQRXNVWEI2MFh5NkpsWFBMamlVTG1sZG1LVXQ5ZWtNQUNhNEdFdUxnbXR3d25QQVFTcjBMdmZFbnVnU2tiR2FuUld6aVl2M1pFaHI3WmJKNFhBVnNCTWdSODBOa0JyWXdCUHI2",
+   "source": "The Hans India",
+   "source_url": "https://www.thehansindia.com",
+   "published": "2026-07-04T07:00:00.000Z",
+   "score": 84,
+   "why": [
+    "name:74%",
+    "context-search",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
+  },
+  {
    "company": "Lucid Bots",
    "companies": [
     "Lucid Bots"
@@ -3557,7 +3877,7 @@
    "published": "2026-06-25T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:10%",
+    "name:6%",
     "context-search",
     "local-search",
     "keyword:public finance+treasury",
@@ -3690,9 +4010,9 @@
    "source": "Modern Retail",
    "source_url": "https://www.modernretail.co",
    "published": "2026-06-12T07:00:00.000Z",
-   "score": 94,
+   "score": 93,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "keyword:open-box",
     "headline-subject"
@@ -3709,10 +4029,9 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-06-12T07:00:00.000Z",
-   "score": 100,
+   "score": 88,
    "why": [
     "name:100%",
-    "context-search",
     "brand-spelling",
     "headline-subject"
    ],
@@ -3956,11 +4275,13 @@
    "source": "GrepBeat",
    "source_url": "https://grepbeat.com",
    "published": "2026-05-21T07:00:00.000Z",
-   "score": 55,
+   "score": 59,
    "why": [
     "name:100%",
+    "context-search",
     "local-publisher",
-    "maybe-other-name"
+    "maybe-other-name",
+    "not-charlotte"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
   },
@@ -4067,9 +4388,9 @@
    "source": "Work Truck Online",
    "source_url": "https://www.worktruckonline.com",
    "published": "2026-05-11T03:10:35.000Z",
-   "score": 64,
+   "score": 63,
    "why": [
-    "name:10%",
+    "name:8%",
     "keyword:fleet"
    ],
    "first_seen": "2026-11-30T03:48:50.180Z"
@@ -4105,7 +4426,7 @@
    "published": "2026-05-07T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "about:consumer",
     "needs-proof"
@@ -4295,9 +4616,9 @@
    "source": "Big Rigs",
    "source_url": "https://bigrigs.com.au",
    "published": "2026-04-24T07:00:00.000Z",
-   "score": 59,
+   "score": 58,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "headline-subject"
    ],
@@ -4430,6 +4751,27 @@
     "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
+  },
+  {
+   "company": "Genesis 1 Technologies",
+   "companies": [
+    "Genesis 1 Technologies"
+   ],
+   "title": "Charlotte Startup Aims to Cut Recycling Waste With the Topper Stopper™",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPU1NZWEpuSnl4X2x0VDBSc3ZVUldGbkRBcHJ6UVFza0VxUzhVN0dkbW4tck5kTElUY1dxME9pXzF0Ri1DaVByd0R5aWctQkFoV1R2WmRlRWg1WE1uUjRhS3NxOHMya1M5b3FFZW9YVkphZndyNnlKWmdRYzlTMzh2dDlMUjE2RG5WRGRQMzdKNlYtYmZTX1N2R1M3RGw0V2F2Mi1STQ",
+   "source": "GrepBeat",
+   "source_url": "https://grepbeat.com",
+   "published": "2026-04-08T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "context-search",
+    "local-search",
+    "keyword:recycling",
+    "charlotte-in-title",
+    "local-publisher"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
   },
   {
    "company": "RYSE",
@@ -4599,6 +4941,44 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
+   "company": "SetSale",
+   "companies": [
+    "SetSale"
+   ],
+   "title": "Q&A with Assaf Weinberg, Co-Founder & CEO at SetSale",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPNWJRZl9wSHM4Y3pzVUctN19FS21fOGpjWVItWGZub3RaelBHR2ZkMnVKZ1c0cjc2bDRDWHRxcEYtNWpOVldhRUhabDZSdVhNMW0xS1FDdzFSVV9ZY0sxU08yRUdmNXNSVldPbGFXdXRLeVQyZzVydjZQZ3o1LUlTdUZMWldiSm9WYjMwa01BWnY",
+   "source": "citybiz",
+   "source_url": "https://www.citybiz.co",
+   "published": "2026-03-26T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "context-search",
+    "brand-spelling"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
+  },
+  {
+   "company": "SetSale",
+   "companies": [
+    "SetSale"
+   ],
+   "title": "Charlotte startup SetSale lands $2M to overhaul HVAC sales with AI",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQV2lHQ2NId29uX2lCUTBKdHdnaTlmNGlvbGRIV1k5d0FXZHVVR3FTVHBtbXdId3NOM1E0d25uVVNyT2JiTGVEM3VRdlVFOVQ2SHdiVnJvaVNuSlhnV1E0d1VNazliRUpMSlh4YTZSRDkzbGlJaHk2Rmx6bjBFVEdZcmMtSUNybEZpN3BsMEVwYWFZc2poeXUyWWF3QWFCT0pveHZLWS1SZy0yZ1U",
+   "source": "The Business Journals",
+   "source_url": "https://www.bizjournals.com",
+   "published": "2026-03-26T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "keyword:hvac",
+    "charlotte-in-title",
+    "brand-spelling",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
+  },
+  {
    "company": "Lucid Bots",
    "companies": [
     "Lucid Bots"
@@ -4707,9 +5087,9 @@
    "source": "Australasian Lawyer",
    "source_url": "https://www.thelawyermag.com",
    "published": "2026-03-20T07:00:00.000Z",
-   "score": 64,
+   "score": 63,
    "why": [
-    "name:10%",
+    "name:8%",
     "keyword:accel-kkr"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -4724,9 +5104,9 @@
    "source": "IT Brief New Zealand",
    "source_url": "https://itbrief.co.nz",
    "published": "2026-03-18T07:00:00.000Z",
-   "score": 64,
+   "score": 63,
    "why": [
-    "name:10%",
+    "name:8%",
     "keyword:accel-kkr"
    ],
    "first_seen": "2026-11-30T05:06:23.869Z"
@@ -4748,6 +5128,25 @@
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "SetSale",
+   "companies": [
+    "SetSale"
+   ],
+   "title": "SetSale Raises $2M Seed Round Led by York IE, with Palmetto and Finturf Participation",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOQ1FjYTZYRnRleHR6c2dWcnRvOVlPWnFXNUd6dzFMOW1WdnlDZDAzVmtaZFhRazJtTUFrNFhCMkhJTlhnaE8wc1RCc3ZneTBEOUdoVE5WV1hmaHRWNDBWTjl5VG9OaVB5Rm91MUhpRzFwOGxvT1ktajI0VEJRM0NweWE0NTZiWV9EbGlfLWYtTTZ2c3NlQTl6MEhYUk5GdF8zUFJDNXJ6Zlo4WUFCWXlVUVZ1Rkw1WGN3Y2JwcHBXYw",
+   "source": "citybiz",
+   "source_url": "https://www.citybiz.co",
+   "published": "2026-03-17T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "keyword:york ie",
+    "brand-spelling",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
   },
   {
    "company": "NC IDEA",
@@ -4802,7 +5201,7 @@
    "score": 59,
    "why": [
     "name:100%",
-    "local-search",
+    "context-search",
     "headline-subject",
     "not-charlotte"
    ],
@@ -4966,7 +5365,7 @@
    "published": "2026-03-03T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:10%",
+    "name:8%",
     "domain-search",
     "context-search",
     "keyword:accel-kkr",
@@ -5042,11 +5441,9 @@
    "source": "Finovate",
    "source_url": "https://finovate.com",
    "published": "2026-02-19T08:00:00.000Z",
-   "score": 100,
+   "score": 60,
    "why": [
-    "name:100%",
-    "context-search",
-    "local-search"
+    "name:100%"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
@@ -5313,6 +5710,25 @@
    "first_seen": "2026-11-30T03:34:00.706Z"
   },
   {
+   "company": "Petfolk",
+   "companies": [
+    "Petfolk"
+   ],
+   "title": "Petfolk opens 3rd Greater Houston location in Sugar Land",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRXhWZ05BSURyZndMVllGWVdEaGo3OWh3YUg5Y25KMVo2bUtSSS1YaFdrR0ZscnpxYjN2aklpamwyaXhyRXFKZTllc2RJR1ZhTDhsZHo0amRySEkwNTRKUzg4c2RvbENPQUpKUE5YY2NFak9pa2JOVHJJUFdDU0dIck0xWlBrdE1uUVJtckNRODREZ1dKMlZCMlZFSkY3SFpmNVk4Nzg0S1BVLVZ3TlVHYWxGWGNtTy10RjNB",
+   "source": "Community Impact Newspaper",
+   "source_url": "https://communityimpact.com",
+   "published": "2026-01-06T08:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:74%",
+    "domain-search",
+    "context-search",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
+  },
+  {
    "company": "GrepBeat",
    "companies": [
     "GrepBeat"
@@ -5396,16 +5812,19 @@
     "Aiwyn"
    ],
    "title": "Aiwyn Seeks 100 Firms for Groundbreaking Tax Pilot Following Column Tax Acquisition",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOLTBxbmJxQVdqckRURHQ3TUJqWjRWWFVoNU5GbV9vUV9XTW1uOG0zWE9DVXgzWlg5RTBOZXUzU2EtajlMNGtqdFEwV2JMNW9qT3JFSm5xZVBSRjVTd0NibzhHLVhMWWJQWG1qSlNHcjJPa2RfUGZHdUtvek5ZbThEaUh1ckgtNTdCTE9yV002M3BxQVZlbnpDRVZEVzRYVGIxZ0wtcElpZEgtQ0dLSER6NWVQOG9GempDS19kazk0X2tYUlZDRHJNZkdybGk0Y1BoeHc",
-   "source": "PR Newswire Canada",
-   "source_url": "https://www.newswire.ca",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOa0c1UFlNZHMxdGhibXNHdjZLR091S0c5MVFOaUpBTnMtZTdEWTNQQ2dYRXR3TVhraFlTQVJSX09Lc3FhS3RQaWkwUUkwTVdLUEtPQjJYOEtVc0V2UU9ieHgyclQwMXNsRWpUbnhQMEdMMkRGa0lwNHp0T0hRZGljSm1DbVRwbU5xX3lVOHhQbDhLeUNSSFFKYnhxeUt3eTI5cnptOXpoV3hwd1BJek5TNXZEdjlrblltYnEzc3JQOHNUejJFTUV3WUdlLV9GNk5UMFoxNkp3",
+   "source": "PR Newswire",
+   "source_url": "https://www.prnewswire.com",
    "published": "2025-12-16T08:00:00.000Z",
-   "score": 68,
+   "score": 100,
    "why": [
     "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
     "headline-subject"
    ],
-   "first_seen": "2026-12-04T19:10:50.216Z"
+   "first_seen": "2026-12-05T18:48:08.855Z"
   }
  ]
 }
