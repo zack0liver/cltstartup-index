@@ -1,8 +1,31 @@
 {
- "generated": "2026-12-05T18:48:08.855Z",
+ "generated": "2026-12-06T18:45:06.584Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "articles": [
+  {
+   "company": "NC IDEA",
+   "companies": [
+    "NC IDEA"
+   ],
+   "title": "NC IDEA to hold free Charlotte info session on business startup grants",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQTjg2bEx2UlR1cTZGS2FwS3hBVHJTNWg2b09jekczbUo0QzRXTkhBOW1ES0RrVnROYWJ3QjlWbmNNUVZUSWtGREhUWWRNZXJRZlNOQmpIRFhINTl4VE84bHRQbHBjU3dsMV9GeVA1UG1EMGY2SG1hWENPamJyTXdTOVJPVTFlWGpHcEplU1R5aXI0a0pSZDRjbXZBbFhmaUVkUFRsNjVERFpRSWpsRldMNTNFTk5ySEo4dUE",
+   "source": "QCity Metro",
+   "source_url": "https://www.qcitymetro.com",
+   "published": "2026-12-05T20:24:20.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
+    "keyword:grant",
+    "charlotte-in-title",
+    "local-publisher",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-06T18:45:06.584Z"
+  },
   {
    "company": "NC IDEA",
    "companies": [
@@ -96,7 +119,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
     "keyword:accounts payable+payments",
     "brand-spelling",
     "maybe-other-name"
@@ -133,10 +155,9 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-12-02T19:06:00.000Z",
-   "score": 89,
+   "score": 64,
    "why": [
     "name:10%",
-    "context-search",
     "keyword:atrium health"
    ],
    "first_seen": "2026-12-03T12:40:55.954Z"
@@ -323,7 +344,7 @@
    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQa0puMWtpM0UxTm9ZNFN3eExrSFJwbmdHN0tkeEFwVXk5ekRzQVVhZlV5RnVHd05xR1ZhYjcyaHgyRHBFNFJaWnV4cXBKZTRhb0NBOWlXNU55Mk90YUNxQV9ZMVA2OUVRMFJWREJLZUZqWmtXLXNHUVRSVHFoZ3lET0JTdVRIRVFpN0hhS2pPZVJMSmpn",
    "source": "Yahoo",
    "source_url": "https://www.yahoo.com",
-   "published": "2026-11-25T16:51:38.000Z",
+   "published": "2026-11-25T08:00:00.000Z",
    "score": 59,
    "why": [
     "name:10%",
@@ -381,7 +402,7 @@
    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNSHhtSEozYmxLZHo0WVhvRjZ6ZzhHbm1yLTNKT2ZUcTJxeE1QWWh6ZTlHZ2RhWDBkWTBzM2hkNHhvY2V6WGVXbG55OU5EbEhpeXJ0MDBJVU9TX0FmRnZVVlpzbDMxRnpzeEpRTTV4X18wdXl4eEl1TUNJMFhxSkxPa0Nxd1AtQVU0Ulh5UlBMQ3Z5UEE0",
    "source": "GrepBeat",
    "source_url": "https://grepbeat.com",
-   "published": "2026-11-24T17:38:59.000Z",
+   "published": "2026-11-24T08:00:00.000Z",
    "score": 100,
    "why": [
     "name:100%",
@@ -695,7 +716,6 @@
    "why": [
     "name:100%",
     "context-search",
-    "local-search",
     "about:ecosystem",
     "local-publisher",
     "headline-subject",
@@ -864,7 +884,7 @@
    "published": "2026-11-12T12:04:00.000Z",
    "score": 100,
    "why": [
-    "name:54%",
+    "name:43%",
     "keyword:pet policy+service animal+verification",
     "brand-spelling",
     "headline-subject"
@@ -976,9 +996,9 @@
    "source": "Richmond BizSense",
    "source_url": "https://richmondbizsense.com",
    "published": "2026-11-04T08:00:00.000Z",
-   "score": 96,
+   "score": 95,
    "why": [
-    "name:74%",
+    "name:72%",
     "context-search",
     "local-search"
    ],
@@ -1030,7 +1050,7 @@
    "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNUlB0RGFQZmJsSnhxRUkwMFVqS016U01CX2l5Wm1tX0JBUi16S3h1Y1l4T0N2R0RfZkJaeDY5YW5GZENOcFhYb0FiT3czTkdKUDRDUFdUOEhvN3BSU2hZMWtpemN3OFptd3JCbUpfQkU3WUUzeXZyVUhHTVNUOGRlR2xFYnlSQlNObF82Slh6TlZ4amJMeEcybEFRX01jY3lBblRYR2kxejRCaEo0TVN5alpPWWEySTlEMnY2WXhLOS1VM1VXYi01LTNPN0VINGlyUlV6TDA2X0FrbW5ETEpQQzZjT3dxLW5VMmJISEFENUkzUnc",
    "source": "PR Newswire",
    "source_url": "https://www.prnewswire.com",
-   "published": "2026-11-03T15:00:00.000Z",
+   "published": "2026-11-03T08:00:00.000Z",
    "score": 100,
    "why": [
     "name:100%",
@@ -1261,9 +1281,9 @@
    "source": "WhatNow",
    "source_url": "https://whatnow.com",
    "published": "2026-10-28T07:00:00.000Z",
-   "score": 84,
+   "score": 83,
    "why": [
-    "name:74%",
+    "name:72%",
     "context-search",
     "headline-subject"
    ],
@@ -1353,9 +1373,9 @@
    "source": "South Florida Reporter",
    "source_url": "https://southfloridareporter.com",
    "published": "2026-10-24T07:00:00.000Z",
-   "score": 67,
+   "score": 65,
    "why": [
-    "name:63%",
+    "name:57%",
     "about:rental",
     "headline-subject"
    ],
@@ -1428,9 +1448,9 @@
    "source": "PR Newswire",
    "source_url": "https://www.prnewswire.com",
    "published": "2026-10-21T07:00:00.000Z",
-   "score": 62,
+   "score": 60,
    "why": [
-    "name:49%",
+    "name:43%",
     "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -1837,6 +1857,24 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
+   "company": "Lucid Bots",
+   "companies": [
+    "Lucid Bots"
+   ],
+   "title": "Lucid Bots takes drone cleaning beyond 280 feet with new Sherpa HighLine rooftop pulley system",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOVEwta1pKRlF6SjFkUHdTWlVOZ3J1OFBlS2dzRDViZ004Y0N5UkMwWFJVRHkwOXVfTXNYeV9Td1dwc2VBMzI2UFUyYXMzWlZuWS1FdlltcGdkQmFyVEFWbkZmcHJWV3dpUTFjV2EzalMtXzAzblVMTVFkb3E5aWFnQWNmWmhXZ0hiemdOZFhjX3lJM1IxaWNMTXdWQlhvbXZtWVFhR0VJWXZmdTlpdTNZcGNSRzJtVGZqWWVsQ2J3VEVTUHRqanYwRUhmTFJzTHdzTWZMak1RT2MzUHNQelI3OVBFOUM",
+   "source": "PR Newswire",
+   "source_url": "https://www.prnewswire.com",
+   "published": "2026-10-01T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "keyword:drone+cleaning+sherpa",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-06T18:45:06.584Z"
+  },
+  {
    "company": "The Pearl",
    "companies": [
     "The Pearl"
@@ -1851,25 +1889,6 @@
     "name:10%",
     "context-search",
     "local-publisher"
-   ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
-  },
-  {
-   "company": "Lucid Bots",
-   "companies": [
-    "Lucid Bots"
-   ],
-   "title": "Lucid Bots takes drone cleaning beyond 280 feet with new Sherpa HighLine rooftop pulley system",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOdDNUVUVHeEJHb3FyUVV1cEJfRm9xVVJPV0RTRlBhU2FacUV2VGJVZVBqSE45d05lWDNmZjNreExHTF95dWhxYWJuVVhfLVBHNEpzd3VXZjhpNENIZGFRMzNyYUVlLXI3cTY5ckRRVU9acGNLRlBiQ1dRaDM4enpiS0pBeURUV0FuRWY5VlRkS1NpcVR4ZzFtRE01WDU",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com",
-   "published": "2026-10-01T07:00:00.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "context-search",
-    "keyword:drone+cleaning+sherpa",
-    "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
@@ -2064,10 +2083,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T23:20:05.000Z",
-   "score": 100,
+   "score": 91,
    "why": [
     "name:67%",
-    "context-search",
     "keyword:series b+led by"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2187,9 +2205,9 @@
    "source": "The National Law Review",
    "source_url": "https://natlawreview.com",
    "published": "2026-09-22T14:31:12.000Z",
-   "score": 100,
+   "score": 98,
    "why": [
-    "name:63%",
+    "name:57%",
     "keyword:short-term rental+rental investors+short term",
     "headline-subject"
    ],
@@ -2904,9 +2922,10 @@
    "source": "Bisnow",
    "source_url": "https://www.bisnow.com",
    "published": "2026-08-31T07:00:00.000Z",
-   "score": 96,
+   "score": 100,
    "why": [
     "name:100%",
+    "local-search",
     "charlotte-in-title",
     "headline-subject"
    ],
@@ -3074,7 +3093,7 @@
    "published": "2026-08-19T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:74%",
+    "name:72%",
     "context-search",
     "local-search",
     "charlotte-in-title",
@@ -3132,7 +3151,7 @@
    "published": "2026-08-11T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:74%",
+    "name:72%",
     "local-search",
     "charlotte-in-title",
     "headline-subject"
@@ -3244,9 +3263,9 @@
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com",
    "published": "2026-08-06T07:00:00.000Z",
-   "score": 73,
+   "score": 72,
    "why": [
-    "name:74%",
+    "name:72%",
     "context-search",
     "about:care",
     "maybe-other-name"
@@ -3285,7 +3304,7 @@
    "published": "2026-08-03T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:74%",
+    "name:72%",
     "domain-search",
     "context-search",
     "headline-subject"
@@ -3399,7 +3418,7 @@
    "published": "2026-07-24T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:74%",
+    "name:72%",
     "domain-search",
     "context-search",
     "headline-subject"
@@ -3438,8 +3457,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
-    "local-search",
     "keyword:dog",
     "headline-subject"
    ],
@@ -3801,9 +3818,9 @@
    "source": "The Hans India",
    "source_url": "https://www.thehansindia.com",
    "published": "2026-07-04T07:00:00.000Z",
-   "score": 84,
+   "score": 83,
    "why": [
-    "name:74%",
+    "name:72%",
     "context-search",
     "headline-subject"
    ],
@@ -3899,7 +3916,6 @@
    "score": 59,
    "why": [
     "name:100%",
-    "local-search",
     "local-publisher",
     "headline-subject",
     "not-charlotte"
@@ -4068,9 +4084,11 @@
    "source": "Sportcal",
    "source_url": "https://www.sportcal.com",
    "published": "2026-06-05T07:00:00.000Z",
-   "score": 60,
+   "score": 100,
    "why": [
-    "name:100%"
+    "name:100%",
+    "domain-search",
+    "context-search"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
   },
@@ -4950,10 +4968,9 @@
    "source": "citybiz",
    "source_url": "https://www.citybiz.co",
    "published": "2026-03-26T07:00:00.000Z",
-   "score": 100,
+   "score": 80,
    "why": [
     "name:100%",
-    "context-search",
     "brand-spelling"
    ],
    "first_seen": "2026-12-05T18:48:08.855Z"
@@ -5029,11 +5046,10 @@
    "source": "The Robot Report",
    "source_url": "https://www.therobotreport.com",
    "published": "2026-03-25T07:00:00.000Z",
-   "score": 100,
+   "score": 93,
    "why": [
     "name:100%",
     "context-search",
-    "local-search",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -5104,9 +5120,10 @@
    "source": "IT Brief New Zealand",
    "source_url": "https://itbrief.co.nz",
    "published": "2026-03-18T07:00:00.000Z",
-   "score": 63,
+   "score": 88,
    "why": [
     "name:8%",
+    "context-search",
     "keyword:accel-kkr"
    ],
    "first_seen": "2026-11-30T05:06:23.869Z"
@@ -5118,7 +5135,7 @@
    ],
    "title": "The unexpected growth story following Phoozy's Shark Tank appearance",
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPRThacXR0dW5PWElJcDd1SVljLXl6dmVrNllhMDgzTnZETW16bW84SnpaWVpqZEVfZV96ZDdEbmx4Ri1HQUlxRmdTYkZBbTV2eDVHXy1HYzJLemxfdDltT1pIZXNwRm9fdUZwYjlKVTNvcy1zUzdxMnV5Nnp5RnRmbWphN0ZTY1pxRk1uci1MZ1JTTVdGRndTdVRQSEF6R3NxamxhVG8zYUY5d05ydEx2alh2M2tMaTVDX1diTw",
-   "source": "Legit News",
+   "source": "Legit.ng",
    "source_url": "https://www.legit.ng",
    "published": "2026-03-17T07:00:00.000Z",
    "score": 93,
@@ -5575,6 +5592,7 @@
    "why": [
     "name:100%",
     "context-search",
+    "local-search",
     "keyword:pet care"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -5721,7 +5739,7 @@
    "published": "2026-01-06T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:74%",
+    "name:72%",
     "domain-search",
     "context-search",
     "headline-subject"
