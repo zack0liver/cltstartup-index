@@ -128,7 +128,8 @@ const READERS = {
       headers: { 'X-Requested-With': 'XMLHttpRequest' }
     }),
     more: (data, page) => {
-      const m = /(\d[\d,]*)\s+jobs? found/i.exec(String((data && data.results) || ''));
+      const html = String((data && data.results) || '');
+      const m = /(\d[\d,]*)\s+jobs? found/i.exec(html) || /data-total-job-results="(\d+)"/.exec(html);
       const total = m ? Number(m[1].replace(/,/g, '')) : 0;
       return (page + 1) * 100 < total;
     },
@@ -138,12 +139,17 @@ const READERS = {
       const re = /<a[^>]+href="(\/job\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/g;
       let m;
       while ((m = re.exec(html))) {
-        const title = /<h2[^>]*>([\s\S]*?)<\/h2>/.exec(m[2]);
-        const loc = /class="job-location"[^>]*>([\s\S]*?)</.exec(m[2]);
+        // Two layouts: the title in an <h2> inside the link (Intuit), or the link text itself
+        // with the location in a span after it (Citi).
+        const h2 = /<h2[^>]*>([\s\S]*?)<\/h2>/.exec(m[2]);
+        const after = html.slice(re.lastIndex, re.lastIndex + 600).split(/<li[\s>]|<a\s/)[0];
+        const loc = /class="job-location"[^>]*>([\s\S]*?)</.exec(m[2]) || /class="[^"]*job-location[^"]*"[^>]*>([\s\S]*?)</.exec(after);
+        const text = h2 ? h2[1] : (/<h[1-6]|<div|<span/.test(m[2]) ? '' : m[2]);
+        const title = pulse.decodeEntities(String(text).replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
         if (!title) continue;
         out.push({
           id: m[1],
-          title: pulse.decodeEntities(title[1].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim(),
+          title: title,
           url: 'https://' + c.host + m[1],
           locations: [loc ? pulse.decodeEntities(loc[1]).trim() : ''],
           posted: '',
@@ -203,6 +209,88 @@ const READERS = {
     }))
   },
 
+  // Career sites that render their search server-side and embed it as window.__PRELOAD_STATE__
+  // (TIAA): 10 roles a page at /jobs/page/N. `filters` is { field: [values] } using the
+  // site's facet values, e.g. { city: ['Charlotte'], category: ['Information Technology'] }.
+  preloadstate: {
+    html: true,
+    requests: (c, page) => {
+      const q = [];
+      Object.keys(c.filters || {}).forEach(f => (c.filters[f] || []).forEach((v, i) =>
+        q.push('filter%5B' + encodeURIComponent(f) + '%5D%5B' + i + '%5D=' + encodeURIComponent(v))));
+      return { url: 'https://' + c.host + '/jobs' + (page ? '/page/' + (page + 1) : '') + (q.length ? '?' + q.join('&') : '') };
+    },
+    more: (html, page) => {
+      const s = preloadState(html);
+      return !!s && (page + 1) * 10 < (s.totalJob || 0);
+    },
+    parse: (html, c) => (((preloadState(html) || {}).jobs) || []).map(j => {
+      const start = (j.customFields || []).find(f => f.cfKey === 'cf_job_posting_start_date');
+      const day = start && /^\d{4}-\d{2}-\d{2}/.exec(start.value);
+      return {
+        id: j.uniqueID || j.requisitionID,
+        title: j.title,
+        url: 'https://' + c.host + '/' + String(j.originalURL || '').replace(/^\/+/, ''),
+        locations: (j.locations || []).map(l => [l.city, l.stateAbbr || l.state].filter(Boolean).join(', ')),
+        workplace: j.isRemote ? 'remote' : '',
+        posted: day ? day[0] + 'T00:00:00.000Z' : '',
+        inArea: false
+      };
+    })
+  },
+
+  // Jibe career sites (Novant Health): JSON search, 100 per request. `categories` uses the
+  // site's category names; each role's own location is checked here.
+  jibe: {
+    requests: (c, page) => ({
+      url: 'https://' + c.host + '/api/jobs?page=' + (page + 1) + '&limit=100' +
+        (c.categories || []).map(x => '&categories=' + encodeURIComponent(x)).join('')
+    }),
+    more: (data, page) => (page + 1) * 100 < ((data && data.totalCount) || 0),
+    parse: (data, c) => ((data && data.jobs) || []).map(x => x.data || {}).map(j => ({
+      id: String(j.req_id || j.slug),
+      title: j.title,
+      url: 'https://' + c.host + '/jobs/' + encodeURIComponent(j.slug || j.req_id) + '?lang=en-us',
+      locations: [j.full_location || j.location_name || ''],
+      posted: j.posted_date ? new Date(j.posted_date.replace(/([+-]\d{2})(\d{2})$/, '$1:$2')).toISOString() : '',
+      inArea: false
+    }))
+  },
+
+  // SuccessFactors career sites (Brighthouse Financial): the HTML search page, 25 roles a page,
+  // searched by location. Titles often end in their location, e.g. "(Charlotte, NC (Hybrid) or Remote)".
+  successfactors: {
+    html: true,
+    requests: (c, page) => ({
+      url: 'https://' + c.host + '/search/?q=&locationsearch=' + encodeURIComponent(c.location || '') +
+        (page ? '&startrow=' + (page * 25) : '')
+    }),
+    more: (html, page) => {
+      const m = /Results\s*<b>[^<]*<\/b>\s*of\s*<b>\s*([\d,]+)\s*<\/b>/i.exec(String(html || ''));
+      return (page + 1) * 25 < (m ? Number(m[1].replace(/,/g, '')) : 0);
+    },
+    parse: (html, c) => {
+      const out = [];
+      String(html || '').split(/<tr class="data-row/).slice(1).forEach(row => {
+        const a = /<a href="(\/job\/[^"]+)" class="jobTitle-link">([\s\S]*?)<\/a>/.exec(row);
+        if (!a) return;
+        const loc = /<span class="jobLocation">([\s\S]*?)<\/span>/.exec(row);
+        const date = /class="jobDate[^"]*">\s*([^<]+?)\s*</.exec(row);
+        const title = pulse.decodeEntities(a[2].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+        const posted = date ? Date.parse(date[1] + ' UTC') : NaN;
+        out.push({
+          id: (/\/(\d+)\/?$/.exec(a[1]) || [])[1] || a[1],
+          title: stripPlaceSuffix(title),
+          url: 'https://' + c.host + a[1],
+          locations: [loc ? pulse.decodeEntities(loc[1]).replace(/\s+/g, ' ').trim() : '', title],
+          posted: isNaN(posted) ? '' : new Date(posted).toISOString(),
+          inArea: false
+        });
+      });
+      return out;
+    }
+  },
+
   // Boards the startup feed already reads.
   greenhouse: {
     requests: c => ({ url: lib.SYSTEMS.greenhouse.feed(c.slug) }),
@@ -226,6 +314,45 @@ function phenomJob(j) {
     posted: j.postedDate ? new Date(j.postedDate).toISOString() : '',
     inArea: false
   };
+}
+
+// "Annuity Analyst (Charlotte, NC (Hybrid) or Remote)" → "Annuity Analyst". Only a final
+// bracket that names a place or work arrangement goes: "Engineer (Java)" stays.
+function stripPlaceSuffix(title) {
+  const t = String(title || '').trim();
+  if (!/\)$/.test(t)) return t;
+  let depth = 0;
+  for (let p = t.length - 1; p >= 0; p--) {
+    if (t[p] === ')') depth++;
+    else if (t[p] === '(' && --depth === 0) {
+      const inner = t.slice(p + 1, -1);
+      const head = t.slice(0, p).trim();
+      return head && /\b(remote|hybrid|on-?site|[A-Z][a-z]+,\s*[A-Z]{2})\b/.test(inner) ? head : t;
+    }
+  }
+  return t;
+}
+
+function preloadState(html) {
+  const s = String(html || '');
+  const k = 'window.__PRELOAD_STATE__ = ';
+  const i = s.indexOf(k);
+  if (i === -1) return null;
+  // Find the end of the JSON object: match braces, skipping over strings.
+  const start = s.indexOf('{', i);
+  let depth = 0, inStr = false;
+  for (let p = start; p !== -1 && p < s.length; p++) {
+    const ch = s[p];
+    if (inStr) {
+      if (ch === '\\') p++;
+      else if (ch === '"') inStr = false;
+    } else if (ch === '"') inStr = true;
+    else if (ch === '{') depth++;
+    else if (ch === '}' && --depth === 0) {
+      try { return JSON.parse(s.slice(start, p + 1)).jobSearch || null; } catch (e) { return null; }
+    }
+  }
+  return null;
 }
 
 function phenomSearch(html) {

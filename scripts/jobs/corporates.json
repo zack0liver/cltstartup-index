@@ -1,5 +1,5 @@
 {
-  "_help": "Corporate tech employers (CORPORATE-JOBS-PLAN.md). Each employer has one or more sources. system is workday, eightfold, radancy, phenom, phenomsearch, mcloud, greenhouse or smartrecruiters. maxRequests caps calls per source per run: big employers rate-limit quickly. Only Charlotte-area roles matching a role filter in corporate.js are kept (plus US remote roles where remoteOk is set, for Charlotte-headquartered employers), at most capPerEmployer per employer.",
+  "_help": "Corporate tech employers (CORPORATE-JOBS-PLAN.md). Each employer has one or more sources. system is workday, eightfold, radancy, phenom, phenomsearch, preloadstate, jibe, successfactors, mcloud, greenhouse or smartrecruiters. maxRequests caps calls per source per run: big employers rate-limit quickly. Only Charlotte-area roles matching a role filter in corporate.js are kept (plus US remote roles where remoteOk is set, for Charlotte-headquartered employers), at most capPerEmployer per employer.",
 
   "capPerEmployer": 25,
   "requestDelayMs": 2500,
@@ -39,6 +39,45 @@
       "name": "Vanguard",
       "_why": "vanguardjobs.com runs on Symphony Talent (m-cloud); its search ignores location, so all ~311 roles are read and filtered to the Charlotte area here. Applications go to Vanguard's Workday.",
       "sources": [{ "system": "mcloud", "org": "companies/fbd5ce04-22d1-4aae-90dc-0282e45ee06f", "maxRequests": 4 }]
+    },
+    {
+      "name": "Truist",
+      "_why": "careers.truist.com is Phenom: Technology plus Marketing, Communications and Digital roles in Charlotte, read through its own search.",
+      "sources": [{ "system": "phenomsearch", "host": "careers.truist.com",
+        "filters": { "category": ["Technology", "Marketing, Communications and Digital"], "city": ["Charlotte"] } }]
+    },
+    {
+      "name": "TIAA",
+      "_why": "careers.tiaa.org renders its search with the results embedded (window.__PRELOAD_STATE__), 10 a page. Its Workday board (tiaa.wd1) refuses automated requests.",
+      "sources": [{ "system": "preloadstate", "host": "careers.tiaa.org", "maxRequests": 5,
+        "filters": { "city": ["Charlotte"], "category": ["Information Technology", "Data Analytics & Reporting", "Product Development/Mgmt", "Digital & Client Experience"] } }]
+    },
+    {
+      "name": "Citi",
+      "_why": "Radancy site; location id from jobs.citi.com/search-jobs/locations?term=Charlotte",
+      "sources": [{
+        "system": "radancy", "host": "jobs.citi.com", "orgId": "287",
+        "location": "Charlotte, NC", "lat": 35.22709, "lon": -80.84313,
+        "locationPath": "6252001-4482348-4478884-4460243"
+      }]
+    },
+    {
+      "name": "Belk",
+      "remoteOk": true, "_remote": "HQ in Charlotte: US remote roles count too (ENH-017)",
+      "_why": "belkcareers.com is Phenom: Information Technology and Corporate roles (store jobs left out). Its Workday board refuses automated requests.",
+      "sources": [{ "system": "phenomsearch", "host": "www.belkcareers.com",
+        "filters": { "category": ["Information Technology", "Corporate"] } }]
+    },
+    {
+      "name": "Novant Health",
+      "_why": "jobs.novanthealth.org is Jibe: its Information Technology category, checked here for Charlotte-area locations. Few IT roles are posted at a time.",
+      "sources": [{ "system": "jibe", "host": "jobs.novanthealth.org", "categories": ["Information Technology"] }]
+    },
+    {
+      "name": "Brighthouse Financial",
+      "remoteOk": true, "_remote": "HQ in Charlotte: US remote roles count too (ENH-017)",
+      "_why": "jobs.brighthousefinancial.com is SuccessFactors: its HTML search for Charlotte.",
+      "sources": [{ "system": "successfactors", "host": "jobs.brighthousefinancial.com", "location": "Charlotte" }]
     },
     {
       "name": "Microsoft",
