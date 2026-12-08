@@ -306,3 +306,16 @@ test('SuccessFactors reader (Brighthouse): HTML rows, place suffix trimmed from 
   assert.equal(kept.length, 2);
   assert.ok(kept.find(j => j.title === 'Senior Data Engineer').remote);
 });
+
+test('selectJobs: roles posted longer ago than maxAgeDays are left out; undated roles stay', () => {
+  const now = Date.parse('2026-12-08T00:00:00Z');
+  const raw = [
+    { id: 1, title: 'Front End Developer', url: 'a', locations: ['Charlotte, NC'], posted: '2017-10-31T00:00:00.000Z' },
+    { id: 2, title: 'Software Engineer', url: 'b', locations: ['Charlotte, NC'], posted: '2026-06-11T00:00:00.000Z' },
+    { id: 3, title: 'Data Engineer', url: 'c', locations: ['Charlotte, NC'], posted: '2026-06-08T00:00:00.000Z' },
+    { id: 4, title: 'Product Manager', url: 'd', locations: ['Charlotte, NC'], posted: '' }
+  ];
+  const kept = corp.selectJobs(raw, 'X', 25, { maxAgeDays: 180, now: now }).map(j => j.title);
+  assert.deepEqual(kept.sort(), ['Product Manager', 'Software Engineer']);
+  assert.equal(corp.selectJobs(raw, 'X', 25).length, 4);    // no limit unless asked
+});

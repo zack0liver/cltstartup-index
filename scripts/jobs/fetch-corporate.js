@@ -115,7 +115,7 @@ async function main() {
       }
     } else {
       row.last_ok = new Date(now).toISOString();
-      const opts = { remoteOk: !!e.remoteOk };
+      const opts = { remoteOk: !!e.remoteOk, maxAgeDays: cfg.maxAgeDays, now: now };
       const jobs = corp.selectJobs(raw, e.name, cfg.capPerEmployer, opts);
       corp.nearMisses(raw, e.name, opts).forEach(m => near.push(m));
       readOk.push(e.name);

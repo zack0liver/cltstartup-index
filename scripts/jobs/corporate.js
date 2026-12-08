@@ -412,8 +412,11 @@ function mergeNearMisses(fresh, previous, readCompanies, now, keepDays) {
     .sort((a, b) => a.company.localeCompare(b.company) || a.title.localeCompare(b.title));
 }
 
+// opts.maxAgeDays: roles posted longer ago than this are left out (evergreen postings such as
+// LendingTree's from 2015), measured from opts.now. Roles with no posting date are kept.
 function selectJobs(raw, employer, cap, opts) {
   const seen = new Set();
+  const oldest = opts && opts.maxAgeDays ? (opts.now || Date.now()) - opts.maxAgeDays * 86400000 : 0;
   const out = [];
   raw.forEach(j => {
     const title = String(j.title || '').replace(/\s+/g, ' ').trim();
@@ -421,6 +424,7 @@ function selectJobs(raw, employer, cap, opts) {
     const role = roleOf(title);
     if (!role) return;
     if (!inArea(j, opts)) return;
+    if (oldest && j.posted && Date.parse(j.posted) < oldest) return;
     const key = employer + ':' + (j.id || j.url);
     const dupe = (title + '|' + (j.locations || []).join(',')).toLowerCase();
     if (seen.has(key) || seen.has(dupe)) return;
