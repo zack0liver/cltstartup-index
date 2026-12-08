@@ -1,7 +1,178 @@
 {
  "_help": "Near misses for the Corporate tech role filter (ENH-009): Charlotte-area titles left out that look technical. reason: no-match (no role type fits: tune ROLES in scripts/jobs/corporate.js), or leadership / it-business / vehicle (out by policy, ENH-024). open: still listed at the last successful read. Forgotten 120 days after last seen.",
- "updated": "2026-12-08T02:16:34.392Z",
+ "updated": "2026-12-08T02:38:00.778Z",
  "titles": [
+  {
+   "company": "Belk",
+   "title": "Linux Systems Engineer (Hybrid)",
+   "url": "https://belk.wd1.myworkdayjobs.com/Careers-IT/job/Charlotte-NC---Corporate-Office/Systems-Engineer_JR-101459",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Belk",
+   "title": "Manager, IT Front End (Hybrid)",
+   "url": "https://belk.wd1.myworkdayjobs.com/Careers-IT/job/Charlotte-NC---Corporate-Office/Manager--IT-Front-End--Hybrid-_JR-105694",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Belk",
+   "title": "Parcel Analyst, Hybrid",
+   "url": "https://belk.wd1.myworkdayjobs.com/Careers-Corporate/job/Charlotte-NC---Corporate-Office/Parcel-Analyst--Hybrid_JR-105817-1",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Belk",
+   "title": "Technical Designer, Hybrid",
+   "url": "https://belk.wd1.myworkdayjobs.com/Careers-Merchandising/job/Charlotte-NC---Corporate-Office---Merchandising/Technical-Designer--Hybrid_JR-107198",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Brighthouse Financial",
+   "title": "Annuity Analyst",
+   "url": "https://jobs.brighthousefinancial.com/job/Charlotte-Annuity-Analyst-%28Charlotte%2C-NC-%28Hybrid%29-or-Remote%29-NC-28277/1447635400/",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Brighthouse Financial",
+   "title": "Head of Annuity Product Development",
+   "url": "https://jobs.brighthousefinancial.com/job/Charlotte-Head-of-Annuity-Product-Development-%28Charlotte%2C-NC-%28Hybrid%29-or-Remote%29-NC-28277/1431637800/",
+   "reason": "leadership",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Brighthouse Financial",
+   "title": "IT Platform Analyst",
+   "url": "https://jobs.brighthousefinancial.com/job/Charlotte-IT-Platform-Analyst-%28Charlotte%2C-NC-%28Hybrid%29-or-Remote%29-NC-28277/1451591300/",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Brighthouse Financial",
+   "title": "Lead Business Systems Analyst",
+   "url": "https://jobs.brighthousefinancial.com/job/Charlotte-Lead-Business-Systems-Analyst-%28Charlotte%2C-NC-%28Hybrid%29-or-Remote%29-NC-28277/1440486700/",
+   "reason": "it-business",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Brighthouse Financial",
+   "title": "Product Illustration Consultant",
+   "url": "https://jobs.brighthousefinancial.com/job/Charlotte-Product-Illustration-Consultant-%28Charlotte%2C-NC-%28Hybrid%29-or-Remote%29-NC-28277/1448996100/",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Brighthouse Financial",
+   "title": "Senior Capital Markets Analyst",
+   "url": "https://jobs.brighthousefinancial.com/job/Charlotte-Senior-Capital-Markets-Analyst-%28Charlotte%2C-NC-%28Hybrid%29-or-Remote%29-NC-28277/1446618800/",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Citi",
+   "title": "Cobrand Acquisition Strategy, Performance & Analytics",
+   "url": "https://jobs.citi.com/job/irving/cobrand-acquisition-strategy-performance-and-analytics/287/102161045888",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Citi",
+   "title": "Consumer Sales Support Lead Analyst - US Branch Network, VP",
+   "url": "https://jobs.citi.com/job/jacksonville/consumer-sales-support-lead-analyst-us-branch-network-vp/287/102960385344",
+   "reason": "leadership",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Citi",
+   "title": "Digital Marketing Lead Analyst",
+   "url": "https://jobs.citi.com/job/charlotte/digital-marketing-lead-analyst/287/103260214960",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Citi",
+   "title": "Pricing Exception and Controls Lead Analyst",
+   "url": "https://jobs.citi.com/job/charlotte/pricing-exception-and-controls-lead-analyst/287/102161041120",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Citi",
+   "title": "Product Controls Senior Lead Analyst – C14 - Charlotte",
+   "url": "https://jobs.citi.com/job/charlotte/product-controls-senior-lead-analyst-c14-charlotte/287/104132799392",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Citi",
+   "title": "Product Mgmt Senior Lead Analyst",
+   "url": "https://jobs.citi.com/job/charlotte/product-mgmt-senior-lead-analyst/287/102304076448",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Citi",
+   "title": "Retail Banking Analytics Leader - Charlotte",
+   "url": "https://jobs.citi.com/job/charlotte/retail-banking-analytics-leader-charlotte/287/102165119792",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Citi",
+   "title": "Senior Vice President, Personal Installment Lending (PIL) — Product, Portfolio & Partnerships Lead",
+   "url": "https://jobs.citi.com/job/irving/senior-vice-president-personal-installment-lending-pil-product-portfolio-and-partnerships-lead/287/103579444928",
+   "reason": "leadership",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Citi",
+   "title": "Vice President - Product Controls Lead Analyst - Hybrid",
+   "url": "https://jobs.citi.com/job/jacksonville/vice-president-product-controls-lead-analyst-hybrid/287/104306422112",
+   "reason": "leadership",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
   {
    "company": "Intuit / Credit Karma",
    "title": "Digital Procurement Operations Lead",
@@ -890,6 +1061,393 @@
    "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5306827007",
    "reason": "vehicle",
    "first_seen": "2026-12-04",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "TIAA",
+   "title": "Annuitization Product Capability Owner",
+   "url": "https://careers.tiaa.org/annuitization-product-capability-owner/job/2A6B28611C1351A13C6CCAD6704BFB45",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "TIAA",
+   "title": "Data Steward",
+   "url": "https://careers.tiaa.org/data-steward/job/B335D1182AB4DADBDC1B42B95A13FC46",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "TIAA",
+   "title": "Director, Annuitization Product Capability Owner",
+   "url": "https://careers.tiaa.org/director-annuitization-product-capability-owner/job/300D381E373902A919F82781DC913F42",
+   "reason": "leadership",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "TIAA",
+   "title": "Director, Senior Enterprise Data Steward",
+   "url": "https://careers.tiaa.org/director-senior-enterprise-data-steward/job/E3A83663B122AD86D105661BCDB408F0",
+   "reason": "leadership",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "TIAA",
+   "title": "Director, Solutions Architect - Legal, Risk & Compliance",
+   "url": "https://careers.tiaa.org/director-solutions-architect-legal-risk-compliance/job/3C0EE0BA5E0BA7532ED1904400371D96",
+   "reason": "leadership",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "TIAA",
+   "title": "Director, Sr Wealth Performance & Analytics",
+   "url": "https://careers.tiaa.org/director-sr-wealth-performance-analytics/job/F4BE1714BF76046FA82E6245C6965471",
+   "reason": "leadership",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "TIAA",
+   "title": "Java Technical Lead",
+   "url": "https://careers.tiaa.org/java-technical-lead/job/A8CA468DEF29A065088180D5342B2D40",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "TIAA",
+   "title": "Lead Data Quality and Governance Analyst",
+   "url": "https://careers.tiaa.org/lead-data-quality-and-governance-analyst/job/8D5E02D80993D4DD72A9E00809B4ACD7",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "TIAA",
+   "title": "Lead Systems Analyst",
+   "url": "https://careers.tiaa.org/lead-systems-analyst/job/F1F9F9592CEEC940ED914F25800D59CF",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "TIAA",
+   "title": "Managing Director, Wealth Management Product Strategy Leader",
+   "url": "https://careers.tiaa.org/managing-director-wealth-management-product-strategy-leader/job/4D5E614F45410D50A0A3483A24D14E5B",
+   "reason": "leadership",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "TIAA",
+   "title": "Senior Product Strategy Analyst",
+   "url": "https://careers.tiaa.org/senior-product-strategy-analyst/job/B0D6DD4E49900DB6762EB65A9C2E4F38",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "TIAA",
+   "title": "Senior Systems Analyst, CRK",
+   "url": "https://careers.tiaa.org/senior-systems-analyst-crk/job/AE0BD8A767A760B9E52FF4DA59CA0C56",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "TIAA",
+   "title": "Technical Lead",
+   "url": "https://careers.tiaa.org/technical-lead/job/BEC933629C2C51913AF542D26BD902AC",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "TIAA",
+   "title": "VP, Senior Lead Business Systems Analyst",
+   "url": "https://careers.tiaa.org/vp-senior-lead-business-systems-analyst/job/2AA4D1178078D1CE6033E9E404B44F78",
+   "reason": "leadership",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "TIAA",
+   "title": "VP, Wealth Alternatives Product Manager",
+   "url": "https://careers.tiaa.org/vp-wealth-alternatives-product-manager/job/0B1C557FF894C1B990718B8A0045E7CF",
+   "reason": "leadership",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "AI & Data Director - Finance & Risk Data Delivery",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/AI---Data-Director---Finance---Risk-Data-Delivery_R0119392",
+   "reason": "leadership",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Analytics Consultant",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC---214-North-Tryon-Street/Analytics-Consultant_R0121857",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Business Data & Regulatory Reporting Analyst II",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Business-Data-Analyst-II_R0117947",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Commercial Digital Platform Leader",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Commercial-Digital-Platform-Leader_R0122531",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Core Payments Technology Leader",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Core-Payments-Technology-Leader_R0117268",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Core Technology Operations – Lead Technology Governance Consultant",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Core-Technology-Operations---Lead-Technology-Governance-Consultant_R0122439",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Director, Software Engineering, Deposits",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Director--Software-Engineering--Deposits_R0122249",
+   "reason": "leadership",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Executive IT Support Analyst (Charlotte, NC On-site)",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Executive-IT-Support-Consultant--Charlotte--NC-On-site-_R0119160",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Infoblox DDI Engineer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Infoblox-DDI-Engineer_R0121900",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Informatica Developer (Unix)",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC---214-North-Tryon-Street/Informatica-Developer--Unix-_R0118734",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Infrastructure Engineering Sr. Manager-EUC Platform Engineering",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Infrastructure-Engineering-Sr-Manager-EUC-Platform-Engineering_R0121260",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Lead zOS Systems Programmer - Remote",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Lead-zOS-Systems-Programmer---Remote_R0121008",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Mainframe VTAM Systems Programmer/Engineer - Remote",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Mainframe-VTAM-Systems-Programmer-Engineer---Remote_R0118879",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "MuleSoft Developer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/MuleSoft-Developer_R0119581",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Principal Enterprise Architect - Fraud & AML Technology",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Principal-Enterprise-Architect---Fraud---AML-Technology_R0121146",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Problem Management Automation and Reliability Engineering Consultant. (On-site)",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Problem-Management-Automation-and-Reliability-Engineering-Consultant--On-site-_R0121277",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Product Analyst--Wealth Brokerage Technology",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Richmond-VA/Product-Analyst--Wealth-Brockerage-Technology_R0118825",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Senior Business Performance & Insights Analytics",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Senior-Business-Performance---Insights-Analytics_R0121886",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Senior Director, Agentic Engineering",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC---214-North-Tryon-Street/Senior-Director--Agentic-Engineering_R0120524",
+   "reason": "leadership",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Senior F5 Engineer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Senior-F5-Engineer_R0122436",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Senior Product Analyst - Agile",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Senior-Product-Analyst---Agile_R0121662",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Senior Storage Engineer (On-site)",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Raleigh-NC/Senior-Storage-Engineer--On-site-_R0122220",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Senior Technology Operations Specialist",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Raleigh-NC---3201-Beechleaf-Court/Senior-Technology-Operations-Specialist_R0120346",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Senior zOS System Programmer - Remote",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Senior-zOS-System-Programmer---Remote_R0121007",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Sr. ServiceNow Platform Engineer/Architect",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Sr-ServiceNow-Platform-Engineer-Architect_R0118227-1",
+   "reason": "it-business",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Tech Lead – Senior Software Engineer (Salesforce) – Consumer Servicing & Contact Center Technology",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Tech-Lead---Senior-Software-Engineer--Salesforce----Consumer-Servicing---Contact-Center-Technology_R0121910",
+   "reason": "it-business",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Technology Operations Consultant - Problem Management (On-site)",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Technology-Operations-Consultant---Problem-Management--On-site-_R0120587",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Wholesale Senior Business Data Steward",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Wholesale-Senior-Business-Data-Steward_R0120917",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
    "last_seen": "2026-12-08",
    "open": true
   },

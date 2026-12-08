@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T02:16:34.392Z",
+ "generated": "2026-12-08T02:38:00.778Z",
  "employers": [
   {
    "company": "Intuit / Credit Karma",
@@ -8,7 +8,7 @@
    "sources": [
     "radancy: 54 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-08T02:16:34.392Z"
+   "last_ok": "2026-12-08T02:38:00.778Z"
   },
   {
    "company": "Scout Motors",
@@ -17,7 +17,7 @@
    "sources": [
     "greenhouse: 194 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-08T02:16:34.392Z"
+   "last_ok": "2026-12-08T02:38:00.778Z"
   },
   {
    "company": "LendingTree",
@@ -27,7 +27,7 @@
     "greenhouse: 22 listed, 1 request(s)",
     "smartrecruiters: 9 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-08T02:16:34.392Z"
+   "last_ok": "2026-12-08T02:38:00.778Z"
   },
   {
    "company": "Lowe's",
@@ -36,7 +36,7 @@
    "sources": [
     "phenomsearch: 165 listed, 2 request(s)"
    ],
-   "last_ok": "2026-12-08T02:16:34.392Z"
+   "last_ok": "2026-12-08T02:38:00.778Z"
   },
   {
    "company": "Vanguard",
@@ -45,7 +45,61 @@
    "sources": [
     "mcloud: 326 listed, 4 request(s)"
    ],
-   "last_ok": "2026-12-08T02:16:34.392Z"
+   "last_ok": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "company": "Truist",
+   "status": "ok",
+   "open": 25,
+   "sources": [
+    "phenomsearch: 89 listed, 1 request(s)"
+   ],
+   "last_ok": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "company": "TIAA",
+   "status": "ok",
+   "open": 16,
+   "sources": [
+    "preloadstate: 36 listed, 4 request(s)"
+   ],
+   "last_ok": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "company": "Citi",
+   "status": "ok",
+   "open": 4,
+   "sources": [
+    "radancy: 28 listed, 1 request(s)"
+   ],
+   "last_ok": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "company": "Belk",
+   "status": "ok",
+   "open": 1,
+   "sources": [
+    "phenomsearch: 12 listed, 1 request(s)"
+   ],
+   "last_ok": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "company": "Novant Health",
+   "status": "ok",
+   "open": 0,
+   "sources": [
+    "jibe: 3 listed, 1 request(s)"
+   ],
+   "last_ok": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "company": "Brighthouse Financial",
+   "status": "ok",
+   "open": 0,
+   "sources": [
+    "successfactors: 7 listed, 1 request(s)"
+   ],
+   "last_ok": "2026-12-08T02:38:00.778Z"
   },
   {
    "company": "Microsoft",
@@ -59,6 +113,545 @@
   }
  ],
  "jobs": [
+  {
+   "key": "Belk:JR-103156",
+   "company": "Belk",
+   "title": "Software Engineer (Oracle Xstore)",
+   "url": "https://belk.wd1.myworkdayjobs.com/Careers-Corporate/job/Charlotte-NC---Corporate-Office/Software-Engineer--Oracle-Xstore-_JR-103156",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Software Engineering",
+   "posted": "2026-07-31T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Citi:/job/new-york/citi-commerce-product-lead/287/102161049520",
+   "company": "Citi",
+   "title": "Citi Commerce, Product Lead",
+   "url": "https://jobs.citi.com/job/new-york/citi-commerce-product-lead/287/102161049520",
+   "location": "Multiple Locations",
+   "role": "Product",
+   "posted": "",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Citi:/job/charlotte/product-management-lead-analyst/287/104090439824",
+   "company": "Citi",
+   "title": "Product Management Lead Analyst",
+   "url": "https://jobs.citi.com/job/charlotte/product-management-lead-analyst/287/104090439824",
+   "location": "Multiple Locations",
+   "role": "Product",
+   "posted": "",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Citi:/job/irving/senior-product-manager-digital-payments/287/104319442832",
+   "company": "Citi",
+   "title": "Senior Product Manager - Digital Payments",
+   "url": "https://jobs.citi.com/job/irving/senior-product-manager-digital-payments/287/104319442832",
+   "location": "Multiple Locations",
+   "role": "Product",
+   "posted": "",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Citi:/job/jacksonville/uscc-ai-motion-graphics-and-multimedia-designer/287/104090427456",
+   "company": "Citi",
+   "title": "USCC AI Motion Graphics and Multimedia Designer",
+   "url": "https://jobs.citi.com/job/jacksonville/uscc-ai-motion-graphics-and-multimedia-designer/287/104090427456",
+   "location": "Multiple Locations",
+   "role": "Data & AI",
+   "posted": "",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Lowe's:JR-02697342",
+   "company": "Lowe's",
+   "title": "Senior Full-Stack Software Engineer - Merchandising Ops Technology",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Senior-Full-Stack-Software-Engineer---Merchandising-Ops-Technology_JR-02697342-1",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Software Engineering",
+   "posted": "2026-12-07T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "TIAA:5A12E68AE433AF257A5215ABB4172DEA",
+   "company": "TIAA",
+   "title": "AI Lead Product Manager",
+   "url": "https://careers.tiaa.org/ai-lead-product-manager/job/5A12E68AE433AF257A5215ABB4172DEA",
+   "location": "Charlotte, NC",
+   "role": "Data & AI",
+   "posted": "2026-11-10T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "TIAA:CEB095786C0A581B7523E0FABBE0906C",
+   "company": "TIAA",
+   "title": "Alternative Investments, Product Manager",
+   "url": "https://careers.tiaa.org/alternative-investments-product-manager/job/CEB095786C0A581B7523E0FABBE0906C",
+   "location": "Charlotte, NC",
+   "role": "Product",
+   "posted": "2026-10-23T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "TIAA:8D0A128EADDDB85F4AF82BA7A0D1F62E",
+   "company": "TIAA",
+   "title": "Java Full Stack Developer",
+   "url": "https://careers.tiaa.org/java-full-stack-developer/job/8D0A128EADDDB85F4AF82BA7A0D1F62E",
+   "location": "Charlotte, NC",
+   "role": "Software Engineering",
+   "posted": "2026-11-04T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "TIAA:F65CDB7CFA7F5674AFA77834DA31D0C4",
+   "company": "TIAA",
+   "title": "Lead Cloud Engineer",
+   "url": "https://careers.tiaa.org/lead-cloud-engineer/job/F65CDB7CFA7F5674AFA77834DA31D0C4",
+   "location": "Charlotte, NC",
+   "role": "Software Engineering",
+   "posted": "2026-11-23T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "TIAA:B3564FBFE8903D29F88DC192B51C9C86",
+   "company": "TIAA",
+   "title": "Lead Developer",
+   "url": "https://careers.tiaa.org/lead-developer/job/B3564FBFE8903D29F88DC192B51C9C86",
+   "location": "Charlotte, NC",
+   "role": "Software Engineering",
+   "posted": "2026-12-02T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "TIAA:20D809F11E7E29DEBA04CF6E6C0070B3",
+   "company": "TIAA",
+   "title": "Lead Endpoint Cybersecurity Engineer",
+   "url": "https://careers.tiaa.org/lead-endpoint-cybersecurity-engineer/job/20D809F11E7E29DEBA04CF6E6C0070B3",
+   "location": "Charlotte, NC",
+   "role": "Security",
+   "posted": "2026-11-17T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "TIAA:5FD1BB97C3BFE967D61D57A809DCC07F",
+   "company": "TIAA",
+   "title": "Lead Info Sec Ops Specialist - IAM Unix Specialist",
+   "url": "https://careers.tiaa.org/lead-info-sec-ops-specialist-iam-unix-specialist/job/5FD1BB97C3BFE967D61D57A809DCC07F",
+   "location": "Charlotte, NC",
+   "role": "Security",
+   "posted": "2026-11-10T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "TIAA:FE14995F03A82A3125BE2ED0B76811C8",
+   "company": "TIAA",
+   "title": "Lead Information Security Incident Response Manager - DLP",
+   "url": "https://careers.tiaa.org/lead-information-security-incident-response-manager-dlp/job/FE14995F03A82A3125BE2ED0B76811C8",
+   "location": "Charlotte, NC",
+   "role": "Security",
+   "posted": "2026-11-25T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "TIAA:78641C22E79BCA81220F5B3007953E21",
+   "company": "TIAA",
+   "title": "Lead Information Security Incident Response Specialist - Threat Intelligence",
+   "url": "https://careers.tiaa.org/lead-information-security-incident-response-specialist-threat-intelligence/job/78641C22E79BCA81220F5B3007953E21",
+   "location": "Charlotte, NC",
+   "role": "Security",
+   "posted": "2026-11-25T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "TIAA:6026F7B1DC93F24907B1E63FF85C74C6",
+   "company": "TIAA",
+   "title": "Lead Information Security Vulnerability Assessment Specialist",
+   "url": "https://careers.tiaa.org/lead-information-security-vulnerability-assessment-specialist/job/6026F7B1DC93F24907B1E63FF85C74C6",
+   "location": "Charlotte, NC",
+   "role": "Security",
+   "posted": "2026-11-17T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "TIAA:7710A0ED4EDC722034582C561302799D",
+   "company": "TIAA",
+   "title": "Security Data Engineer",
+   "url": "https://careers.tiaa.org/security-data-engineer/job/7710A0ED4EDC722034582C561302799D",
+   "location": "Charlotte, NC",
+   "role": "Data & AI",
+   "posted": "2026-11-10T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "TIAA:787D146C2E6EF9F2F6F42F65BEC4B2FC",
+   "company": "TIAA",
+   "title": "Senior AI Security Software Specialist",
+   "url": "https://careers.tiaa.org/senior-ai-security-software-specialist/job/787D146C2E6EF9F2F6F42F65BEC4B2FC",
+   "location": "Charlotte, NC",
+   "role": "Data & AI",
+   "posted": "2026-12-04T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "TIAA:E4B2F1F84D34863B18EB0FC7E1AFB1CA",
+   "company": "TIAA",
+   "title": "Senior Java Developer",
+   "url": "https://careers.tiaa.org/sl/senior-java-developer/job/E4B2F1F84D34863B18EB0FC7E1AFB1CA",
+   "location": "Charlotte, NC",
+   "role": "Software Engineering",
+   "posted": "2026-11-24T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "TIAA:786060416B88D013EB1FE7AB44DCBE64",
+   "company": "TIAA",
+   "title": "Senior Lead Info Security Engineer",
+   "url": "https://careers.tiaa.org/senior-lead-info-security-engineer/job/786060416B88D013EB1FE7AB44DCBE64",
+   "location": "Charlotte, NC",
+   "role": "Security",
+   "posted": "2026-11-23T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "TIAA:4939AA18E245EC95A165B149AC9F2337",
+   "company": "TIAA",
+   "title": "Sr Manager, Product Manager RetirePlus",
+   "url": "https://careers.tiaa.org/sr-manager-product-manager-retireplus/job/4939AA18E245EC95A165B149AC9F2337",
+   "location": "Charlotte, NC",
+   "role": "Product",
+   "posted": "2026-12-07T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "TIAA:FBCE3B963B8F05D3EE037346B895333C",
+   "company": "TIAA",
+   "title": "Sr Security Application Engineer",
+   "url": "https://careers.tiaa.org/sr-security-application-engineer/job/FBCE3B963B8F05D3EE037346B895333C",
+   "location": "Charlotte, NC",
+   "role": "Security",
+   "posted": "2026-12-07T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0122479",
+   "company": "Truist",
+   "title": "AI & Data Consultant (Security) - AI Enablement",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/AI---Data-Consultant--Security----AI-Enablement_R0122479-1",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Data & AI",
+   "posted": "2026-12-04T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0119161",
+   "company": "Truist",
+   "title": "Ansible Automation Platform Engineer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Raleigh-NC/Ansible-Automation-Platform-Engineer_R0119161",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Software Engineering",
+   "posted": "2026-12-01T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0122451",
+   "company": "Truist",
+   "title": "Client Authentication Product Manager - Agile",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Client-Authentication-Product-Manager---Agile_R0122451",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Product",
+   "posted": "2026-12-07T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0122029",
+   "company": "Truist",
+   "title": "Data Engineer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Data-Engineer_R0122029",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Data & AI",
+   "posted": "2026-11-19T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0120705",
+   "company": "Truist",
+   "title": "Data Transmission Infrastructure Engineer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Raleigh-NC/Data-Transmission-Infrastructure-Engineer_R0120705",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Software Engineering",
+   "posted": "2026-12-04T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0122542",
+   "company": "Truist",
+   "title": "Hosting Enablement Engineer - Infrastructure Engineer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Hosting-Enablement-Engineer---Infrastructure-Engineer_R0122542",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Software Engineering",
+   "posted": "2026-12-07T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0118447",
+   "company": "Truist",
+   "title": "Observability Lead-Sr. Infrastructure Engineer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Observability-Lead-Sr-Infrastructure-Engineer_R0118447",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Software Engineering",
+   "posted": "2026-11-18T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0122079",
+   "company": "Truist",
+   "title": "Product Manager/ Sr. Product Manager- Rewards",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Product-Manager--Sr-Product-Manager--Rewards_R0122079",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Product",
+   "posted": "2026-12-03T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0119117",
+   "company": "Truist",
+   "title": "Product Owner, Agile - Core Credit",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA---303-Peachtree-Center-Avenue/Product-Owner--Agile---Core-Credit_R0119117",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Product",
+   "posted": "2026-11-20T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0122129",
+   "company": "Truist",
+   "title": "Security Engineering Senior Manager",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Security-Engineering-Senior-Manager_R0122129",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Security",
+   "posted": "2026-12-02T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0122505",
+   "company": "Truist",
+   "title": "Security Engineering Senior Manager - IAM AuthN Automation",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Security-Engineering-Senior-Manager---IAM-AuthN-Automation_R0122505-1",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Security",
+   "posted": "2026-12-05T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0122085",
+   "company": "Truist",
+   "title": "Senior Android Developer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Raleigh-NC/Senior-Android-Developer_R0122085",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Software Engineering",
+   "posted": "2026-11-20T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0122450",
+   "company": "Truist",
+   "title": "Senior Client Authentication Product Manager - Agile",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Senior-Client-Authentication-Product-Manager---Agile_R0122450",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Product",
+   "posted": "2026-12-07T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0120575",
+   "company": "Truist",
+   "title": "Senior Infrastructure Engineer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Senior-Infrastructure-Engineer_R0120575",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Software Engineering",
+   "posted": "2026-12-03T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0121018",
+   "company": "Truist",
+   "title": "Senior Infrastructure Engineer – Asset Hardening Lead Analyst Lead Analyst",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Senior-Infrastructure-Engineer---Asset-Hardening-Lead-Analyst-Lead-Analyst_R0121018",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Software Engineering",
+   "posted": "2026-12-03T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0118853",
+   "company": "Truist",
+   "title": "Senior Network Automation and Tools Integration Engineer (On-site)",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Raleigh-NC/Senior-Network-Automation-and-Tools-Integration-Engineer_R0118853",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Software Engineering",
+   "posted": "2026-11-23T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0122327",
+   "company": "Truist",
+   "title": "Senior Product Manager - Digital Commerce",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Senior-Product-Manager---Digital-Commerce_R0122327",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Product",
+   "posted": "2026-12-02T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0122130",
+   "company": "Truist",
+   "title": "Senior Security Engineer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Senior-Security-Engineer_R0122130",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Security",
+   "posted": "2026-12-02T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0122320",
+   "company": "Truist",
+   "title": "Senior Security Engineer - Penetration Tester",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Senior-Security-Engineer---Penetration-Tester_R0122320",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Security",
+   "posted": "2026-12-01T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0122180",
+   "company": "Truist",
+   "title": "Senior Security Engineer - Threat Modeling",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Senior-Security-Engineer---Threat-Modeling_R0122180",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Security",
+   "posted": "2026-11-29T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0121895",
+   "company": "Truist",
+   "title": "Senior Software Engineer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Senior-Software-Engineer_R0121895",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Software Engineering",
+   "posted": "2026-11-16T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0122122",
+   "company": "Truist",
+   "title": "Software Engineer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Software-Engineer_R0122122",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Software Engineering",
+   "posted": "2026-11-20T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0122462",
+   "company": "Truist",
+   "title": "Software Engineer (On-site)",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Software-Engineer--On-site-_R0122462",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Software Engineering",
+   "posted": "2026-12-03T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0121289",
+   "company": "Truist",
+   "title": "Software Engineer--Java and AI Enablement",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Raleigh-NC/Software-Engineer--Java-and-AI-Enablement_R0121289",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Data & AI",
+   "posted": "2026-11-19T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0122225",
+   "company": "Truist",
+   "title": "Technology Governance Consultant- Information Security Management Assessment Officer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Technology-Governance-Consultant--Information-Security-Management-Assessment-Officer_R0122225",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Security",
+   "posted": "2026-11-24T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Vanguard:24295519",
+   "company": "Vanguard",
+   "title": "Data Scientist, Specialist",
+   "url": "https://www.vanguardjobs.com/job/24295519/data-scientist-specialist-charlotte-nc/",
+   "location": "Charlotte, NC",
+   "role": "Data & AI",
+   "posted": "2026-12-07T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Vanguard:24017301",
+   "company": "Vanguard",
+   "title": "Senior Technical Program Manager, Zero Trust & Cryptographic Resilience",
+   "url": "https://www.vanguardjobs.com/job/24017301/senior-technical-program-manager-zero-trust-cryptographic-resilience-malvern-pa/",
+   "location": "Charlotte, NC",
+   "role": "Technical Program Management",
+   "posted": "2026-12-07T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
   {
    "key": "LendingTree:8265347",
    "company": "LendingTree",
@@ -135,17 +728,6 @@
    "posted": "2026-12-04T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-12-05T18:58:09.184Z"
-  },
-  {
-   "key": "Lowe's:JR-02596329",
-   "company": "Lowe's",
-   "title": "Sr Software Engineer - Search Platform (Data Ingestion)",
-   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Sr-Software-Engineer---Search-Platform--Data-Ingestion-_JR-02596329",
-   "location": "Charlotte, North Carolina, United States of America",
-   "role": "Software Engineering",
-   "posted": "2026-12-04T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-04T23:53:37.020Z"
   },
   {
    "key": "Intuit / Credit Karma:/job/oakland/staff-software-engineer-backend/27595/104148847520",
@@ -489,17 +1071,6 @@
    "first_seen": "2026-11-30T13:56:07.457Z"
   },
   {
-   "key": "Vanguard:23852171",
-   "company": "Vanguard",
-   "title": "Technical Product Manager, Specialist",
-   "url": "https://www.vanguardjobs.com/job/23852171/technical-product-manager-specialist-malvern-pa/",
-   "location": "Charlotte, NC",
-   "role": "Product",
-   "posted": "2026-09-09T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-11-30T13:56:07.457Z"
-  },
-  {
    "key": "Vanguard:23726830",
    "company": "Vanguard",
    "title": "Technology Leadership Program - Application Development (NC)",
@@ -507,17 +1078,6 @@
    "location": "Charlotte, NC",
    "role": "Software Engineering",
    "posted": "2026-09-10T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-11-30T13:56:07.457Z"
-  },
-  {
-   "key": "Vanguard:23726832",
-   "company": "Vanguard",
-   "title": "Technology Leadership Program – Data Analyst - NC",
-   "url": "https://www.vanguardjobs.com/job/23726832/technology-leadership-program-data-analyst-nc-charlotte-nc/",
-   "location": "Charlotte, NC",
-   "role": "Data & AI",
-   "posted": "2026-08-28T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-11-30T13:56:07.457Z"
   },
