@@ -115,8 +115,9 @@ async function main() {
       }
     } else {
       row.last_ok = new Date(now).toISOString();
-      const jobs = corp.selectJobs(raw, e.name, cfg.capPerEmployer);
-      corp.nearMisses(raw, e.name).forEach(m => near.push(m));
+      const opts = { remoteOk: !!e.remoteOk };
+      const jobs = corp.selectJobs(raw, e.name, cfg.capPerEmployer, opts);
+      corp.nearMisses(raw, e.name, opts).forEach(m => near.push(m));
       readOk.push(e.name);
       jobs.forEach(j => fresh.push(j));
       row.open = jobs.length;

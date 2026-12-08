@@ -21,8 +21,15 @@ const ROLES = [
   ['Product', /\bproduct (manager|owner|management|lead)\b|\b(principal|senior|staff|group|sr\.?) pm\b|^pm\b/i],
   ['Technical Program Management', /\btechnical program manager\b|\btpm\b|\bagile (delivery|project) (manager|lead)\b|\bscrum master\b/i],
   ['Customer Success', /\bcustomer success\b|\bclient success\b|\bcustomer experience (manager|lead|program manager|specialist)\b|\b(technical )?support engineer\b/i],
-  ['Software Engineering', /\b(software|full[- ]?stack|front[- ]?end|back[- ]?end|mobile|ios|android|web|platform|devops|site reliability|cloud|infrastructure|embedded|java|\.net|python|test|qa|automation)\b[^,;]*\b(engineer|developer|architect)\b|\b(engineer|developer)\b[^,;]*\b(software|full[- ]?stack|front[- ]?end|back[- ]?end|mobile|platform|cloud)\b|^(sr\.? |senior |lead |staff |principal )?(software )?(engineer|developer)( i{1,3}| [1-3])?$|\bsre\b|\bsoftware engineering\b|\bapplication (development|developer|engineer)\b|\bdistinguished engineer\b/i]
+  ['Software Engineering', /\b(software|full[- ]?stack|front[- ]?end|back[- ]?end|mobile|ios|android|web|platform|devops|site reliability|cloud|infrastructure|embedded|java|\.net|python|test|qa|automation)\b[^,;]*\b(engineer|developer|architect)\b|\b(engineer|developer)\b[^,;]*\b(software|full[- ]?stack|front[- ]?end|back[- ]?end|mobile|platform|cloud)\b|^(sr\.? |senior |lead |staff |principal )?(software )?(engineer|developer)( i{1,3}| [1-3])?$|\bsre\b|\bsoftware engineering\b|\bapplication (development|developer|engineer)\b|\bdistinguished engineer\b/i],
+  // Added 2026-12-08 (ENH-024).
+  ['Design & UX', /\b(product|ux|ui|ui\/ux|user experience|interaction|visual|digital|web|content|service|experience) designer\b|\b(ux|ui|user experience) (design|research|researcher|writer|lead|strategist|architect)\b|\buser research(er)?\b|\bdesign systems?\b|\bdesign technologist\b|\bux\b|\bcontent design\b|\bdesigner\b[^,;]*\bdevelop/i]
 ];
+
+// Tech internships whose title names no role type ("Intern, Digital Products", "Intern, IT"):
+// their own role type (ENH-024, 2026-12-08). Engineering outside software stays out.
+const INTERN = /\b(intern|internship|co-?op)\b/i;
+const NOT_SOFTWARE = /\b(industrial|mechanical|electrical|civil|chemical|packaging|manufacturing|structural|hvac|facilities|environmental|quality|process)\b/i;
 
 // Out regardless of the above (decided 2026-11-30).
 const LEADERSHIP = /\b(director|vice president|vp|head of|chief|cto|cio|ciso|cpo)\b/i;
@@ -44,8 +51,9 @@ function classify(title) {
   // digital products that merely mention vehicles ("Vehicle Transaction Platform") stay.
   if (VEHICLE.test(t)) return { role: '', reason: 'vehicle' };
   const hit = ROLES.find(([, re]) => re.test(t));
-  if (!hit) return { role: '', reason: 'no-match' };
-  return { role: hit[0] };
+  if (hit) return { role: hit[0] };
+  if (INTERN.test(t) && TECHISH.test(t) && !NOT_SOFTWARE.test(t)) return { role: 'Tech Internships' };
+  return { role: '', reason: 'no-match' };
 }
 
 // ── Near misses (ENH-009) ────────────────────────────────────
@@ -229,17 +237,23 @@ function phenomSearch(html) {
 // ── Normalising ──────────────────────────────────────────────
 
 // Charlotte-area key tech roles only, newest first, at most `cap` per employer.
-function inArea(j) {
-  return lib.placeOf({ locations: j.locations }).charlotte || !!j.inArea;
+// Remote roles outside the US are not "open to Charlotte residents".
+const NON_US = /\b(canada|mexico|india|uk|united kingdom|ireland|germany|poland|philippines|brazil|costa rica|israel|emea|apac|latam)\b/i;
+
+// opts.remoteOk: a Charlotte-headquartered employer whose US remote roles count too (ENH-017).
+function inArea(j, opts) {
+  const place = lib.placeOf({ locations: j.locations, workplace: j.workplace });
+  if (place.charlotte || j.inArea) return true;
+  return !!(opts && opts.remoteOk && place.remote && !NON_US.test((j.locations || []).join(' ')));
 }
 
 // [{ company, title, url, reason }], one per distinct title, sorted by title.
-function nearMisses(raw, employer) {
+function nearMisses(raw, employer, opts) {
   const seen = new Set();
   const out = [];
   raw.forEach(j => {
     const title = String(j.title || '').replace(/\s+/g, ' ').trim();
-    if (!title || !TECHISH.test(title) || !inArea(j)) return;
+    if (!title || !TECHISH.test(title) || !inArea(j, opts)) return;
     const c = classify(title);
     if (c.role) return;
     const k = title.toLowerCase();
@@ -271,7 +285,7 @@ function mergeNearMisses(fresh, previous, readCompanies, now, keepDays) {
     .sort((a, b) => a.company.localeCompare(b.company) || a.title.localeCompare(b.title));
 }
 
-function selectJobs(raw, employer, cap) {
+function selectJobs(raw, employer, cap, opts) {
   const seen = new Set();
   const out = [];
   raw.forEach(j => {
@@ -279,7 +293,7 @@ function selectJobs(raw, employer, cap) {
     if (!title || !j.url) return;
     const role = roleOf(title);
     if (!role) return;
-    if (!inArea(j)) return;
+    if (!inArea(j, opts)) return;
     const key = employer + ':' + (j.id || j.url);
     const dupe = (title + '|' + (j.locations || []).join(',')).toLowerCase();
     if (seen.has(key) || seen.has(dupe)) return;
@@ -290,7 +304,8 @@ function selectJobs(raw, employer, cap) {
     out.push({
       key: key, company: employer, title: title, url: j.url,
       location: clt || locs[0] || 'Charlotte area',
-      role: role, posted: j.posted || ''
+      role: role, posted: j.posted || '',
+      remote: lib.placeOf({ locations: j.locations, workplace: j.workplace }).remote
     });
   });
   return out

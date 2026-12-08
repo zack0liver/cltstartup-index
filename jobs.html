@@ -398,8 +398,8 @@
             return out;
         }
 
-        // Startups or Corporate tech. Corporate roles are all in the Charlotte area, so the
-        // location switch and "More careers pages" belong to the startup view only.
+        // Startups or Corporate tech. Corporate roles are in the Charlotte area (plus US remote roles at
+        // Charlotte-headquartered employers, shown with a Remote chip), so the location switch and "More careers pages" belong to the startup view only.
         function setView(v, initial) {
             view = v;
             allJobs = v === 'corporate' ? corporateJobs : startupJobs;

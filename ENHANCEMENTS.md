@@ -1,6 +1,6 @@
 # CLT Startup Index — Enhancements
 
-## Careers page — closing gaps in coverage (ENH-008 to ENH-030)
+## Careers page — closing gaps in coverage (ENH-008 to ENH-031)
 
 Filed 2026-11-30 after the Careers page (Startups + Corporate tech) went live. Each entry is
 a known way the feed misses real openings, with the fix. How the feed works:
@@ -148,6 +148,11 @@ The corporate view requires a Charlotte-area location, so US-remote roles at Cha
 employers are excluded. Policy choice: include "Remote (US)" roles at employers headquartered in
 Charlotte, labelled as remote.
 
+
+**Done 2026-12-08:** decided yes. Employers headquartered in the Charlotte area are marked
+`remoteOk` in `scripts/jobs/corporates.json` (Scout Motors, LendingTree, Lowe's), and their US
+remote roles now count, shown with a Remote chip. Remote roles naming another country stay out.
+The startup view already included remote roles.
 ---
 
 ## ENH-018: Employers that refuse requests
@@ -228,6 +233,12 @@ The corporate role filter keeps seven role types. Out by design (decided 2026-11
 Revisit as a policy question; adding Design & UX or tech internships is a one-line change each
 in `scripts/jobs/corporate.js`.
 
+
+**Decided 2026-12-08:** Design & UX and tech internships are in. New role types **Design & UX**
+(product, UX/UI, interaction, visual and content designers, user researchers, design systems) and
+**Tech Internships** (internships with a tech word in the title and no other role type; industrial,
+mechanical, electrical and similar engineering internships stay out). Leadership at director and
+above, vehicle engineering and IT business systems stay out. A career-level filter is ENH-031.
 ---
 
 ## ENH-025: Location edge cases in Corporate tech
@@ -287,6 +298,9 @@ add many more such titles): leave out, add to Data & AI, or add a separate "Anal
 role chip. ENH-009's near-miss list would show how many roles each choice adds.
 
 
+
+**Decided 2026-12-08:** leave business-side analytics roles out for now; revisit later using the
+near-miss record (`data/corporate-near-misses.json`), which keeps counting them.
 ---
 
 ## ENH-030: Startups with storefronts: on-site location jobs vs. company jobs
@@ -317,6 +331,32 @@ Suggested: 2, plus a `localOnly`-style switch that keeps Charlotte-area **and** 
 a careers link regardless. Count first: ENH-009's near-miss idea (a list in the run summary of
 what would be dropped) would show what each choice removes before anything is hidden.
 
+
+**Done 2026-12-08:** storefront, route and hands-on clinical jobs are left out of the startup view
+for every company: groomers, attendants, cleaners, drivers, store staff, and vets, doctors, nurses
+and other clinicians. Clinical leadership (chief medical or clinical officer, medical director,
+heads and VPs of clinical teams) stays, as do office roles that name a clinical field ("Nurse
+Informatics Product Manager"). Each run's summary lists what was left out, by company. First
+result: 14 jobs left out (Skiptown 5, Laundry2U 5, Petfolk 4); Skiptown's Field Marketing Manager and
+Laundry2U's Commercial Sales Representative stay. Rules: `STOREFRONT`, `CLINICIAN`, `CLINICAL_LEAD` in
+`scripts/jobs/lib.js`. Not yet done: Petfolk's `localOnly` side effect (no careers link when it has
+no Charlotte roles).
+
+---
+
+## ENH-031: Career-level filter (early, mid, late career)
+
+Suggested 2026-12-08. Let job seekers narrow both views by level. Infer it from the title:
+- **Early career:** intern, internship, co-op, new grad, graduate, apprentice, associate, junior,
+  entry level, "I" / "1" (Software Engineer I, Analyst 1), development and leadership programs
+  (Vanguard's Technology Leadership Program).
+- **Mid career:** no level word, "II" / "2" / "III", senior (debatable: some employers use senior
+  for 3–5 years).
+- **Late career:** staff, principal, lead, manager, senior manager, architect, distinguished,
+  director and up (startup view only; the corporate view leaves out director and above).
+Add a `level` field to each job in both feeds and a third chip row in `jobs.html`. Check it against
+the near-miss record and the current feeds before showing it: titles alone mislabel some roles
+("Associate Veterinarian", "Associate Director").
 ---
 
 ## ENH-007: Smarter exclusion criteria

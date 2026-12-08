@@ -131,6 +131,8 @@ async function main() {
   const prevCompany = new Map((previous.companies || []).map(c => [c.company, c]));
   const staleAfter = cfg.rediscoverDays * 86400000;
 
+  // On-site jobs left out (storefront and hands-on clinical roles, ENH-030), for the run summary.
+  const onSite = [];
   const fresh = [], failed = [], rows = [];
   let boardsTried = 0, boardsFailed = 0;
   for (const p of profiles) {
@@ -170,7 +172,7 @@ async function main() {
           row.status = 'board-missing';
           if (!disc.confirmed && row.discovery) row.discovery.checked = new Date(0).toISOString(); // look again next run
         } else {
-          const jobs = local(lib.normalizeJobs(r.jobs, p.name, src.ats));
+          const jobs = local(lib.normalizeJobs(r.jobs, p.name, src.ats, onSite));
           jobs.forEach(j => fresh.push(j));
           row.status = 'board';
           row.open = jobs.length;
@@ -181,7 +183,7 @@ async function main() {
         row.board_url = src.url;
         const page = await get(src.url, 'text/html');
         if (page.status !== 200) throw new Error('HTTP ' + page.status);
-        const jobs = local(lib.normalizeJobs(lib.parseJsonLdJobs(page.text, page.url), p.name, 'page'));
+        const jobs = local(lib.normalizeJobs(lib.parseJsonLdJobs(page.text, page.url), p.name, 'page', onSite));
         jobs.forEach(j => fresh.push(j));
         row.status = 'board';
         row.open = jobs.length;
@@ -191,7 +193,7 @@ async function main() {
         row.board_url = src.url;
         const page = await get(src.url, 'text/html');
         if (page.status !== 200) throw new Error('HTTP ' + page.status);
-        const jobs = local(lib.normalizeJobs(lib.parseSingleJobPage(page.text, page.url), p.name, 'site'));
+        const jobs = local(lib.normalizeJobs(lib.parseSingleJobPage(page.text, page.url), p.name, 'site', onSite));
         jobs.forEach(j => fresh.push(j));
         row.status = 'board';
         row.open = jobs.length;
@@ -211,7 +213,7 @@ async function main() {
           raw.push(Object.assign({ id: link.url, url: link.url, locations: [], team: '', type: '', workplace: '', posted: '' },
             job || {}, { title: (job && job.title) || link.title, url: link.url }));
         }
-        const jobs = local(lib.normalizeJobs(raw, p.name, 'site'));
+        const jobs = local(lib.normalizeJobs(raw, p.name, 'site', onSite));
         jobs.forEach(j => fresh.push(j));
         row.status = 'board';
         row.open = jobs.length;
@@ -243,7 +245,7 @@ async function main() {
   const allRows = rows.concat(opt.only ? (previous.companies || []).filter(c => !ran.has(c.company)) : [])
     .sort((a, b) => b.open - a.open || a.company.localeCompare(b.company));
 
-  const report = buildReport(allRows, merged);
+  const report = buildReport(allRows, merged, onSite);
   if (opt.report) fs.writeFileSync(opt.report, report);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
   const hiring = allRows.filter(r => r.open > 0).length;
@@ -269,7 +271,7 @@ async function main() {
   console.log('Wrote ' + path.relative(ROOT, outFile));
 }
 
-function buildReport(rows, jobs) {
+function buildReport(rows, jobs, onSite) {
   const L = ['## Careers run', ''];
   L.push('- ' + jobs.length + ' open roles at ' + rows.filter(r => r.open > 0).length + ' companies');
   const bySys = {};
@@ -285,6 +287,14 @@ function buildReport(rows, jobs) {
     const extra = r.discovery && r.discovery.others && r.discovery.others.length ? ' (also linked: ' + r.discovery.others.join(', ') + ')' : '';
     L.push('| ' + r.company + ' | ' + r.status + ' | ' + r.open + ' | ' + where + extra + ' |');
   });
+  if (onSite && onSite.length) {
+    // Same title at several locations counts once per company.
+    const by = {};
+    onSite.forEach(d => { const k = d.company; by[k] = by[k] || new Set(); by[k].add(d.title + (d.reason === 'clinician' ? ' (clinical)' : '')); });
+    L.push('', '### On-site jobs left out', '',
+      'Storefront, route and hands-on clinical jobs are not shown (ENH-030); clinical leadership is. Tune `STOREFRONT` / `CLINICIAN` in `scripts/jobs/lib.js` if one of these is a company role.', '');
+    Object.keys(by).sort().forEach(c => L.push('- **' + c + '** (' + by[c].size + '): ' + Array.from(by[c]).join('; ')));
+  }
   return L.join('\n') + '\n';
 }
 

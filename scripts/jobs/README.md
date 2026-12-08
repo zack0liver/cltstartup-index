@@ -6,6 +6,7 @@ see `CORPORATE-JOBS-PLAN.md`): key tech roles at large Charlotte employers, filt
 by role title to Charlotte-area software, product, solutions/forward-deployed,
 customer success, data & AI, security and technical program management, at most 25
 per employer, within a request limit of a few calls per employer per day.
+Charlotte-headquartered employers (`remoteOk`) also show their US remote roles.
 Titles the role filter leaves out that still look technical are listed in each
 run's summary and kept in `data/corporate-near-misses.json`, for tuning the filter.
 
@@ -62,6 +63,8 @@ Wellfound, a plain web page…) is listed under "More careers pages" with a link
 
 - Current openings only: a role that leaves the board leaves the page.
 - "General interest" / talent-pool postings are dropped.
+- On-site jobs are dropped: storefront, route and hands-on clinical roles (groomers, attendants,
+  drivers, store staff, vets, doctors, nurses), but not clinical leadership. The run summary lists them.
 - Each role is tagged Charlotte area and/or Remote, a broad team, and a type.
 - "New" means posted in the last week (or first seen in the last week, where the
   board gives no date).

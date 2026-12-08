@@ -205,12 +205,12 @@ test('findJobPageLinks also accepts /jobs/<role> paths but not navigation words'
 test('parseJsonLdJobs reads schema.org job postings from a careers page', () => {
   const html = `<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
     {"@type":"Organization","name":"Acme"},
-    {"@type":"JobPosting","title":"Kennel Attendant","url":"https://acme.com/careers/12","datePosted":"2026-11-01",
+    {"@type":"JobPosting","title":"Operations Coordinator","url":"https://acme.com/careers/12","datePosted":"2026-11-01",
      "employmentType":"PART_TIME","jobLocation":{"@type":"Place","address":{"addressLocality":"Charlotte","addressRegion":"NC"}}}]}
   </script><script type="application/ld+json">not json</script>`;
   const jobs = lib.normalizeJobs(lib.parseJsonLdJobs(html, 'https://acme.com/careers'), 'Acme', 'page');
   assert.equal(jobs.length, 1);
-  assert.equal(jobs[0].title, 'Kennel Attendant');
+  assert.equal(jobs[0].title, 'Operations Coordinator');
   assert.equal(jobs[0].location, 'Charlotte, NC');
   assert.equal(jobs[0].type, 'Part-time');
   assert.equal(jobs[0].charlotte, true);
@@ -270,4 +270,26 @@ test('Teamtailor reader: the career site\'s jobs.rss (live response, 2026-12-04)
   assert.deepEqual(lib.findBoards('<a href="https://acme.teamtailor.com/jobs">Jobs</a>' +
     '<script src="https://scripts.teamtailor.com/x.js"></script> https://app.teamtailor.com/login'),
     [{ ats: 'teamtailor', slug: 'acme' }]);
+});
+
+test('ENH-030: storefront and hands-on clinical jobs are left out, clinical leadership is not', () => {
+  const out = {
+    'Dog Bather': 'storefront', 'Full Time Groomer': 'storefront', 'Overnight Cleaning Position': 'storefront',
+    'Full Time Route Delivery Driver': 'storefront', 'LaundroLab Store Manager - South Charlotte': 'storefront',
+    'Customer Service Attendant (South Charlotte)': 'storefront',
+    'Associate Veterinarian': 'clinician', 'Registered Nurse': 'clinician', 'Veterinary Technician': 'clinician'
+  };
+  const kept = ['Chief Clinical Officer', 'Medical Director', 'VP of Veterinary Medicine', 'Head of Clinical Operations',
+    'Senior Clinical Workflow Implementation Manager', 'Nurse Informatics Product Manager', 'Pet Care Product Manager',
+    'Vets Program Manager', 'Software Engineer, Device Drivers', 'Field Marketing Manager',
+    'Customer Service Representative - English/Spanish Bilingual'];
+  Object.keys(out).forEach(t => assert.equal(lib.onSiteReason(t), out[t], t));
+  kept.forEach(t => assert.equal(lib.onSiteReason(t), '', t));
+  const dropped = [];
+  const jobs = lib.normalizeJobs([
+    { id: 1, title: 'Dog Bather', url: 'u1', locations: ['Charlotte, NC'] },
+    { id: 2, title: 'Field Marketing Manager', url: 'u2', locations: ['Charlotte, NC'] }
+  ], 'Skiptown', 'breezy', dropped);
+  assert.deepEqual(jobs.map(j => j.title), ['Field Marketing Manager']);
+  assert.deepEqual(dropped, [{ company: 'Skiptown', title: 'Dog Bather', reason: 'storefront' }]);
 });

@@ -459,6 +459,24 @@ const CHARLOTTE_AREA = /\b(charlotte|clt|fort mill|rock hill|tega cay|mooresvill
 
 const GENERAL_APPLICATION = /\b(general (interest|application|applications|consideration)|open application|talent (pool|community|network)|future (opportunities|openings|roles)|don'?t see (a|the|your)|spontaneous|join our talent|expression of interest|always hiring)\b/i;
 
+// On-site jobs left off the page (ENH-030, decided 2026-12-08): work done at a storefront,
+// clinic or on a route (groomers, attendants, cleaners, drivers, store staff), and hands-on
+// clinical roles (vets, doctors, nurses, techs). Clinical leadership stays: chief medical or
+// clinical officers, medical directors, heads and VPs of clinical teams.
+const STOREFRONT = /\b(groomers?|grooming|bathers?|kennel|dog (daycare|handler|walker|sitter)|pet (sitter|handler)|daycare attendant|(laundry|customer service|front desk|lobby|pool|parking|store|retail|sales floor) (attendant|associate|clerk)|attendant|clothing care|cleaning (position|technician|crew)|cleaners?|custodian|janitor|housekeep\w*|(route|delivery|cdl|truck|courier) drivers?|store (manager|associate|lead)|(assistant )?shift (lead|leader|supervisor)|cashiers?|baristas?|bartenders?|line cook|dishwasher|stock associate|warehouse associate|(front|support) desk (position|associate|agent)|receptionist)\b/i;
+const CLINICIAN = /\b(veterinarians?|dvm|(veterinary|vet) (technician|tech|assistant|nurse)|physicians?|doctors?|surgeons?|hospitalists?|nurses?|rn|lpn|cna|nurse practitioner|np|physician assistant|pa-c|dentists?|dental (hygienist|assistant)|hygienist|pharmacists?|pharmacy technician|medical assistant|phlebotomist|paramedic|emt|(physical|occupational|speech|respiratory|massage) therapist|radiolog\w*|sonographer|psychiatrist|clinician)\b/i;
+// Office roles that name a clinical field ("Nurse Informatics Product Manager") are not clinicians.
+const CLINICAL_DESK = /\b(product|program|project|software|engineer\w*|developer|data|analyst|informatics|implementation|success|sales|marketing|recruit\w*|account|operations manager)\b/i;
+const CLINICAL_LEAD = /\b(chief|cmo|cno|cco|medical director|clinical director|director of (clinical|medical|nursing)|vp|vice president|head of)\b/i;
+
+// '' for a job to show, else why it is left out: 'storefront' or 'clinician'.
+function onSiteReason(title) {
+  const t = String(title || '');
+  if (STOREFRONT.test(t)) return 'storefront';
+  if (CLINICIAN.test(t) && !CLINICAL_LEAD.test(t) && !CLINICAL_DESK.test(t)) return 'clinician';
+  return '';
+}
+
 function placeOf(job) {
   const locs = (job.locations || []).filter(Boolean).map(String);
   const all = locs.join(' | ');
@@ -516,12 +534,15 @@ function teamOf(job) {
   return 'Other';
 }
 
-function normalizeJobs(raw, company, source) {
+// dropped (optional): an array that receives { company, title, reason } for on-site jobs left out.
+function normalizeJobs(raw, company, source, dropped) {
   const out = [], seen = new Set();
   raw.forEach(j => {
     const title = String(j.title || '').replace(/\s+/g, ' ').trim().replace(/(\w{3,})\.$/, '$1');
     const url = String(j.url || '').trim();
     if (!title || !url || GENERAL_APPLICATION.test(title)) return;
+    const why = onSiteReason(title);
+    if (why) { if (dropped) dropped.push({ company: company, title: title, reason: why }); return; }
     const key = source + ':' + (j.id || url);
     if (seen.has(key)) return;
     seen.add(key);
@@ -570,5 +591,5 @@ function updateHistory(history, jobs, now, days) {
 
 module.exports = {
   SYSTEMS, LINK_ONLY, findBoards, findCareersLinks, parseJsonLdJobs,
-  looksLikeCareersPage, findJobPageLinks, parseJobDetail, parseSingleJobPage, inCharlotteArea, placeOf, typeOf, teamOf, normalizeJobs, mergeJobs, updateHistory, GENERAL_APPLICATION
+  looksLikeCareersPage, findJobPageLinks, parseJobDetail, parseSingleJobPage, inCharlotteArea, placeOf, typeOf, teamOf, normalizeJobs, onSiteReason, mergeJobs, updateHistory, GENERAL_APPLICATION
 };

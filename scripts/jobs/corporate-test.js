@@ -42,7 +42,7 @@ test('roleOf: leadership, vehicle engineering, IT business systems and non-tech 
    'Sr. Specialist – Security & FuSa. Integration', 'System Engineer, Infotainment Systems',
    'Salesforce - Staff Engineer', 'Sr. IT Business Partner',
    'Principal Product Marketing Manager, Emerging Mid Market Platform', 'Senior Revenue Accountant',
-   'Intern, Legal', 'Intern, Digital Products', 'General Counsel']
+   'Intern, Legal', 'General Counsel']
     .forEach(t => assert.equal(corp.roleOf(t), '', t));
 });
 
@@ -219,4 +219,29 @@ test('mergeNearMisses: remembers first and last seen, keeps unread employers, fo
   assert.equal(by['A:Gone Analyst'].open, false);                 // A was read and no longer lists it
   assert.equal(by['B:Data Steward'].open, true);                  // B not read this run: left as it was
   assert.equal(by['A:Technology Analyst'].first_seen, '2026-12-04');
+});
+
+test('ENH-024: Design & UX and tech internships count; non-software ones do not', () => {
+  const cases = {
+    'Senior Product Designer': 'Design & UX', 'UX Researcher': 'Design & UX',
+    'Senior Designer with Development Skills': 'Design & UX',
+    'Sr. Designer/ Front-End Developer': 'Software Engineering',
+    'Intern, Digital Products': 'Tech Internships', 'Intern, IT': 'Tech Internships',
+    'Software Engineer – Undergrad Internship – Summer 2027': 'Software Engineering',
+    'Kitchen Designer': '', 'Intern, Marketing': '',
+    'Industrial Engineer Intern – Undergrad Internship – Summer 2027 - Field': ''
+  };
+  Object.keys(cases).forEach(t => assert.equal(corp.roleOf(t), cases[t], t));
+});
+
+test('ENH-017: US remote roles count only for employers marked remoteOk', () => {
+  const raw = [
+    { id: 1, title: 'Senior Software Engineer', url: 'u1', locations: ['Remote - United States'] },
+    { id: 2, title: 'Data Engineer', url: 'u2', locations: ['Remote, Canada'] },
+    { id: 3, title: 'Product Manager', url: 'u3', locations: ['Charlotte, NC'] }
+  ];
+  assert.deepEqual(corp.selectJobs(raw, 'X', 25).map(j => j.title), ['Product Manager']);
+  const hq = corp.selectJobs(raw, 'X', 25, { remoteOk: true });
+  assert.deepEqual(hq.map(j => j.title).sort(), ['Product Manager', 'Senior Software Engineer']);
+  assert.equal(hq.find(j => j.title === 'Senior Software Engineer').remote, true);
 });

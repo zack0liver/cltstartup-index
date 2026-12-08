@@ -1,5 +1,5 @@
 {
-  "_help": "Corporate tech employers (CORPORATE-JOBS-PLAN.md). Each employer has one or more sources. system is workday, eightfold, radancy, phenom, phenomsearch, mcloud, greenhouse or smartrecruiters. maxRequests caps calls per source per run: big employers rate-limit quickly. Only Charlotte-area roles matching a role filter in corporate.js are kept, at most capPerEmployer per employer.",
+  "_help": "Corporate tech employers (CORPORATE-JOBS-PLAN.md). Each employer has one or more sources. system is workday, eightfold, radancy, phenom, phenomsearch, mcloud, greenhouse or smartrecruiters. maxRequests caps calls per source per run: big employers rate-limit quickly. Only Charlotte-area roles matching a role filter in corporate.js are kept (plus US remote roles where remoteOk is set, for Charlotte-headquartered employers), at most capPerEmployer per employer.",
 
   "capPerEmployer": 25,
   "requestDelayMs": 2500,
@@ -17,10 +17,12 @@
     },
     {
       "name": "Scout Motors",
+      "remoteOk": true, "_remote": "HQ in Charlotte: US remote roles count too (ENH-017)",
       "sources": [{ "system": "greenhouse", "slug": "scoutmotors" }]
     },
     {
       "name": "LendingTree",
+      "remoteOk": true, "_remote": "HQ in Charlotte: US remote roles count too (ENH-017)",
       "sources": [
         { "system": "greenhouse", "slug": "lendingtree" },
         { "system": "smartrecruiters", "slug": "lendingtree" }
@@ -28,6 +30,7 @@
     },
     {
       "name": "Lowe's",
+      "remoteOk": true, "_remote": "HQ in Mooresville: US remote roles count too (ENH-017); its search is by city, so few reach the feed",
       "_why": "Read through talent.lowes.com's own search (Phenom): Technology, Corporate and Merchandising roles in Charlotte and Mooresville, 100 per request. Its Workday board refuses requests from GitHub's servers (HTTP 429 on the first request).",
       "sources": [{ "system": "phenomsearch", "host": "talent.lowes.com",
         "filters": { "category": ["Technology", "Corporate", "Merchandising"], "city": ["Charlotte", "Mooresville"] } }]
