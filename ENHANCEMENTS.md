@@ -141,15 +141,14 @@ Bank of America blocked automated visits in the survey; the Workday reader may s
 Truist and Ally.
 
 **Done in part 2026-12-08** (scope widened by request to Duke Energy, Atrium/Advocate Health, Novant
-Health, Brighthouse Financial, Premier, Citi, LPL Financial, Belk, Spectrum and the Charlotte sports
-teams). First live read:
+Health, Brighthouse Financial, Premier, Citi, LPL Financial, Belk and the Charlotte sports teams;
+Spectrum was tried and dropped at the user's request: its Charlotte roles are mostly retail and field jobs). First live read:
 
 | Employer | System / reader | Listed | Kept |
 |---|---|---|---|
 | Truist | Phenom (`phenomsearch`), Technology + Marketing, Communications and Digital, Charlotte | 89 | 25 (cap) |
 | TIAA | own site, results embedded in the page (`preloadstate`, new), 4 tech categories, Charlotte | 36 | 16 |
 | Citi | Radancy (second page layout now handled) | 28 | 4 |
-| Spectrum (Charter) | Radancy | 42 | 1 |
 | Belk | Phenom (`phenomsearch`), Information Technology + Corporate, `remoteOk` | 12 | 1 |
 | Novant Health | Jibe (`jibe`, new), Information Technology | 3 | 0 (none in Charlotte today) |
 | Brighthouse Financial | SuccessFactors (`successfactors`, new), Charlotte, `remoteOk` | 7 | 0 (analyst titles) |

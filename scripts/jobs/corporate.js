@@ -140,7 +140,7 @@ const READERS = {
       let m;
       while ((m = re.exec(html))) {
         // Two layouts: the title in an <h2> inside the link (Intuit), or the link text itself
-        // with the location in a span after it (Citi, Spectrum).
+        // with the location in a span after it (Citi).
         const h2 = /<h2[^>]*>([\s\S]*?)<\/h2>/.exec(m[2]);
         const after = html.slice(re.lastIndex, re.lastIndex + 600).split(/<li[\s>]|<a\s/)[0];
         const loc = /class="job-location"[^>]*>([\s\S]*?)</.exec(m[2]) || /class="[^"]*job-location[^"]*"[^>]*>([\s\S]*?)</.exec(after);

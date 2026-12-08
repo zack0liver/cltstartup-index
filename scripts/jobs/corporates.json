@@ -62,15 +62,6 @@
       }]
     },
     {
-      "name": "Spectrum (Charter)",
-      "_why": "Radancy site; location id from jobs.spectrum.com/search-jobs/locations?term=Charlotte. Most Charlotte roles are retail and field jobs, which the role filter drops.",
-      "sources": [{
-        "system": "radancy", "host": "jobs.spectrum.com", "orgId": "4673",
-        "location": "Charlotte, NC", "lat": 35.22709, "lon": -80.84313,
-        "locationPath": "6252001-4482348-4478884-4460243"
-      }]
-    },
-    {
       "name": "Belk",
       "remoteOk": true, "_remote": "HQ in Charlotte: US remote roles count too (ENH-017)",
       "_why": "belkcareers.com is Phenom: Information Technology and Corporate roles (store jobs left out). Its Workday board refuses automated requests.",
