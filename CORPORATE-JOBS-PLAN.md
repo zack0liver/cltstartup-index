@@ -145,3 +145,11 @@ No cost: all sources are free public job pages; the run grows by about a minute.
   Development" titles (Vanguard's tech leadership program and IT internships) count as Software
   Engineering; a Charlotte-area town name followed by another state ("Concord, NH", "Monroe, LA")
   no longer counts as Charlotte (startup feed too; no current startup role changed).
+- **Phase 2 added (2026-12-08):** Truist, TIAA, Citi, Spectrum (Charter), Belk, Novant Health and
+  Brighthouse Financial (ENH-016 has the table and the employers that can't be read). New readers:
+  `preloadstate` (TIAA's site embeds its search as `window.__PRELOAD_STATE__`, 10 a page, filters
+  as `filter[field][i]=value`), `jibe` (`/api/jobs`, 100 a page, by category) and `successfactors`
+  (HTML search rows, 25 a page). The Radancy reader now also reads the layout where the title is
+  the link text and the location follows it (Citi, Spectrum), and takes the result count from
+  `data-total-job-results`. A Workday board answers its 429 page for a wrong site name as well as
+  for a refused request, so a 429 alone doesn't prove the board exists.

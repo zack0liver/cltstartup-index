@@ -140,6 +140,32 @@ its job system confirmed. Banks post hundreds of generic titles ("Software Engin
 Bank of America blocked automated visits in the survey; the Workday reader may serve Wells Fargo,
 Truist and Ally.
 
+**Done in part 2026-12-08** (scope widened by request to Duke Energy, Atrium/Advocate Health, Novant
+Health, Brighthouse Financial, Premier, Citi, LPL Financial, Belk, Spectrum and the Charlotte sports
+teams). First live read:
+
+| Employer | System / reader | Listed | Kept |
+|---|---|---|---|
+| Truist | Phenom (`phenomsearch`), Technology + Marketing, Communications and Digital, Charlotte | 89 | 25 (cap) |
+| TIAA | own site, results embedded in the page (`preloadstate`, new), 4 tech categories, Charlotte | 36 | 16 |
+| Citi | Radancy (second page layout now handled) | 28 | 4 |
+| Spectrum (Charter) | Radancy | 42 | 1 |
+| Belk | Phenom (`phenomsearch`), Information Technology + Corporate, `remoteOk` | 12 | 1 |
+| Novant Health | Jibe (`jibe`, new), Information Technology | 3 | 0 (none in Charlotte today) |
+| Brighthouse Financial | SuccessFactors (`successfactors`, new), Charlotte, `remoteOk` | 7 | 0 (analyst titles) |
+
+**Not readable for now** (no workaround attempted; ENH-018 policy):
+- Workday-only, and Workday's wd1/wd115 boards answer HTTP 429 to automated requests (as Lowe's
+  did): Wells Fargo, LPL Financial, Premier, Atrium/Advocate Health. Advocate's own site searches
+  through a WordPress plugin script, not a public feed.
+- Refuse automated visits (HTTP 403): Wells Fargo's own site, Duke Energy, LPL's site.
+- Bank of America: its search is a private site service; reading it was refused as unauthorized.
+- Ally: careers.ally.com and ally.avature.net don't answer through the network proxy.
+- Panthers, Charlotte FC, Hornets, Knights, Checkers: all post on TeamWork Online, which refuses
+  automated visits (HTTP 403). Most team roles are non-tech and would be filtered out anyway.
+
+Truist fills the 25 cap from 89 listings, so the cap question stands.
+
 ---
 
 ## ENH-017: Remote roles open to Charlotte residents (Corporate tech)

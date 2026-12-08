@@ -245,3 +245,64 @@ test('ENH-017: US remote roles count only for employers marked remoteOk', () => 
   assert.deepEqual(hq.map(j => j.title).sort(), ['Product Manager', 'Senior Software Engineer']);
   assert.equal(hq.find(j => j.title === 'Senior Software Engineer').remote, true);
 });
+
+test('Radancy reader, second layout (Citi): title as link text, location after it, total from data attribute', () => {
+  const data = JSON.parse(fx('radancy-h3.json'));
+  const src = { host: 'jobs.citi.com', orgId: '287', location: 'Charlotte, NC', lat: 35.22709, lon: -80.84313,
+    locationPath: '6252001-4482348-4478884-4460243' };
+  const raw = corp.READERS.radancy.parse(data, src);
+  assert.deepEqual(raw.map(j => j.title), ['Product Management Lead Analyst', 'Senior Product Manager - Digital Payments']);
+  assert.deepEqual(raw.map(j => j.locations[0]), ['Charlotte, North Carolina', 'Multiple Locations']);
+  assert.equal(raw[1].url, 'https://jobs.citi.com/job/irving/senior-product-manager-digital-payments/287/104319442832');
+  assert.equal(corp.READERS.radancy.more(data, 0), true);    // 128 results, 100 a page
+  assert.equal(corp.READERS.radancy.more(data, 1), false);
+});
+
+test('Preload-state reader (TIAA): filters in the URL, 10 a page, every location kept', () => {
+  const src = { host: 'careers.tiaa.org', filters: { city: ['Charlotte'], category: ['Information Technology', 'Data Analytics & Reporting'] } };
+  const r = corp.READERS.preloadstate;
+  assert.equal(r.requests(src, 0).url, 'https://careers.tiaa.org/jobs?filter%5Bcity%5D%5B0%5D=Charlotte' +
+    '&filter%5Bcategory%5D%5B0%5D=Information%20Technology&filter%5Bcategory%5D%5B1%5D=Data%20Analytics%20%26%20Reporting');
+  assert.match(r.requests(src, 1).url, /^https:\/\/careers\.tiaa\.org\/jobs\/page\/2\?/);
+  const html = fx('preloadstate.html');
+  const raw = r.parse(html, src);
+  assert.equal(raw.length, 2);
+  assert.deepEqual(raw[0].locations, ['Charlotte, NC', 'Frisco, TX']);
+  assert.equal(raw[0].url, 'https://careers.tiaa.org/lead-developer/job/B3564FBFE8903D29F88DC192B5');
+  assert.equal(raw[0].posted, '2026-12-02T00:00:00.000Z');
+  assert.equal(raw[1].title, 'Wealth Advisor {"quoted"} }');   // braces inside strings don't end the JSON
+  assert.equal(raw[1].url, 'https://careers.tiaa.org/wealth-advisor/job/C1');
+  assert.equal(r.more(html, 0), true);
+  assert.equal(r.more(html, 1), false);
+  assert.deepEqual(r.parse('<html>no state</html>', src), []);
+});
+
+test('Jibe reader (Novant Health): category search, Charlotte checked per role', () => {
+  const src = { host: 'jobs.novanthealth.org', categories: ['Information Technology'] };
+  const r = corp.READERS.jibe;
+  assert.equal(r.requests(src, 1).url, 'https://jobs.novanthealth.org/api/jobs?page=2&limit=100&categories=Information%20Technology');
+  const data = JSON.parse(fx('jibe.json'));
+  const raw = r.parse(data, src);
+  assert.equal(raw[0].url, 'https://jobs.novanthealth.org/jobs/247100?lang=en-us');
+  assert.equal(raw[0].posted, '2026-11-30T09:15:00.000Z');
+  assert.equal(r.more(data, 0), true);
+  const kept = corp.selectJobs(raw, 'Novant Health', 25);
+  assert.deepEqual(kept.map(j => j.title), ['Senior Data Engineer']);
+});
+
+test('SuccessFactors reader (Brighthouse): HTML rows, place suffix trimmed from titles, remote noted', () => {
+  const src = { host: 'jobs.brighthousefinancial.com', location: 'Charlotte' };
+  const r = corp.READERS.successfactors;
+  assert.equal(r.requests(src, 1).url, 'https://jobs.brighthousefinancial.com/search/?q=&locationsearch=Charlotte&startrow=25');
+  const html = fx('successfactors.html');
+  const raw = r.parse(html, src);
+  assert.deepEqual(raw.map(j => j.title), ['Senior Data Engineer', 'Software Engineer (Java)']);
+  assert.equal(raw[0].id, '1451591300');
+  assert.equal(raw[0].posted, '2026-12-03T00:00:00.000Z');
+  assert.equal(raw[1].posted, '2026-11-20T00:00:00.000Z');
+  assert.equal(r.more(html, 0), true);       // 30 results, 25 a page
+  assert.equal(r.more(html, 1), false);
+  const kept = corp.selectJobs(raw, 'Brighthouse Financial', 25, { remoteOk: true });
+  assert.equal(kept.length, 2);
+  assert.ok(kept.find(j => j.title === 'Senior Data Engineer').remote);
+});
