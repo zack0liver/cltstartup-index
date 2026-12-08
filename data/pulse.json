@@ -1,8 +1,61 @@
 {
- "generated": "2026-12-06T18:45:06.584Z",
+ "generated": "2026-12-07T23:51:34.389Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "articles": [
+  {
+   "company": "FastBreak.ai",
+   "companies": [
+    "FastBreak.ai"
+   ],
+   "title": "USA Volleyball Ranking System Built With Fastbreak AI Will Update Nightly for Sanctioned Events",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPOVlEWnVodmpyTVBnRzFsZ01XSmFUU0M3VWRYTFVpemItcDhaNlpGSXMxbjMyOFNPTHY4X1JoYlBsaFBKSUU1aFNPbkxCaWh2bDFLSVIzU0FMWEZmbjcteWdld1hIVFVvZm1XeXNTeHdOOEthdUVqMXd5TzctNm5lOXBabTF6RUJp",
+   "source": "Youth Sports Business Report",
+   "source_url": "https://youthsportsbusinessreport.com",
+   "published": "2026-12-07T20:09:44.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search"
+   ],
+   "first_seen": "2026-12-07T23:51:34.389Z"
+  },
+  {
+   "company": "Passport",
+   "companies": [
+    "Passport"
+   ],
+   "title": "Charlotte to Get Federal Passport Office in Fall 2027",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONHlzSlRiVkVWb1J2YW9PUGtBalNHenBxb3hrS0hEM2hidGVpQk9jNTRpdGIxY3RzYVp0dU1JU3hEeXBtU2dDMGs1cGpxYWxMT1JCSHlCaHUza0U0SlExMFEyQlkzZ3pfTkNiMXc4WXVGeVUzMGtKTmNBN19KOW1Xai1DSG9uc2E4MFJnRzVlUmVMQ3dwUmpUQ3VPV0F2RzQ",
+   "source": "Wisevoter",
+   "source_url": "https://wisevoter.com",
+   "published": "2026-12-07T18:27:00.000Z",
+   "score": 58,
+   "why": [
+    "name:1%",
+    "local-search",
+    "charlotte-in-title",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-12-07T23:51:34.389Z"
+  },
+  {
+   "company": "FastBreak.ai",
+   "companies": [
+    "FastBreak.ai"
+   ],
+   "title": "USA Volleyball Partners with Fastbreak AI to Build a Custom National Ranking System",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPT2gzbFE5cWRKZmtlTmFTY05lejZwT05IcW1PRllvUWlDZUxzLWc5VUw4ME9HakNTb3dINWJtMU1ZX2RUdFY3aVVqNkcwYUNoNlZjRTRkV0F0anduZkRtcGU1cEt4UVRCanpybXBLbEhTTUFpcTIzVGdFcXY4Ry1wYmdUdmxhRUtDYTdTVkRYcElqZ2FkYnFNakxBV2hMUU9yWjRJVGFpclptSmpVWl9LeTBSRWxPLXc",
+   "source": "USA Volleyball",
+   "source_url": "https://usavolleyball.org",
+   "published": "2026-12-07T18:03:38.000Z",
+   "score": 60,
+   "why": [
+    "name:100%"
+   ],
+   "first_seen": "2026-12-07T23:51:34.389Z"
+  },
   {
    "company": "NC IDEA",
    "companies": [
@@ -146,6 +199,26 @@
    "first_seen": "2026-12-05T18:48:08.855Z"
   },
   {
+   "company": "gBETA Charlotte",
+   "companies": [
+    "gBETA Charlotte"
+   ],
+   "title": "gBETA Charlotte Health Fall 2026 Showcase",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPdUpYU2xUcm1nelNyVWdFb0RQNC1LSVU3TkJrV3VkdnlYM3pIMmg0b3BFNVFxRGJoTWNQeWxBaHdLOHUzRmtpcWZBRE8zQkI3Vk5QRWFxejltUlVsZW05M0EydUVna1dGWmdSU0JXWDdITHBfaFVvTVlCUGpuYkk5YXhWVGt2X05DbmVqQ2VhaHN6T2d6RkNqSVZn",
+   "source": "City of Charlotte (.gov)",
+   "source_url": "https://www.charlottenc.gov",
+   "published": "2026-12-03T16:46:23.000Z",
+   "score": 59,
+   "why": [
+    "name:20%",
+    "context-search",
+    "brand-spelling",
+    "maybe-other-name",
+    "needs-proof"
+   ],
+   "first_seen": "2026-12-07T23:51:34.389Z"
+  },
+  {
    "company": "The Pearl",
    "companies": [
     "The Pearl"
@@ -155,9 +228,9 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-12-02T19:06:00.000Z",
-   "score": 64,
+   "score": 63,
    "why": [
-    "name:10%",
+    "name:9%",
     "keyword:atrium health"
    ],
    "first_seen": "2026-12-03T12:40:55.954Z"
@@ -309,7 +382,7 @@
    "published": "2026-11-30T17:27:00.000Z",
    "score": 100,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "keyword:innovation district",
     "charlotte-in-title"
@@ -347,7 +420,7 @@
    "published": "2026-11-25T08:00:00.000Z",
    "score": 59,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -485,7 +558,7 @@
    "published": "2026-11-20T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "local-search",
     "keyword:parking"
@@ -589,25 +662,6 @@
    "first_seen": "2026-12-05T18:48:08.855Z"
   },
   {
-   "company": "Frontier Growth",
-   "companies": [
-    "Frontier Growth"
-   ],
-   "title": "Hive Secures $27 Million Investment From Frontier Growth to Expand Live Events Marketing Platform",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNX2tJcU9Rc3d6eHJ3aWt0ZWtCREpCSTNoWFpHN1V5MlF6MkFGRWI5b2Z6bGJTUnAtRXVQSmdoRUNHYVM0ckdvYUFQWU9uS3V6ajBhV21BQVlKdHlVOGpfVTh1QzVqWlBNazZzdDZFN1ByQTI2RFNZamlHQlhER3FDWk5saXlUOW01bVAya1ctVDF6LU1oVk1yb0lHWnVSMmJCTi1kSGZFbFB5N1E4QXdYZGt3ZnFSS3UtMjBr",
-   "source": "TicketNews",
-   "source_url": "https://www.ticketnews.com",
-   "published": "2026-11-19T05:01:46.000Z",
-   "score": 100,
-   "why": [
-    "name:67%",
-    "context-search",
-    "local-search",
-    "keyword:investment from"
-   ],
-   "first_seen": "2026-12-04T19:10:50.216Z"
-  },
-  {
    "company": "NC IDEA",
    "companies": [
     "NC IDEA"
@@ -657,7 +711,7 @@
    "published": "2026-11-18T08:00:00.000Z",
    "score": 59,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -716,6 +770,7 @@
    "why": [
     "name:100%",
     "context-search",
+    "local-search",
     "about:ecosystem",
     "local-publisher",
     "headline-subject",
@@ -771,7 +826,7 @@
    "published": "2026-11-16T08:00:00.000Z",
    "score": 59,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -845,9 +900,9 @@
    "source": "Physics World",
    "source_url": "https://physicsworld.com",
    "published": "2026-11-14T04:11:48.000Z",
-   "score": 58,
+   "score": 59,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "headline-subject"
    ],
@@ -860,13 +915,12 @@
    ],
    "title": "PetScreening integrates animal screening with HostBuddy AI",
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPNFNnUW10RGp3WjZCVndFQ29uak1ONExLLVJIU3hBX2xHRGJPRmVUUHlXaVZubUFqYnZCX1A5RllONWpEcU53b2I3dFhjU3h5SFlnd3RVd1M4LVZKV2NyNGJ6LW5xdElkQjhFWXJEdXNVUU9hN01qNGZ3bmJIR3lSWkZYYXFWVnBCbjhXYWNGNWFFQQ",
-   "source": "Short Term Rentalz",
+   "source": "shorttermrentalz.com",
    "source_url": "https://shorttermrentalz.com",
    "published": "2026-11-13T08:00:00.000Z",
-   "score": 93,
+   "score": 70,
    "why": [
-    "name:43%",
-    "context-search",
+    "name:49%",
     "brand-spelling",
     "headline-subject"
    ],
@@ -884,7 +938,7 @@
    "published": "2026-11-12T12:04:00.000Z",
    "score": 100,
    "why": [
-    "name:43%",
+    "name:49%",
     "keyword:pet policy+service animal+verification",
     "brand-spelling",
     "headline-subject"
@@ -996,9 +1050,9 @@
    "source": "Richmond BizSense",
    "source_url": "https://richmondbizsense.com",
    "published": "2026-11-04T08:00:00.000Z",
-   "score": 95,
+   "score": 97,
    "why": [
-    "name:72%",
+    "name:78%",
     "context-search",
     "local-search"
    ],
@@ -1034,7 +1088,7 @@
    "published": "2026-11-03T16:03:21.000Z",
    "score": 59,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -1281,9 +1335,9 @@
    "source": "WhatNow",
    "source_url": "https://whatnow.com",
    "published": "2026-10-28T07:00:00.000Z",
-   "score": 83,
+   "score": 85,
    "why": [
-    "name:72%",
+    "name:78%",
     "context-search",
     "headline-subject"
    ],
@@ -1299,9 +1353,9 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-10-28T07:00:00.000Z",
-   "score": 89,
+   "score": 88,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "keyword:ircad"
    ],
@@ -1405,6 +1459,23 @@
    "companies": [
     "Frontier Growth"
    ],
+   "title": "Hive Secures $27 Million Investment From Frontier Growth to Expand Live Events Marketing Platform",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPRHhSMm9GcDAxZUxldHRWRnJBTmdiaVM5TS1NNU53dzNnbjVyY2NYTV9wdHd6THB3eHI3MnFJcTE2YkktbENfYXBWVWkyejZDOFdXYXdxQ3hfdXRnaDNBNU1TdlphZGp3cDVvMVFCYVlxZ0Q2QUJKcTI0TmphRXppVGk1YnE",
+   "source": "TicketNews",
+   "source_url": "https://www.ticketnews.com",
+   "published": "2026-10-21T07:00:00.000Z",
+   "score": 83,
+   "why": [
+    "name:67%",
+    "keyword:investment from"
+   ],
+   "first_seen": "2026-12-07T23:51:34.389Z"
+  },
+  {
+   "company": "Frontier Growth",
+   "companies": [
+    "Frontier Growth"
+   ],
    "title": "Live event marketing tech startup Hive brings on Frontier Growth with Series B",
    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxONG9BTGh6T1RJQ2gtdDRpejFEc3R1NHQySEkyR1M0YVV4LUNUeHRmLWozZ2tzQkJnLXNnNlFTc0ZtNjZIM0F3UzVLSDZQR3pVSlZEU29RcElsZ1pNbXMyN24yX2xObHJWRlVsUzR2T19laWp2b29QRHJHc3RFUEJ2V3JITnVyUkE0YmdWR21ockVqdkExUEQyVUVYbHdpbTlR",
    "source": "BetaKit",
@@ -1448,9 +1519,9 @@
    "source": "PR Newswire",
    "source_url": "https://www.prnewswire.com",
    "published": "2026-10-21T07:00:00.000Z",
-   "score": 60,
+   "score": 62,
    "why": [
-    "name:43%",
+    "name:49%",
     "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -1525,6 +1596,7 @@
    "why": [
     "name:6%",
     "domain-search",
+    "context-search",
     "local-search",
     "keyword:municipal",
     "headline-subject"
@@ -1754,7 +1826,7 @@
    "published": "2026-10-06T07:00:00.000Z",
    "score": 88,
    "why": [
-    "name:8%",
+    "name:9%",
     "context-search",
     "keyword:fleet"
    ],
@@ -1793,7 +1865,7 @@
    "published": "2026-10-06T07:00:00.000Z",
    "score": 96,
    "why": [
-    "name:8%",
+    "name:9%",
     "context-search",
     "keyword:maintenance",
     "headline-subject"
@@ -1810,11 +1882,9 @@
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com",
    "published": "2026-10-06T07:00:00.000Z",
-   "score": 100,
+   "score": 81,
    "why": [
-    "name:8%",
-    "context-search",
-    "local-search",
+    "name:9%",
     "keyword:fleet+inspections+maintenance",
     "headline-subject"
    ],
@@ -1884,9 +1954,9 @@
    "source": "Charlotte Observer",
    "source_url": "https://www.charlotteobserver.com",
    "published": "2026-10-01T07:00:00.000Z",
-   "score": 64,
+   "score": 63,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "local-publisher"
    ],
@@ -1902,9 +1972,9 @@
    "source": "Axios",
    "source_url": "https://www.axios.com",
    "published": "2026-09-30T07:00:00.000Z",
-   "score": 82,
+   "score": 81,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "local-search",
     "headline-subject"
@@ -1992,6 +2062,24 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
+   "company": "Skiptown",
+   "companies": [
+    "Skiptown"
+   ],
+   "title": "Skiptown to Enter Texas with 5-Unit Franchise Agreement in Austin",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPSm0zalBILWRvYnlUNDAybFI1WEozbm1nOTFxM2trb2xMRk1MRWtWeTFqeVB5eWl4NFRzVEJabWFkaDJxSFNUakVEOXctZG1hQnBLVGViRWlJd3RZejV5ZEUxY1lxWlNmbXNFTkI0bUMxSFdaMGVPblFGRjMtYzBYS2NTRG84eHkwNlExcGEtdEU0RW1rOXNQTVkyeWhwZlk2Rm9vRG1oa1Z1YTh0X1ktUNIBtgFBVV95cUxNUHBXRld2aEw2RzFrc1Z6VXVWODFrdUYxTHZJZDdQSGdFbUtpVmRibVhyeWRLZkNsNTlnREJvZExrUHkzbFVoUDNwNFRNYmcxVE1oRElGd3RMdGhqeUdoN1ZzNGpPTF9kYUlzMWc2cVYwRkJ4UzZCTUNidDQyaDROWVYxNkhVaXhYWFVJN25TOXMxRlRMeGpTaGxGb0o3Y09PYUw2aG5NU0NQc2pDZzBNUTVheEtNdw",
+   "source": "Franchising.com",
+   "source_url": "https://www.franchising.com",
+   "published": "2026-09-29T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "keyword:franchise",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-07T23:51:34.389Z"
+  },
+  {
    "company": "Passport",
    "companies": [
     "Passport"
@@ -2003,7 +2091,7 @@
    "published": "2026-09-28T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:2%",
+    "name:1%",
     "domain-search",
     "context-search",
     "keyword:parking+curb",
@@ -2472,6 +2560,7 @@
    "why": [
     "name:100%",
     "context-search",
+    "local-search",
     "keyword:davidson college",
     "headline-subject"
    ],
@@ -2586,9 +2675,9 @@
    "source": "Atrium Health",
    "source_url": "https://atriumhealth.org",
    "published": "2026-09-07T07:00:00.000Z",
-   "score": 97,
+   "score": 96,
    "why": [
-    "name:10%",
+    "name:9%",
     "domain-search",
     "context-search",
     "local-search",
@@ -2885,7 +2974,7 @@
    "published": "2026-08-31T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "keyword:parking",
     "maybe-other-name",
@@ -2922,10 +3011,9 @@
    "source": "Bisnow",
    "source_url": "https://www.bisnow.com",
    "published": "2026-08-31T07:00:00.000Z",
-   "score": 100,
+   "score": 96,
    "why": [
     "name:100%",
-    "local-search",
     "charlotte-in-title",
     "headline-subject"
    ],
@@ -2979,12 +3067,9 @@
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com",
    "published": "2026-08-25T07:00:00.000Z",
-   "score": 100,
+   "score": 80,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
     "about:partner",
     "headline-subject"
    ],
@@ -3020,7 +3105,7 @@
    "published": "2026-08-22T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "headline-subject",
     "needs-proof"
@@ -3072,9 +3157,9 @@
    "source": "Charlotte Observer",
    "source_url": "https://www.charlotteobserver.com",
    "published": "2026-08-19T07:00:00.000Z",
-   "score": 92,
+   "score": 91,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "charlotte-in-title",
     "local-publisher"
@@ -3093,7 +3178,7 @@
    "published": "2026-08-19T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:72%",
+    "name:78%",
     "context-search",
     "local-search",
     "charlotte-in-title",
@@ -3149,10 +3234,9 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-08-11T07:00:00.000Z",
-   "score": 100,
+   "score": 88,
    "why": [
-    "name:72%",
-    "local-search",
+    "name:78%",
     "charlotte-in-title",
     "headline-subject"
    ],
@@ -3188,7 +3272,7 @@
    "published": "2026-08-10T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "about:medical",
     "charlotte-in-title",
@@ -3245,7 +3329,7 @@
    "published": "2026-08-07T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "about:district",
     "headline-subject",
@@ -3304,7 +3388,7 @@
    "published": "2026-08-03T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:72%",
+    "name:78%",
     "domain-search",
     "context-search",
     "headline-subject"
@@ -3340,9 +3424,9 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-07-30T07:00:00.000Z",
-   "score": 89,
+   "score": 88,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "keyword:innovation district"
    ],
@@ -3380,7 +3464,7 @@
    "published": "2026-07-27T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "local-search",
     "charlotte-in-title",
@@ -3418,7 +3502,7 @@
    "published": "2026-07-24T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:72%",
+    "name:78%",
     "domain-search",
     "context-search",
     "headline-subject"
@@ -3437,7 +3521,7 @@
    "published": "2026-07-23T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -3626,7 +3710,7 @@
    "published": "2026-07-17T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "about:commercialization",
     "needs-proof"
@@ -3645,7 +3729,7 @@
    "published": "2026-07-13T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:8%",
+    "name:7%",
     "context-search",
     "headline-subject",
     "needs-proof"
@@ -3705,9 +3789,9 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-07-10T07:00:00.000Z",
-   "score": 82,
+   "score": 81,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "charlotte-in-title"
    ],
@@ -3741,15 +3825,33 @@
    "source": "Charlotte Observer",
    "source_url": "https://www.charlotteobserver.com",
    "published": "2026-07-09T07:00:00.000Z",
-   "score": 100,
+   "score": 99,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "charlotte-in-title",
     "local-publisher",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "Lucid Bots",
+   "companies": [
+    "Lucid Bots"
+   ],
+   "title": "Lucid Bots Partners with Vets to Drones to Open Commercial Drone Careers for Transitioning Veterans",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQdzVKdkFndlc5TnVoR3hXMXRGODVsVDU3VFdGZ2dBRU91eWZEXzFQWWliUlpRZUVNcEpOMFNWM0lCVXplYmtjZ25WbWk5bTRNaWdhYXJCanA1cW5MU0V4T19lbWN3SURxMG5yX1RTNHpLQmM5ZmNFM1ZZS0xMRGJ6REM3SnJBcHBpTFZzTGtrb0Q1cUZGelo2ZlI4SlVKNGYwV3plSWpSOFZyanA2RU9Ea0RmRVdmSUxWRm1jSHdfZkc5WkM2dmVTUk1JOGNhVmpiZjdPa2Z5czl1WWs0SWNFOHZ3cUZJWDF1VVFj",
+   "source": "PR Newswire",
+   "source_url": "https://www.prnewswire.com",
+   "published": "2026-07-07T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "keyword:drone",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-07T23:51:34.389Z"
   },
   {
    "company": "Stork Exchange",
@@ -3818,9 +3920,9 @@
    "source": "The Hans India",
    "source_url": "https://www.thehansindia.com",
    "published": "2026-07-04T07:00:00.000Z",
-   "score": 83,
+   "score": 85,
    "why": [
-    "name:72%",
+    "name:78%",
     "context-search",
     "headline-subject"
    ],
@@ -3916,11 +4018,30 @@
    "score": 59,
    "why": [
     "name:100%",
+    "local-search",
     "local-publisher",
     "headline-subject",
     "not-charlotte"
    ],
    "first_seen": "2026-11-30T03:34:00.706Z"
+  },
+  {
+   "company": "Skiptown",
+   "companies": [
+    "Skiptown"
+   ],
+   "title": "Skiptown Signs Five-Unit Dog Care Franchise Agreement to Expand Across Colorado",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBEQlRyR0ctMUlkTFpKVlhJQWc4SFlvQktZanU2bmFCQXdGQnhSazNmZ1pPZ2VSVV8xYUFVdkFaQ0VSNEpvMUVQTnpkR25rUlBzOVRjdGlhQ3lOTldiRi13akJjR2NTcmxCZXhhZg",
+   "source": "Pet Age",
+   "source_url": "https://www.petage.com",
+   "published": "2026-06-23T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "keyword:dog+franchise+care",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-07T23:51:34.389Z"
   },
   {
    "company": "Skiptown",
@@ -3953,7 +4074,7 @@
    "published": "2026-06-22T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -4351,10 +4472,9 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-05-15T07:00:00.000Z",
-   "score": 93,
+   "score": 68,
    "why": [
     "name:100%",
-    "context-search",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -4371,7 +4491,7 @@
    "published": "2026-05-12T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -4388,9 +4508,9 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-05-11T07:00:00.000Z",
-   "score": 97,
+   "score": 96,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "keyword:wake forest+forest university"
    ],
@@ -4408,7 +4528,7 @@
    "published": "2026-05-11T03:10:35.000Z",
    "score": 63,
    "why": [
-    "name:8%",
+    "name:9%",
     "keyword:fleet"
    ],
    "first_seen": "2026-11-30T03:48:50.180Z"
@@ -4499,9 +4619,9 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-05-04T07:00:00.000Z",
-   "score": 94,
+   "score": 93,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "about:health",
     "charlotte-in-title"
@@ -4536,9 +4656,10 @@
    "source": "Business North Carolina",
    "source_url": "https://businessnc.com",
    "published": "2026-04-28T07:00:00.000Z",
-   "score": 78,
+   "score": 98,
    "why": [
     "name:100%",
+    "local-search",
     "local-publisher",
     "headline-subject"
    ],
@@ -4634,9 +4755,9 @@
    "source": "Big Rigs",
    "source_url": "https://bigrigs.com.au",
    "published": "2026-04-24T07:00:00.000Z",
-   "score": 58,
+   "score": 59,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "headline-subject"
    ],
@@ -4723,11 +4844,9 @@
    "source": "PR Newswire",
    "source_url": "https://www.prnewswire.com",
    "published": "2026-04-13T07:00:00.000Z",
-   "score": 100,
+   "score": 68,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -4742,9 +4861,9 @@
    "source": "City of Charlotte (.gov)",
    "source_url": "https://www.charlottenc.gov",
    "published": "2026-04-10T07:00:00.000Z",
-   "score": 98,
+   "score": 97,
    "why": [
-    "name:23%",
+    "name:20%",
     "domain-search",
     "context-search",
     "brand-spelling",
@@ -4929,10 +5048,9 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-03-27T07:00:00.000Z",
-   "score": 100,
+   "score": 96,
    "why": [
     "name:100%",
-    "context-search",
     "charlotte-in-title",
     "headline-subject"
    ],
@@ -5105,7 +5223,7 @@
    "published": "2026-03-20T07:00:00.000Z",
    "score": 63,
    "why": [
-    "name:8%",
+    "name:9%",
     "keyword:accel-kkr"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -5122,7 +5240,7 @@
    "published": "2026-03-18T07:00:00.000Z",
    "score": 88,
    "why": [
-    "name:8%",
+    "name:9%",
     "context-search",
     "keyword:accel-kkr"
    ],
@@ -5197,9 +5315,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
     "keyword:banking",
     "headline-subject"
    ],
@@ -5291,7 +5406,7 @@
    "published": "2026-03-04T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "local-search",
     "keyword:parking tech",
@@ -5365,7 +5480,7 @@
    "published": "2026-03-03T08:00:00.000Z",
    "score": 71,
    "why": [
-    "name:8%",
+    "name:9%",
     "keyword:fleet maintenance+accel-kkr"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -5382,7 +5497,7 @@
    "published": "2026-03-03T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:8%",
+    "name:9%",
     "domain-search",
     "context-search",
     "keyword:accel-kkr",
@@ -5511,7 +5626,7 @@
    "published": "2026-02-17T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "keyword:wake forest",
     "charlotte-in-title"
@@ -5571,7 +5686,7 @@
    "published": "2026-02-02T08:00:00.000Z",
    "score": 59,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -5626,7 +5741,7 @@
    "published": "2026-01-26T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "local-search",
     "keyword:midtown"
@@ -5700,7 +5815,7 @@
    "published": "2026-01-13T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "local-search",
     "keyword:advocate health"
@@ -5739,12 +5854,33 @@
    "published": "2026-01-06T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:72%",
+    "name:78%",
     "domain-search",
     "context-search",
     "headline-subject"
    ],
    "first_seen": "2026-12-05T18:48:08.855Z"
+  },
+  {
+   "company": "Dualboot Partners",
+   "companies": [
+    "Dualboot Partners"
+   ],
+   "title": "Dualboot Partners Launches DB90, an AI Ecosystem for Production-Ready Modernization and Product Delivery",
+   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPZG1WejBjT0pGT2dNM3FueWNvQ0N5UEFqTjVyYlYzN1hTRnpTVDJJM1JXbE13Q0NhdUFxU1dZeVV0dHEwMkppR2RNc2poUDZmdWNXWnE3OFM2Z1B3UlZHMER5TVdwS0UyY0owZjJWMmpXSjhhbDJnb0RqNmdjTGFMemd4WENkc1c3d0JXbVNYNl9PMmJvSDJWXzBKb3l6VGFjRUhvOUxIVHRzUUNTS0RDWVF1Z0FOZGtMUHUtclY1T1RKVVFsRm4wSTRFMUhQMjlDNmhRbTVHbTY3OWluTEhMTXkzbWVLNHpRTHA1c2U1REkxZw",
+   "source": "Business Wire",
+   "source_url": "https://www.businesswire.com",
+   "published": "2026-01-05T08:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
+    "about:partner+ecosystem",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-07T23:51:34.389Z"
   },
   {
    "company": "GrepBeat",
@@ -5796,9 +5932,9 @@
    "source": "WCNC",
    "source_url": "https://www.wcnc.com",
    "published": "2025-12-23T08:00:00.000Z",
-   "score": 96,
+   "score": 95,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "local-search",
     "about:district",
@@ -5816,9 +5952,9 @@
    "source": "North Carolina Health News",
    "source_url": "https://www.northcarolinahealthnews.org",
    "published": "2025-12-23T08:00:00.000Z",
-   "score": 74,
+   "score": 73,
    "why": [
-    "name:10%",
+    "name:9%",
     "context-search",
     "local-search"
    ],
