@@ -293,3 +293,11 @@ test('ENH-030: storefront and hands-on clinical jobs are left out, clinical lead
   assert.deepEqual(jobs.map(j => j.title), ['Field Marketing Manager']);
   assert.deepEqual(dropped, [{ company: 'Skiptown', title: 'Dog Bather', reason: 'storefront' }]);
 });
+
+test('tooOld: posted more than maxAgeDays ago; undated roles and no limit never count', () => {
+  const now = Date.parse('2026-12-08T00:00:00Z');
+  assert.equal(lib.tooOld({ posted: '2026-02-23T00:00:00Z' }, 180, now), true);
+  assert.equal(lib.tooOld({ posted: '2026-07-02T00:00:00Z' }, 180, now), false);
+  assert.equal(lib.tooOld({ posted: '' }, 180, now), false);
+  assert.equal(lib.tooOld({ posted: '2015-08-20T00:00:00Z' }, 0, now), false);
+});

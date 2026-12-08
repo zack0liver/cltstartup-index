@@ -416,7 +416,6 @@ function mergeNearMisses(fresh, previous, readCompanies, now, keepDays) {
 // LendingTree's from 2015), measured from opts.now. Roles with no posting date are kept.
 function selectJobs(raw, employer, cap, opts) {
   const seen = new Set();
-  const oldest = opts && opts.maxAgeDays ? (opts.now || Date.now()) - opts.maxAgeDays * 86400000 : 0;
   const out = [];
   raw.forEach(j => {
     const title = String(j.title || '').replace(/\s+/g, ' ').trim();
@@ -424,7 +423,7 @@ function selectJobs(raw, employer, cap, opts) {
     const role = roleOf(title);
     if (!role) return;
     if (!inArea(j, opts)) return;
-    if (oldest && j.posted && Date.parse(j.posted) < oldest) return;
+    if (lib.tooOld(j, opts && opts.maxAgeDays, opts && opts.now)) return;
     const key = employer + ':' + (j.id || j.url);
     const dupe = (title + '|' + (j.locations || []).join(',')).toLowerCase();
     if (seen.has(key) || seen.has(dupe)) return;

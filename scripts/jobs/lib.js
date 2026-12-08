@@ -561,6 +561,13 @@ function normalizeJobs(raw, company, source, dropped) {
   return out;
 }
 
+// Posted longer ago than maxAgeDays (when set). Roles with no posting date are never too old.
+function tooOld(job, maxAgeDays, now) {
+  if (!maxAgeDays || !job || !job.posted) return false;
+  const t = Date.parse(job.posted);
+  return !isNaN(t) && t < (now || Date.now()) - maxAgeDays * 86400000;
+}
+
 // ── Merge with the stored feed ───────────────────────────────
 
 // Current openings only: a job that left the board is gone. first_seen
@@ -590,6 +597,7 @@ function updateHistory(history, jobs, now, days) {
 }
 
 module.exports = {
+  tooOld,
   SYSTEMS, LINK_ONLY, findBoards, findCareersLinks, parseJsonLdJobs,
   looksLikeCareersPage, findJobPageLinks, parseJobDetail, parseSingleJobPage, inCharlotteArea, placeOf, typeOf, teamOf, normalizeJobs, onSiteReason, mergeJobs, updateHistory, GENERAL_APPLICATION
 };

@@ -143,7 +143,8 @@ async function main() {
     if (conf.link) { rows.push(Object.assign(row, { status: 'careers-page', careers_url: conf.link, note: 'link only (set in config)' })); continue; }
     // Acquired companies: only roles in the Charlotte area count, and no careers link
     // is shown for them (the buyer's careers page is not this company's).
-    const local = jobs => conf.localOnly ? jobs.filter(j => j.charlotte) : jobs;
+    // Roles posted more than cfg.maxAgeDays ago are left out (long-open evergreen postings).
+    const local = jobs => jobs.filter(j => (!conf.localOnly || j.charlotte) && !lib.tooOld(j, cfg.maxAgeDays, now));
     if (conf.localOnly) row.local_only = true;
 
     let disc;
