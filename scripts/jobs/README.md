@@ -10,6 +10,11 @@ Charlotte-headquartered employers (`remoteOk`) also show their US remote roles.
 Titles the role filter leaves out that still look technical are listed in each
 run's summary and kept in `data/corporate-near-misses.json`, for tuning the filter.
 
+Roles posted more than 6 months ago (`maxAgeDays`, both views) and corporate roles over
+the 25-per-employer cap are not shown, but stay in each feed's `hidden` list (marked
+`aged` or `cap`) so the hiring history sees every open role. Corporate employer rows
+say whether the read was `complete`.
+
 Builds `data/jobs.json`, which `jobs.html` displays. Runs once a day on GitHub
 Actions (`.github/workflows/jobs.yml`, 10:43 UTC). No dependencies, no API keys.
 

@@ -1,6 +1,6 @@
 # Plan: Hiring history (store job postings over time)
 
-**Status:** plan only, nothing built. **Date:** 2026-11-30
+**Status:** Phase 1 (store) built 2026-12-08, in the private repository (posting history plus a change log per listing); `daily.csv` not built yet. **Date:** 2026-11-30
 **Builds on:** `scripts/jobs/` (startup feed), `scripts/jobs/fetch-corporate.js` (Corporate tech)
 
 Today each daily run overwrites `data/jobs.json` and `data/corporate-jobs.json` with the roles open
