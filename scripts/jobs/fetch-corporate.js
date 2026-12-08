@@ -84,14 +84,15 @@ async function main() {
 
   const nearFile = opt['near-misses'] ? path.resolve(opt['near-misses']) : path.join(ROOT, 'data', 'corporate-near-misses.json');
   const prevNear = readJson(nearFile, { titles: [] });
-  const fresh = [], failed = [], rows = [], near = [], readOk = [];
+  const fresh = [], failed = [], rows = [], near = [], readOk = [], hiddenFresh = [];
   for (const e of employers) {
     const row = { company: e.name, status: 'ok', open: 0, sources: [] };
-    let raw = [], broken = false;
+    let raw = [], broken = false, complete = true;
     for (const src of e.sources) {
       try {
         const r = await readSource(src, cfg, now);
         r.raw.forEach(j => raw.push(j));
+        if (!r.complete) complete = false;
         row.sources.push(src.system + ': ' + r.raw.length + ' listed, ' + r.used + ' request(s)' + (r.complete ? '' : ', stopped at the request limit'));
       } catch (err) {
         broken = true;
@@ -115,13 +116,16 @@ async function main() {
       }
     } else {
       row.last_ok = new Date(now).toISOString();
-      const opts = { remoteOk: !!e.remoteOk, maxAgeDays: cfg.maxAgeDays, now: now };
+      const opts = { remoteOk: !!e.remoteOk, maxAgeDays: cfg.maxAgeDays, now: now, hidden: hiddenFresh };
       const jobs = corp.selectJobs(raw, e.name, cfg.capPerEmployer, opts);
       corp.nearMisses(raw, e.name, opts).forEach(m => near.push(m));
       readOk.push(e.name);
       jobs.forEach(j => fresh.push(j));
       row.open = jobs.length;
       if (broken) row.status = 'partial';
+      // Every role the employer lists was read (no source failed or stopped at its request limit):
+      // only then can the hiring history treat a missing role as closed.
+      row.complete = !broken && complete;
     }
     rows.push(row);
     console.log(e.name.padEnd(24) + ' ' + row.status.padEnd(8) + String(row.open).padStart(3) + '  ' + row.sources.join(' | '));
@@ -129,6 +133,12 @@ async function main() {
 
   const notRun = opt.only ? (previous.jobs || []).map(j => j.company).filter(c => !employers.some(e => e.name === c)) : [];
   const jobs = lib.mergeJobs(fresh, previous.jobs, failed.concat(notRun), now);
+  // Qualifying roles not shown (aged past maxAgeDays, or over the per-employer cap), for the
+  // private hiring history. A role keeps its first_seen as it moves between the two lists.
+  const seenBefore = new Map((previous.jobs || []).concat(previous.hidden || []).map(j => [j.key, j.first_seen]));
+  const hidden = lib.mergeJobs(hiddenFresh, previous.hidden, failed.concat(notRun), now)
+    .map(j => Object.assign(j, { first_seen: seenBefore.get(j.key) || j.first_seen }));
+  jobs.forEach(j => { if (seenBefore.get(j.key)) j.first_seen = seenBefore.get(j.key); });
   const allRows = rows.concat(opt.only ? (previous.employers || []).filter(r => !employers.some(e => e.name === r.company)) : []);
 
   const byRole = {};
@@ -162,8 +172,9 @@ async function main() {
     console.log('Wrote ' + path.relative(ROOT, nearFile));
   }
 
-  const out = { generated: new Date(now).toISOString(), employers: allRows, jobs: jobs };
+  const out = { generated: new Date(now).toISOString(), employers: allRows, jobs: jobs, hidden: hidden };
   const same = previous.generated && JSON.stringify(previous.jobs) === JSON.stringify(jobs) &&
+    JSON.stringify(previous.hidden || []) === JSON.stringify(hidden) &&
     JSON.stringify(previous.employers) === JSON.stringify(allRows);
   if (same) { console.log('No change — file left as is.'); return; }
   fs.mkdirSync(path.dirname(outFile), { recursive: true });

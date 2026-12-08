@@ -414,6 +414,8 @@ function mergeNearMisses(fresh, previous, readCompanies, now, keepDays) {
 
 // opts.maxAgeDays: roles posted longer ago than this are left out (evergreen postings such as
 // LendingTree's from 2015), measured from opts.now. Roles with no posting date are kept.
+// opts.hidden: if given, an array that receives the qualifying roles not shown, marked
+// hidden: 'aged' or 'cap', so the private hiring history still sees every open role.
 function selectJobs(raw, employer, cap, opts) {
   const seen = new Set();
   const out = [];
@@ -423,7 +425,6 @@ function selectJobs(raw, employer, cap, opts) {
     const role = roleOf(title);
     if (!role) return;
     if (!inArea(j, opts)) return;
-    if (lib.tooOld(j, opts && opts.maxAgeDays, opts && opts.now)) return;
     const key = employer + ':' + (j.id || j.url);
     const dupe = (title + '|' + (j.locations || []).join(',')).toLowerCase();
     if (seen.has(key) || seen.has(dupe)) return;
@@ -438,9 +439,15 @@ function selectJobs(raw, employer, cap, opts) {
       remote: lib.placeOf({ locations: j.locations, workplace: j.workplace }).remote
     });
   });
-  return out
-    .sort((a, b) => (b.posted || '').localeCompare(a.posted || ''))
-    .slice(0, cap || 25);
+  const hidden = opts && opts.hidden;
+  const fresh = out.filter(j => {
+    if (!lib.tooOld(j, opts && opts.maxAgeDays, opts && opts.now)) return true;
+    if (hidden) hidden.push(Object.assign({}, j, { hidden: 'aged' }));
+    return false;
+  }).sort((a, b) => (b.posted || '').localeCompare(a.posted || ''));
+  const shown = fresh.slice(0, cap || 25);
+  if (hidden) fresh.slice(cap || 25).forEach(j => hidden.push(Object.assign({}, j, { hidden: 'cap' })));
+  return shown;
 }
 
 module.exports = { ROLES, roleOf, classify, READERS, workdayPosted, selectJobs, nearMisses, mergeNearMisses };

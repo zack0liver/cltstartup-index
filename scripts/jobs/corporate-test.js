@@ -319,3 +319,16 @@ test('selectJobs: roles posted longer ago than maxAgeDays are left out; undated 
   assert.deepEqual(kept.sort(), ['Product Manager', 'Software Engineer']);
   assert.equal(corp.selectJobs(raw, 'X', 25).length, 4);    // no limit unless asked
 });
+
+test('selectJobs: roles not shown go to opts.hidden, marked aged or cap', () => {
+  const now = Date.parse('2026-12-08T00:00:00Z');
+  const raw = [
+    { id: 1, title: 'Front End Developer', url: 'a', locations: ['Charlotte, NC'], posted: '2017-10-31T00:00:00.000Z' },
+    { id: 2, title: 'Software Engineer', url: 'b', locations: ['Charlotte, NC'], posted: '2026-12-01T00:00:00.000Z' },
+    { id: 3, title: 'Data Engineer', url: 'c', locations: ['Charlotte, NC'], posted: '2026-11-01T00:00:00.000Z' }
+  ];
+  const hidden = [];
+  const shown = corp.selectJobs(raw, 'X', 1, { maxAgeDays: 180, now: now, hidden: hidden });
+  assert.deepEqual(shown.map(j => j.title), ['Software Engineer']);
+  assert.deepEqual(hidden.map(j => j.title + ':' + j.hidden).sort(), ['Data Engineer:cap', 'Front End Developer:aged']);
+});

@@ -134,6 +134,9 @@ async function main() {
   // On-site jobs left out (storefront and hands-on clinical roles, ENH-030), for the run summary.
   const onSite = [];
   const fresh = [], failed = [], rows = [];
+  // Roles past the age cutoff: still posted, so kept in the feed's `hidden` list (not shown on the
+  // page) for the private hiring history, which records when each role aged out.
+  const agedFresh = [];
   let boardsTried = 0, boardsFailed = 0;
   for (const p of profiles) {
     const conf = cfg.companies[p.name] || {};
@@ -144,7 +147,8 @@ async function main() {
     // Acquired companies: only roles in the Charlotte area count, and no careers link
     // is shown for them (the buyer's careers page is not this company's).
     // Roles posted more than cfg.maxAgeDays ago are left out (long-open evergreen postings).
-    const local = jobs => jobs.filter(j => (!conf.localOnly || j.charlotte) && !lib.tooOld(j, cfg.maxAgeDays, now));
+    const local = jobs => jobs.filter(j => (!conf.localOnly || j.charlotte) &&
+      !(lib.tooOld(j, cfg.maxAgeDays, now) && agedFresh.push(Object.assign({}, j, { hidden: 'aged' }))));
     if (conf.localOnly) row.local_only = true;
 
     let disc;
@@ -243,6 +247,10 @@ async function main() {
   // Without --only, a company missing from the directory drops out.
   const notRun = opt.only ? (previous.jobs || []).map(j => j.company).filter(c => !ran.has(c)) : [];
   const merged = lib.mergeJobs(fresh, previous.jobs, failed.concat(notRun), now);
+  // A role that just aged out keeps the first_seen it had while shown.
+  const shownBefore = new Map((previous.jobs || []).map(j => [j.key, j.first_seen]));
+  const hidden = lib.mergeJobs(agedFresh, previous.hidden, failed.concat(notRun), now)
+    .map(j => shownBefore.get(j.key) && !(previous.hidden || []).some(h => h.key === j.key) ? Object.assign(j, { first_seen: shownBefore.get(j.key) }) : j);
   const allRows = rows.concat(opt.only ? (previous.companies || []).filter(c => !ran.has(c.company)) : [])
     .sort((a, b) => b.open - a.open || a.company.localeCompare(b.company));
 
@@ -259,9 +267,10 @@ async function main() {
     algorithm: ALGORITHM,
     companies: allRows,
     jobs: merged,
+    hidden: hidden,
     history: lib.updateHistory(previous.history, merged, now, cfg.historyDays)
   };
-  const comparable = o => JSON.stringify({ c: o.companies.map(c => Object.assign({}, c, { discovery: undefined })), j: o.jobs });
+  const comparable = o => JSON.stringify({ c: o.companies.map(c => Object.assign({}, c, { discovery: undefined })), j: o.jobs, h: o.hidden || [] });
   if (previous.generated && comparable(previous) === comparable(out) &&
       Object.keys(previous.history || {}).indexOf(new Date(now).toISOString().slice(0, 10)) !== -1) {
     console.log('No change to the feed — file left as is.');
