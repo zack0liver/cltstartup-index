@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-08T02:16:14.785Z",
+ "generated": "2026-12-08T03:20:37.310Z",
  "algorithm": "jobs-1",
  "companies": [
   {
    "company": "AvidXchange",
    "ecosystem": false,
    "status": "board",
-   "open": 25,
+   "open": 21,
    "ats": "greenhouse",
    "board_url": "https://job-boards.greenhouse.io/avidxchangeinc"
   },
@@ -85,14 +85,6 @@
    "open": 2,
    "ats": "workable",
    "board_url": "https://apply.workable.com/fastbreak-ai"
-  },
-  {
-   "company": "Old Well Labs",
-   "ecosystem": false,
-   "status": "board",
-   "open": 2,
-   "ats": "ashby",
-   "board_url": "https://jobs.ashbyhq.com/old-well-labs"
   },
   {
    "company": "Skiptown",
@@ -630,6 +622,14 @@
     "others": []
    },
    "careers_url": "https://www.nextglass.co/careers/"
+  },
+  {
+   "company": "Old Well Labs",
+   "ecosystem": false,
+   "status": "board",
+   "open": 0,
+   "ats": "ashby",
+   "board_url": "https://jobs.ashbyhq.com/old-well-labs"
   },
   {
    "company": "Passport",
@@ -1606,19 +1606,6 @@
    "first_seen": "2026-11-30T05:07:31.071Z"
   },
   {
-   "key": "greenhouse:5059324007",
-   "company": "AvidXchange",
-   "title": "Business Development Representative",
-   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5059324007",
-   "location": "United States",
-   "charlotte": false,
-   "remote": false,
-   "team": "Sales",
-   "type": "",
-   "posted": "2026-02-23T18:55:05.000Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
    "key": "greenhouse:5251201007",
    "company": "AvidXchange",
    "title": "Channel Account Executive",
@@ -1762,32 +1749,6 @@
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
-   "key": "greenhouse:5100990007",
-   "company": "AvidXchange",
-   "title": "Senior Technical Product Manager (Multiple Positions)",
-   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5100990007",
-   "location": "Charlotte, North Carolina, United States",
-   "charlotte": true,
-   "remote": false,
-   "team": "Engineering",
-   "type": "",
-   "posted": "2026-04-07T13:46:14.000Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
-   "key": "greenhouse:5109361007",
-   "company": "AvidXchange",
-   "title": "Software Engineer (Multiple Positions)",
-   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5109361007",
-   "location": "Charlotte, North Carolina, United States",
-   "charlotte": true,
-   "remote": false,
-   "team": "Engineering",
-   "type": "",
-   "posted": "2026-04-15T19:16:40.000Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
    "key": "greenhouse:5256900007",
    "company": "AvidXchange",
    "title": "Strategic Partnerships Director",
@@ -1811,19 +1772,6 @@
    "team": "Sales",
    "type": "",
    "posted": "2026-10-20T15:54:52.000Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
-   "key": "greenhouse:5059334007",
-   "company": "AvidXchange",
-   "title": "Supplier Sales Representative",
-   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5059334007",
-   "location": "Charlotte, North Carolina, United States",
-   "charlotte": true,
-   "remote": false,
-   "team": "Sales",
-   "type": "",
-   "posted": "2026-02-24T14:50:30.000Z",
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
@@ -2048,6 +1996,77 @@
    "first_seen": "2026-11-30T04:29:43.646Z"
   },
   {
+   "key": "ashby:0bb67374-a9f1-4748-b7f2-14ebfc846f8b",
+   "company": "Siftwell Analytics",
+   "title": "Product Manager",
+   "url": "https://jobs.ashbyhq.com/siftwell-analytics/0bb67374-a9f1-4748-b7f2-14ebfc846f8b",
+   "location": "Remote · Charlotte, NC",
+   "charlotte": true,
+   "remote": true,
+   "team": "Product & Design",
+   "type": "Full-time",
+   "posted": "2026-11-03T19:48:38.556Z",
+   "first_seen": "2026-11-30T04:29:43.646Z"
+  }
+ ],
+ "hidden": [
+  {
+   "key": "greenhouse:5059324007",
+   "company": "AvidXchange",
+   "title": "Business Development Representative",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5059324007",
+   "location": "United States",
+   "charlotte": false,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "2026-02-23T18:55:05.000Z",
+   "hidden": "aged",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5100990007",
+   "company": "AvidXchange",
+   "title": "Senior Technical Product Manager (Multiple Positions)",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5100990007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Engineering",
+   "type": "",
+   "posted": "2026-04-07T13:46:14.000Z",
+   "hidden": "aged",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5109361007",
+   "company": "AvidXchange",
+   "title": "Software Engineer (Multiple Positions)",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5109361007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Engineering",
+   "type": "",
+   "posted": "2026-04-15T19:16:40.000Z",
+   "hidden": "aged",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
+   "key": "greenhouse:5059334007",
+   "company": "AvidXchange",
+   "title": "Supplier Sales Representative",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5059334007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "2026-02-24T14:50:30.000Z",
+   "hidden": "aged",
+   "first_seen": "2026-11-30T04:39:08.592Z"
+  },
+  {
    "key": "ashby:4161104b-f494-432f-aeb9-d652bf1f65a8",
    "company": "Old Well Labs",
    "title": "Senior Software Engineer, Data",
@@ -2058,6 +2077,7 @@
    "team": "Engineering",
    "type": "Full-time",
    "posted": "2026-05-03T17:12:49.934Z",
+   "hidden": "aged",
    "first_seen": "2026-11-30T04:29:43.646Z"
   },
   {
@@ -2071,19 +2091,7 @@
    "team": "Engineering",
    "type": "Full-time",
    "posted": "2026-04-24T23:53:31.562Z",
-   "first_seen": "2026-11-30T04:29:43.646Z"
-  },
-  {
-   "key": "ashby:0bb67374-a9f1-4748-b7f2-14ebfc846f8b",
-   "company": "Siftwell Analytics",
-   "title": "Product Manager",
-   "url": "https://jobs.ashbyhq.com/siftwell-analytics/0bb67374-a9f1-4748-b7f2-14ebfc846f8b",
-   "location": "Remote · Charlotte, NC",
-   "charlotte": true,
-   "remote": true,
-   "team": "Product & Design",
-   "type": "Full-time",
-   "posted": "2026-11-03T19:48:38.556Z",
+   "hidden": "aged",
    "first_seen": "2026-11-30T04:29:43.646Z"
   }
  ],
@@ -2200,7 +2208,7 @@
    "Siftwell Analytics": 1
   },
   "2026-12-08": {
-   "AvidXchange": 25,
+   "AvidXchange": 21,
    "Monetary": 16,
    "Subsalt": 1,
    "Craftwork": 3,
@@ -2215,7 +2223,6 @@
    "Skiptown": 2,
    "Aiwyn": 4,
    "Field Materials": 6,
-   "Old Well Labs": 2,
    "Siftwell Analytics": 1
   }
  }
