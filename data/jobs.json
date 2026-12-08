@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-08T03:20:37.310Z",
+ "generated": "2026-12-08T22:04:38.845Z",
  "algorithm": "jobs-1",
  "companies": [
   {
    "company": "AvidXchange",
    "ecosystem": false,
    "status": "board",
-   "open": 21,
+   "open": 20,
    "ats": "greenhouse",
    "board_url": "https://job-boards.greenhouse.io/avidxchangeinc"
   },
@@ -79,14 +79,6 @@
    "board_url": "https://www.ycombinator.com/companies/craftwork/jobs"
   },
   {
-   "company": "FastBreak.ai",
-   "ecosystem": false,
-   "status": "board",
-   "open": 2,
-   "ats": "workable",
-   "board_url": "https://apply.workable.com/fastbreak-ai"
-  },
-  {
    "company": "Skiptown",
    "ecosystem": false,
    "status": "board",
@@ -113,6 +105,14 @@
    "careers_url": "https://cltstartuphouse.com/careers/",
    "ats": "site",
    "board_url": "https://cltstartuphouse.com/careers/"
+  },
+  {
+   "company": "FastBreak.ai",
+   "ecosystem": false,
+   "status": "board",
+   "open": 1,
+   "ats": "workable",
+   "board_url": "https://apply.workable.com/fastbreak-ai"
   },
   {
    "company": "Laundry2U/Laundrolabs",
@@ -1060,6 +1060,19 @@
  ],
  "jobs": [
   {
+   "key": "greenhouse:5267184007",
+   "company": "AvidXchange",
+   "title": "Business Risk and Controls Analyst II",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5267184007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Customer",
+   "type": "",
+   "posted": "2026-12-08T17:00:45.000Z",
+   "first_seen": "2026-12-08T22:04:38.845Z"
+  },
+  {
    "key": "greenhouse:5317631007",
    "company": "AvidXchange",
    "title": "PA Account Manager I",
@@ -1335,7 +1348,7 @@
   {
    "key": "greenhouse:4759274005",
    "company": "Monetary",
-   "title": "Treasury Customer Success Associate",
+   "title": "Customer Success Associate",
    "url": "https://job-boards.greenhouse.io/monetary/jobs/4759274005",
    "location": "Charlotte, NC",
    "charlotte": true,
@@ -1632,19 +1645,6 @@
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
-   "key": "greenhouse:5293378007",
-   "company": "AvidXchange",
-   "title": "Customer Experience Enablement Manager II",
-   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5293378007",
-   "location": "Charlotte, North Carolina, United States",
-   "charlotte": true,
-   "remote": false,
-   "team": "Customer",
-   "type": "",
-   "posted": "2026-11-13T18:00:24.000Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
    "key": "greenhouse:5289262007",
    "company": "AvidXchange",
    "title": "Principal Product Manager",
@@ -1723,19 +1723,6 @@
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
-   "key": "greenhouse:5293359007",
-   "company": "AvidXchange",
-   "title": "Senior Product Marketing Manager (Verticals)",
-   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5293359007",
-   "location": "Remote · Virtual",
-   "charlotte": false,
-   "remote": true,
-   "team": "Marketing",
-   "type": "",
-   "posted": "2026-11-16T20:25:53.000Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
    "key": "greenhouse:5264558007",
    "company": "AvidXchange",
    "title": "Senior Software Engineer",
@@ -1785,19 +1772,6 @@
    "team": "Engineering",
    "type": "Full-time",
    "posted": "2026-11-17T00:00:00.000Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
-   "key": "workable:6946073531",
-   "company": "FastBreak.ai",
-   "title": "Senior Product Designer UX/UI",
-   "url": "https://apply.workable.com/j/6946073531",
-   "location": "Charlotte, North Carolina, United States",
-   "charlotte": true,
-   "remote": false,
-   "team": "Product & Design",
-   "type": "Full-time",
-   "posted": "2026-11-06T00:00:00.000Z",
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
@@ -2208,7 +2182,7 @@
    "Siftwell Analytics": 1
   },
   "2026-12-08": {
-   "AvidXchange": 21,
+   "AvidXchange": 20,
    "Monetary": 16,
    "Subsalt": 1,
    "Craftwork": 3,
@@ -2218,7 +2192,7 @@
    "Botsplash": 5,
    "CLT Startup House": 1,
    "Tradier": 1,
-   "FastBreak.ai": 2,
+   "FastBreak.ai": 1,
    "Laundry2U/Laundrolabs": 1,
    "Skiptown": 2,
    "Aiwyn": 4,

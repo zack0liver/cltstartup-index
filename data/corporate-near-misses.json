@@ -1,11 +1,11 @@
 {
  "_help": "Near misses for the Corporate tech role filter (ENH-009): Charlotte-area titles left out that look technical. reason: no-match (no role type fits: tune ROLES in scripts/jobs/corporate.js), or leadership / it-business / vehicle (out by policy, ENH-024). open: still listed at the last successful read. Forgotten 120 days after last seen.",
- "updated": "2026-12-08T03:20:54.439Z",
+ "updated": "2026-12-08T22:04:57.438Z",
  "titles": [
   {
    "company": "Belk",
    "title": "Linux Systems Engineer (Hybrid)",
-   "url": "https://belk.wd1.myworkdayjobs.com/Careers-Corporate/job/Charlotte-NC---Corporate-Office/Systems-Engineer_JR-101459-1",
+   "url": "https://belk.wd1.myworkdayjobs.com/Careers-IT/job/Charlotte-NC---Corporate-Office/Systems-Engineer_JR-101459",
    "reason": "no-match",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-08",
@@ -32,7 +32,7 @@
   {
    "company": "Belk",
    "title": "Technical Designer, Hybrid",
-   "url": "https://belk.wd1.myworkdayjobs.com/Careers-Corporate/job/Charlotte-NC---Corporate-Office---Merchandising/Technical-Designer--Hybrid_JR-107198-1",
+   "url": "https://belk.wd1.myworkdayjobs.com/Careers-Merchandising/job/Charlotte-NC---Corporate-Office---Merchandising/Technical-Designer--Hybrid_JR-107198",
    "reason": "no-match",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-08",
@@ -88,6 +88,15 @@
    "title": "Senior Capital Markets Analyst",
    "url": "https://jobs.brighthousefinancial.com/job/Charlotte-Senior-Capital-Markets-Analyst-%28Charlotte%2C-NC-%28Hybrid%29-or-Remote%29-NC-28277/1446618800/",
    "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Citi",
+   "title": "Business Analytics Sr Analyst, Assistant Vice President",
+   "url": "https://jobs.citi.com/job/wilmington/business-analytics-sr-analyst-assistant-vice-president/287/104355808016",
+   "reason": "leadership",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-08",
    "open": true
@@ -329,7 +338,7 @@
   {
    "company": "Lowe's",
    "title": "Analyst-Merchandising",
-   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Analyst-Merchandising_JR-02661596",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Analyst-Merchandising_JR-02662078",
    "reason": "no-match",
    "first_seen": "2026-12-04",
    "last_seen": "2026-12-08",
@@ -404,6 +413,15 @@
    "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Director--Software-Engineering---Supply-Chain-Control-Tower_JR-02679937",
    "reason": "leadership",
    "first_seen": "2026-12-04",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Lowe's",
+   "title": "Facility Analyst",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Facility-Analyst_JR-02725290",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
    "last_seen": "2026-12-08",
    "open": true
   },
@@ -1075,6 +1093,15 @@
   },
   {
    "company": "TIAA",
+   "title": "Application Packaging & Delivery Engineer",
+   "url": "https://careers.tiaa.org/application-packaging-delivery-engineer/job/74946C19B1D76CEA7193A9450AD8073F",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "TIAA",
    "title": "Data Steward",
    "url": "https://careers.tiaa.org/data-steward/job/B335D1182AB4DADBDC1B42B95A13FC46",
    "reason": "no-match",
@@ -1221,6 +1248,15 @@
    "company": "Truist",
    "title": "Business Data & Regulatory Reporting Analyst II",
    "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Business-Data-Analyst-II_R0117947",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "Business Data Steward",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Business-Information-Steward_R0122075",
    "reason": "no-match",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-08",
@@ -1427,7 +1463,7 @@
   {
    "company": "Truist",
    "title": "Tech Lead – Senior Software Engineer (Salesforce) – Consumer Servicing & Contact Center Technology",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Tech-Lead---Senior-Software-Engineer--Salesforce----Consumer-Servicing---Contact-Center-Technology_R0121996",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Tech-Lead---Senior-Software-Engineer--Salesforce----Consumer-Servicing---Contact-Center-Technology_R0121910",
    "reason": "it-business",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-08",
@@ -1583,6 +1619,15 @@
    "url": "https://www.vanguardjobs.com/job/23892357/senior-technical-lead-adobe-experience-manager-aem-web-charlotte-nc/",
    "reason": "no-match",
    "first_seen": "2026-12-04",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Vanguard",
+   "title": "Sr Counsel – Product and Distribution",
+   "url": "https://www.vanguardjobs.com/job/24297367/sr-counsel-product-and-distribution-district-of-columbia-statewide/",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
    "last_seen": "2026-12-08",
    "open": true
   },

@@ -1,24 +1,24 @@
 {
- "generated": "2026-12-08T03:20:54.439Z",
+ "generated": "2026-12-08T22:04:57.438Z",
  "employers": [
   {
    "company": "Intuit / Credit Karma",
    "status": "ok",
-   "open": 14,
+   "open": 15,
    "sources": [
-    "radancy: 54 listed, 1 request(s)"
+    "radancy: 55 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-08T03:20:54.439Z",
+   "last_ok": "2026-12-08T22:04:57.438Z",
    "complete": true
   },
   {
    "company": "Scout Motors",
    "status": "ok",
-   "open": 14,
+   "open": 13,
    "sources": [
-    "greenhouse: 194 listed, 1 request(s)"
+    "greenhouse: 190 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-08T03:20:54.439Z",
+   "last_ok": "2026-12-08T22:04:57.438Z",
    "complete": true
   },
   {
@@ -26,20 +26,20 @@
    "status": "ok",
    "open": 6,
    "sources": [
-    "greenhouse: 22 listed, 1 request(s)",
+    "greenhouse: 24 listed, 1 request(s)",
     "smartrecruiters: 9 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-08T03:20:54.439Z",
+   "last_ok": "2026-12-08T22:04:57.438Z",
    "complete": true
   },
   {
    "company": "Lowe's",
    "status": "ok",
-   "open": 20,
+   "open": 22,
    "sources": [
-    "phenomsearch: 165 listed, 2 request(s)"
+    "phenomsearch: 164 listed, 2 request(s)"
    ],
-   "last_ok": "2026-12-08T03:20:54.439Z",
+   "last_ok": "2026-12-08T22:04:57.438Z",
    "complete": true
   },
   {
@@ -47,9 +47,9 @@
    "status": "ok",
    "open": 25,
    "sources": [
-    "mcloud: 326 listed, 4 request(s)"
+    "mcloud: 330 listed, 4 request(s)"
    ],
-   "last_ok": "2026-12-08T03:20:54.439Z",
+   "last_ok": "2026-12-08T22:04:57.438Z",
    "complete": true
   },
   {
@@ -59,17 +59,17 @@
    "sources": [
     "phenomsearch: 89 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-08T03:20:54.439Z",
+   "last_ok": "2026-12-08T22:04:57.438Z",
    "complete": true
   },
   {
    "company": "TIAA",
    "status": "ok",
-   "open": 16,
+   "open": 15,
    "sources": [
     "preloadstate: 36 listed, 4 request(s)"
    ],
-   "last_ok": "2026-12-08T03:20:54.439Z",
+   "last_ok": "2026-12-08T22:04:57.438Z",
    "complete": true
   },
   {
@@ -77,9 +77,9 @@
    "status": "ok",
    "open": 4,
    "sources": [
-    "radancy: 28 listed, 1 request(s)"
+    "radancy: 29 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-08T03:20:54.439Z",
+   "last_ok": "2026-12-08T22:04:57.438Z",
    "complete": true
   },
   {
@@ -89,7 +89,7 @@
    "sources": [
     "phenomsearch: 12 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-08T03:20:54.439Z",
+   "last_ok": "2026-12-08T22:04:57.438Z",
    "complete": true
   },
   {
@@ -99,7 +99,7 @@
    "sources": [
     "jibe: 3 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-08T03:20:54.439Z",
+   "last_ok": "2026-12-08T22:04:57.438Z",
    "complete": true
   },
   {
@@ -107,9 +107,9 @@
    "status": "ok",
    "open": 0,
    "sources": [
-    "successfactors: 7 listed, 1 request(s)"
+    "successfactors: 6 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-08T03:20:54.439Z",
+   "last_ok": "2026-12-08T22:04:57.438Z",
    "complete": true
   },
   {
@@ -124,6 +124,83 @@
   }
  ],
  "jobs": [
+  {
+   "key": "Intuit / Credit Karma:/job/oakland/staff-software-engineer-cloud-operations/27595/104324859680",
+   "company": "Intuit / Credit Karma",
+   "title": "Staff Software Engineer, Cloud Operations",
+   "url": "https://jobs.intuit.com/job/oakland/staff-software-engineer-cloud-operations/27595/104324859680",
+   "location": "Multiple Locations",
+   "role": "Software Engineering",
+   "posted": "",
+   "remote": false,
+   "first_seen": "2026-12-08T22:04:57.438Z"
+  },
+  {
+   "key": "Lowe's:JR-02701289",
+   "company": "Lowe's",
+   "title": "Lead Product Manager",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Lead-Product-Manager_JR-02701289-1",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Product",
+   "posted": "2026-12-08T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T22:04:57.438Z"
+  },
+  {
+   "key": "Lowe's:JR-02681837",
+   "company": "Lowe's",
+   "title": "Software Engineer - Frontend (Digital)",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Software-Engineer---Frontend--Digital-_JR-02681837-1",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Software Engineering",
+   "posted": "2026-12-08T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T22:04:57.438Z"
+  },
+  {
+   "key": "Lowe's:JR-02708768",
+   "company": "Lowe's",
+   "title": "Sr Product Manager - WMS",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Sr-Product-Manager---WMS_JR-02708768",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Product",
+   "posted": "2026-12-08T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T22:04:57.438Z"
+  },
+  {
+   "key": "Truist:R0115933",
+   "company": "Truist",
+   "title": "Data Scientist II - Fraud Reporting",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Data-Scientist-II---Fraud-Reporting_R0115933-1",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Data & AI",
+   "posted": "2026-12-08T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T22:04:57.438Z"
+  },
+  {
+   "key": "Truist:R0122657",
+   "company": "Truist",
+   "title": "Mainframe Applications Support Engineer - Remote",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Mainframe-Applications-Support-Engineer---Remote_R0122657",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Customer Success",
+   "posted": "2026-12-08T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T22:04:57.438Z"
+  },
+  {
+   "key": "Vanguard:24297365",
+   "company": "Vanguard",
+   "title": "Senior AI Scientist",
+   "url": "https://www.vanguardjobs.com/job/24297365/senior-ai-scientist-philadelphia-pa/",
+   "location": "Charlotte, NC",
+   "role": "Data & AI",
+   "posted": "2026-12-08T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T22:04:57.438Z"
+  },
   {
    "key": "Lowe's:JR-02596329",
    "company": "Lowe's",
@@ -252,7 +329,7 @@
    "url": "https://careers.tiaa.org/lead-developer/job/B3564FBFE8903D29F88DC192B51C9C86",
    "location": "Charlotte, NC",
    "role": "Software Engineering",
-   "posted": "2026-12-02T00:00:00.000Z",
+   "posted": "2026-12-08T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-12-08T02:38:00.778Z"
   },
@@ -362,17 +439,6 @@
    "url": "https://careers.tiaa.org/sr-manager-product-manager-retireplus/job/4939AA18E245EC95A165B149AC9F2337",
    "location": "Charlotte, NC",
    "role": "Product",
-   "posted": "2026-12-07T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-08T02:38:00.778Z"
-  },
-  {
-   "key": "TIAA:FBCE3B963B8F05D3EE037346B895333C",
-   "company": "TIAA",
-   "title": "Sr Security Application Engineer",
-   "url": "https://careers.tiaa.org/sr-security-application-engineer/job/FBCE3B963B8F05D3EE037346B895333C",
-   "location": "Charlotte, NC",
-   "role": "Security",
    "posted": "2026-12-07T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-12-08T02:38:00.778Z"
@@ -609,28 +675,6 @@
    "first_seen": "2026-12-08T02:38:00.778Z"
   },
   {
-   "key": "Truist:R0122122",
-   "company": "Truist",
-   "title": "Software Engineer",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Software-Engineer_R0122122",
-   "location": "Charlotte, North Carolina, USA",
-   "role": "Software Engineering",
-   "posted": "2026-11-20T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-08T02:38:00.778Z"
-  },
-  {
-   "key": "Truist:R0122462",
-   "company": "Truist",
-   "title": "Software Engineer (On-site)",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Software-Engineer--On-site-_R0122462",
-   "location": "Charlotte, North Carolina, USA",
-   "role": "Software Engineering",
-   "posted": "2026-12-03T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-08T02:38:00.778Z"
-  },
-  {
    "key": "Truist:R0121289",
    "company": "Truist",
    "title": "Software Engineer--Java and AI Enablement",
@@ -648,7 +692,7 @@
    "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Technology-Governance-Consultant--Information-Security-Management-Assessment-Officer_R0122225",
    "location": "Charlotte, North Carolina, USA",
    "role": "Security",
-   "posted": "2026-11-24T00:00:00.000Z",
+   "posted": "2026-12-08T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-12-08T02:38:00.778Z"
   },
@@ -1082,17 +1126,6 @@
    "first_seen": "2026-11-30T13:56:07.457Z"
   },
   {
-   "key": "Vanguard:23726830",
-   "company": "Vanguard",
-   "title": "Technology Leadership Program - Application Development (NC)",
-   "url": "https://www.vanguardjobs.com/job/23726830/technology-leadership-program-application-development-nc-charlotte-nc/",
-   "location": "Charlotte, NC",
-   "role": "Software Engineering",
-   "posted": "2026-09-10T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-11-30T13:56:07.457Z"
-  },
-  {
    "key": "Lowe's:JR-02589430",
    "company": "Lowe's",
    "title": "Lead Security Engineer, IAM (Workforce Authentication)",
@@ -1144,17 +1177,6 @@
    "location": "Charlotte, North Carolina, United States of America",
    "role": "Product",
    "posted": "2026-11-17T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-11-30T06:13:39.196Z"
-  },
-  {
-   "key": "Lowe's:JR-02684821",
-   "company": "Lowe's",
-   "title": "Software Engineer - Full Stack",
-   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Software-Engineer---Full-Stack_JR-02684821",
-   "location": "Charlotte, North Carolina, United States of America",
-   "role": "Software Engineering",
-   "posted": "2026-11-23T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-11-30T06:13:39.196Z"
   },
@@ -1368,17 +1390,6 @@
    "first_seen": "2026-11-30T05:57:07.595Z"
   },
   {
-   "key": "Scout Motors:5160824007",
-   "company": "Scout Motors",
-   "title": "AI Agent Engineer",
-   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5160824007",
-   "location": "Charlotte, North Carolina, United States",
-   "role": "Data & AI",
-   "posted": "2026-06-11T14:08:39-04:00",
-   "remote": false,
-   "first_seen": "2026-11-30T05:57:07.595Z"
-  },
-  {
    "key": "Scout Motors:5301146007",
    "company": "Scout Motors",
    "title": "AI Infrastructure Engineer",
@@ -1502,76 +1513,28 @@
  ],
  "hidden": [
   {
-   "key": "LendingTree:743999661906098",
-   "company": "LendingTree",
-   "title": "Front End Developer (With an Eye for Design)",
-   "url": "https://jobs.smartrecruiters.com/lendingtree/743999661906098",
-   "location": "Charlotte, NC, United States",
-   "role": "Software Engineering",
-   "posted": "2017-10-31T15:30:26.000Z",
-   "remote": false,
-   "hidden": "aged",
-   "first_seen": "2026-11-30T05:57:07.595Z"
-  },
-  {
-   "key": "LendingTree:84913263",
-   "company": "LendingTree",
-   "title": "Senior Designer with Development Skills",
-   "url": "https://jobs.smartrecruiters.com/lendingtree/84913263",
-   "location": "Charlotte, NC, United States",
-   "role": "Design & UX",
-   "posted": "2015-08-26T16:54:57.000Z",
-   "remote": false,
-   "hidden": "aged",
-   "first_seen": "2026-12-08T02:16:34.392Z"
-  },
-  {
-   "key": "LendingTree:84802184",
-   "company": "LendingTree",
-   "title": "Sr. Designer/ Front-End Developer",
-   "url": "https://jobs.smartrecruiters.com/lendingtree/84802184",
-   "location": "Charlotte, NC, United States",
-   "role": "Software Engineering",
-   "posted": "2015-08-20T18:44:35.000Z",
-   "remote": false,
-   "hidden": "aged",
-   "first_seen": "2026-11-30T05:57:07.595Z"
-  },
-  {
-   "key": "Scout Motors:5144166007",
+   "key": "Scout Motors:5160824007",
    "company": "Scout Motors",
-   "title": "Lead, AI Engineering",
-   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5144166007",
+   "title": "AI Agent Engineer",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5160824007",
    "location": "Charlotte, North Carolina, United States",
    "role": "Data & AI",
-   "posted": "2026-05-22T13:59:13-04:00",
+   "posted": "2026-06-11T14:08:39-04:00",
    "remote": false,
    "hidden": "aged",
    "first_seen": "2026-11-30T05:57:07.595Z"
   },
   {
-   "key": "Scout Motors:5155556007",
-   "company": "Scout Motors",
-   "title": "Sr. Specialist - AI Automation & Testing",
-   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5155556007",
-   "location": "Charlotte, North Carolina, United States",
-   "role": "Data & AI",
-   "posted": "2026-06-08T14:48:48-04:00",
+   "key": "Vanguard:23726830",
+   "company": "Vanguard",
+   "title": "Technology Leadership Program - Application Development (NC)",
+   "url": "https://www.vanguardjobs.com/job/23726830/technology-leadership-program-application-development-nc-charlotte-nc/",
+   "location": "Charlotte, NC",
+   "role": "Software Engineering",
+   "posted": "2026-09-10T00:00:00.000Z",
    "remote": false,
-   "hidden": "aged",
-   "first_seen": "2026-11-30T05:57:07.595Z"
-  },
-  {
-   "key": "Scout Motors:5155600007",
-   "company": "Scout Motors",
-   "title": "Sr. Specialist/TPM – L1 Test Management",
-   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5155600007",
-   "location": "Charlotte, North Carolina, United States",
-   "role": "Technical Program Management",
-   "posted": "2026-06-08T14:49:37-04:00",
-   "remote": false,
-   "hidden": "aged",
-   "first_seen": "2026-11-30T05:57:07.595Z"
+   "hidden": "cap",
+   "first_seen": "2026-11-30T13:56:07.457Z"
   },
   {
    "key": "Truist:R0120900",
@@ -1850,18 +1813,6 @@
    "first_seen": "2026-12-08T03:20:54.439Z"
   },
   {
-   "key": "Truist:R0120552",
-   "company": "Truist",
-   "title": "Sr. Infrastructure Automation Engineer",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Raleigh-NC/Sr-Infrastructure-Automation-Engineer_R0120552",
-   "location": "Charlotte, North Carolina, USA",
-   "role": "Software Engineering",
-   "posted": "2026-10-15T00:00:00.000Z",
-   "remote": false,
-   "hidden": "cap",
-   "first_seen": "2026-12-08T03:20:54.439Z"
-  },
-  {
    "key": "Truist:R0120636",
    "company": "Truist",
    "title": "Sr. Infrastructure Solutions Engineer",
@@ -1944,6 +1895,78 @@
    "remote": false,
    "hidden": "cap",
    "first_seen": "2026-12-08T03:20:54.439Z"
+  },
+  {
+   "key": "LendingTree:84913263",
+   "company": "LendingTree",
+   "title": "Senior Designer with Development Skills",
+   "url": "https://jobs.smartrecruiters.com/lendingtree/84913263",
+   "location": "Charlotte, NC, United States",
+   "role": "Design & UX",
+   "posted": "2015-08-26T16:54:57.000Z",
+   "remote": false,
+   "hidden": "aged",
+   "first_seen": "2026-12-08T02:16:34.392Z"
+  },
+  {
+   "key": "LendingTree:743999661906098",
+   "company": "LendingTree",
+   "title": "Front End Developer (With an Eye for Design)",
+   "url": "https://jobs.smartrecruiters.com/lendingtree/743999661906098",
+   "location": "Charlotte, NC, United States",
+   "role": "Software Engineering",
+   "posted": "2017-10-31T15:30:26.000Z",
+   "remote": false,
+   "hidden": "aged",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "LendingTree:84802184",
+   "company": "LendingTree",
+   "title": "Sr. Designer/ Front-End Developer",
+   "url": "https://jobs.smartrecruiters.com/lendingtree/84802184",
+   "location": "Charlotte, NC, United States",
+   "role": "Software Engineering",
+   "posted": "2015-08-20T18:44:35.000Z",
+   "remote": false,
+   "hidden": "aged",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Scout Motors:5144166007",
+   "company": "Scout Motors",
+   "title": "Lead, AI Engineering",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5144166007",
+   "location": "Charlotte, North Carolina, United States",
+   "role": "Data & AI",
+   "posted": "2026-05-22T13:59:13-04:00",
+   "remote": false,
+   "hidden": "aged",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Scout Motors:5155556007",
+   "company": "Scout Motors",
+   "title": "Sr. Specialist - AI Automation & Testing",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5155556007",
+   "location": "Charlotte, North Carolina, United States",
+   "role": "Data & AI",
+   "posted": "2026-06-08T14:48:48-04:00",
+   "remote": false,
+   "hidden": "aged",
+   "first_seen": "2026-11-30T05:57:07.595Z"
+  },
+  {
+   "key": "Scout Motors:5155600007",
+   "company": "Scout Motors",
+   "title": "Sr. Specialist/TPM – L1 Test Management",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5155600007",
+   "location": "Charlotte, North Carolina, United States",
+   "role": "Technical Program Management",
+   "posted": "2026-06-08T14:49:37-04:00",
+   "remote": false,
+   "hidden": "aged",
+   "first_seen": "2026-11-30T05:57:07.595Z"
   }
  ]
 }
