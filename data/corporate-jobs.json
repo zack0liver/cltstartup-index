@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-06T18:52:51.492Z",
+ "generated": "2026-12-08T00:05:32.129Z",
  "employers": [
   {
    "company": "Intuit / Credit Karma",
    "status": "ok",
-   "open": 13,
+   "open": 14,
    "sources": [
-    "radancy: 52 listed, 1 request(s)"
+    "radancy: 53 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-06T18:52:51.492Z"
+   "last_ok": "2026-12-08T00:05:32.129Z"
   },
   {
    "company": "Scout Motors",
    "status": "ok",
    "open": 16,
    "sources": [
-    "greenhouse: 200 listed, 1 request(s)"
+    "greenhouse: 195 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-06T18:52:51.492Z"
+   "last_ok": "2026-12-08T00:05:32.129Z"
   },
   {
    "company": "LendingTree",
@@ -27,37 +27,58 @@
     "greenhouse: 22 listed, 1 request(s)",
     "smartrecruiters: 9 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-06T18:52:51.492Z"
+   "last_ok": "2026-12-08T00:05:32.129Z"
   },
   {
    "company": "Lowe's",
    "status": "ok",
    "open": 18,
    "sources": [
-    "phenomsearch: 163 listed, 2 request(s)"
+    "phenomsearch: 166 listed, 2 request(s)"
    ],
-   "last_ok": "2026-12-06T18:52:51.492Z"
+   "last_ok": "2026-12-08T00:05:32.129Z"
   },
   {
    "company": "Vanguard",
    "status": "ok",
    "open": 25,
    "sources": [
-    "mcloud: 337 listed, 4 request(s)"
+    "mcloud: 326 listed, 4 request(s)"
    ],
-   "last_ok": "2026-12-06T18:52:51.492Z"
+   "last_ok": "2026-12-08T00:05:32.129Z"
   },
   {
    "company": "Microsoft",
-   "status": "error",
-   "open": 5,
+   "status": "stale",
+   "open": 0,
    "sources": [
-    "eightfold: rate-limited (HTTP 429) after 1 request(s)"
+    "eightfold: rate-limited (HTTP 429) after 1 request(s)",
+    "not read since 2026-11-30T13:07:52.612Z: last roles dropped"
    ],
    "last_ok": "2026-11-30T13:07:52.612Z"
   }
  ],
  "jobs": [
+  {
+   "key": "Intuit / Credit Karma:/job/oakland/staff-software-engineer/27595/104312136912",
+   "company": "Intuit / Credit Karma",
+   "title": "Staff Software Engineer",
+   "url": "https://jobs.intuit.com/job/oakland/staff-software-engineer/27595/104312136912",
+   "location": "Multiple Locations",
+   "role": "Software Engineering",
+   "posted": "",
+   "first_seen": "2026-12-08T00:05:32.129Z"
+  },
+  {
+   "key": "Lowe's:JR-02697342",
+   "company": "Lowe's",
+   "title": "Senior Full-Stack Software Engineer - Merchandising Ops Technology",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Senior-Full-Stack-Software-Engineer---Merchandising-Ops-Technology_JR-02697342-1",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Software Engineering",
+   "posted": "2026-12-07T00:00:00.000Z",
+   "first_seen": "2026-12-08T00:05:32.129Z"
+  },
   {
    "key": "Vanguard:24287361",
    "company": "Vanguard",
@@ -417,66 +438,6 @@
    "role": "Data & AI",
    "posted": "2026-08-28T00:00:00.000Z",
    "first_seen": "2026-11-30T13:56:07.457Z"
-  },
-  {
-   "key": "Microsoft:1970393556971484",
-   "company": "Microsoft",
-   "title": "Azure Advanced Cloud Engineer 2 - Customer Focused",
-   "url": "https://apply.careers.microsoft.com/careers/job/1970393556971484",
-   "location": "United States, North Carolina, Charlotte",
-   "role": "Software Engineering",
-   "posted": "2026-11-25T22:39:28.000Z",
-   "first_seen": "2026-11-30T13:07:52.612Z"
-  },
-  {
-   "key": "Microsoft:1970393556952700",
-   "company": "Microsoft",
-   "title": "Principal Data Scientist",
-   "url": "https://apply.careers.microsoft.com/careers/job/1970393556952700",
-   "location": "United States, North Carolina, Charlotte",
-   "role": "Data & AI",
-   "posted": "2026-08-06T05:08:14.000Z",
-   "first_seen": "2026-11-30T13:07:52.612Z"
-  },
-  {
-   "key": "Microsoft:1970393557027529",
-   "company": "Microsoft",
-   "title": "Senior Azure Advanced Cloud Engineer",
-   "url": "https://apply.careers.microsoft.com/careers/job/1970393557027529",
-   "location": "United States, North Carolina, Charlotte",
-   "role": "Software Engineering",
-   "posted": "2026-11-25T22:12:33.000Z",
-   "first_seen": "2026-11-30T13:07:52.612Z"
-  },
-  {
-   "key": "Microsoft:1970393556945411",
-   "company": "Microsoft",
-   "title": "Senior Customer Experience Program Manager",
-   "url": "https://apply.careers.microsoft.com/careers/job/1970393556945411",
-   "location": "United States, North Carolina, Charlotte",
-   "role": "Customer Success",
-   "posted": "2026-11-18T19:18:54.000Z",
-   "first_seen": "2026-11-30T13:07:52.612Z"
-  },
-  {
-   "key": "Microsoft:1970393557050141",
-   "company": "Microsoft",
-   "title": "Senior Technical Support Engineer",
-   "url": "https://apply.careers.microsoft.com/careers/job/1970393557050141",
-   "location": "United States, North Carolina, Charlotte",
-   "role": "Customer Success",
-   "posted": "2026-11-04T16:24:30.000Z",
-   "first_seen": "2026-11-30T13:07:52.612Z"
-  },
-  {
-   "key": "Lowe's:JR-02594333",
-   "company": "Lowe's",
-   "title": "Lead Security Engineer, CIAM (Customer Identity Access Management)",
-   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Lead-Engineer--Information-Security_JR-02594333",
-   "location": "Charlotte, North Carolina, United States of America",
-   "role": "Security",
-   "posted": "2026-11-09T00:00:00.000Z",
-   "first_seen": "2026-11-30T06:13:39.196Z"
   },
   {
    "key": "Lowe's:JR-02589430",
