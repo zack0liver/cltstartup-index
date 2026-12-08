@@ -1,8 +1,44 @@
 {
- "generated": "2026-12-07T23:51:34.389Z",
+ "generated": "2026-12-08T21:57:29.979Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "articles": [
+  {
+   "company": "FastBreak.ai",
+   "companies": [
+    "FastBreak.ai"
+   ],
+   "title": "USA Volleyball Partners With Fastbreak AI on Rankings",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOQ1E3SVFiWU1LZGg3U3h2MHU2ZEdNUFNWRDVSOGZKSTNPVGdqS09hdWdFLXVIdzdienAtR2NTZXlaeHUzUHdfdzJJcHlLc21lVHRYcWw4UDBlSzJYRFdnQlJvd1g0em9uVzI3N0ZnVDg0UE9TUGdoRXRRaUxudS1DTm04OGZfX3g4T1FmWQ",
+   "source": "Wisevoter",
+   "source_url": "https://wisevoter.com",
+   "published": "2026-12-08T01:37:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search"
+   ],
+   "first_seen": "2026-12-08T21:57:29.979Z"
+  },
+  {
+   "company": "FastBreak.ai",
+   "companies": [
+    "FastBreak.ai"
+   ],
+   "title": "USA Volleyball Partners with Fastbreak AI",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5TZUh4SDdjcFNwYnlYNU90dmMycjZWR3NZYnRYcEMzTEhpaUJSY0pJODhMdnJ6aE9GcjNiWlZ2R1NPN0lzTGx6NDhwZDkxYkxNVUJCMWVhdzNmSEpUQV9FNmd1UURvb0dpUXdxYU5uT3hCakJCZjlrWm5R",
+   "source": "Ministry of Sport",
+   "source_url": "https://ministryofsport.com",
+   "published": "2026-12-08T01:18:51.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search"
+   ],
+   "first_seen": "2026-12-08T21:57:29.979Z"
+  },
   {
    "company": "FastBreak.ai",
    "companies": [
@@ -17,7 +53,8 @@
    "why": [
     "name:100%",
     "domain-search",
-    "context-search"
+    "context-search",
+    "local-search"
    ],
    "first_seen": "2026-12-07T23:51:34.389Z"
   },
@@ -31,9 +68,9 @@
    "source": "Wisevoter",
    "source_url": "https://wisevoter.com",
    "published": "2026-12-07T18:27:00.000Z",
-   "score": 58,
+   "score": 59,
    "why": [
-    "name:1%",
+    "name:2%",
     "local-search",
     "charlotte-in-title",
     "maybe-other-name"
@@ -55,6 +92,42 @@
     "name:100%"
    ],
    "first_seen": "2026-12-07T23:51:34.389Z"
+  },
+  {
+   "company": "Zinnia",
+   "companies": [
+    "Zinnia"
+   ],
+   "title": "Zinnia Rose Is The Harper’s Bazaar Arabia December 2026 Issue Cover Star",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNUThpTElaQjF2Rm5UWGx1WlFLVFNQYjNGR2RXb3RCeFdlUVpnVHlEME9WUDVjLVcyVmdMeUtBcnpHTmdvNVN5bnlvYXl0RGJFZXBhQ2Y2MzFKa2hKak1ac19kT0NYYmtVVjNYdWgyYzdmdEd4RVh3bW9LNXhUSkZtZTYwT1dqNEpiV3NLdXlPTjU2U3VzRTB6OXMweXR2UjdudmpMZjJMNEhnejBBUTEyM3RsV05JZw",
+   "source": "Harper's Bazaar Arabia",
+   "source_url": "https://www.harpersbazaararabia.com",
+   "published": "2026-12-07T14:25:14.000Z",
+   "score": 59,
+   "why": [
+    "name:7%",
+    "context-search",
+    "headline-subject",
+    "needs-proof"
+   ],
+   "first_seen": "2026-12-08T21:57:29.979Z"
+  },
+  {
+   "company": "FastBreak.ai",
+   "companies": [
+    "FastBreak.ai"
+   ],
+   "title": "12626 USAV x Fastbreak AI",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQTzN4YjlBSzJ0cUp5cmNpemFRSWpNZGlDNmxmemdUeE1XTHdVLXVWVkRqcGJ6RmpaQ3lOUW5GNHZ1Uy0xclpOSjE1b2tfREl5ck1uXy1JZ3I3X2RCd2VSbUVUblRQZk5kQjltdm1PRGdsY2YwcFFDcnVqZmpHamJLbG5BTkhQazItMks3ajdsTWZ3V1VJNHFGZkdERXRtLWxGOThRamZQbEU4RnlMdE1ocEVISVJweWllVkJJSlc4NVBqWTREaml4Z2l4ZmJjWW15ckE",
+   "source": "USA Volleyball",
+   "source_url": "https://usavolleyball.org",
+   "published": "2026-12-06T08:00:00.000Z",
+   "score": 95,
+   "why": [
+    "name:100%",
+    "domain-search"
+   ],
+   "first_seen": "2026-12-08T21:57:29.979Z"
   },
   {
    "company": "NC IDEA",
@@ -184,19 +257,21 @@
     "AvidXchange"
    ],
    "title": "New AvidXchange Study Shows ERP Providers Are Racing to Embed AP Payments",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOdG1YR1FlQk9iQ1RvZUpzVktyNEdmd3R0V2pWVU03WldYcm52U2FLVHNYZldyaGZoSk1sckV1eWhrRXJFaTh2Yk44Mm95ZUI2aGlrS1RmaHhLRHg3NW5JNlM4Yk1qcW5pc0NRd2NCQjM3ZEtfQjBQWG5TRVdFS1R6LUYyUHlfNUdnRU1HeVE1ejlFTVZ3SGZwRTIxdlh3WVdKeVBLa1BWaG0xS3BHbGNPcnNacE9kbER6VlBwZ3dyWTVBQXd2Zk5zNXBHeXc",
-   "source": "StreetInsider",
-   "source_url": "https://www.streetinsider.com",
-   "published": "2026-12-03T18:09:44.000Z",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOM0FXenBNUVdid0J0NmZ3QmFvckp1akNybU1qRDVKNjJ2bTlQYWpoSzNtRFFPdlQtQW9hek53VUhWQU5OQkp5Tm84MURUSmxQYy0zMmxJbTdoYzNpa2J6akNiTU9LOS1qLUpmem9qWXJXMUJIZWRPb2owY1ZTVG1fRTE3OFVnQlhzYUZOR0trb1pVMGlIcFNFc0FIR3p4SXRmSFdF",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com",
+   "published": "2026-12-03T18:08:00.000Z",
    "score": 100,
    "why": [
     "name:100%",
     "domain-search",
+    "context-search",
+    "local-search",
     "keyword:payments",
     "brand-spelling",
     "maybe-other-name"
    ],
-   "first_seen": "2026-12-05T18:48:08.855Z"
+   "first_seen": "2026-12-08T21:57:29.979Z"
   },
   {
    "company": "gBETA Charlotte",
@@ -230,7 +305,7 @@
    "published": "2026-12-02T19:06:00.000Z",
    "score": 63,
    "why": [
-    "name:9%",
+    "name:8%",
     "keyword:atrium health"
    ],
    "first_seen": "2026-12-03T12:40:55.954Z"
@@ -382,7 +457,7 @@
    "published": "2026-11-30T17:27:00.000Z",
    "score": 100,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "keyword:innovation district",
     "charlotte-in-title"
@@ -420,7 +495,7 @@
    "published": "2026-11-25T08:00:00.000Z",
    "score": 59,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -516,7 +591,7 @@
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNSDRPdUhXQVpwUzJ3aXN6T0x1SmMxMHN3Mkc5elJLWk5uNkJHOW9scS1sTXNLSC0yTDd4X05tSG9xY25IZDdac3NOZ3ZtLXFKeEU2dVdpMnE1V1Q3LXh2U3oxVHlGM1JsaGpzWnduQUVZMFR4am5XUkFfWlczLXBuYktZNmZYSDl0RFFzZTRoNVNnRFBPVFBVZUdiUTJCVGxBSEVv",
    "source": "Sports Business Journal",
    "source_url": "https://www.sportsbusinessjournal.com",
-   "published": "2026-11-23T11:41:37.000Z",
+   "published": "2026-11-23T08:00:00.000Z",
    "score": 100,
    "why": [
     "name:100%",
@@ -547,6 +622,24 @@
    "first_seen": "2026-11-30T03:34:00.706Z"
   },
   {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "AvidXchange Announces Winners of 2026 Change Maker Awards",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNNE02QzJCTnR4NlhLeng5N0lZN1N5NWp2UlBXcGxKYjNVS3pLU2lMOVBLZkQ3dFFjRHd0NmZETUpjNXl1MXBOLVdydWlaWDRVbXFia3BGLXJuUldLZjYzcm84dnZkbmJocDhFR0ROaUliVW9ZdEtTTV8wcU1vTzF4QWRscjVIQ1NvX2FfZnEyZ0V0UzRLWTRPX2ZRV213NGlGTEYyRGdGZ28zakVPdFpHbVlSWWpzOEZrSVVXeFFGZmNIbXBuMFBXNWxic9IB0AFBVV95cUxOaVVnTDItb19BdVZNWmt0NXQ3Z3JubWN4ek55WXFyQzl3bVVZODJ1TEd6VXhuRzNGSjRZQmJKdHljNWxVeHJLaGpRenVCMUVXdlBQcW5qMmtzRjFBYnFyQ3NpNUx1M2RvTU1MME42WmJMd0tUNkpNcWdLcElxeC1TeHRWTWZVa3FuN3gyeTUwOWJxbzI1VmJSZW5WSXRsY08wM0NLUm5BNnN2N0pncFdrVkU5WGVUb1lmWXRVOVdJelFfUTZXNHNFU3ZSNHVweXhf",
+   "source": "The Manila Times",
+   "source_url": "https://www.manilatimes.net",
+   "published": "2026-11-20T15:41:30.000Z",
+   "score": 88,
+   "why": [
+    "name:100%",
+    "brand-spelling",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-08T21:57:29.979Z"
+  },
+  {
    "company": "Passport",
    "companies": [
     "Passport"
@@ -558,7 +651,7 @@
    "published": "2026-11-20T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "local-search",
     "keyword:parking"
@@ -582,24 +675,6 @@
     "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
-  },
-  {
-   "company": "AvidXchange",
-   "companies": [
-    "AvidXchange"
-   ],
-   "title": "AvidXchange Announces Winners of 2026 Change Maker Awards",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORHNvQUpXNEZ4QTRuRkdPb2NTOEtKYWlFckhXLVk2RzhhODNib3NLLWQ5NTVrV09jVUE3SlZsR2UzMkdzRmVILTNkZk1qaGVqSGwxRFhGalVNVkx6WnctMHBzRmpVNVNvOG5qNXFvUFlUNW1TNTI4YTFVMkVqSWpsQ0tCeUt4RDhHZ0F1MV9tWk1mcjMycGgtdlFKZ01LTkZ4djJaSldUSjM",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com",
-   "published": "2026-11-20T08:00:00.000Z",
-   "score": 88,
-   "why": [
-    "name:100%",
-    "brand-spelling",
-    "headline-subject"
-   ],
-   "first_seen": "2026-12-05T18:48:08.855Z"
   },
   {
    "company": "ekos",
@@ -711,7 +786,7 @@
    "published": "2026-11-18T08:00:00.000Z",
    "score": 59,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -826,7 +901,7 @@
    "published": "2026-11-16T08:00:00.000Z",
    "score": 59,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -900,9 +975,9 @@
    "source": "Physics World",
    "source_url": "https://physicsworld.com",
    "published": "2026-11-14T04:11:48.000Z",
-   "score": 59,
+   "score": 58,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "headline-subject"
    ],
@@ -918,9 +993,9 @@
    "source": "shorttermrentalz.com",
    "source_url": "https://shorttermrentalz.com",
    "published": "2026-11-13T08:00:00.000Z",
-   "score": 70,
+   "score": 68,
    "why": [
-    "name:49%",
+    "name:43%",
     "brand-spelling",
     "headline-subject"
    ],
@@ -1052,7 +1127,7 @@
    "published": "2026-11-04T08:00:00.000Z",
    "score": 97,
    "why": [
-    "name:78%",
+    "name:76%",
     "context-search",
     "local-search"
    ],
@@ -1070,7 +1145,7 @@
    "published": "2026-11-03T16:15:48.000Z",
    "score": 91,
    "why": [
-    "name:67%",
+    "name:65%",
     "keyword:invests",
     "headline-subject"
    ],
@@ -1088,7 +1163,7 @@
    "published": "2026-11-03T16:03:21.000Z",
    "score": 59,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -1316,12 +1391,13 @@
    "source": "ExecutiveBiz",
    "source_url": "https://www.executivebiz.com",
    "published": "2026-10-29T07:00:00.000Z",
-   "score": 67,
+   "score": 59,
    "why": [
-    "name:34%",
+    "name:27%",
     "context-search",
     "about:autonomous+defense",
-    "maybe-other-name"
+    "maybe-other-name",
+    "needs-proof"
    ],
    "first_seen": "2026-12-05T18:48:08.855Z"
   },
@@ -1337,7 +1413,7 @@
    "published": "2026-10-28T07:00:00.000Z",
    "score": 85,
    "why": [
-    "name:78%",
+    "name:76%",
     "context-search",
     "headline-subject"
    ],
@@ -1355,7 +1431,7 @@
    "published": "2026-10-28T07:00:00.000Z",
    "score": 88,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "keyword:ircad"
    ],
@@ -1371,10 +1447,9 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-10-28T07:00:00.000Z",
-   "score": 100,
+   "score": 96,
    "why": [
     "name:100%",
-    "context-search",
     "charlotte-in-title",
     "headline-subject"
    ],
@@ -1427,9 +1502,10 @@
    "source": "South Florida Reporter",
    "source_url": "https://southfloridareporter.com",
    "published": "2026-10-24T07:00:00.000Z",
-   "score": 65,
+   "score": 90,
    "why": [
     "name:57%",
+    "context-search",
     "about:rental",
     "headline-subject"
    ],
@@ -1464,9 +1540,11 @@
    "source": "TicketNews",
    "source_url": "https://www.ticketnews.com",
    "published": "2026-10-21T07:00:00.000Z",
-   "score": 83,
+   "score": 100,
    "why": [
-    "name:67%",
+    "name:65%",
+    "context-search",
+    "local-search",
     "keyword:investment from"
    ],
    "first_seen": "2026-12-07T23:51:34.389Z"
@@ -1483,7 +1561,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:67%",
+    "name:65%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -1502,7 +1580,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:67%",
+    "name:65%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -1519,9 +1597,9 @@
    "source": "PR Newswire",
    "source_url": "https://www.prnewswire.com",
    "published": "2026-10-21T07:00:00.000Z",
-   "score": 62,
+   "score": 60,
    "why": [
-    "name:49%",
+    "name:43%",
     "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -1594,9 +1672,8 @@
    "published": "2026-10-14T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:6%",
+    "name:8%",
     "domain-search",
-    "context-search",
     "local-search",
     "keyword:municipal",
     "headline-subject"
@@ -1613,9 +1690,9 @@
    "source": "Bond Buyer",
    "source_url": "https://www.bondbuyer.com",
    "published": "2026-10-14T07:00:00.000Z",
-   "score": 80,
+   "score": 81,
    "why": [
-    "name:6%",
+    "name:8%",
     "context-search",
     "brand-spelling",
     "headline-subject"
@@ -1632,10 +1709,10 @@
    "source": "FF News",
    "source_url": "https://ffnews.com",
    "published": "2026-10-13T07:00:00.000Z",
-   "score": 100,
+   "score": 99,
    "why": [
-    "name:100%",
-    "keyword:public finance+treasury+monetary",
+    "name:8%",
+    "keyword:public finance+treasury",
     "brand-spelling",
     "headline-subject"
    ],
@@ -1690,7 +1767,7 @@
    "published": "2026-10-12T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:6%",
+    "name:8%",
     "domain-search",
     "context-search",
     "local-search",
@@ -1767,11 +1844,9 @@
    "source": "Sports Travel Magazine",
    "source_url": "https://www.sportstravelmagazine.com",
    "published": "2026-10-08T07:00:00.000Z",
-   "score": 100,
+   "score": 68,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -1826,7 +1901,7 @@
    "published": "2026-10-06T07:00:00.000Z",
    "score": 88,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "keyword:fleet"
    ],
@@ -1858,6 +1933,24 @@
    "companies": [
     "Whip Around"
    ],
+   "title": "Whip Around Launches Advanced Maintenance, Connecting Fleet Inspections with AI-Powered Shop-Floor Execution",
+   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNSVJlTjd4RUFKTndVMmZIN2pOSEp4QndkN011dkpkazdMSDRaajEtZzh6Ty00MURzRFVZUmhDeWNSSkhwdVFoVmZoUk00MVpZU0hWOUVnWW1oSW1Tc2tXRkVHWDJYMHB6a0hyRndVdTFPTnRRaGRPaFZaUzhjakVhcjZlQ21zUUpCdWkzRGxoTnE1cFBnMHNjMWtMQkMzLW9adVlLODd4LW96X1JrdkRSdjVON0prR2p4YVhuVVhVYjVKdmp0ZlN0Q1FRYWhzTzJYTXloS0cxV0pfeks5bjdfTmxJUVJSZjdtRG9vUGRHVDhyWEZiY1E",
+   "source": "PR Newswire",
+   "source_url": "https://www.prnewswire.com",
+   "published": "2026-10-06T07:00:00.000Z",
+   "score": 81,
+   "why": [
+    "name:8%",
+    "keyword:fleet+inspections+maintenance",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-08T21:57:29.979Z"
+  },
+  {
+   "company": "Whip Around",
+   "companies": [
+    "Whip Around"
+   ],
    "title": "Whip Around adds AI, shop management tools to maintenance platform",
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNMEtvazNEa3hxaHZOUzNDT29ZSWFPWU5mX2NoZjlJcUNCVG5uOEZLUXp6TEk3Ni04QWZKR1VkaGMwQnBpZUlZZlRWZ2lFV09JZlJIcnF3cFFEQXFvWFpQcmhNeWJkdFZjV0VXMS1HVktwRjFzOUdKRHZ3UjF0ZC1NM2NRUFVkU3RCNF9yelZ1dHE3ZjF0SHc5Z0N6MXdUVk4yY0lF",
    "source": "Truck News",
@@ -1865,30 +1958,12 @@
    "published": "2026-10-06T07:00:00.000Z",
    "score": 96,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "keyword:maintenance",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
-  },
-  {
-   "company": "Whip Around",
-   "companies": [
-    "Whip Around"
-   ],
-   "title": "Whip Around Launches Advanced Maintenance, Connecting Fleet Inspections with AI-Powered Shop-Floor Execution",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOaHl0eGRZVnZablp0SDY1Q29MVmdPdXRyNEVxLXBBdjNRQzJibWVNVHVKYlQ4QXJkWk1rN3BXYWd2b2xOVGN6Rkw1eXA2TGdpd1BYNGJmWi01NjVVNHpWZHFGU3MwQy1MbFAzMXRqNzQxMVZQVmhnVUhJdnJDRFk4c05md3lVYkFIZUFaLUlEQ2hBY3NoM2o0WDRfVkkyUFhBM1hBMnZjd2k",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com",
-   "published": "2026-10-06T07:00:00.000Z",
-   "score": 81,
-   "why": [
-    "name:9%",
-    "keyword:fleet+inspections+maintenance",
-    "headline-subject"
-   ],
-   "first_seen": "2026-12-04T19:10:50.216Z"
   },
   {
    "company": "Finzly",
@@ -1956,7 +2031,7 @@
    "published": "2026-10-01T07:00:00.000Z",
    "score": 63,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "local-publisher"
    ],
@@ -1974,7 +2049,7 @@
    "published": "2026-09-30T07:00:00.000Z",
    "score": 81,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "local-search",
     "headline-subject"
@@ -2091,7 +2166,7 @@
    "published": "2026-09-28T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:1%",
+    "name:2%",
     "domain-search",
     "context-search",
     "keyword:parking+curb",
@@ -2173,7 +2248,7 @@
    "published": "2026-09-25T23:20:05.000Z",
    "score": 91,
    "why": [
-    "name:67%",
+    "name:65%",
     "keyword:series b+led by"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2190,7 +2265,7 @@
    "published": "2026-09-25T23:11:59.000Z",
    "score": 100,
    "why": [
-    "name:67%",
+    "name:65%",
     "context-search",
     "keyword:series b+investment from"
    ],
@@ -2208,7 +2283,7 @@
    "published": "2026-09-25T23:03:59.000Z",
    "score": 91,
    "why": [
-    "name:67%",
+    "name:65%",
     "keyword:series a+led by"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -2225,7 +2300,7 @@
    "published": "2026-09-25T23:03:58.000Z",
    "score": 91,
    "why": [
-    "name:67%",
+    "name:65%",
     "keyword:series a+investment from"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -2242,7 +2317,7 @@
    "published": "2026-09-25T22:53:57.000Z",
    "score": 91,
    "why": [
-    "name:67%",
+    "name:65%",
     "keyword:series a+led by"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -2259,7 +2334,7 @@
    "published": "2026-09-25T22:45:53.000Z",
    "score": 91,
    "why": [
-    "name:67%",
+    "name:65%",
     "keyword:investment from+equity"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2276,7 +2351,7 @@
    "published": "2026-09-25T22:33:47.000Z",
    "score": 100,
    "why": [
-    "name:67%",
+    "name:65%",
     "keyword:growth equity+vertical saas",
     "charlotte-in-title",
     "headline-subject"
@@ -2677,7 +2752,7 @@
    "published": "2026-09-07T07:00:00.000Z",
    "score": 96,
    "why": [
-    "name:9%",
+    "name:8%",
     "domain-search",
     "context-search",
     "local-search",
@@ -2695,10 +2770,9 @@
    "source": "Healthcare IT Today",
    "source_url": "https://www.healthcareittoday.com",
    "published": "2026-09-07T07:00:00.000Z",
-   "score": 100,
+   "score": 80,
    "why": [
     "name:100%",
-    "context-search",
     "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2929,17 +3003,17 @@
     "Sevii"
    ],
    "title": "Sevii Targets AI-Speed Attacks With Preemptive Autonomous Defense",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOWS1UMDIxN2V6TjJqcWFRakMtbUxFd0ZkcTNMdERlR1VWejFRZzFPOWtqVTBWcUJNN2x2Y1JCRXpoMUhyQ3BJZFpmQ1ZCTGdSbXR5dmlqQjFFS1JQeUhMRC1paHFfdE4yUGh1VVVaUFhLVDgtMHlpUU5aRFN4YlgtNWJmZVdON0tyWDV2MENVdGZYNS1adXJOY3Zvaw",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOWS1UMDIxN2V6TjJqcWFRakMtbUxFd0ZkcTNMdERlR1VWejFRZzFPOWtqVTBWcUJNN2x2Y1JCRXpoMUhyQ3BJZFpmQ1ZCTGdSbXR5dmlqQjFFS1JQeUhMRC1paHFfdE4yUGh1VVVaUFhLVDgtMHlpUU5aRFN4YlgtNWJmZVdON0tyWDV2MENVdGZYNS1adXJOY3Zva9IBoAFBVV95cUxQaFZlMnRNbmdoZEQxWWlYRF9EcE45WFJ3YTBLNkRpcGp1SV9pcDVycG1xMXhrbWw1ckV4VDlwNWc2SVF3czlkNUJZRkxTNFRFVS1Ic1ljSWZ5UThFWXNCeXhnc3ZTWDdPSkM4MlpOSmlVVENzWkw3OXFWZURfZTVieEdUSUZmZVdNSmJ6WVlVRlltOEVtekVyU2k0R2VaaTdF",
    "source": "SecurityWeek",
    "source_url": "https://www.securityweek.com",
    "published": "2026-09-01T07:00:00.000Z",
-   "score": 80,
+   "score": 77,
    "why": [
-    "name:34%",
+    "name:27%",
     "keyword:autonomous defense",
     "headline-subject"
    ],
-   "first_seen": "2026-12-05T18:48:08.855Z"
+   "first_seen": "2026-12-08T21:57:29.979Z"
   },
   {
    "company": "LeanTaaS",
@@ -2974,7 +3048,7 @@
    "published": "2026-08-31T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "keyword:parking",
     "maybe-other-name",
@@ -3031,7 +3105,7 @@
    "published": "2026-08-28T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:6%",
+    "name:8%",
     "context-search",
     "headline-subject",
     "needs-proof"
@@ -3105,7 +3179,7 @@
    "published": "2026-08-22T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "headline-subject",
     "needs-proof"
@@ -3159,7 +3233,7 @@
    "published": "2026-08-19T07:00:00.000Z",
    "score": 91,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "charlotte-in-title",
     "local-publisher"
@@ -3178,7 +3252,7 @@
    "published": "2026-08-19T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:78%",
+    "name:76%",
     "context-search",
     "local-search",
     "charlotte-in-title",
@@ -3234,9 +3308,10 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-08-11T07:00:00.000Z",
-   "score": 88,
+   "score": 100,
    "why": [
-    "name:78%",
+    "name:76%",
+    "context-search",
     "charlotte-in-title",
     "headline-subject"
    ],
@@ -3272,7 +3347,7 @@
    "published": "2026-08-10T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "about:medical",
     "charlotte-in-title",
@@ -3329,7 +3404,7 @@
    "published": "2026-08-07T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "about:district",
     "headline-subject",
@@ -3388,7 +3463,7 @@
    "published": "2026-08-03T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:78%",
+    "name:76%",
     "domain-search",
     "context-search",
     "headline-subject"
@@ -3426,7 +3501,7 @@
    "published": "2026-07-30T07:00:00.000Z",
    "score": 88,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "keyword:innovation district"
    ],
@@ -3464,7 +3539,7 @@
    "published": "2026-07-27T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "local-search",
     "charlotte-in-title",
@@ -3502,7 +3577,7 @@
    "published": "2026-07-24T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:78%",
+    "name:76%",
     "domain-search",
     "context-search",
     "headline-subject"
@@ -3521,7 +3596,7 @@
    "published": "2026-07-23T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -3595,9 +3670,9 @@
    "source": "GrepBeat",
    "source_url": "https://grepbeat.com",
    "published": "2026-07-21T07:00:00.000Z",
-   "score": 83,
+   "score": 81,
    "why": [
-    "name:23%",
+    "name:17%",
     "about:menopause care",
     "charlotte-in-title",
     "local-publisher"
@@ -3710,12 +3785,31 @@
    "published": "2026-07-17T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "about:commercialization",
     "needs-proof"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
+  },
+  {
+   "company": "Path",
+   "companies": [
+    "Path"
+   ],
+   "title": "Could The Property Tax Amendment Go Down the Same Path as The 2024 Marijuana Amendment?",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYnZaUlpWbEFKOXRMUFJQZ0FDSUhlN0hwRnZFVDN2TV8ycUxZUFBhTVBKbnc5cjg2dW4xSnNOSkVCdEVaT1FkM2NrenRwdzhfRGlBSHBzdmRrZWNwRU1ydk9yRDhWME1pMlNGRVhuSXFLV1BKSGJHYk15ZFBJeGllWDNISm9MWFlPMXdsb3JhMm5JRlg5YWV5blluRDV3WGNsRVVYRVVhanM3NXlmZ0pSMlJR",
+   "source": "Florida Daily",
+   "source_url": "https://floridadaily.com",
+   "published": "2026-07-14T07:00:00.000Z",
+   "score": 59,
+   "why": [
+    "name:1%",
+    "context-search",
+    "about:property",
+    "needs-proof"
+   ],
+   "first_seen": "2026-12-08T21:57:29.979Z"
   },
   {
    "company": "Zinnia",
@@ -3791,7 +3885,7 @@
    "published": "2026-07-10T07:00:00.000Z",
    "score": 81,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "charlotte-in-title"
    ],
@@ -3827,7 +3921,7 @@
    "published": "2026-07-09T07:00:00.000Z",
    "score": 99,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "charlotte-in-title",
     "local-publisher",
@@ -3996,7 +4090,7 @@
    "published": "2026-06-25T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:6%",
+    "name:8%",
     "context-search",
     "local-search",
     "keyword:public finance+treasury",
@@ -4074,7 +4168,7 @@
    "published": "2026-06-22T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -4260,24 +4354,6 @@
    "companies": [
     "AvidXchange"
    ],
-   "title": "Payments and Fintech Leader Wade Fairey Joins AvidXchange as Chief Operating Officer",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOeFlkS2JiSlA2djJIUEtHb2I4Y2JBVE9CZGstVVdPaGNmdGZlTW05V3Izc1BCdzdWX1hiTFRkUXZJdXpZUkR3RmdSaXh5U015MlkzVmdrQzQxcEVBOVFlbUtEZnQ3Uk5hLURabWxqbFdCZnBObWw5VkVUSVQ1SHgtcFo3Ri1RQXpwUU13ZGwxcFRyRkVSQkhUdHJvWnd2TXNBaDV3UFhncw",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com",
-   "published": "2026-06-04T07:00:00.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "keyword:payments+fintech",
-    "brand-spelling"
-   ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
-  },
-  {
-   "company": "AvidXchange",
-   "companies": [
-    "AvidXchange"
-   ],
    "title": "AvidXchange Names Payments Executive Wade Fairey Chief Operating Officer",
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxObmM0UlFwem12VjNWc05la2VHQ000ODc0alZBMEZnLVM5RFBOazV4VTlWSjdqanNkanpXSVhlSl9FTTl5MFpNYTZJczlXVGxnWVZXRUlFc2I0bjZKX0ZhdnZGVExlUHI4R2FpLXNaZmNVU2Nnd21QQXlqamtUYV9tWDJSMV9UaHJOTXlUQVR2Z2cyMVVkQkdDdlJOQ1Zjd3BtTzctUG9EanphSHNOOG5KQQ",
    "source": "citybiz",
@@ -4291,6 +4367,27 @@
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "Payments and Fintech Leader Wade Fairey Joins AvidXchange as Chief Operating Officer",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNenhYWF9rb3pVdWNFYTZiVzNTdjJaVVNjLVB5ZmhkOTVmdjlmREZHN1VJTnA2dF81Y1JHcEJKX3FGLTlFeWNtT3RnOTdMMWFRZUZTWVFHYjlMbzRGSEIxVG5waTY4TTRhY1MtTXpkV05yREk2TG9VWmEyVS1qWWVfNnBtY3gycW1GSzQ1S3RUWkJOZHdobVNIWjFZb0k4UXV1MkZRYjA0UmVJQlU1WmduX2ZOcw",
+   "source": "TMCnet",
+   "source_url": "https://www.tmcnet.com",
+   "published": "2026-06-04T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
+    "keyword:payments+fintech",
+    "brand-spelling"
+   ],
+   "first_seen": "2026-12-08T21:57:29.979Z"
   },
   {
    "company": "AvidXchange",
@@ -4491,7 +4588,7 @@
    "published": "2026-05-12T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -4528,7 +4625,7 @@
    "published": "2026-05-11T03:10:35.000Z",
    "score": 63,
    "why": [
-    "name:9%",
+    "name:8%",
     "keyword:fleet"
    ],
    "first_seen": "2026-11-30T03:48:50.180Z"
@@ -4621,7 +4718,7 @@
    "published": "2026-05-04T07:00:00.000Z",
    "score": 93,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "about:health",
     "charlotte-in-title"
@@ -4755,9 +4852,9 @@
    "source": "Big Rigs",
    "source_url": "https://bigrigs.com.au",
    "published": "2026-04-24T07:00:00.000Z",
-   "score": 59,
+   "score": 58,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "headline-subject"
    ],
@@ -5240,7 +5337,7 @@
    "published": "2026-03-18T07:00:00.000Z",
    "score": 88,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "keyword:accel-kkr"
    ],
@@ -5406,7 +5503,7 @@
    "published": "2026-03-04T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "local-search",
     "keyword:parking tech",
@@ -5478,9 +5575,11 @@
    "source": "PEI Private Equity",
    "source_url": "https://www.privateequityinternational.com",
    "published": "2026-03-03T08:00:00.000Z",
-   "score": 71,
+   "score": 100,
    "why": [
-    "name:9%",
+    "name:8%",
+    "context-search",
+    "local-search",
     "keyword:fleet maintenance+accel-kkr"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -5497,7 +5596,7 @@
    "published": "2026-03-03T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:9%",
+    "name:8%",
     "domain-search",
     "context-search",
     "keyword:accel-kkr",
@@ -5626,7 +5725,7 @@
    "published": "2026-02-17T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "keyword:wake forest",
     "charlotte-in-title"
@@ -5686,7 +5785,7 @@
    "published": "2026-02-02T08:00:00.000Z",
    "score": 59,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -5724,7 +5823,7 @@
    "published": "2026-01-29T08:00:00.000Z",
    "score": 56,
    "why": [
-    "name:67%",
+    "name:65%",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -5741,7 +5840,7 @@
    "published": "2026-01-26T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "local-search",
     "keyword:midtown"
@@ -5815,7 +5914,7 @@
    "published": "2026-01-13T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "local-search",
     "keyword:advocate health"
@@ -5854,7 +5953,7 @@
    "published": "2026-01-06T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:78%",
+    "name:76%",
     "domain-search",
     "context-search",
     "headline-subject"
@@ -5934,7 +6033,7 @@
    "published": "2025-12-23T08:00:00.000Z",
    "score": 95,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "local-search",
     "about:district",
@@ -5954,11 +6053,29 @@
    "published": "2025-12-23T08:00:00.000Z",
    "score": 73,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "local-search"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "Foundry Commercial Selected for Retail Leasing at AvidXchange Music Factory",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNamlwSGhvb1RVWi1wc0tGU0Zib01kb3l2WURzbkE0eldvdjBucnl4MHRyR01WSld6NklUV3ZQQWtQbHB4N1ZhVDFoeGQ0RmExcTRhdmZMdzZadDhyRWJ4VHhOZ19PNnB2RXZYRXUzV0VmVDFYdEN5RnoyU3E0dGVWSnZwcUk0NmppckduRFBGRTBHX3R5ZTFidjFiX1NJSnAzTTZYcHlfZXdsWUhNc1FycWRiVGE",
+   "source": "Mecklenburg Times",
+   "source_url": "https://mecktimes.com",
+   "published": "2025-12-17T08:00:00.000Z",
+   "score": 65,
+   "why": [
+    "name:100%",
+    "brand-spelling",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-12-08T21:57:29.979Z"
   },
   {
    "company": "Aiwyn",
