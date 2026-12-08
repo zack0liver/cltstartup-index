@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T00:02:22.326Z",
+ "generated": "2026-12-08T02:16:14.785Z",
  "algorithm": "jobs-1",
  "companies": [
   {
@@ -19,28 +19,12 @@
    "board_url": "https://job-boards.greenhouse.io/monetary"
   },
   {
-   "company": "Skiptown",
-   "ecosystem": false,
-   "status": "board",
-   "open": 7,
-   "ats": "breezy",
-   "board_url": "https://skipper.breezy.hr"
-  },
-  {
    "company": "Field Materials",
    "ecosystem": false,
    "status": "board",
    "open": 6,
    "ats": "ashby",
    "board_url": "https://jobs.ashbyhq.com/fieldmaterials"
-  },
-  {
-   "company": "Laundry2U/Laundrolabs",
-   "ecosystem": false,
-   "status": "board",
-   "open": 6,
-   "ats": "breezy",
-   "board_url": "https://2ulaundry.breezy.hr"
   },
   {
    "company": "Botsplash",
@@ -87,15 +71,6 @@
    "board_url": "https://ats.rippling.com/pet-screening-job-board/jobs"
   },
   {
-   "company": "Petfolk",
-   "ecosystem": false,
-   "status": "board",
-   "open": 4,
-   "local_only": true,
-   "ats": "rippling",
-   "board_url": "https://ats.rippling.com/petfolk/jobs"
-  },
-  {
    "company": "Craftwork",
    "ecosystem": false,
    "status": "board",
@@ -120,6 +95,14 @@
    "board_url": "https://jobs.ashbyhq.com/old-well-labs"
   },
   {
+   "company": "Skiptown",
+   "ecosystem": false,
+   "status": "board",
+   "open": 2,
+   "ats": "breezy",
+   "board_url": "https://skipper.breezy.hr"
+  },
+  {
    "company": "CLT Startup House",
    "ecosystem": false,
    "status": "board",
@@ -138,6 +121,14 @@
    "careers_url": "https://cltstartuphouse.com/careers/",
    "ats": "site",
    "board_url": "https://cltstartuphouse.com/careers/"
+  },
+  {
+   "company": "Laundry2U/Laundrolabs",
+   "ecosystem": false,
+   "status": "board",
+   "open": 1,
+   "ats": "breezy",
+   "board_url": "https://2ulaundry.breezy.hr"
   },
   {
    "company": "PairPEO",
@@ -663,6 +654,15 @@
    }
   },
   {
+   "company": "Petfolk",
+   "ecosystem": false,
+   "status": "board",
+   "open": 0,
+   "local_only": true,
+   "ats": "rippling",
+   "board_url": "https://ats.rippling.com/petfolk/jobs"
+  },
+  {
    "company": "Phoozy",
    "ecosystem": false,
    "status": "none",
@@ -1138,19 +1138,6 @@
    "first_seen": "2026-12-08T00:02:22.326Z"
   },
   {
-   "key": "rippling:243cf2f6-b3ea-478b-b2f4-68975493bcb1",
-   "company": "Petfolk",
-   "title": "Associate Veterinarian",
-   "url": "https://ats.rippling.com/petfolk/jobs/243cf2f6-b3ea-478b-b2f4-68975493bcb1",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Operations",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-12-08T00:02:22.326Z"
-  },
-  {
    "key": "site:https://subsalt.ai/careers/senior-data-ml-engineer",
    "company": "Subsalt",
    "title": "Senior Data / ML Engineer",
@@ -1187,45 +1174,6 @@
    "team": "Sales",
    "type": "",
    "posted": "2026-12-04T21:03:13.000Z",
-   "first_seen": "2026-12-04T23:53:05.613Z"
-  },
-  {
-   "key": "rippling:0307d01a-1dc0-407f-9a11-fa44be80f9cf",
-   "company": "Petfolk",
-   "title": "Associate Veterinarian",
-   "url": "https://ats.rippling.com/petfolk/jobs/0307d01a-1dc0-407f-9a11-fa44be80f9cf",
-   "location": "Fort Mill, SC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Operations",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-12-04T23:53:05.613Z"
-  },
-  {
-   "key": "rippling:d5ef9e86-cccb-4f78-9015-4e80431eb2c3",
-   "company": "Petfolk",
-   "title": "Partner Veterinarian",
-   "url": "https://ats.rippling.com/petfolk/jobs/d5ef9e86-cccb-4f78-9015-4e80431eb2c3",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Other",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-12-04T23:53:05.613Z"
-  },
-  {
-   "key": "rippling:da516ab3-5727-4927-8140-3c9c25c0693d",
-   "company": "Petfolk",
-   "title": "Partner Veterinarian",
-   "url": "https://ats.rippling.com/petfolk/jobs/da516ab3-5727-4927-8140-3c9c25c0693d",
-   "location": "Concord, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Other",
-   "type": "",
-   "posted": "",
    "first_seen": "2026-12-04T23:53:05.613Z"
   },
   {
@@ -1905,19 +1853,6 @@
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
-   "key": "breezy:33df9c98cb43",
-   "company": "Laundry2U/Laundrolabs",
-   "title": "Clothing Care Associate (Mon-Thurs) 4:00p-12:00p",
-   "url": "https://2ulaundry.breezy.hr/p/33df9c98cb43-clothing-care-associate-mon-thurs-4-00p-12-00p",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Operations",
-   "type": "Full-time",
-   "posted": "2026-11-03T22:35:34.099Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
    "key": "breezy:db034b372ade",
    "company": "Laundry2U/Laundrolabs",
    "title": "Commercial Sales Representative",
@@ -1931,84 +1866,6 @@
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
-   "key": "breezy:241ed74b5de1",
-   "company": "Laundry2U/Laundrolabs",
-   "title": "Customer Service Attendant (South Charlotte)",
-   "url": "https://2ulaundry.breezy.hr/p/241ed74b5de1-customer-service-attendant-south-charlotte",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Customer",
-   "type": "Part-time",
-   "posted": "2026-06-06T00:00:00.011Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
-   "key": "breezy:5b43914113e2",
-   "company": "Laundry2U/Laundrolabs",
-   "title": "Full Time Route Delivery Driver",
-   "url": "https://2ulaundry.breezy.hr/p/5b43914113e2-full-time-route-delivery-driver",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Operations",
-   "type": "Full-time",
-   "posted": "2026-11-05T15:24:57.930Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
-   "key": "breezy:b6e770a9dc4a",
-   "company": "Laundry2U/Laundrolabs",
-   "title": "Full-Time Customer Service / Laundry Attendant - East Charlotte",
-   "url": "https://2ulaundry.breezy.hr/p/b6e770a9dc4a-full-time-customer-service-laundry-attendant-east-charlotte",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Customer",
-   "type": "Full-time",
-   "posted": "2026-11-04T00:00:04.561Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
-   "key": "breezy:c25899de6356",
-   "company": "Laundry2U/Laundrolabs",
-   "title": "LaundroLab Store Manager - South Charlotte",
-   "url": "https://2ulaundry.breezy.hr/p/c25899de6356-laundrolab-store-manager-south-charlotte",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Operations",
-   "type": "Full-time",
-   "posted": "2026-10-20T15:50:21.837Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
-   "key": "breezy:ea31cb4ad544",
-   "company": "Skiptown",
-   "title": "Dog Bather",
-   "url": "https://skipper.breezy.hr/p/ea31cb4ad544-dog-bather",
-   "location": "Charlotte, US",
-   "charlotte": true,
-   "remote": false,
-   "team": "Operations",
-   "type": "Full-time",
-   "posted": "2026-12-04T15:47:14.894Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
-   "key": "breezy:ef8ffd3039eb",
-   "company": "Skiptown",
-   "title": "Dog Daycare Attendant",
-   "url": "https://skipper.breezy.hr/p/ef8ffd3039eb-dog-daycare-attendant",
-   "location": "Atlanta, GA",
-   "charlotte": false,
-   "remote": false,
-   "team": "Operations",
-   "type": "Full-time",
-   "posted": "2026-07-21T13:53:52.151Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
    "key": "breezy:14ed4f4d9dbe",
    "company": "Skiptown",
    "title": "Field Marketing Manager",
@@ -2019,45 +1876,6 @@
    "team": "Marketing",
    "type": "Contract",
    "posted": "2026-11-05T20:33:49.020Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
-   "key": "breezy:5decfaf73b07",
-   "company": "Skiptown",
-   "title": "Full Time Groomer",
-   "url": "https://skipper.breezy.hr/p/5decfaf73b07-full-time-groomer",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Operations",
-   "type": "Full-time",
-   "posted": "2026-11-24T15:03:06.429Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
-   "key": "breezy:5be365fa26f6",
-   "company": "Skiptown",
-   "title": "Overnight Cleaning Position",
-   "url": "https://skipper.breezy.hr/p/5be365fa26f6-overnight-cleaning-position",
-   "location": "ATLANTA, GA",
-   "charlotte": false,
-   "remote": false,
-   "team": "Operations",
-   "type": "Part-time",
-   "posted": "2026-10-16T13:43:46.339Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
-   "key": "breezy:5cfffa9c9e73",
-   "company": "Skiptown",
-   "title": "Support Desk Position",
-   "url": "https://skipper.breezy.hr/p/5cfffa9c9e73-support-desk-position",
-   "location": "ATLANTA, GA",
-   "charlotte": false,
-   "remote": false,
-   "team": "Customer",
-   "type": "Full-time",
-   "posted": "2026-06-08T22:38:20.380Z",
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
@@ -2384,7 +2202,6 @@
   "2026-12-08": {
    "AvidXchange": 25,
    "Monetary": 16,
-   "Petfolk": 4,
    "Subsalt": 1,
    "Craftwork": 3,
    "Pet Screening": 4,
@@ -2394,8 +2211,8 @@
    "CLT Startup House": 1,
    "Tradier": 1,
    "FastBreak.ai": 2,
-   "Laundry2U/Laundrolabs": 6,
-   "Skiptown": 7,
+   "Laundry2U/Laundrolabs": 1,
+   "Skiptown": 2,
    "Aiwyn": 4,
    "Field Materials": 6,
    "Old Well Labs": 2,

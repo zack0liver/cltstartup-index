@@ -1,6 +1,6 @@
 {
  "_help": "Near misses for the Corporate tech role filter (ENH-009): Charlotte-area titles left out that look technical. reason: no-match (no role type fits: tune ROLES in scripts/jobs/corporate.js), or leadership / it-business / vehicle (out by policy, ENH-024). open: still listed at the last successful read. Forgotten 120 days after last seen.",
- "updated": "2026-12-08T00:05:32.129Z",
+ "updated": "2026-12-08T02:16:34.392Z",
  "titles": [
   {
    "company": "Intuit / Credit Karma",
@@ -35,6 +35,15 @@
    "url": "https://jobs.intuit.com/job/mountain-view/principal-engineer-credit-karma/27595/103523577776",
    "reason": "no-match",
    "first_seen": "2026-12-04",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Intuit / Credit Karma",
+   "title": "Senior Product Marketing Manager",
+   "url": "https://jobs.intuit.com/job/oakland/senior-product-marketing-manager/27595/104320412816",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
    "last_seen": "2026-12-08",
    "open": true
   },
@@ -728,6 +737,15 @@
    "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5262552007",
    "reason": "no-match",
    "first_seen": "2026-12-04",
+   "last_seen": "2026-12-08",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Senior DataOps Engineer",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5267570007",
+   "reason": "no-match",
+   "first_seen": "2026-12-08",
    "last_seen": "2026-12-08",
    "open": true
   },
