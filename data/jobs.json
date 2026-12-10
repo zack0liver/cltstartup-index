@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T22:04:38.845Z",
+ "generated": "2026-12-10T01:06:56.926Z",
  "algorithm": "jobs-1",
  "companies": [
   {
@@ -63,20 +63,20 @@
    "board_url": "https://jobs.lever.co/leantaas"
   },
   {
-   "company": "Pet Screening",
-   "ecosystem": false,
-   "status": "board",
-   "open": 4,
-   "ats": "rippling",
-   "board_url": "https://ats.rippling.com/pet-screening-job-board/jobs"
-  },
-  {
    "company": "Craftwork",
    "ecosystem": false,
    "status": "board",
    "open": 3,
    "ats": "yc",
    "board_url": "https://www.ycombinator.com/companies/craftwork/jobs"
+  },
+  {
+   "company": "Pet Screening",
+   "ecosystem": false,
+   "status": "board",
+   "open": 3,
+   "ats": "rippling",
+   "board_url": "https://ats.rippling.com/pet-screening-job-board/jobs"
   },
   {
    "company": "Skiptown",
@@ -258,7 +258,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-02T08:16:06.588Z",
+    "checked": "2026-12-10T01:07:14.703Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -424,7 +424,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-02T08:16:12.532Z",
+    "checked": "2026-12-10T01:07:20.387Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -1035,7 +1035,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-02T08:16:09.715Z",
+    "checked": "2026-12-10T01:07:17.555Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -1370,19 +1370,6 @@
    "type": "Full-time",
    "posted": "",
    "first_seen": "2026-11-30T14:10:07.243Z"
-  },
-  {
-   "key": "rippling:918da39b-3066-42c9-9c33-9dc43c129e8f",
-   "company": "Pet Screening",
-   "title": "Short Term Rental Account Executive",
-   "url": "https://ats.rippling.com/pet-screening-job-board/jobs/918da39b-3066-42c9-9c33-9dc43c129e8f",
-   "location": "Mooresville, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Sales",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-11-30T05:34:03.113Z"
   },
   {
    "key": "site:https://www.botsplash.com/jobs/business-development-representative",
@@ -2187,6 +2174,24 @@
    "Subsalt": 1,
    "Craftwork": 3,
    "Pet Screening": 4,
+   "LeanTaaS": 4,
+   "PairPEO": 1,
+   "Botsplash": 5,
+   "CLT Startup House": 1,
+   "Tradier": 1,
+   "FastBreak.ai": 1,
+   "Laundry2U/Laundrolabs": 1,
+   "Skiptown": 2,
+   "Aiwyn": 4,
+   "Field Materials": 6,
+   "Siftwell Analytics": 1
+  },
+  "2026-12-10": {
+   "AvidXchange": 20,
+   "Monetary": 16,
+   "Subsalt": 1,
+   "Craftwork": 3,
+   "Pet Screening": 3,
    "LeanTaaS": 4,
    "PairPEO": 1,
    "Botsplash": 5,
