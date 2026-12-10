@@ -1,8 +1,46 @@
 {
- "generated": "2026-12-08T21:57:29.979Z",
+ "generated": "2026-12-10T00:57:01.907Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "articles": [
+  {
+   "company": "FastBreak.ai",
+   "companies": [
+    "FastBreak.ai"
+   ],
+   "title": "Alex Magana Launches Sports Tech Career at Fastbreak AI",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxONHJNVE9pOWRkOGhKRnJWSnBoT2tUOWRvTzZWZEdyMVNoLXR0clF1WXQ0YWE0QXo3dVQ3V3Z2ZVlWTFM4Y3F3aXRQYUR5cXU1NDBTLXRpVXlYUEhYY0o2TzJCMmQyMzFyMTE5S1BZQXQ3QktxYlBMM1J3MGJMR0wzSTVPM1o4V0l4bFVybGY5TlNYTGR2TVJsV3FuQQ",
+   "source": "High Point University",
+   "source_url": "https://www.highpoint.edu",
+   "published": "2026-12-09T18:59:28.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
+    "keyword:sports"
+   ],
+   "first_seen": "2026-12-10T00:57:01.907Z"
+  },
+  {
+   "company": "Tradier",
+   "companies": [
+    "Tradier"
+   ],
+   "title": "Trading Reimagined: Tradier Lets Traders Run Their Brokerage Account by Talking to an AI Assistant",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQRHdWV0xWR0ZoUjl3UWtGTGhIeGdfQlFHRmRiT3MyVXhsR0ZwRFJaX3h2RnFuM01iSTI0cVN3UENJNWdvX1BQUTQxd00wa192Z2cwVkJNZWdhRklOWFdsbzljTDNyN21sMEh4WnRtRDhwSTQ2Tm1zMVVVd2ZWaFZqeDZtczBVdTRCQ1VpYzMzOWxxYWQ5emJEZDVNOF9zdzhvRWZZTlZFZFVrNGJmLVNqdG1JZmxMLVhFTmFLQlBZbw",
+   "source": "TechBullion",
+   "source_url": "https://techbullion.com",
+   "published": "2026-12-09T02:08:23.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "context-search",
+    "keyword:brokerage+trading"
+   ],
+   "first_seen": "2026-12-10T00:57:01.907Z"
+  },
   {
    "company": "FastBreak.ai",
    "companies": [
@@ -53,8 +91,7 @@
    "why": [
     "name:100%",
     "domain-search",
-    "context-search",
-    "local-search"
+    "context-search"
    ],
    "first_seen": "2026-12-07T23:51:34.389Z"
   },
@@ -134,29 +171,6 @@
    "companies": [
     "NC IDEA"
    ],
-   "title": "NC IDEA to hold free Charlotte info session on business startup grants",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQTjg2bEx2UlR1cTZGS2FwS3hBVHJTNWg2b09jekczbUo0QzRXTkhBOW1ES0RrVnROYWJ3QjlWbmNNUVZUSWtGREhUWWRNZXJRZlNOQmpIRFhINTl4VE84bHRQbHBjU3dsMV9GeVA1UG1EMGY2SG1hWENPamJyTXdTOVJPVTFlWGpHcEplU1R5aXI0a0pSZDRjbXZBbFhmaUVkUFRsNjVERFpRSWpsRldMNTNFTk5ySEo4dUE",
-   "source": "QCity Metro",
-   "source_url": "https://www.qcitymetro.com",
-   "published": "2026-12-05T20:24:20.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
-    "keyword:grant",
-    "charlotte-in-title",
-    "local-publisher",
-    "headline-subject"
-   ],
-   "first_seen": "2026-12-06T18:45:06.584Z"
-  },
-  {
-   "company": "NC IDEA",
-   "companies": [
-    "NC IDEA"
-   ],
    "title": "Conover robotics startup Kathedra awarded $50,000 NC IDEA grant",
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQVW42ankwd3k1MVJXa2VrRUlqOWxJYjFWTFlOOTZLMjVtMXVMWTY4OWx1SVVMTk11N3NjMy00aDk1bWVCZVZFekFCaXVjWEl2T21YU1k3dngyelM4V01kZC15OFNBbHhlS1lwN1NGWVVUNDFEeFphM0ZIc2FJaFdXT0xranBncUhtTlVfRy1xTzVONDNrQ1FCT1I3TQ",
    "source": "Hickory Daily Record",
@@ -170,6 +184,29 @@
     "not-charlotte"
    ],
    "first_seen": "2026-12-05T18:48:08.855Z"
+  },
+  {
+   "company": "NC IDEA",
+   "companies": [
+    "NC IDEA"
+   ],
+   "title": "NC IDEA to hold free Charlotte info session on business startup grants",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQTjg2bEx2UlR1cTZGS2FwS3hBVHJTNWg2b09jekczbUo0QzRXTkhBOW1ES0RrVnROYWJ3QjlWbmNNUVZUSWtGREhUWWRNZXJRZlNOQmpIRFhINTl4VE84bHRQbHBjU3dsMV9GeVA1UG1EMGY2SG1hWENPamJyTXdTOVJPVTFlWGpHcEplU1R5aXI0a0pSZDRjbXZBbFhmaUVkUFRsNjVERFpRSWpsRldMNTNFTk5ySEo4dUE",
+   "source": "QCity Metro",
+   "source_url": "https://www.qcitymetro.com",
+   "published": "2026-12-05T15:44:14.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
+    "keyword:grant",
+    "charlotte-in-title",
+    "local-publisher",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-06T18:45:06.584Z"
   },
   {
    "company": "NC IDEA",
@@ -303,9 +340,9 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-12-02T19:06:00.000Z",
-   "score": 63,
+   "score": 64,
    "why": [
-    "name:8%",
+    "name:10%",
     "keyword:atrium health"
    ],
    "first_seen": "2026-12-03T12:40:55.954Z"
@@ -457,7 +494,7 @@
    "published": "2026-11-30T17:27:00.000Z",
    "score": 100,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "keyword:innovation district",
     "charlotte-in-title"
@@ -495,7 +532,7 @@
    "published": "2026-11-25T08:00:00.000Z",
    "score": 59,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -745,7 +782,7 @@
    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPbGdBb3RYTHpMbEpJSmpMdm1IOEhlOXM5NXNJTjNyMzNvNEU4d0ZIQXl4REZCR25idjR3cUZJNU5uUGZMdmR1V21WcXlDU1NZaHBsRVNhRWpIS2VadzNHVjYtOUdVbFJ5d3l5VDY0c1NqcDRFLV85cmJucGhuRW9zR0ViemtJSTVHVTFBQVZZc1RSOVlNQXhz",
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
-   "published": "2026-11-18T16:26:43.000Z",
+   "published": "2026-11-18T22:07:33.000Z",
    "score": 59,
    "why": [
     "name:100%",
@@ -786,7 +823,7 @@
    "published": "2026-11-18T08:00:00.000Z",
    "score": 59,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -819,17 +856,19 @@
     "Subsalt"
    ],
    "title": "Subsalt Brings Privacy-Preserving Patient Data Analysis to ChatGPT",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdXVSWjM5Wm1kYmh5RFBXbC1lTGM5R0pfaE5FQUZrbVl5aWo2bENGNXpDT0ZXZUZIT0lHdmRyQjJYUWFIMWM2RWZrXzBLc2xCcjRZY3ZleGw2THFVSHhkYTVVUzFvb2R0WDl5ajVjbXp0NTFzU3JObDZTX1pteG9ldW9XbC1ZMW05ZGRFTVc0OUdmZjhSN1BvSnVLV3ZXZ1c0VXNrSE4zQWpMQVN6OGpCUW53ZHlUVWc2eFZabzMwNA",
-   "source": "PR Newswire",
-   "source_url": "https://www.prnewswire.com",
-   "published": "2026-11-17T13:37:00.000Z",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOcVZ0NlBjREdmQnM4SGFOdy04TDc5RG1tYTYyeG43S1hLMHFEaG5JSGZZXzlDVm9IRUVxanFpVUFfOWZKVmNyM3hOcUhZQ3ZHMVRsLUFnODh2akFpWDRLVDE1U2d5LU1MZHh3ODBUS0VEWEFHQ2xJNE53VmtUbjRZeEdwSU9iQ3RMNWlfZGRRNFlTbUs0R3pLWkg2dGZyZzhkWXNNUXlMT2ZELURWdVVyWUpndkhKYW1IN3lZdl93",
+   "source": "StreetInsider",
+   "source_url": "https://www.streetinsider.com",
+   "published": "2026-11-17T13:38:06.000Z",
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
+    "local-search",
     "keyword:privacy",
     "headline-subject"
    ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
+   "first_seen": "2026-12-10T00:57:01.907Z"
   },
   {
    "company": "NC IDEA",
@@ -896,12 +935,12 @@
    ],
    "title": "Clive Coffee Moving Showroom to the Pearl District",
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQdEotTEM3am56MFZmUDZ2V3hIZEVPeHk4OE1PRnZUQXlpckFKdzFkLXBybVViWVJUOWY5NlZFMVpyN180V25iS3VZVjViSGdFSnRzS2Z6eW9ZOTJjaVBoNWtDRVBEN3NEUzMxanlOVmg3dTlzdWFPQU11OGtUb0w2VENvZ3hpTEpIT0JXblRxSy0",
-   "source": "WhatNow",
+   "source": "Whatnow",
    "source_url": "https://whatnow.com",
    "published": "2026-11-16T08:00:00.000Z",
    "score": 59,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -947,25 +986,6 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
-   "company": "NC IDEA",
-   "companies": [
-    "NC IDEA"
-   ],
-   "title": "XTND wins $50K NC IDEA grant as it eyes first seed round",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQVFRKZG1BYnl1Nno0aFpKX1ZKUklSQ21Nc3pKaFJsVVVLVDB3dGZmMUtjcGZvd043TUh6OHBoUWpsM3VjRjZsNXc4WjlYNXRjMjRfa2Y1WjlBTWswdk1ncW9xMjFqNks1RXo3Y0swY0tqdDRZeXo3Zy1PNWIyTVRQaEhRVU0tMlR1Qnpia0w0TUktNFU",
-   "source": "Dealroom",
-   "source_url": "https://app.dealroom.co",
-   "published": "2026-11-14T06:48:11.000Z",
-   "score": 59,
-   "why": [
-    "name:100%",
-    "context-search",
-    "keyword:grant",
-    "not-charlotte"
-   ],
-   "first_seen": "2026-11-30T03:34:00.706Z"
-  },
-  {
    "company": "Polymer",
    "companies": [
     "Polymer"
@@ -975,13 +995,32 @@
    "source": "Physics World",
    "source_url": "https://physicsworld.com",
    "published": "2026-11-14T04:11:48.000Z",
-   "score": 58,
+   "score": 59,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "NC IDEA",
+   "companies": [
+    "NC IDEA"
+   ],
+   "title": "XTND wins $50K NC IDEA grant as it eyes first seed round",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQVFRKZG1BYnl1Nno0aFpKX1ZKUklSQ21Nc3pKaFJsVVVLVDB3dGZmMUtjcGZvd043TUh6OHBoUWpsM3VjRjZsNXc4WjlYNXRjMjRfa2Y1WjlBTWswdk1ncW9xMjFqNks1RXo3Y0swY0tqdDRZeXo3Zy1PNWIyTVRQaEhRVU0tMlR1Qnpia0w0TUktNFU",
+   "source": "Dealroom",
+   "source_url": "https://app.dealroom.co",
+   "published": "2026-11-14T03:05:28.000Z",
+   "score": 59,
+   "why": [
+    "name:100%",
+    "context-search",
+    "keyword:grant",
+    "not-charlotte"
+   ],
+   "first_seen": "2026-11-30T03:34:00.706Z"
   },
   {
    "company": "Pet Screening",
@@ -1143,9 +1182,9 @@
    "source": "PEI Private Equity",
    "source_url": "https://www.privateequityinternational.com",
    "published": "2026-11-03T16:15:48.000Z",
-   "score": 91,
+   "score": 89,
    "why": [
-    "name:65%",
+    "name:61%",
     "keyword:invests",
     "headline-subject"
    ],
@@ -1163,7 +1202,7 @@
    "published": "2026-11-03T16:03:21.000Z",
    "score": 59,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -1408,7 +1447,7 @@
    ],
    "title": "Petfolk Joins Durbin Park Shopping Center in St. Johns County",
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQdm9uX1dfa2Q3dUZUTXZJQ19seFlQRG5URE9jQlE3bVN1VWdZc2I5ZUJhSjBiUkstNEowVGZ3dG90dng0R2RjSVZMVW9sMkVxblB5Rzh5UnVpQjJXcE1mM3dqd1B4UTNBOER1TllRcEpyNzEzRUpGaGlDYkpmMmQxZ01uNGctRWxKdDBiQWJCemJDaEhiS3BVeDdKS05tM2k5aVpR",
-   "source": "WhatNow",
+   "source": "Whatnow",
    "source_url": "https://whatnow.com",
    "published": "2026-10-28T07:00:00.000Z",
    "score": 85,
@@ -1429,9 +1468,9 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-10-28T07:00:00.000Z",
-   "score": 88,
+   "score": 89,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "keyword:ircad"
    ],
@@ -1502,9 +1541,9 @@
    "source": "South Florida Reporter",
    "source_url": "https://southfloridareporter.com",
    "published": "2026-10-24T07:00:00.000Z",
-   "score": 90,
+   "score": 92,
    "why": [
-    "name:57%",
+    "name:63%",
     "context-search",
     "about:rental",
     "headline-subject"
@@ -1524,7 +1563,6 @@
    "score": 100,
    "why": [
     "name:63%",
-    "context-search",
     "keyword:short-term rental+short term+term rental",
     "headline-subject"
    ],
@@ -1542,7 +1580,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:65%",
+    "name:61%",
     "context-search",
     "local-search",
     "keyword:investment from"
@@ -1561,7 +1599,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:65%",
+    "name:61%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -1580,7 +1618,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:65%",
+    "name:61%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -1672,8 +1710,9 @@
    "published": "2026-10-14T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:8%",
+    "name:7%",
     "domain-search",
+    "context-search",
     "local-search",
     "keyword:municipal",
     "headline-subject"
@@ -1690,9 +1729,9 @@
    "source": "Bond Buyer",
    "source_url": "https://www.bondbuyer.com",
    "published": "2026-10-14T07:00:00.000Z",
-   "score": 81,
+   "score": 80,
    "why": [
-    "name:8%",
+    "name:7%",
     "context-search",
     "brand-spelling",
     "headline-subject"
@@ -1709,9 +1748,9 @@
    "source": "FF News",
    "source_url": "https://ffnews.com",
    "published": "2026-10-13T07:00:00.000Z",
-   "score": 99,
+   "score": 98,
    "why": [
-    "name:8%",
+    "name:7%",
     "keyword:public finance+treasury",
     "brand-spelling",
     "headline-subject"
@@ -1767,7 +1806,7 @@
    "published": "2026-10-12T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:8%",
+    "name:7%",
     "domain-search",
     "context-search",
     "local-search",
@@ -1901,7 +1940,7 @@
    "published": "2026-10-06T07:00:00.000Z",
    "score": 88,
    "why": [
-    "name:8%",
+    "name:9%",
     "context-search",
     "keyword:fleet"
    ],
@@ -1940,7 +1979,7 @@
    "published": "2026-10-06T07:00:00.000Z",
    "score": 81,
    "why": [
-    "name:8%",
+    "name:9%",
     "keyword:fleet+inspections+maintenance",
     "headline-subject"
    ],
@@ -1958,7 +1997,7 @@
    "published": "2026-10-06T07:00:00.000Z",
    "score": 96,
    "why": [
-    "name:8%",
+    "name:9%",
     "context-search",
     "keyword:maintenance",
     "headline-subject"
@@ -2029,9 +2068,9 @@
    "source": "Charlotte Observer",
    "source_url": "https://www.charlotteobserver.com",
    "published": "2026-10-01T07:00:00.000Z",
-   "score": 63,
+   "score": 64,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "local-publisher"
    ],
@@ -2047,9 +2086,9 @@
    "source": "Axios",
    "source_url": "https://www.axios.com",
    "published": "2026-09-30T07:00:00.000Z",
-   "score": 81,
+   "score": 82,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "local-search",
     "headline-subject"
@@ -2246,9 +2285,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T23:20:05.000Z",
-   "score": 91,
+   "score": 89,
    "why": [
-    "name:65%",
+    "name:61%",
     "keyword:series b+led by"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2265,7 +2304,7 @@
    "published": "2026-09-25T23:11:59.000Z",
    "score": 100,
    "why": [
-    "name:65%",
+    "name:61%",
     "context-search",
     "keyword:series b+investment from"
    ],
@@ -2281,9 +2320,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T23:03:59.000Z",
-   "score": 91,
+   "score": 89,
    "why": [
-    "name:65%",
+    "name:61%",
     "keyword:series a+led by"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -2332,9 +2371,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T22:45:53.000Z",
-   "score": 91,
+   "score": 89,
    "why": [
-    "name:65%",
+    "name:61%",
     "keyword:investment from+equity"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2351,7 +2390,7 @@
    "published": "2026-09-25T22:33:47.000Z",
    "score": 100,
    "why": [
-    "name:65%",
+    "name:61%",
     "keyword:growth equity+vertical saas",
     "charlotte-in-title",
     "headline-subject"
@@ -2368,9 +2407,9 @@
    "source": "The National Law Review",
    "source_url": "https://natlawreview.com",
    "published": "2026-09-22T14:31:12.000Z",
-   "score": 98,
+   "score": 100,
    "why": [
-    "name:57%",
+    "name:63%",
     "keyword:short-term rental+rental investors+short term",
     "headline-subject"
    ],
@@ -2750,9 +2789,9 @@
    "source": "Atrium Health",
    "source_url": "https://atriumhealth.org",
    "published": "2026-09-07T07:00:00.000Z",
-   "score": 96,
+   "score": 97,
    "why": [
-    "name:8%",
+    "name:10%",
     "domain-search",
     "context-search",
     "local-search",
@@ -3105,7 +3144,7 @@
    "published": "2026-08-28T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:8%",
+    "name:7%",
     "context-search",
     "headline-subject",
     "needs-proof"
@@ -3179,7 +3218,7 @@
    "published": "2026-08-22T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "headline-subject",
     "needs-proof"
@@ -3231,9 +3270,9 @@
    "source": "Charlotte Observer",
    "source_url": "https://www.charlotteobserver.com",
    "published": "2026-08-19T07:00:00.000Z",
-   "score": 91,
+   "score": 92,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "charlotte-in-title",
     "local-publisher"
@@ -3311,7 +3350,7 @@
    "score": 100,
    "why": [
     "name:76%",
-    "context-search",
+    "local-search",
     "charlotte-in-title",
     "headline-subject"
    ],
@@ -3347,7 +3386,7 @@
    "published": "2026-08-10T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "about:medical",
     "charlotte-in-title",
@@ -3404,7 +3443,7 @@
    "published": "2026-08-07T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "about:district",
     "headline-subject",
@@ -3499,9 +3538,9 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-07-30T07:00:00.000Z",
-   "score": 88,
+   "score": 89,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "keyword:innovation district"
    ],
@@ -3596,7 +3635,7 @@
    "published": "2026-07-23T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -3670,9 +3709,9 @@
    "source": "GrepBeat",
    "source_url": "https://grepbeat.com",
    "published": "2026-07-21T07:00:00.000Z",
-   "score": 81,
+   "score": 82,
    "why": [
-    "name:17%",
+    "name:21%",
     "about:menopause care",
     "charlotte-in-title",
     "local-publisher"
@@ -3785,7 +3824,7 @@
    "published": "2026-07-17T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "about:commercialization",
     "needs-proof"
@@ -3883,9 +3922,9 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-07-10T07:00:00.000Z",
-   "score": 81,
+   "score": 82,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "charlotte-in-title"
    ],
@@ -3919,15 +3958,34 @@
    "source": "Charlotte Observer",
    "source_url": "https://www.charlotteobserver.com",
    "published": "2026-07-09T07:00:00.000Z",
-   "score": 99,
+   "score": 100,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "charlotte-in-title",
     "local-publisher",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "REBEL",
+   "companies": [
+    "REBEL"
+   ],
+   "title": "Around the Horn: Inside Ole Miss’ Rebel Road Trip to Charlotte",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOS05GdnQ2d3otbWJiZ0pwdzBySk41WjAxalNqQWdXTTBiOVNuOUVLN0gwbUpPZFZaTG5BdG1tV0xSRHpucXZOc0d1Z0J1cm5DSS1yYjh4bWpJczZOOUE4clA4cExrVUNpeWRaRVhDZHBQcGZOamx6eXJOdVVFOVFRNGJYWlp2LWJIQThLdWU1eDEyWTg0VzNuSnNJVm5tQ2pXUG5j",
+   "source": "247Sports",
+   "source_url": "https://247sports.com",
+   "published": "2026-07-09T07:00:00.000Z",
+   "score": 58,
+   "why": [
+    "name:1%",
+    "local-search",
+    "charlotte-in-title",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-12-10T00:57:01.907Z"
   },
   {
    "company": "Lucid Bots",
@@ -4035,6 +4093,8 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
+    "local-search",
     "keyword:drone",
     "charlotte-in-title",
     "headline-subject"
@@ -4090,7 +4150,7 @@
    "published": "2026-06-25T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:8%",
+    "name:7%",
     "context-search",
     "local-search",
     "keyword:public finance+treasury",
@@ -4168,7 +4228,7 @@
    "published": "2026-06-22T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -4260,9 +4320,10 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-06-12T07:00:00.000Z",
-   "score": 88,
+   "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "brand-spelling",
     "headline-subject"
    ],
@@ -4354,6 +4415,24 @@
    "companies": [
     "AvidXchange"
    ],
+   "title": "Payments and Fintech Leader Wade Fairey Joins AvidXchange as Chief Operating Officer",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOeFlkS2JiSlA2djJIUEtHb2I4Y2JBVE9CZGstVVdPaGNmdGZlTW05V3Izc1BCdzdWX1hiTFRkUXZJdXpZUkR3RmdSaXh5U015MlkzVmdrQzQxcEVBOVFlbUtEZnQ3Uk5hLURabWxqbFdCZnBObWw5VkVUSVQ1SHgtcFo3Ri1RQXpwUU13ZGwxcFRyRkVSQkhUdHJvWnd2TXNBaDV3UFhncw",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com",
+   "published": "2026-06-04T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "keyword:payments+fintech",
+    "brand-spelling"
+   ],
+   "first_seen": "2026-12-10T00:57:01.907Z"
+  },
+  {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
    "title": "AvidXchange Names Payments Executive Wade Fairey Chief Operating Officer",
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxObmM0UlFwem12VjNWc05la2VHQ000ODc0alZBMEZnLVM5RFBOazV4VTlWSjdqanNkanpXSVhlSl9FTTl5MFpNYTZJczlXVGxnWVZXRUlFc2I0bjZKX0ZhdnZGVExlUHI4R2FpLXNaZmNVU2Nnd21QQXlqamtUYV9tWDJSMV9UaHJOTXlUQVR2Z2cyMVVkQkdDdlJOQ1Zjd3BtTzctUG9EanphSHNOOG5KQQ",
    "source": "citybiz",
@@ -4367,27 +4446,6 @@
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
-  },
-  {
-   "company": "AvidXchange",
-   "companies": [
-    "AvidXchange"
-   ],
-   "title": "Payments and Fintech Leader Wade Fairey Joins AvidXchange as Chief Operating Officer",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNenhYWF9rb3pVdWNFYTZiVzNTdjJaVVNjLVB5ZmhkOTVmdjlmREZHN1VJTnA2dF81Y1JHcEJKX3FGLTlFeWNtT3RnOTdMMWFRZUZTWVFHYjlMbzRGSEIxVG5waTY4TTRhY1MtTXpkV05yREk2TG9VWmEyVS1qWWVfNnBtY3gycW1GSzQ1S3RUWkJOZHdobVNIWjFZb0k4UXV1MkZRYjA0UmVJQlU1WmduX2ZOcw",
-   "source": "TMCnet",
-   "source_url": "https://www.tmcnet.com",
-   "published": "2026-06-04T07:00:00.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
-    "keyword:payments+fintech",
-    "brand-spelling"
-   ],
-   "first_seen": "2026-12-08T21:57:29.979Z"
   },
   {
    "company": "AvidXchange",
@@ -4535,6 +4593,7 @@
    "why": [
     "name:100%",
     "context-search",
+    "local-search",
     "about:statewide",
     "charlotte-in-title"
    ],
@@ -4588,7 +4647,7 @@
    "published": "2026-05-12T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -4625,7 +4684,7 @@
    "published": "2026-05-11T03:10:35.000Z",
    "score": 63,
    "why": [
-    "name:8%",
+    "name:9%",
     "keyword:fleet"
    ],
    "first_seen": "2026-11-30T03:48:50.180Z"
@@ -4716,9 +4775,9 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-05-04T07:00:00.000Z",
-   "score": 93,
+   "score": 94,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "about:health",
     "charlotte-in-title"
@@ -4852,9 +4911,9 @@
    "source": "Big Rigs",
    "source_url": "https://bigrigs.com.au",
    "published": "2026-04-24T07:00:00.000Z",
-   "score": 58,
+   "score": 59,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "headline-subject"
    ],
@@ -5337,7 +5396,7 @@
    "published": "2026-03-18T07:00:00.000Z",
    "score": 88,
    "why": [
-    "name:8%",
+    "name:9%",
     "context-search",
     "keyword:accel-kkr"
    ],
@@ -5575,11 +5634,9 @@
    "source": "PEI Private Equity",
    "source_url": "https://www.privateequityinternational.com",
    "published": "2026-03-03T08:00:00.000Z",
-   "score": 100,
+   "score": 71,
    "why": [
-    "name:8%",
-    "context-search",
-    "local-search",
+    "name:9%",
     "keyword:fleet maintenance+accel-kkr"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -5596,7 +5653,7 @@
    "published": "2026-03-03T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:8%",
+    "name:9%",
     "domain-search",
     "context-search",
     "keyword:accel-kkr",
@@ -5725,7 +5782,7 @@
    "published": "2026-02-17T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "keyword:wake forest",
     "charlotte-in-title"
@@ -5785,7 +5842,7 @@
    "published": "2026-02-02T08:00:00.000Z",
    "score": 59,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "about:district",
     "needs-proof"
@@ -5840,7 +5897,7 @@
    "published": "2026-01-26T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "local-search",
     "keyword:midtown"
@@ -5914,7 +5971,7 @@
    "published": "2026-01-13T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "local-search",
     "keyword:advocate health"
@@ -6031,9 +6088,9 @@
    "source": "WCNC",
    "source_url": "https://www.wcnc.com",
    "published": "2025-12-23T08:00:00.000Z",
-   "score": 95,
+   "score": 96,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "local-search",
     "about:district",
@@ -6051,9 +6108,9 @@
    "source": "North Carolina Health News",
    "source_url": "https://www.northcarolinahealthnews.org",
    "published": "2025-12-23T08:00:00.000Z",
-   "score": 73,
+   "score": 74,
    "why": [
-    "name:8%",
+    "name:10%",
     "context-search",
     "local-search"
    ],
