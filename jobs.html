@@ -387,6 +387,98 @@
                 .sort((a, b) => (b.sortDate || '').localeCompare(a.sortDate || '') || a.company.localeCompare(b.company));
         }
 
+        // Startups or Corporate tech. Corporate roles are in the Charlotte area (plus US remote roles at
+        // Charlotte-headquartered employers, shown with a Remote chip), so the location switch and "More careers pages" belong to the startup view only.
+        function setView(v, initial) {
+            view = v;
+            allJobs = v === 'corporate' ? corporateJobs : startupJobs;
+            place = 'all'; team = 'all';
+            if (placeToggle) placeToggle.set('all');
+            if (viewToggle) viewToggle.set(v);
+            document.getElementById('placeToggle').classList.toggle('hidden', v === 'corporate');
+            document.getElementById('alsoHiring').classList.toggle('hidden', v === 'corporate' || !document.getElementById('alsoLinks').innerHTML);
+            document.getElementById('heroSub').textContent = VIEWS[v].sub;
+            document.getElementById('heroCompaniesLabel').textContent = VIEWS[v].companiesLabel;
+            if (!initial) history.replaceState(null, '', v === 'corporate' ? '#corporate' : location.pathname + location.search);
+            renderHero();
+            renderAll();
+        }
+
+        // "Posted 3d ago" when the board gives a date; otherwise "Listed 3d ago" from when the
+        // feed first saw the role — except roles first seen on the feed's first day, when
+        // everything was "first seen" and the date says nothing.
+        function whenLabel(j, start) {
+            if (j.posted) return 'Posted ' + ago(j.posted);
+            if (j.first_seen && j.first_seen.slice(0, 10) > start) return 'Listed ' + ago(j.first_seen);
+            return '';
+        }
+
+        function ago(iso) {
+            const days = Math.floor((Date.now() - Date.parse(iso)) / 86400000);
+            if (isNaN(days)) return '';
+            if (days <= 0) return 'today';
+            if (days === 1) return 'yesterday';
+            if (days < 7) return days + 'd ago';
+            if (days < 35) return Math.floor(days / 7) + 'w ago';
+            if (days < 365) return Math.floor(days / 30) + 'mo ago';
+            return Math.floor(days / 365) + 'y ago';
+        }
+
+        // "New" means posted in the last week; where a board gives no date, first seen in
+        // the last week — but not on the feed's first day, when everything is first seen.
+        function isNew(j, start) {
+            const cutoff = Date.now() - NEW_DAYS * 86400000;
+            if (j.posted) return Date.parse(j.posted) > cutoff;
+            return !!j.first_seen && Date.parse(j.first_seen) > cutoff && j.first_seen.slice(0, 10) > start;
+        }
+
+        function placePool() {
+            if (place === 'charlotte') return allJobs.filter(j => j.charlotte);
+            if (place === 'remote') return allJobs.filter(j => j.remote);
+            return allJobs;
+        }
+
+        function visible() {
+            let list = placePool();
+            const field = VIEWS[view].field;
+            if (team !== 'all') list = list.filter(j => j[field] === team);
+            const q = query.trim().toLowerCase();
+            if (q) list = list.filter(j => (j.title + ' ' + j.company + ' ' + (j[field] || '') + ' ' + j.location).toLowerCase().includes(q));
+            return list;
+        }
+
+        function renderAll() {
+            renderTeams();
+            renderJobs();
+            renderBanner();
+        }
+
+        function renderHero() {
+            document.getElementById('heroRoles').textContent = allJobs.length;
+            document.getElementById('heroCompanies').textContent = new Set(allJobs.map(j => j.company)).size;
+            const fresh = allJobs.filter(j => j.isNew).length;
+            document.getElementById('heroNew').textContent = fresh;
+            document.getElementById('heroNewPill').classList.toggle('hidden', fresh === 0);   // "0 new" reads as broken
+        }
+
+        function renderTeams() {
+            const counts = {};
+            const field = VIEWS[view].field;
+            placePool().forEach(j => { counts[j[field]] = (counts[j[field]] || 0) + 1; });
+            const teams = Object.keys(counts).sort((a, b) => (a === 'Other') - (b === 'Other') || counts[b] - counts[a]);
+            const chip = (value, label) =>
+                `<button onclick="setTeam(this.dataset.team)" data-team="${escHtml(value)}"
+                    class="category-pill px-4 py-1.5 rounded-full uppercase ${team === value ? 'active' : ''}">${escHtml(label)}</button>`;
+            document.getElementById('teamChips').innerHTML =
+                chip('all', VIEWS[view].allLabel) + teams.map(t => chip(t, t + ' ' + counts[t])).join('');
+        }
+
+        function setTeam(t) {
+            team = t;
+            renderAll();
+            window.scrollTo({ top: document.getElementById('chipBar').offsetTop, behavior: 'smooth' });
+        }
+
         function renderJobs() {
             document.getElementById('loadingState').classList.add('hidden');
             const list = visible();
