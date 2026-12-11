@@ -1,8 +1,67 @@
 {
- "generated": "2026-12-10T00:57:01.907Z",
+ "generated": "2026-12-11T03:34:15.154Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "articles": [
+  {
+   "company": "Tradier",
+   "companies": [
+    "Tradier"
+   ],
+   "title": "Tradier Brokerage Inc. Data Breach",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1LY1ZpWFNPbjRjamh2dnB2TlpMSHJlXy1UYmFZNDdoMHRWQ0RVSDhSOFp4T21Hc3BSRnJVT0VmM0ZldmpDU2hrMXRZNjlSWG5lMXozOG5LYnRoNWNGdXk0STJqSi1WR1doSWs2b0FqYVU4ZGJ5dEE",
+   "source": "Federman & Sherwood",
+   "source_url": "https://www.federmanlaw.com",
+   "published": "2026-12-10T22:29:22.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "context-search",
+    "local-search",
+    "keyword:brokerage",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-11T03:34:15.154Z"
+  },
+  {
+   "company": "Finzly",
+   "companies": [
+    "Finzly"
+   ],
+   "title": "Ransomware Attack on Finzly Disrupts Payments at Crypto Exchanges",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPbC0xVzRLa1RHbTRDS1NKNmhlY25HTkg5THpnWnQwS1huWUZQeGRYdTFzWHFGT2xiYUJmODZDanJpRklycFpUMy1hcTdLV215N09lRzJid21QWnJqNTRyc2cyLTdCa2plNjRXNi1MOURCVW5wVzE1QU45TTVkbWtiZV9wY0JxVGw2Z0xnRlY4OUg5QnVMQXhDa3VtamdaNUZON3BKRXhKYw",
+   "source": "The Crypto Times",
+   "source_url": "https://www.cryptotimes.io",
+   "published": "2026-12-10T20:41:26.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "context-search",
+    "keyword:payments",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-12-11T03:34:15.154Z"
+  },
+  {
+   "company": "REBEL",
+   "companies": [
+    "REBEL"
+   ],
+   "title": "Rebel group wanted me to merge party: RLM chief Upendra Kushwaha",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNNVFHSWFuanZ6Sy0zcHhac1F4OURJTjh1RWZpZE4zRWVqSEJhZ0ZBUE00MHNqYzBuNDFHbE5NXzAtMVZ0b3J1N1ZfUGtIQlc0OWRaQTI0eE5KVW5MSFBCaEV2T0dXOXVjYU9xaHU1ZFB6OE56WnBXUzFkVXgzTEdNWHBIZlFaZDlLMEg2UjBOOVZTU3BCZ0swMTVETVJjNm_SAaQBQVVfeXFMUEx0LWltYVRPWjMxdGNHbXZhSWNuT3k4WTlSTHdyLWhkQm81cXRTU24yc3p6UjN5ZnlzY2hGcmgzQnFyWTlaNXZJcW52UUx1M0o4WjZQdXVndmZ0cUp5S3hWemNlMUFoRWlzUTVtSktERjlkR1k5LW9DdmhFckFhMnQ1TGxqanRIZWx2VlIxM3k0Z1dpZUdSUC1kUzhVSjZxOGQ3UTQ",
+   "source": "ThePrint",
+   "source_url": "https://theprint.in",
+   "published": "2026-12-10T17:45:37.000Z",
+   "score": 59,
+   "why": [
+    "name:3%",
+    "context-search",
+    "about:wanted",
+    "headline-subject",
+    "needs-proof"
+   ],
+   "first_seen": "2026-12-11T03:34:15.154Z"
+  },
   {
    "company": "FastBreak.ai",
    "companies": [
@@ -608,12 +667,10 @@
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYkgzU2ZGbHY5d1RvUHNZOUs1M1R2SWZ0aExQTGllbzY4VnQ1TU1qZF8zUTNwRUYtTXRFS2k5dUNjTVE2MmF0dEVZbHVGNUtrUWxINUh3MlNUa1RIcm5fMElzZFVyNmt1Wk1mQ0NtVHpvMThwS25XR0tXWTd4aHp1bmlQNzhmRTlMc05pTDJBNjZFU2hYeEY1U3Fsaw",
    "source": "GrepBeat",
    "source_url": "https://grepbeat.com",
-   "published": "2026-11-23T15:04:24.000Z",
-   "score": 100,
+   "published": "2026-11-23T08:00:00.000Z",
+   "score": 90,
    "why": [
     "name:100%",
-    "context-search",
-    "local-search",
     "local-publisher",
     "brand-spelling"
    ],
@@ -739,6 +796,25 @@
    "companies": [
     "AvidXchange"
    ],
+   "title": "AvidXchange Research Identifies Seven Trends That Will Shape Finance in 2027",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNMzNlbUE0ZDZYakdBSlJiVGgtZ0htZi1zZDBERmZxVlQzdDZPT1AxalZCR3dya216X0JSQnZKOEpfTldQbW52djctME9QV1kxLVkwWHhGV3FvRjRJMzBvdFNrTFNUQTdYM3JCUDVfRGc4UmFDTVY2VnR6Z1FRdExqUWZsS216RDAyc0JMRllmRFpQekt1UWNoRmV1bU51bFRORmtoeXpPVENTOXY2Z3phUkhtUkVodHlNTkhhLUR5cHBVb284X3dYTFhfNW5FbVc5eV9DQWdOMjhKbk1CZFBuZFlkbnk0TWM",
+   "source": "GlobeNewswire",
+   "source_url": "https://www.globenewswire.com",
+   "published": "2026-11-19T08:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "brand-spelling",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-12-11T03:34:15.154Z"
+  },
+  {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
    "title": "TPG and Corpay agree to take BILL private in a $6 billion deal, repeating their AvidXchange playbook",
    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9ZenhiMXRjVjRsekQtS1hpYWs2dFB6WE5KLVd0RGhOWmlXVHloZ1pCZldUWDJfM3VTeDQ5UGZBYXhJYndoeXFMOHFXU2dOb2ZwS2FsNWxSd1NsWG40WDhaTzhINHRmX2VMdlA4",
    "source": "CEO Economy",
@@ -751,27 +827,6 @@
     "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
-  },
-  {
-   "company": "AvidXchange",
-   "companies": [
-    "AvidXchange"
-   ],
-   "title": "AvidXchange Research Identifies Seven Trends That Will Shape Finance in 2027",
-   "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOMzZiTWo5SUpaamNTX2VJbVZ5ZnZRTWlTMC16SEE4Zk9PczhkV3IwTDlrNmZOOVMzeFpVUEc5SXZheVBkRnd5OURqcDNKWGRsNFdqbWFyNXdnMnY5WHNaVXNjbk1VVldsRk91ZXdYVHlJRW5LR05qdWQ4Wk1mQVdoN241M1lUSnpzdGRhNmhuZTAtUlZ0N2Y5am9VVU00d2pCUnVBQTdiRGdlVUtmU25FMkpwNkx6NVByNWcwaFZ0WnE0aVlRUFp5dFEzRUZoVG1VaDZBbmZjOW5Ia3E4Z1d3NTJOdW9xUU1wSU9JeGE0MmhrdEVpdXBiRlFLOFd2NEdKRkM4TU9VdzUyUQ",
-   "source": "WBOC TV",
-   "source_url": "https://www.wboc.com",
-   "published": "2026-11-19T08:00:00.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
-    "brand-spelling",
-    "maybe-other-name"
-   ],
-   "first_seen": "2026-12-05T18:48:08.855Z"
   },
   {
    "company": "NC IDEA",
@@ -842,7 +897,7 @@
    "published": "2026-11-17T14:00:00.000Z",
    "score": 100,
    "why": [
-    "name:1%",
+    "name:3%",
     "context-search",
     "keyword:deal hunting+shopping app+consumer",
     "brand-capitals",
@@ -1032,9 +1087,9 @@
    "source": "shorttermrentalz.com",
    "source_url": "https://shorttermrentalz.com",
    "published": "2026-11-13T08:00:00.000Z",
-   "score": 68,
+   "score": 70,
    "why": [
-    "name:43%",
+    "name:49%",
     "brand-spelling",
     "headline-subject"
    ],
@@ -1182,9 +1237,9 @@
    "source": "PEI Private Equity",
    "source_url": "https://www.privateequityinternational.com",
    "published": "2026-11-03T16:15:48.000Z",
-   "score": 89,
+   "score": 91,
    "why": [
-    "name:61%",
+    "name:67%",
     "keyword:invests",
     "headline-subject"
    ],
@@ -1430,13 +1485,12 @@
    "source": "ExecutiveBiz",
    "source_url": "https://www.executivebiz.com",
    "published": "2026-10-29T07:00:00.000Z",
-   "score": 59,
+   "score": 67,
    "why": [
-    "name:27%",
+    "name:34%",
     "context-search",
     "about:autonomous+defense",
-    "maybe-other-name",
-    "needs-proof"
+    "maybe-other-name"
    ],
    "first_seen": "2026-12-05T18:48:08.855Z"
   },
@@ -1486,9 +1540,10 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-10-28T07:00:00.000Z",
-   "score": 96,
+   "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "charlotte-in-title",
     "headline-subject"
    ],
@@ -1523,10 +1578,9 @@
    "source": "CelebrityAccess",
    "source_url": "https://celebrityaccess.com",
    "published": "2026-10-24T07:00:00.000Z",
-   "score": 100,
+   "score": 83,
    "why": [
     "name:67%",
-    "context-search",
     "keyword:investment from"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -1580,7 +1634,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:61%",
+    "name:67%",
     "context-search",
     "local-search",
     "keyword:investment from"
@@ -1599,7 +1653,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:61%",
+    "name:67%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -1618,7 +1672,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:61%",
+    "name:67%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -1635,9 +1689,9 @@
    "source": "PR Newswire",
    "source_url": "https://www.prnewswire.com",
    "published": "2026-10-21T07:00:00.000Z",
-   "score": 60,
+   "score": 62,
    "why": [
-    "name:43%",
+    "name:49%",
     "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -1748,9 +1802,10 @@
    "source": "FF News",
    "source_url": "https://ffnews.com",
    "published": "2026-10-13T07:00:00.000Z",
-   "score": 98,
+   "score": 100,
    "why": [
     "name:7%",
+    "context-search",
     "keyword:public finance+treasury",
     "brand-spelling",
     "headline-subject"
@@ -1940,7 +1995,7 @@
    "published": "2026-10-06T07:00:00.000Z",
    "score": 88,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "keyword:fleet"
    ],
@@ -1997,7 +2052,7 @@
    "published": "2026-10-06T07:00:00.000Z",
    "score": 96,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "keyword:maintenance",
     "headline-subject"
@@ -2285,9 +2340,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T23:20:05.000Z",
-   "score": 89,
+   "score": 91,
    "why": [
-    "name:61%",
+    "name:67%",
     "keyword:series b+led by"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2304,7 +2359,7 @@
    "published": "2026-09-25T23:11:59.000Z",
    "score": 100,
    "why": [
-    "name:61%",
+    "name:67%",
     "context-search",
     "keyword:series b+investment from"
    ],
@@ -2320,9 +2375,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T23:03:59.000Z",
-   "score": 89,
+   "score": 91,
    "why": [
-    "name:61%",
+    "name:67%",
     "keyword:series a+led by"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -2339,7 +2394,7 @@
    "published": "2026-09-25T23:03:58.000Z",
    "score": 91,
    "why": [
-    "name:65%",
+    "name:67%",
     "keyword:series a+investment from"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -2390,7 +2445,7 @@
    "published": "2026-09-25T22:33:47.000Z",
    "score": 100,
    "why": [
-    "name:61%",
+    "name:67%",
     "keyword:growth equity+vertical saas",
     "charlotte-in-title",
     "headline-subject"
@@ -2626,19 +2681,18 @@
     "Subsalt"
    ],
    "title": "Subsalt Launches Secure Runtime for Broader Health Data Analysis Following Datavant Privacy Evaluation",
-   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNTGpaZTN2ZHRhLTRsOWFnS3hjd19DcXlTb0xfNzJ2ZER3R21WRW03V0NkcnlYa1R2SWdsNnV6SVlUZzZMZHdSZlQ0Rmg4RnZ2N3RkYk9DeWhmZFNnd1RDeTlhS2hHUUVxUHRWa3hKR0hWaUlNbTRQY29UVDl4MDRoZDRBYUtpdWJndHljSVEzLW5fRVVFYXBKdW1MNGlXbUQzN3IwMGRFcjBBMGQyTm5CVi1ITzRNSXlBcDV3aklVbUtudV9senJCLXcxQ2JJVUR3YTgxOThid1h0TjZzZHJISnBwbU9kNFR2LTRndllOcw",
-   "source": "PR Newswire",
-   "source_url": "https://www.prnewswire.com",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNcXM2b254QzdJcVNUUldqZFgzaFRJcFZCYUlBS0d2MmU0N3ZPN01xWVUwRm81ZDV6NWQ2TWtoVkZVWFhZaC05aldXcWV2aFVXQ1l6WUktOWYybXhXMDhydjNjTUlXUzFmZVlLcVFzTXo1TEp0a1p5RGdWTTJDQlBZam82OFNrTmxDNGFKU3ZTZW9VRjNva1duUUNIT3NGZ2s5d1E",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com",
    "published": "2026-09-14T07:00:00.000Z",
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
     "local-search",
     "keyword:privacy+secure",
     "headline-subject"
    ],
-   "first_seen": "2026-11-30T23:26:21.903Z"
+   "first_seen": "2026-12-11T03:34:15.154Z"
   },
   {
    "company": "Topbins",
@@ -2847,6 +2901,7 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "keyword:bankos",
     "headline-subject"
    ],
@@ -2951,9 +3006,10 @@
    "source": "Pulse 2.0",
    "source_url": "https://pulse2.com",
    "published": "2026-09-02T07:00:00.000Z",
-   "score": 88,
+   "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "brand-spelling",
     "headline-subject"
    ],
@@ -3046,9 +3102,9 @@
    "source": "SecurityWeek",
    "source_url": "https://www.securityweek.com",
    "published": "2026-09-01T07:00:00.000Z",
-   "score": 77,
+   "score": 80,
    "why": [
-    "name:27%",
+    "name:34%",
     "keyword:autonomous defense",
     "headline-subject"
    ],
@@ -3067,13 +3123,31 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
     "local-search",
     "keyword:hospital",
     "brand-spelling",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "Sevii",
+   "companies": [
+    "Sevii"
+   ],
+   "title": "Sevii Expands Autonomous Defense & Remediation Platform with AI Security Module, Turning AI Security Detections into Autonomous Cyber Defense Outcomes",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNNWFDdU51X0M3Z3NFX1A1MGlDNkFZaXEyb3BCUENnem9oa0VHeGdobkFQZERJT3ZOWUZLQXZJdGRzOEFpVFRWcGpCdUc2bmxuRUVYRnd4U0ZiV2dSa1J6Vk5qQWNMZmJqVHdxdm5MLXB4RURHQVhUMlJVR3VHLVp1TWlZOGU0QVNnZW1zVEpvTTdqcDB6WUtWX2c1ZUljekZoZk5nRUdZVEZMN2Q4",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com",
+   "published": "2026-09-01T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:34%",
+    "context-search",
+    "keyword:autonomous defense+remediation+detections",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-11T03:34:15.154Z"
   },
   {
    "company": "Passport",
@@ -3164,6 +3238,8 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
+    "local-search",
     "keyword:dog+care",
     "charlotte-in-title",
     "maybe-other-name"
@@ -3198,9 +3274,9 @@
    "source": "Inquirer.net",
    "source_url": "https://newsinfo.inquirer.net",
    "published": "2026-08-23T07:00:00.000Z",
-   "score": 58,
+   "score": 59,
    "why": [
-    "name:1%",
+    "name:3%",
     "context-search",
     "headline-subject"
    ],
@@ -3311,7 +3387,7 @@
    "published": "2026-08-17T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:1%",
+    "name:3%",
     "context-search",
     "about:brands",
     "needs-proof"
@@ -3350,6 +3426,7 @@
    "score": 100,
    "why": [
     "name:76%",
+    "context-search",
     "local-search",
     "charlotte-in-title",
     "headline-subject"
@@ -3611,7 +3688,7 @@
    ],
    "title": "Petfolk continues Greater Houston area expansion with Fulshear location",
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOaml5X3JCMFk5emJ0TEJWenM0dUU3c2czYmg3WXdTc1lSRE5McXNiUXgzWjlYZHd0WXBNXzFuSEVGZ2dfQzVsWDYxaG5rckNwdnRZWHhnN0lwVGdUZjl0cDNXQjU1WDhyaTRlZnRkaUxDb1FWR2pnQngwbk1ULVpRczE4LVFzWi0yMWIwd2JXV1Bqd3pfVEtzV1drQkZTRGNHYi13azA4akNTUE40d0pBLTF2dDlSMGM2QUNPZGVBU3c",
-   "source": "Community Impact Newspaper",
+   "source": "Community Impact",
    "source_url": "https://communityimpact.com",
    "published": "2026-07-24T07:00:00.000Z",
    "score": 100,
@@ -3719,6 +3796,25 @@
    "first_seen": "2026-12-05T18:48:08.855Z"
   },
   {
+   "company": "Zinnia",
+   "companies": [
+    "Zinnia"
+   ],
+   "title": "Zinnia names Key Kiarie as new chief financial officer",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQdnJLLVZTSlVxMTIyaXQ3ZXY4YnVYREJrVlh4ZTB0ZUlKRzZhcXFJaXo3N2llakRBTkdKQkZ0MlBpYk5mWmhWaXRCVUZsTDVMdWtHSFljSURyTlNDZ2h0VE9uYzNVUHNQRGZEclhjVzN6UVc2ajZmSGJlSVlsZWdQOHRYcEZFek1kZnN6cE8yREI5cm8",
+   "source": "FinTech Global",
+   "source_url": "https://fintech.global",
+   "published": "2026-07-21T07:00:00.000Z",
+   "score": 59,
+   "why": [
+    "name:9%",
+    "context-search",
+    "headline-subject",
+    "needs-proof"
+   ],
+   "first_seen": "2026-12-11T03:34:15.154Z"
+  },
+  {
    "company": "Fixxr",
    "companies": [
     "Fixxr"
@@ -3728,11 +3824,9 @@
    "source": "Inside UNC Charlotte",
    "source_url": "https://inside.charlotte.edu",
    "published": "2026-07-21T07:00:00.000Z",
-   "score": 100,
+   "score": 59,
    "why": [
     "name:63%",
-    "custom-search",
-    "context-search",
     "about:colton mccomas"
    ],
    "first_seen": "2026-12-02T08:02:46.301Z"
@@ -3862,7 +3956,7 @@
    "published": "2026-07-13T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:7%",
+    "name:9%",
     "context-search",
     "headline-subject",
     "needs-proof"
@@ -3978,9 +4072,9 @@
    "source": "247Sports",
    "source_url": "https://247sports.com",
    "published": "2026-07-09T07:00:00.000Z",
-   "score": 58,
+   "score": 59,
    "why": [
-    "name:1%",
+    "name:3%",
     "local-search",
     "charlotte-in-title",
     "maybe-other-name"
@@ -4172,7 +4266,6 @@
    "score": 59,
    "why": [
     "name:100%",
-    "local-search",
     "local-publisher",
     "headline-subject",
     "not-charlotte"
@@ -4301,9 +4394,9 @@
    "source": "Modern Retail",
    "source_url": "https://www.modernretail.co",
    "published": "2026-06-12T07:00:00.000Z",
-   "score": 93,
+   "score": 94,
    "why": [
-    "name:1%",
+    "name:3%",
     "context-search",
     "keyword:open-box",
     "headline-subject"
@@ -4320,10 +4413,9 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-06-12T07:00:00.000Z",
-   "score": 100,
+   "score": 88,
    "why": [
     "name:100%",
-    "context-search",
     "brand-spelling",
     "headline-subject"
    ],
@@ -4415,24 +4507,6 @@
    "companies": [
     "AvidXchange"
    ],
-   "title": "Payments and Fintech Leader Wade Fairey Joins AvidXchange as Chief Operating Officer",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOeFlkS2JiSlA2djJIUEtHb2I4Y2JBVE9CZGstVVdPaGNmdGZlTW05V3Izc1BCdzdWX1hiTFRkUXZJdXpZUkR3RmdSaXh5U015MlkzVmdrQzQxcEVBOVFlbUtEZnQ3Uk5hLURabWxqbFdCZnBObWw5VkVUSVQ1SHgtcFo3Ri1RQXpwUU13ZGwxcFRyRkVSQkhUdHJvWnd2TXNBaDV3UFhncw",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com",
-   "published": "2026-06-04T07:00:00.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "keyword:payments+fintech",
-    "brand-spelling"
-   ],
-   "first_seen": "2026-12-10T00:57:01.907Z"
-  },
-  {
-   "company": "AvidXchange",
-   "companies": [
-    "AvidXchange"
-   ],
    "title": "AvidXchange Names Payments Executive Wade Fairey Chief Operating Officer",
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxObmM0UlFwem12VjNWc05la2VHQ000ODc0alZBMEZnLVM5RFBOazV4VTlWSjdqanNkanpXSVhlSl9FTTl5MFpNYTZJczlXVGxnWVZXRUlFc2I0bjZKX0ZhdnZGVExlUHI4R2FpLXNaZmNVU2Nnd21QQXlqamtUYV9tWDJSMV9UaHJOTXlUQVR2Z2cyMVVkQkdDdlJOQ1Zjd3BtTzctUG9EanphSHNOOG5KQQ",
    "source": "citybiz",
@@ -4446,6 +4520,27 @@
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "Payments and Fintech Leader Wade Fairey Joins AvidXchange as Chief Operating Officer",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNenhYWF9rb3pVdWNFYTZiVzNTdjJaVVNjLVB5ZmhkOTVmdjlmREZHN1VJTnA2dF81Y1JHcEJKX3FGLTlFeWNtT3RnOTdMMWFRZUZTWVFHYjlMbzRGSEIxVG5waTY4TTRhY1MtTXpkV05yREk2TG9VWmEyVS1qWWVfNnBtY3gycW1GSzQ1S3RUWkJOZHdobVNIWjFZb0k4UXV1MkZRYjA0UmVJQlU1WmduX2ZOcw",
+   "source": "TMCnet",
+   "source_url": "https://www.tmcnet.com",
+   "published": "2026-06-04T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
+    "keyword:payments+fintech",
+    "brand-spelling"
+   ],
+   "first_seen": "2026-12-11T03:34:15.154Z"
   },
   {
    "company": "AvidXchange",
@@ -4533,6 +4628,7 @@
    "score": 100,
    "why": [
     "name:100%",
+    "domain-search",
     "own-site",
     "local-publisher",
     "brand-spelling",
@@ -4593,7 +4689,6 @@
    "why": [
     "name:100%",
     "context-search",
-    "local-search",
     "about:statewide",
     "charlotte-in-title"
    ],
@@ -4684,7 +4779,7 @@
    "published": "2026-05-11T03:10:35.000Z",
    "score": 63,
    "why": [
-    "name:9%",
+    "name:8%",
     "keyword:fleet"
    ],
    "first_seen": "2026-11-30T03:48:50.180Z"
@@ -4720,7 +4815,7 @@
    "published": "2026-05-07T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:1%",
+    "name:3%",
     "context-search",
     "about:consumer",
     "needs-proof"
@@ -4756,12 +4851,9 @@
    "source": "PPC Land",
    "source_url": "https://ppc.land",
    "published": "2026-05-05T07:00:00.000Z",
-   "score": 100,
+   "score": 60,
    "why": [
-    "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search"
+    "name:100%"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
@@ -4794,9 +4886,9 @@
    "source": "Ragtrader.com.au",
    "source_url": "https://www.ragtrader.com.au",
    "published": "2026-04-30T07:00:00.000Z",
-   "score": 58,
+   "score": 59,
    "why": [
-    "name:1%",
+    "name:3%",
     "context-search",
     "headline-subject"
    ],
@@ -5188,9 +5280,10 @@
    "source": "PR Newswire",
    "source_url": "https://www.prnewswire.com",
    "published": "2026-03-30T07:00:00.000Z",
-   "score": 60,
+   "score": 85,
    "why": [
-    "name:100%"
+    "name:100%",
+    "context-search"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
   },
@@ -5379,7 +5472,7 @@
    "published": "2026-03-20T07:00:00.000Z",
    "score": 63,
    "why": [
-    "name:9%",
+    "name:8%",
     "keyword:accel-kkr"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -5396,7 +5489,7 @@
    "published": "2026-03-18T07:00:00.000Z",
    "score": 88,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "keyword:accel-kkr"
    ],
@@ -5634,9 +5727,11 @@
    "source": "PEI Private Equity",
    "source_url": "https://www.privateequityinternational.com",
    "published": "2026-03-03T08:00:00.000Z",
-   "score": 71,
+   "score": 100,
    "why": [
-    "name:9%",
+    "name:8%",
+    "context-search",
+    "local-search",
     "keyword:fleet maintenance+accel-kkr"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -5653,7 +5748,7 @@
    "published": "2026-03-03T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:9%",
+    "name:8%",
     "domain-search",
     "context-search",
     "keyword:accel-kkr",
@@ -5850,6 +5945,24 @@
    "first_seen": "2026-11-30T03:45:46.262Z"
   },
   {
+   "company": "The Pearl",
+   "companies": [
+    "The Pearl"
+   ],
+   "title": "CLT Alliance sets up shop at The Pearl as part of broader life sciences strategy",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNcTRJbUttMVhRenZkUkh2M3N2RmZ4eE50M0dSSkpmb3R5eDNZbnd6dTNDd2kzQjFCdUcxc2dFNFBZci1yNUYyWnFpLVRfSGhoYmdsMEtNNHItdWx1M1ZqSkpMMnFBR0JuSmlIdndJMGRCWTRxQWlNUHdBd3c4UWtNbV9HLUxFcUdUWDlNdnZoN1hkbE5xRDVxQV9OVkY4YnRIY0xLWEc5ZnJUUXFRMVE",
+   "source": "The Business Journals",
+   "source_url": "https://www.bizjournals.com",
+   "published": "2026-02-02T08:00:00.000Z",
+   "score": 82,
+   "why": [
+    "name:10%",
+    "context-search",
+    "charlotte-in-title"
+   ],
+   "first_seen": "2026-12-11T03:34:15.154Z"
+  },
+  {
    "company": "Skiptown",
    "companies": [
     "Skiptown"
@@ -5880,7 +5993,7 @@
    "published": "2026-01-29T08:00:00.000Z",
    "score": 56,
    "why": [
-    "name:65%",
+    "name:67%",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
