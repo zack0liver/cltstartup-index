@@ -360,8 +360,9 @@
                 setView(view, true);
                 loadLogos();
             } catch (e) {
+                console.error('Careers feed failed to load:', e);
                 document.getElementById('loadingState').innerHTML =
-                    '<p class="font-bold text-sm" style="color: #ef4444;">Error loading roles. Please try again.</p>';
+                    '<p class="font-bold text-sm" style="color: #ef4444;">Our algorithm is taking a break. Check back later.</p>';
             }
         }
 

@@ -499,7 +499,8 @@
 
                 refreshType();
             } catch (e) {
-                document.getElementById('loadingState').innerHTML = `<p class="font-bold" style="color: #ef4444;">Error loading data.</p>`;
+                console.error('Directory failed to load:', e);
+                document.getElementById('loadingState').innerHTML = `<p class="font-bold" style="color: #ef4444;">Our algorithm is taking a break. Check back later.</p>`;
             }
         }
 
