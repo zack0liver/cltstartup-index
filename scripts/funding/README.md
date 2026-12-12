@@ -33,6 +33,11 @@ keeps Charlotte-metro issuers (city lists for NC and SC in `config.json`), drops
 - **Renamed companies:** Form D keeps the legal name, which can lag a rebrand (DebtBook still
   files as Fifth Asset, Inc., now Monetary). `config.aliases` maps a CIK to its current name
   (`displayName`) and other names (`alsoKnownAs`); directory matching uses all of them.
+- **Trade and previous names:** Form D has no field for a d/b/a, so filers write it into the
+  name or an address line ("Spakl Tech, Inc. d/b/a Craftwork"); those become the company's
+  `displayName`. Previous names from the filing (`ISSUER_PREVIOUSNAME_*`, `EDGAR_PREVIOUSNAME_*`)
+  go in `alsoKnownAs`, skipping spellings within two letters of the current name. Both count
+  for directory matching.
 - **Directory matching:** names match without suffixes or spaces ("RentReady" = "Rent Ready
   Holdings, Inc."). Directory companies skip the fund/property-vehicle filter (Form D lists
   Tradier under banking). Rows whose `category` says Ecosystem (angel funds, accelerators) are
