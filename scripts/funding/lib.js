@@ -44,7 +44,9 @@ function parseTSV(text) {
 }
 
 const MONTHS = { JAN: 0, FEB: 1, MAR: 2, APR: 3, MAY: 4, JUN: 5, JUL: 6, AUG: 7, SEP: 8, OCT: 9, NOV: 10, DEC: 11 };
-function parseDate(s) { // "30-SEP-2026" -> "2026-09-30"
+function parseDate(s) { // "30-SEP-2026" or "2015-06-30 17:23:44" (older data sets) -> "2026-09-30"
+  const iso = /^(\d{4})-(\d{2})-(\d{2})(\b|T)/.exec(s || '');
+  if (iso) return iso[1] + '-' + iso[2] + '-' + iso[3];
   const m = /^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/.exec(s || '');
   if (!m || !(m[2].toUpperCase() in MONTHS)) return '';
   return new Date(Date.UTC(+m[3], MONTHS[m[2].toUpperCase()], +m[1])).toISOString().slice(0, 10);

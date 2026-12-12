@@ -32,6 +32,8 @@ function tables(fs_) {
 test('dates and amounts', () => {
   assert.equal(lib.parseDate('30-SEP-2026'), '2026-09-30');
   assert.equal(lib.parseDate('1-jan-2026'), '2026-01-01');
+  assert.equal(lib.parseDate('2015-06-30 17:23:44'), '2015-06-30'); // data sets before 2020
+  assert.equal(lib.parseDate('2015-06-30'), '2015-06-30');
   assert.equal(lib.parseDate('garbage'), '');
   assert.equal(lib.parseAmount('545000000'), 545000000);
   assert.equal(lib.parseAmount('Indefinite'), null);
