@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // ============================================================
 // CLTStartups — funding feed runner (SEC Form D).
-// Downloads the quarterly Form D data sets, keeps North Carolina operating
+// Downloads the quarterly Form D data sets, keeps Charlotte-area operating
 // companies and writes data/funding.json.
 //
 //   SEC_CONTACT="name@example.com" node scripts/funding/fetch.js
@@ -61,7 +61,7 @@ async function download(q) {
   }
   if (!used.length) throw new Error('No quarterly data set could be downloaded.');
   const { companies, vehiclesSkipped } = lib.toFeed(filings, config, now);
-  console.log(companies.length + ' NC companies, ' + vehiclesSkipped + ' funds/property vehicles skipped');
+  console.log(companies.length + ' Charlotte-area companies, ' + vehiclesSkipped + ' funds/property vehicles skipped');
 
   // Keep the existing file when nothing but the timestamp would change.
   let prev = null; try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) { /* first run */ }
