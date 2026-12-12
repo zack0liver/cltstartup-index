@@ -31,6 +31,12 @@ keeps Charlotte-metro issuers (city lists for NC and SC in `config.json`), drops
 - **Renamed companies:** Form D keeps the legal name, which can lag a rebrand (DebtBook still
   files as Fifth Asset, Inc., now Monetary). `config.aliases` maps a CIK to its current name
   (`displayName`) and other names (`alsoKnownAs`); directory matching uses all of them.
+- **Directory matching:** names match without suffixes or spaces ("RentReady" = "Rent Ready
+  Holdings, Inc."). Directory companies skip the fund/property-vehicle filter (Form D lists
+  Tradier under banking). Rows whose `category` says Ecosystem (angel funds, accelerators) are
+  left out. An optional `sec_cik` column in the Sheet (one or more CIKs, comma-separated) ties a
+  company to its filings outright, including ones filed from an out-of-town address (Carewell,
+  Petfolk); after adding CIKs, re-run with `--from 2008q1` to pick up their older filings.
 - **Flag, not filter:** `matureAtFirstFiling` marks companies already over five years old at their
   first Form D here. Many real startups (Finzly, T1V, Alpha Theory) raise first after year five.
 - **Lag:** the data sets publish after each quarter ends (Q3 covered through Sep 30; Q4 appears

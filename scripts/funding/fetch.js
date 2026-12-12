@@ -82,16 +82,21 @@ async function zipFor(ds) {
   const tickers = JSON.parse(await get(config.tickersUrl));
   const publicCiks = new Set(Object.values(tickers).map(t => String(t.cik_str)));
   // The startup directory overrides every exclusion.
-  let directory = null;
+  // An optional sec_cik column (one or more CIKs, comma-separated) ties a company to
+  // its filings outright: renamed companies, and ones that filed from another address.
+  let directory = null, directoryCiks = new Set();
   if (!noDirectory) {
     const csv = directoryFile ? fs.readFileSync(directoryFile, 'utf8') : await get(pulseConfig.directoryCsvUrl);
-    directory = new Set(pulseLib.parseCSV(csv).filter(r => /approved/i.test(r.status || 'approved')).map(r => lib.normName(r.title)).filter(Boolean));
-    console.log('Directory: ' + directory.size + ' companies');
+    // Ecosystem organizations (angel funds, accelerators) are listed but aren't startups raising money.
+    const rows = pulseLib.parseCSV(csv).filter(r => /approved/i.test(r.status || 'approved') && !/ecosystem/i.test(r.category || ''));
+    directory = new Set(rows.map(r => lib.normName(r.title)).filter(Boolean));
+    rows.forEach(r => String(r.sec_cik || '').split(/[,;\s]+/).map(c => c.replace(/^0+/, '')).filter(c => /^\d+$/.test(c)).forEach(c => directoryCiks.add(c)));
+    console.log('Directory: ' + directory.size + ' companies, ' + directoryCiks.size + ' with an SEC CIK');
   }
 
   let prev = null; try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) { /* first run */ }
   const all = lib.mergeFilings(lib.filingsFromFeed(prev), fresh);
-  const { companies, excluded, vehiclesSkipped } = lib.toFeed(all, config, { publicCiks, directory });
+  const { companies, excluded, vehiclesSkipped } = lib.toFeed(all, config, { publicCiks, directory, directoryCiks });
   const keys = new Set([...((prev && prev.quarters) || []), ...wanted.map(s => s.key)]);
   const quarters = [...keys].sort().reverse();
   const nFilings = companies.reduce((n, c) => n + c.filings.length, 0);

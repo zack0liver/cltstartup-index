@@ -156,12 +156,23 @@ function aliasFields(cik, config) {
   const a = (config.aliases || []).find(x => String(x.cik) === String(cik));
   return a ? { displayName: a.name, alsoKnownAs: a.also || [] } : {};
 }
+// Spaces don't count: the directory's "RentReady" is Form D's "Rent Ready Holdings, Inc.".
+const compactSets = new WeakMap();
 function inDirectory(cik, name, config, ctx) {
-  return !!(ctx.directory && namesFor(cik, name, config).some(n => ctx.directory.has(normName(n))));
+  if (!ctx.directory) return false;
+  if (!compactSets.has(ctx.directory)) compactSets.set(ctx.directory, new Set([...ctx.directory].map(n => n.replace(/ /g, ''))));
+  const set = compactSets.get(ctx.directory);
+  return namesFor(cik, name, config).some(n => set.has(normName(n).replace(/ /g, '')));
+}
+
+// A CIK the directory (its sec_cik column) or config.include names outright.
+function knownCik(cik, config, ctx) {
+  return !!((ctx.directoryCiks && ctx.directoryCiks.has(String(cik))) ||
+    (config.include || []).some(e => String(e.cik) === String(cik)));
 }
 
 function exclusionReason(cik, name, entityType, filings, config, ctx) {
-  if (inDirectory(cik, name, config, ctx)) return '';      // the directory always wins
+  if (inDirectory(cik, name, config, ctx) || knownCik(cik, config, ctx)) return '';  // the directory always wins
   if ((config.include || []).some(e => String(e.cik) === String(cik))) return '';  // kept by hand
   const manual = (config.exclude || []).find(e => String(e.cik) === String(cik));
   if (manual) return 'manual: ' + (manual.why || 'excluded by hand');
@@ -177,8 +188,13 @@ function toFeed(filings, config, ctx) {
   const byCik = {};
   let vehicles = 0;
   for (const f of filings) {
-    if (!inRegion(f, config) || !f.filed) continue;
-    if (isVehicle(f, config)) { vehicles++; continue; }
+    if (!f.filed) continue;
+    // A company the directory names by CIK keeps every filing, wherever it filed from
+    // (some later filings use an out-of-town address); one it names by name skips the
+    // vehicle filter (Form D's industry list puts Tradier under banking, Rent Ready under real estate).
+    const known = knownCik(f.cik, config, ctx);
+    if (!known && !inRegion(f, config)) continue;
+    if (!known && !inDirectory(f.cik, f.name, config, ctx) && isVehicle(f, config)) { vehicles++; continue; }
     (byCik[f.cik] = byCik[f.cik] || []).push(f);
   }
   const companies = [], excluded = [];
@@ -189,7 +205,7 @@ function toFeed(filings, config, ctx) {
       cik, name: latest.name, ...aliasFields(cik, config), city: latest.city, state: latest.state, entityType: latest.entityType, yearOfInc: latest.yearOfInc,
       industry: latest.industry, firstFiled: first.filed, lastFiled: latest.filed,
       matureAtFirstFiling: first.incSpan === 'overFiveYears',   // over five years old at its first Form D here
-      inDirectory: inDirectory(cik, latest.name, config, ctx),
+      inDirectory: inDirectory(cik, latest.name, config, ctx) || !!(ctx.directoryCiks && ctx.directoryCiks.has(String(cik))),
       filings: fs_.map(f => ({
         accession: f.accession, filed: f.filed, form: f.form, offered: f.offered, sold: f.sold, investors: f.investors,
         firstSale: f.firstSale, exemptions: f.exemptions, incSpan: f.incSpan, sic: f.sic, businessCombination: f.businessCombination,

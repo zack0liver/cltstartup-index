@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T02:49:47.710Z",
+ "generated": "2026-12-12T05:12:30.847Z",
  "source": "SEC EDGAR Form D data sets",
  "quarters": [
   "2026q3",
@@ -5604,6 +5604,35 @@
    ]
   },
   {
+   "cik": "1605339",
+   "name": "Tradier Inc.",
+   "city": "CHARLOTTE",
+   "state": "NC",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other Banking and Financial Services",
+   "firstFiled": "2023-04-03",
+   "lastFiled": "2023-04-03",
+   "matureAtFirstFiling": true,
+   "inDirectory": true,
+   "filings": [
+    {
+     "accession": "0001605339-23-000003",
+     "filed": "2023-04-03",
+     "form": "D",
+     "offered": 15521331,
+     "sold": 11871331,
+     "investors": 9,
+     "firstSale": "2023-03-17",
+     "exemptions": "06b",
+     "incSpan": "overFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1605339/000160533923000003/0001605339-23-000003-index.htm"
+    }
+   ]
+  },
+  {
    "cik": "1968451",
    "name": "Green Solutions Group LLC",
    "city": "SALISBURY",
@@ -7689,6 +7718,49 @@
      "sic": "",
      "businessCombination": false,
      "url": "https://www.sec.gov/Archives/edgar/data/1801593/000180159320000001/0001801593-20-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1743603",
+   "name": "Rent Ready Holdings, Inc.",
+   "city": "Charlotte",
+   "state": "NC",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other Real Estate",
+   "firstFiled": "2018-06-27",
+   "lastFiled": "2021-03-15",
+   "matureAtFirstFiling": false,
+   "inDirectory": true,
+   "filings": [
+    {
+     "accession": "0001743603-21-000001",
+     "filed": "2021-03-15",
+     "form": "D",
+     "offered": 13100000,
+     "sold": 10529999,
+     "investors": 52,
+     "firstSale": "2021-02-26",
+     "exemptions": "06b",
+     "incSpan": "overFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1743603/000174360321000001/0001743603-21-000001-index.htm"
+    },
+    {
+     "accession": "0001461373-18-000034",
+     "filed": "2018-06-27",
+     "form": "D",
+     "offered": 1500000,
+     "sold": 1500000,
+     "investors": 8,
+     "firstSale": "2018-05-02",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1743603/000146137318000034/0001461373-18-000034-index.htm"
     }
    ]
   },

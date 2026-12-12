@@ -251,3 +251,17 @@ test('aliases give a renamed company its current name and match the directory by
   assert.deepEqual(companies[0].alsoKnownAs, ['DebtBook']);
   assert.equal(companies[0].inDirectory, true);
 });
+
+test('directory companies skip the vehicle filter; a directory CIK keeps out-of-town filings', () => {
+  const filings = lib.buildFilings(tables([
+    filing('0001-26-000090', '03-APR-2023', 'D', 'Tradier Inc.', 'NC', 'Other Banking and Financial Services', '5000000', '5000000'),
+    filing('0001-26-000091', '20-JUN-2024', 'D', 'Carewell Family, Inc.', 'FL', 'Other Technology', '9000000', '9000000', { CITY: 'CORAL GABLES' }),
+    filing('0001-26-000092', '20-JUN-2024', 'D', 'Someone Else Inc.', 'FL', 'Other Technology', '1000000', '1000000', { CITY: 'MIAMI' })
+  ]), config);
+  const carewell = filings[1].cik;
+  const without = lib.toFeed(filings, config, {});
+  assert.equal(without.companies.length, 0);                       // banking industry + out of town
+  const { companies } = lib.toFeed(filings, config, { directory: new Set([lib.normName('Tradier')]), directoryCiks: new Set([carewell]) });
+  assert.deepEqual(companies.map(c => c.name).sort(), ['Carewell Family, Inc.', 'Tradier Inc.']);
+  assert.ok(companies.every(c => c.inDirectory));
+});
