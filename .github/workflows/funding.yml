@@ -1,10 +1,11 @@
 name: Funding feed
 
-# Builds data/funding.json from the SEC's quarterly Form D data sets: North Carolina
+# Builds data/funding.json from the SEC's quarterly Form D data sets: Charlotte-area
 # companies that filed notice of a private stock offering, with funds and property
 # deals filtered out (scripts/funding/lib.js). Commits only when the data changed.
-# Needs the repository secret SEC_CONTACT (an email for the SEC User-Agent; the SEC
-# blocks automated requests without one). Never put that address in a committed file.
+# The SEC blocks automated requests whose User-Agent has no contact email. Without the
+# optional repository secret SEC_CONTACT this job only runs the tests, and the feed is
+# refreshed by running fetch.js by hand. Never put the address in a committed file.
 
 on:
   schedule:
@@ -45,15 +46,24 @@ jobs:
       - name: Unit tests
         run: node --test scripts/funding/test.js
 
-      - name: Build the feed
+      - name: Check for an SEC contact
+        id: contact
         if: github.event_name != 'pull_request'
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: |
+          if [ -n "$SEC_CONTACT" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::No SEC_CONTACT secret; skipping the SEC download (refresh the feed by hand)."; fi
+
+      - name: Build the feed
+        if: steps.contact.outputs.ok == 'true'
         env:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
           FROM: ${{ github.event.inputs.from }}
         run: node scripts/funding/fetch.js ${FROM:+--from "$FROM"}
 
       - name: Commit the feed if it changed
-        if: github.event_name != 'pull_request'
+        if: steps.contact.outputs.ok == 'true'
         run: |
           if [ -z "$(git status --porcelain data/funding.json)" ]; then
             echo "Feed unchanged."

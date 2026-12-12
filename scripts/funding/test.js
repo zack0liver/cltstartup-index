@@ -265,3 +265,41 @@ test('directory companies skip the vehicle filter; a directory CIK keeps out-of-
   assert.deepEqual(companies.map(c => c.name).sort(), ['Carewell Family, Inc.', 'Tradier Inc.']);
   assert.ok(companies.every(c => c.inDirectory));
 });
+
+test('daily index lines and a Form D XML become the same filings the data sets give', () => {
+  const idx = [
+    'Company Name                                                  Form Type   CIK         Date Filed  File Name',
+    '-----------------------------------------------------------------------------------------------------------',
+    'Fifth Asset, Inc.                                             D/A              1793078     20261201    edgar/data/1793078/0001793078-26-000009.txt',
+    'Some REIT, LLC                                                10-K             2165286     20261201    edgar/data/2165286/0002165286-26-000001.txt'
+  ].join('\n');
+  const lines = lib.parseCompanyIdx(idx);
+  assert.equal(lines.length, 1);
+  assert.deepEqual(lines[0], { name: 'Fifth Asset, Inc.', form: 'D/A', cik: '1793078', filed: '2026-12-01', accession: '0001793078-26-000009',
+    xmlUrl: 'https://www.sec.gov/Archives/edgar/data/1793078/000179307826000009/primary_doc.xml' });
+  const xml = `<?xml version="1.0"?><edgarSubmission><submissionType>D/A</submissionType><testOrLive>LIVE</testOrLive>
+    <primaryIssuer><cik>0001793078</cik><entityName>Fifth Asset, Inc.</entityName><issuerAddress><street1>1 Main</street1><city>WILMINGTON</city><stateOrCountry>DE</stateOrCountry></issuerAddress>
+    <entityType>Corporation</entityType><yearOfInc><overFiveYears>true</overFiveYears></yearOfInc></primaryIssuer>
+    <relatedPersonsList><relatedPersonInfo><relatedPersonName><firstName>Erik</firstName><lastName>Traudt</lastName></relatedPersonName>
+      <relatedPersonAddress><city>Charlotte</city><stateOrCountry>NC</stateOrCountry></relatedPersonAddress>
+      <relatedPersonRelationshipList><relationship>Executive Officer</relationship><relationship>Director</relationship></relatedPersonRelationshipList></relatedPersonInfo></relatedPersonsList>
+    <offeringData><industryGroup><industryGroupType>Other Technology</industryGroupType></industryGroup>
+      <federalExemptionsExclusions><item>06b</item><item>3C</item></federalExemptionsExclusions>
+      <typeOfFiling><newOrAmendment><isAmendment>true</isAmendment></newOrAmendment><dateOfFirstSale><value>2026-07-01</value></dateOfFirstSale></typeOfFiling>
+      <businessCombinationTransaction><isBusinessCombinationTransaction>false</isBusinessCombinationTransaction></businessCombinationTransaction>
+      <offeringSalesAmounts><totalOfferingAmount>Indefinite</totalOfferingAmount><totalAmountSold>1500000</totalAmountSold></offeringSalesAmounts>
+      <investors><totalNumberAlreadyInvested>12</totalNumberAlreadyInvested></investors></offeringData></edgarSubmission>`;
+  const [f] = lib.buildFilings(lib.formDXmlTables(xml, lines[0].filed, lines[0].accession), config);
+  assert.equal(f.cik, '1793078');
+  assert.equal(f.city, 'Charlotte');                     // Delaware agent address, Charlotte officer
+  assert.equal(f.locatedBy, 'executive officer');
+  assert.equal(f.filed, '2026-12-01');
+  assert.equal(f.form, 'D/A');
+  assert.equal(f.amendment, true);
+  assert.equal(f.incSpan, 'overFiveYears');
+  assert.equal(f.offered, null);
+  assert.equal(f.sold, 1500000);
+  assert.equal(f.investors, 12);
+  assert.equal(f.exemptions, '06b, 3C');
+  assert.equal(f.firstSale, '2026-07-01');
+});

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T05:12:30.847Z",
+ "generated": "2026-12-12T05:56:25.598Z",
  "source": "SEC EDGAR Form D data sets",
  "quarters": [
   "2026q3",
@@ -78,7 +78,151 @@
   "2008q2",
   "2008q1"
  ],
+ "dataSetsThrough": "2026-09-30",
+ "recentThrough": "2026-12-11",
  "companies": [
+  {
+   "cik": "1995626",
+   "name": "Spakl Tech, Inc.",
+   "city": "CHARLOTTE",
+   "state": "NC",
+   "entityType": "Corporation",
+   "yearOfInc": "2022",
+   "industry": "Other Technology",
+   "firstFiled": "2023-10-05",
+   "lastFiled": "2026-11-18",
+   "matureAtFirstFiling": false,
+   "inDirectory": false,
+   "filings": [
+    {
+     "accession": "0001231919-26-001595",
+     "filed": "2026-11-18",
+     "form": "D",
+     "offered": 17416689,
+     "sold": 14726689,
+     "investors": 16,
+     "firstSale": "2026-10-30",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1995626/000123191926001595/0001231919-26-001595-index.htm"
+    },
+    {
+     "accession": "0001995626-23-000001",
+     "filed": "2023-10-05",
+     "form": "D",
+     "offered": 5239586,
+     "sold": 5239586,
+     "investors": 17,
+     "firstSale": "2023-09-19",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1995626/000199562623000001/0001995626-23-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1926185",
+   "name": "Siftwell Analytics, Inc.",
+   "city": "CHARLOTTE",
+   "state": "NC",
+   "entityType": "Corporation",
+   "yearOfInc": "2021",
+   "industry": "Other Technology",
+   "firstFiled": "2022-05-02",
+   "lastFiled": "2026-10-02",
+   "matureAtFirstFiling": false,
+   "inDirectory": true,
+   "filings": [
+    {
+     "accession": "0001926185-26-000004",
+     "filed": "2026-10-02",
+     "form": "D",
+     "offered": 2500000,
+     "sold": 1551300,
+     "investors": 4,
+     "firstSale": "2026-09-22",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1926185/000192618526000004/0001926185-26-000004-index.htm"
+    },
+    {
+     "accession": "0001926185-26-000003",
+     "filed": "2026-04-21",
+     "form": "D",
+     "offered": 104025,
+     "sold": 104025,
+     "investors": 4,
+     "firstSale": "2022-11-01",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1926185/000192618526000003/0001926185-26-000003-index.htm"
+    },
+    {
+     "accession": "0001926185-25-000004",
+     "filed": "2025-11-19",
+     "form": "D",
+     "offered": 3500000,
+     "sold": 3500000,
+     "investors": 9,
+     "firstSale": "2025-10-07",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1926185/000192618525000004/0001926185-25-000004-index.htm"
+    },
+    {
+     "accession": "0001926185-24-000001",
+     "filed": "2024-01-22",
+     "form": "D",
+     "offered": 4200000,
+     "sold": 4100000,
+     "investors": 6,
+     "firstSale": "2024-01-05",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1926185/000192618524000001/0001926185-24-000001-index.htm"
+    },
+    {
+     "accession": "0001926185-23-000003",
+     "filed": "2023-07-13",
+     "form": "D",
+     "offered": 4000000,
+     "sold": 75000,
+     "investors": 1,
+     "firstSale": "2023-07-10",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1926185/000192618523000003/0001926185-23-000003-index.htm"
+    },
+    {
+     "accession": "0001926185-22-000001",
+     "filed": "2022-05-02",
+     "form": "D",
+     "offered": 4000000,
+     "sold": 575000,
+     "investors": 9,
+     "firstSale": "2022-04-22",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1926185/000192618522000001/0001926185-22-000001-index.htm"
+    }
+   ]
+  },
   {
    "cik": "2157564",
    "name": "Bounce Systems, Inc.",
@@ -574,35 +718,6 @@
    ]
   },
   {
-   "cik": "2144169",
-   "name": "Pearl Crest LLC",
-   "city": "MOORESVILLE",
-   "state": "NC",
-   "entityType": "Limited Liability Company",
-   "yearOfInc": "2026",
-   "industry": "Other",
-   "firstFiled": "2026-07-10",
-   "lastFiled": "2026-07-10",
-   "matureAtFirstFiling": false,
-   "inDirectory": false,
-   "filings": [
-    {
-     "accession": "0002144169-26-000001",
-     "filed": "2026-07-10",
-     "form": "D",
-     "offered": null,
-     "sold": 650000,
-     "investors": 6,
-     "firstSale": "2026-06-26",
-     "exemptions": "06c",
-     "incSpan": "withinFiveYears",
-     "sic": "",
-     "businessCombination": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/2144169/000214416926000001/0002144169-26-000001-index.htm"
-    }
-   ]
-  },
-  {
    "cik": "2135680",
    "name": "North Carolina Cabinetry INC.",
    "city": "Charlotte",
@@ -784,78 +899,6 @@
      "sic": "",
      "businessCombination": false,
      "url": "https://www.sec.gov/Archives/edgar/data/2135299/000213529926000002/0002135299-26-000002-index.htm"
-    }
-   ]
-  },
-  {
-   "cik": "2133766",
-   "name": "Kona Wave M7 LLC",
-   "city": "MOORESVILLE",
-   "state": "NC",
-   "entityType": "Limited Liability Company",
-   "yearOfInc": "2026",
-   "industry": "Other",
-   "firstFiled": "2026-05-07",
-   "lastFiled": "2026-05-07",
-   "matureAtFirstFiling": false,
-   "inDirectory": false,
-   "filings": [
-    {
-     "accession": "0002133766-26-000001",
-     "filed": "2026-05-07",
-     "form": "D",
-     "offered": null,
-     "sold": 1155000,
-     "investors": 11,
-     "firstSale": "2026-04-30",
-     "exemptions": "06c",
-     "incSpan": "withinFiveYears",
-     "sic": "",
-     "businessCombination": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/2133766/000213376626000001/0002133766-26-000001-index.htm"
-    }
-   ]
-  },
-  {
-   "cik": "2049973",
-   "name": "Susquehanna Solar, LLC",
-   "city": "FORT MILL",
-   "state": "SC",
-   "entityType": "Limited Liability Company",
-   "yearOfInc": "2023",
-   "industry": "Other",
-   "firstFiled": "2024-12-27",
-   "lastFiled": "2026-05-05",
-   "matureAtFirstFiling": false,
-   "inDirectory": false,
-   "filings": [
-    {
-     "accession": "0002049973-26-000001",
-     "filed": "2026-05-05",
-     "form": "D",
-     "offered": 500000,
-     "sold": 500000,
-     "investors": 1,
-     "firstSale": "2026-04-29",
-     "exemptions": "06b",
-     "incSpan": "withinFiveYears",
-     "sic": "",
-     "businessCombination": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/2049973/000204997326000001/0002049973-26-000001-index.htm"
-    },
-    {
-     "accession": "0002049973-24-000001",
-     "filed": "2024-12-27",
-     "form": "D",
-     "offered": 3500000,
-     "sold": 2500000,
-     "investors": 2,
-     "firstSale": "2024-12-12",
-     "exemptions": "06b",
-     "incSpan": "withinFiveYears",
-     "sic": "",
-     "businessCombination": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/2049973/000204997324000001/0002049973-24-000001-index.htm"
     }
    ]
   },
@@ -1242,91 +1285,6 @@
    ]
   },
   {
-   "cik": "1926185",
-   "name": "Siftwell Analytics, Inc.",
-   "city": "CHARLOTTE",
-   "state": "NC",
-   "entityType": "Corporation",
-   "yearOfInc": "2021",
-   "industry": "Other Technology",
-   "firstFiled": "2022-05-02",
-   "lastFiled": "2026-04-21",
-   "matureAtFirstFiling": false,
-   "inDirectory": true,
-   "filings": [
-    {
-     "accession": "0001926185-26-000003",
-     "filed": "2026-04-21",
-     "form": "D",
-     "offered": 104025,
-     "sold": 104025,
-     "investors": 4,
-     "firstSale": "2022-11-01",
-     "exemptions": "06b",
-     "incSpan": "withinFiveYears",
-     "sic": "",
-     "businessCombination": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1926185/000192618526000003/0001926185-26-000003-index.htm"
-    },
-    {
-     "accession": "0001926185-25-000004",
-     "filed": "2025-11-19",
-     "form": "D",
-     "offered": 3500000,
-     "sold": 3500000,
-     "investors": 9,
-     "firstSale": "2025-10-07",
-     "exemptions": "06b",
-     "incSpan": "withinFiveYears",
-     "sic": "",
-     "businessCombination": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1926185/000192618525000004/0001926185-25-000004-index.htm"
-    },
-    {
-     "accession": "0001926185-24-000001",
-     "filed": "2024-01-22",
-     "form": "D",
-     "offered": 4200000,
-     "sold": 4100000,
-     "investors": 6,
-     "firstSale": "2024-01-05",
-     "exemptions": "06b",
-     "incSpan": "withinFiveYears",
-     "sic": "",
-     "businessCombination": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1926185/000192618524000001/0001926185-24-000001-index.htm"
-    },
-    {
-     "accession": "0001926185-23-000003",
-     "filed": "2023-07-13",
-     "form": "D",
-     "offered": 4000000,
-     "sold": 75000,
-     "investors": 1,
-     "firstSale": "2023-07-10",
-     "exemptions": "06b",
-     "incSpan": "withinFiveYears",
-     "sic": "",
-     "businessCombination": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1926185/000192618523000003/0001926185-23-000003-index.htm"
-    },
-    {
-     "accession": "0001926185-22-000001",
-     "filed": "2022-05-02",
-     "form": "D",
-     "offered": 4000000,
-     "sold": 575000,
-     "investors": 9,
-     "firstSale": "2022-04-22",
-     "exemptions": "06b",
-     "incSpan": "withinFiveYears",
-     "sic": "",
-     "businessCombination": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1926185/000192618522000001/0001926185-22-000001-index.htm"
-    }
-   ]
-  },
-  {
    "cik": "2128907",
    "name": "Placed PCI-1, LLC",
    "city": "CHARLOTTE",
@@ -1681,35 +1639,6 @@
      "sic": "",
      "businessCombination": false,
      "url": "https://www.sec.gov/Archives/edgar/data/1971839/000146137323000017/0001461373-23-000017-index.htm"
-    }
-   ]
-  },
-  {
-   "cik": "2106657",
-   "name": "YI Willow Lake 2, LLC",
-   "city": "CHARLOTTE",
-   "state": "NC",
-   "entityType": "Limited Liability Company",
-   "yearOfInc": "2025",
-   "industry": "Other",
-   "firstFiled": "2026-01-27",
-   "lastFiled": "2026-01-27",
-   "matureAtFirstFiling": false,
-   "inDirectory": false,
-   "filings": [
-    {
-     "accession": "0002106657-26-000001",
-     "filed": "2026-01-27",
-     "form": "D",
-     "offered": 513325,
-     "sold": 513325,
-     "investors": 18,
-     "firstSale": "2025-12-15",
-     "exemptions": "06b",
-     "incSpan": "withinFiveYears",
-     "sic": "",
-     "businessCombination": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/2106657/000210665726000001/0002106657-26-000001-index.htm"
     }
    ]
   },
@@ -2388,35 +2317,6 @@
    ]
   },
   {
-   "cik": "2059367",
-   "name": "Y INVESTMENTS SGPUSA, LLC",
-   "city": "CHARLOTTE",
-   "state": "NC",
-   "entityType": "Limited Liability Company",
-   "yearOfInc": "2023",
-   "industry": "Other",
-   "firstFiled": "2025-08-04",
-   "lastFiled": "2025-08-04",
-   "matureAtFirstFiling": false,
-   "inDirectory": false,
-   "filings": [
-    {
-     "accession": "0002059367-25-000002",
-     "filed": "2025-08-04",
-     "form": "D",
-     "offered": 769231,
-     "sold": 769231,
-     "investors": 18,
-     "firstSale": "2023-10-31",
-     "exemptions": "06b",
-     "incSpan": "withinFiveYears",
-     "sic": "",
-     "businessCombination": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/2059367/000205936725000002/0002059367-25-000002-index.htm"
-    }
-   ]
-  },
-  {
    "cik": "2059374",
    "name": "YI Fathead, LLC",
    "city": "CHARLOTTE",
@@ -2558,35 +2458,6 @@
      "sic": "",
      "businessCombination": false,
      "url": "https://www.sec.gov/Archives/edgar/data/2059366/000205937425000002/0002059374-25-000002-index.htm"
-    }
-   ]
-  },
-  {
-   "cik": "2059280",
-   "name": "YI Willow Lake, LLC",
-   "city": "CHARLOTTE",
-   "state": "NC",
-   "entityType": "Limited Liability Company",
-   "yearOfInc": "2024",
-   "industry": "Other",
-   "firstFiled": "2025-08-04",
-   "lastFiled": "2025-08-04",
-   "matureAtFirstFiling": false,
-   "inDirectory": false,
-   "filings": [
-    {
-     "accession": "0002059374-25-000005",
-     "filed": "2025-08-04",
-     "form": "D",
-     "offered": 1551984,
-     "sold": 1551984,
-     "investors": 35,
-     "firstSale": "2024-07-31",
-     "exemptions": "06b",
-     "incSpan": "withinFiveYears",
-     "sic": "",
-     "businessCombination": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/2059280/000205937425000005/0002059374-25-000005-index.htm"
     }
    ]
   },
@@ -5100,35 +4971,6 @@
    ]
   },
   {
-   "cik": "1995626",
-   "name": "Spakl Tech, Inc.",
-   "city": "Charlotte",
-   "state": "NC",
-   "entityType": "Corporation",
-   "yearOfInc": "2022",
-   "industry": "Other",
-   "firstFiled": "2023-10-05",
-   "lastFiled": "2023-10-05",
-   "matureAtFirstFiling": false,
-   "inDirectory": false,
-   "filings": [
-    {
-     "accession": "0001995626-23-000001",
-     "filed": "2023-10-05",
-     "form": "D",
-     "offered": 5239586,
-     "sold": 5239586,
-     "investors": 17,
-     "firstSale": "2023-09-19",
-     "exemptions": "06b",
-     "incSpan": "withinFiveYears",
-     "sic": "",
-     "businessCombination": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1995626/000199562623000001/0001995626-23-000001-index.htm"
-    }
-   ]
-  },
-  {
    "cik": "1994440",
    "name": "Linxy Inc.",
    "city": "CHARLOTTE",
@@ -7173,35 +7015,6 @@
      "sic": "",
      "businessCombination": false,
      "url": "https://www.sec.gov/Archives/edgar/data/1873841/000187384121000001/0001873841-21-000001-index.htm"
-    }
-   ]
-  },
-  {
-   "cik": "1872288",
-   "name": "Aspen Equity Partners, LP",
-   "city": "MOORESVILLE",
-   "state": "NC",
-   "entityType": "Limited Partnership",
-   "yearOfInc": "2021",
-   "industry": "Other",
-   "firstFiled": "2021-07-13",
-   "lastFiled": "2021-07-13",
-   "matureAtFirstFiling": false,
-   "inDirectory": false,
-   "filings": [
-    {
-     "accession": "0001872288-21-000001",
-     "filed": "2021-07-13",
-     "form": "D",
-     "offered": 9500000,
-     "sold": 8812000,
-     "investors": 52,
-     "firstSale": "2021-06-29",
-     "exemptions": "06c",
-     "incSpan": "withinFiveYears",
-     "sic": "",
-     "businessCombination": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1872288/000187228821000001/0001872288-21-000001-index.htm"
     }
    ]
   },
@@ -17510,35 +17323,6 @@
    ]
   },
   {
-   "cik": "1498145",
-   "name": "PARTNERS SOLUTIONS, LLC",
-   "city": "MOORESVILLE",
-   "state": "NC",
-   "entityType": "Limited Liability Company",
-   "yearOfInc": "2010",
-   "industry": "Other Health Care",
-   "firstFiled": "2010-08-04",
-   "lastFiled": "2010-08-04",
-   "matureAtFirstFiling": false,
-   "inDirectory": false,
-   "filings": [
-    {
-     "accession": "0001498145-10-000001",
-     "filed": "2010-08-04",
-     "form": "D",
-     "offered": 251250000,
-     "sold": 251250000,
-     "investors": 6,
-     "firstSale": "2010-04-15",
-     "exemptions": "06",
-     "incSpan": "withinFiveYears",
-     "sic": "",
-     "businessCombination": false,
-     "url": "https://www.sec.gov/Archives/edgar/data/1498145/000149814510000001/0001498145-10-000001-index.htm"
-    }
-   ]
-  },
-  {
    "cik": "1439953",
    "name": "USHIFU LLC",
    "city": "CHARLOTTE",
@@ -18364,6 +18148,36 @@
  ],
  "excluded": [
   {
+   "excludedBecause": "manual: sponsor vehicle: same managers as Kona Wave M7",
+   "cik": "2144169",
+   "name": "Pearl Crest LLC",
+   "city": "MOORESVILLE",
+   "state": "NC",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2026",
+   "industry": "Other",
+   "firstFiled": "2026-07-10",
+   "lastFiled": "2026-07-10",
+   "matureAtFirstFiling": false,
+   "inDirectory": false,
+   "filings": [
+    {
+     "accession": "0002144169-26-000001",
+     "filed": "2026-07-10",
+     "form": "D",
+     "offered": null,
+     "sold": 650000,
+     "investors": 6,
+     "firstSale": "2026-06-26",
+     "exemptions": "06c",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/2144169/000214416926000001/0002144169-26-000001-index.htm"
+    }
+   ]
+  },
+  {
    "excludedBecause": "professional practice",
    "cik": "1478192",
    "name": "Gateway Ambulatory Surgery Center, LLC",
@@ -18776,6 +18590,80 @@
    ]
   },
   {
+   "excludedBecause": "manual: sponsor vehicle: same four managers file a new single-purpose LLC every few months (see Pearl Crest)",
+   "cik": "2133766",
+   "name": "Kona Wave M7 LLC",
+   "city": "MOORESVILLE",
+   "state": "NC",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2026",
+   "industry": "Other",
+   "firstFiled": "2026-05-07",
+   "lastFiled": "2026-05-07",
+   "matureAtFirstFiling": false,
+   "inDirectory": false,
+   "filings": [
+    {
+     "accession": "0002133766-26-000001",
+     "filed": "2026-05-07",
+     "form": "D",
+     "offered": null,
+     "sold": 1155000,
+     "investors": 11,
+     "firstSale": "2026-04-30",
+     "exemptions": "06c",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/2133766/000213376626000001/0002133766-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "excludedBecause": "manual: solar project company",
+   "cik": "2049973",
+   "name": "Susquehanna Solar, LLC",
+   "city": "FORT MILL",
+   "state": "SC",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2023",
+   "industry": "Other",
+   "firstFiled": "2024-12-27",
+   "lastFiled": "2026-05-05",
+   "matureAtFirstFiling": false,
+   "inDirectory": false,
+   "filings": [
+    {
+     "accession": "0002049973-26-000001",
+     "filed": "2026-05-05",
+     "form": "D",
+     "offered": 500000,
+     "sold": 500000,
+     "investors": 1,
+     "firstSale": "2026-04-29",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/2049973/000204997326000001/0002049973-26-000001-index.htm"
+    },
+    {
+     "accession": "0002049973-24-000001",
+     "filed": "2024-12-27",
+     "form": "D",
+     "offered": 3500000,
+     "sold": 2500000,
+     "investors": 2,
+     "firstSale": "2024-12-12",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/2049973/000204997324000001/0002049973-24-000001-index.htm"
+    }
+   ]
+  },
+  {
    "excludedBecause": "public company",
    "cik": "2019804",
    "name": "Terrestrial Energy Inc. /DE/",
@@ -18846,6 +18734,36 @@
      "sic": "",
      "businessCombination": false,
      "url": "https://www.sec.gov/Archives/edgar/data/2050309/000205030925000003/0002050309-25-000003-index.htm"
+    }
+   ]
+  },
+  {
+   "excludedBecause": "manual: investment vehicle (Y Investments, Noah Yates)",
+   "cik": "2106657",
+   "name": "YI Willow Lake 2, LLC",
+   "city": "CHARLOTTE",
+   "state": "NC",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2025",
+   "industry": "Other",
+   "firstFiled": "2026-01-27",
+   "lastFiled": "2026-01-27",
+   "matureAtFirstFiling": false,
+   "inDirectory": false,
+   "filings": [
+    {
+     "accession": "0002106657-26-000001",
+     "filed": "2026-01-27",
+     "form": "D",
+     "offered": 513325,
+     "sold": 513325,
+     "investors": 18,
+     "firstSale": "2025-12-15",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/2106657/000210665726000001/0002106657-26-000001-index.htm"
     }
    ]
   },
@@ -18976,6 +18894,66 @@
      "sic": "",
      "businessCombination": false,
      "url": "https://www.sec.gov/Archives/edgar/data/1838860/000183886021000001/0001838860-21-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "excludedBecause": "manual: investment vehicle (Y Investments, Noah Yates)",
+   "cik": "2059367",
+   "name": "Y INVESTMENTS SGPUSA, LLC",
+   "city": "CHARLOTTE",
+   "state": "NC",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2023",
+   "industry": "Other",
+   "firstFiled": "2025-08-04",
+   "lastFiled": "2025-08-04",
+   "matureAtFirstFiling": false,
+   "inDirectory": false,
+   "filings": [
+    {
+     "accession": "0002059367-25-000002",
+     "filed": "2025-08-04",
+     "form": "D",
+     "offered": 769231,
+     "sold": 769231,
+     "investors": 18,
+     "firstSale": "2023-10-31",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/2059367/000205936725000002/0002059367-25-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "excludedBecause": "manual: investment vehicle (Y Investments, Noah Yates)",
+   "cik": "2059280",
+   "name": "YI Willow Lake, LLC",
+   "city": "CHARLOTTE",
+   "state": "NC",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2024",
+   "industry": "Other",
+   "firstFiled": "2025-08-04",
+   "lastFiled": "2025-08-04",
+   "matureAtFirstFiling": false,
+   "inDirectory": false,
+   "filings": [
+    {
+     "accession": "0002059374-25-000005",
+     "filed": "2025-08-04",
+     "form": "D",
+     "offered": 1551984,
+     "sold": 1551984,
+     "investors": 35,
+     "firstSale": "2024-07-31",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/2059280/000205937425000005/0002059374-25-000005-index.htm"
     }
    ]
   },
@@ -19768,6 +19746,36 @@
      "sic": "",
      "businessCombination": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1872999/000089552721000023/0000895527-21-000023-index.htm"
+    }
+   ]
+  },
+  {
+   "excludedBecause": "manual: pooled LP: 52 investors, run by a manager-of-manager",
+   "cik": "1872288",
+   "name": "Aspen Equity Partners, LP",
+   "city": "MOORESVILLE",
+   "state": "NC",
+   "entityType": "Limited Partnership",
+   "yearOfInc": "2021",
+   "industry": "Other",
+   "firstFiled": "2021-07-13",
+   "lastFiled": "2021-07-13",
+   "matureAtFirstFiling": false,
+   "inDirectory": false,
+   "filings": [
+    {
+     "accession": "0001872288-21-000001",
+     "filed": "2021-07-13",
+     "form": "D",
+     "offered": 9500000,
+     "sold": 8812000,
+     "investors": 52,
+     "firstSale": "2021-06-29",
+     "exemptions": "06c",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1872288/000187228821000001/0001872288-21-000001-index.htm"
     }
    ]
   },
@@ -22850,6 +22858,36 @@
      "sic": "",
      "businessCombination": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1503914/000150391410000001/0001503914-10-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "excludedBecause": "manual: capital-call vehicle ($251M with additional funding obligations)",
+   "cik": "1498145",
+   "name": "PARTNERS SOLUTIONS, LLC",
+   "city": "MOORESVILLE",
+   "state": "NC",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2010",
+   "industry": "Other Health Care",
+   "firstFiled": "2010-08-04",
+   "lastFiled": "2010-08-04",
+   "matureAtFirstFiling": false,
+   "inDirectory": false,
+   "filings": [
+    {
+     "accession": "0001498145-10-000001",
+     "filed": "2010-08-04",
+     "form": "D",
+     "offered": 251250000,
+     "sold": 251250000,
+     "investors": 6,
+     "firstSale": "2010-04-15",
+     "exemptions": "06",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1498145/000149814510000001/0001498145-10-000001-index.htm"
     }
    ]
   },

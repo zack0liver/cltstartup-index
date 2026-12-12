@@ -235,4 +235,51 @@ function parseDataSetLinks(html, origin) {
   return out.sort((a, b) => b.y - a.y || b.q - a.q);
 }
 
-module.exports = { normName, exclusionReason, inRegion, readZip, parseTSV, parseDate, parseAmount, buildFilings, isVehicle, toFeed, filingsFromFeed, mergeFilings, parseDataSetLinks };
+
+// ---- newer than the quarterly data sets ------------------------------------
+// EDGAR's daily company index (Archives/edgar/daily-index/<year>/QTR<n>/company.<yyyymmdd>.idx)
+// lists every filing by fixed-width columns. Returns the Form D and D/A lines.
+function parseCompanyIdx(text) {
+  const out = [];
+  for (const line of (text || '').split(/\r?\n/)) {
+    const m = line.match(/^(.+?)\s{2,}(D|D\/A)\s+(\d+)\s+(\d{8})\s+(edgar\/data\/\S+\.txt)\s*$/);
+    if (!m) continue;
+    const acc = m[5].split('/').pop().replace(/\.txt$/, '');
+    out.push({ name: m[1].trim(), form: m[2], cik: m[3], filed: m[4].slice(0, 4) + '-' + m[4].slice(4, 6) + '-' + m[4].slice(6), accession: acc,
+      xmlUrl: 'https://www.sec.gov/Archives/edgar/data/' + m[3] + '/' + acc.replace(/-/g, '') + '/primary_doc.xml' });
+  }
+  return out;
+}
+
+// A Form D's primary_doc.xml, turned into the same rows the quarterly data sets have,
+// so buildFilings treats both alike. filed and accession come from the daily index.
+function formDXmlTables(xml, filed, accession) {
+  const dec = v => v.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;|&#39;/g, "'");
+  const tag = (src, t) => { const m = (src || '').match(new RegExp('<' + t + '>([\\s\\S]*?)</' + t + '>')); return m ? dec(m[1].trim()) : ''; };
+  const all = (src, t) => [...(src || '').matchAll(new RegExp('<' + t + '>([\\s\\S]*?)</' + t + '>', 'g'))].map(m => dec(m[1].trim()));
+  const issuer = tag(xml, 'primaryIssuer'), addr = tag(issuer, 'issuerAddress'), yoi = tag(issuer, 'yearOfInc');
+  const offering = tag(xml, 'offeringData'), fund = tag(offering, 'investmentFundInfo');
+  const span = ['withinFiveYears', 'overFiveYears', 'yetToBeFormed'].find(t => tag(yoi, t) === 'true') || '';
+  const amt = v => v === '' ? '' : v;
+  const people = all(tag(xml, 'relatedPersonsList'), 'relatedPersonInfo').map(p => {
+    const rel = all(tag(p, 'relatedPersonRelationshipList'), 'relationship'), a = tag(p, 'relatedPersonAddress');
+    return { ACCESSIONNUMBER: accession, FIRSTNAME: tag(p, 'firstName'), LASTNAME: tag(p, 'lastName'), CITY: tag(a, 'city'), STATEORCOUNTRY: tag(a, 'stateOrCountry'),
+      RELATIONSHIP_1: rel[0] || '', RELATIONSHIP_2: rel[1] || '', RELATIONSHIP_3: rel[2] || '' };
+  });
+  return {
+    FORMDSUBMISSION: [{ ACCESSIONNUMBER: accession, FILING_DATE: filed, SUBMISSIONTYPE: tag(xml, 'submissionType'), TESTORLIVE: tag(xml, 'testOrLive') || 'LIVE', SIC_CODE: '' }],
+    ISSUERS: [{ ACCESSIONNUMBER: accession, IS_PRIMARYISSUER_FLAG: 'YES', CIK: tag(issuer, 'cik'), ENTITYNAME: tag(issuer, 'entityName'),
+      CITY: tag(addr, 'city'), STATEORCOUNTRY: tag(addr, 'stateOrCountry'), ENTITYTYPE: tag(issuer, 'entityType'),
+      YEAROFINC_VALUE_ENTERED: tag(yoi, 'value'), YEAROFINC_TIMESPAN_CHOICE: span }],
+    OFFERING: [{ ACCESSIONNUMBER: accession, INDUSTRYGROUPTYPE: tag(tag(offering, 'industryGroup'), 'industryGroupType'),
+      INVESTMENTFUNDTYPE: tag(fund, 'investmentFundType'), IS40ACT: tag(fund, 'is40Act') || 'false',
+      ISAMENDMENT: tag(offering, 'isAmendment') || 'false', SALE_DATE: tag(tag(offering, 'dateOfFirstSale'), 'value'),
+      TOTALOFFERINGAMOUNT: amt(tag(offering, 'totalOfferingAmount')), TOTALAMOUNTSOLD: amt(tag(offering, 'totalAmountSold')),
+      TOTALNUMBERALREADYINVESTED: tag(tag(offering, 'investors'), 'totalNumberAlreadyInvested'),
+      FEDERALEXEMPTIONS_ITEMS_LIST: all(tag(offering, 'federalExemptionsExclusions'), 'item').join(', '),
+      ISBUSINESSCOMBINATIONTRANS: tag(offering, 'isBusinessCombinationTransaction') || 'false' }],
+    RELATEDPERSONS: people
+  };
+}
+
+module.exports = { parseCompanyIdx, formDXmlTables, normName, exclusionReason, inRegion, readZip, parseTSV, parseDate, parseAmount, buildFilings, isVehicle, toFeed, filingsFromFeed, mergeFilings, parseDataSetLinks };

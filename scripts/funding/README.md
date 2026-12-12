@@ -9,8 +9,10 @@ keeps Charlotte-metro issuers (city lists for NC and SC in `config.json`), drops
     SEC_CONTACT="you@example.com" node scripts/funding/fetch.js --from 2008q1   # backfill
     node --test scripts/funding/test.js
 
-- **SEC_CONTACT** is required: the SEC blocks automated requests without a contact in the
-  User-Agent. In Actions it is the repository secret `SEC_CONTACT`. Never commit it.
+- **SEC_CONTACT** is required: the SEC blocks automated requests without a contact email in
+  the User-Agent. Pass it as an environment variable when running by hand; never commit it.
+  The weekly Action uses the repository secret `SEC_CONTACT` if one exists, and otherwise only
+  runs the tests (the feed is then refreshed by hand, at least once a quarter).
 - **What is skipped as a "vehicle":** investment-fund industry groups, anything with an
   investment-fund type or Investment Company Act flag, and names that read like property
   or fund deals (`vehicleNamePattern` in `config.json`). The count is in the feed as `vehiclesSkipped`.
@@ -40,9 +42,11 @@ keeps Charlotte-metro issuers (city lists for NC and SC in `config.json`), drops
 - **Flag, not filter:** `matureAtFirstFiling` marks companies already over five years old at their
   first Form D here. Many real startups (Finzly, T1V, Alpha Theory) raise first after year five.
 - **Lag:** the data sets publish after each quarter ends (Q3 covered through Sep 30; Q4 appears
-  in early 2027). Filings newer than the latest data set are not in the feed yet. The daily
-  EDGAR index (`Archives/edgar/daily-index/<year>/QTR<n>/company.<date>.idx`) lists them;
-  reading each filing's `primary_doc.xml` is the follow-up for same-week freshness.
+  in early 2027). For anything newer, each run reads the daily EDGAR index
+  (`Archives/edgar/daily-index/<year>/QTR<n>/company.<date>.idx`) and fetches the
+  `primary_doc.xml` of each Form D filed by a company already in the feed or named by CIK in
+  the directory (the index has no addresses, so new companies wait for their quarter's data
+  set). The feed records `dataSetsThrough` and `recentThrough`; `--no-recent` skips this step.
 - **Not in Form D:** investor names. Related persons (officers, directors) are in the data set
   but not yet in the feed.
 - **Temporary:** `data/funding.json` is a working copy of the NC startup list (Charlotte area) while the feed is

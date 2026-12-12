@@ -10,6 +10,7 @@
 //   node scripts/funding/fetch.js --dry-run       report, write nothing
 //   node scripts/funding/fetch.js --cache-dir d   reuse downloaded zips (development)
 //   node scripts/funding/fetch.js --directory f.csv   read the startup directory from a file
+//   node scripts/funding/fetch.js --no-recent     skip filings newer than the latest data set
 //   node scripts/funding/fetch.js --no-directory  skip it (development only: directory companies
 //                                                 that look public or like holding companies get excluded)
 //
@@ -31,6 +32,7 @@ const cacheDir = opt('--cache-dir');
 const from = opt('--from');
 const directoryFile = opt('--directory');
 const noDirectory = argv.includes('--no-directory');
+const noRecent = argv.includes('--no-recent');
 const pulseLib = require('../pulse/lib.js');
 const pulseConfig = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'pulse', 'config.json'), 'utf8'));
 const contact = process.env.SEC_CONTACT;
@@ -51,6 +53,20 @@ async function get(url, binary) {
     } catch (e) { lastErr = e; }
   }
   throw lastErr;
+}
+
+// '2026q3' -> '2026-09-30'
+function quarterEnd(key) {
+  const y = key.slice(0, 4), q = +key.slice(5);
+  return y + ['', '-03-31', '-06-30', '-09-30', '-12-31'][q];
+}
+// Weekdays after a date, up to yesterday (UTC).
+function weekdaysAfter(date) {
+  const out = [], d = new Date(date + 'T00:00:00Z'), end = new Date(); end.setUTCHours(0, 0, 0, 0);
+  for (d.setUTCDate(d.getUTCDate() + 1); d < end; d.setUTCDate(d.getUTCDate() + 1)) {
+    if (d.getUTCDay() % 6) out.push(d.toISOString().slice(0, 10));
+  }
+  return out;
 }
 
 async function zipFor(ds) {
@@ -95,14 +111,43 @@ async function zipFor(ds) {
   }
 
   let prev = null; try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) { /* first run */ }
-  const all = lib.mergeFilings(lib.filingsFromFeed(prev), fresh);
-  const { companies, excluded, vehiclesSkipped } = lib.toFeed(all, config, { publicCiks, directory, directoryCiks });
+  let all = lib.mergeFilings(lib.filingsFromFeed(prev), fresh);
+  const ctx = { publicCiks, directory, directoryCiks };
+
+  // Filings newer than the latest data set (the SEC publishes each quarter after it ends):
+  // the daily EDGAR index lists every Form D, but not where the issuer is, so only companies
+  // already in the feed or named by CIK in the directory are fetched. New companies appear
+  // when their quarter's data set comes out.
+  const dataSetsThrough = quarterEnd(sets[0].key);
+  let recentThrough = '';
+  if (!noRecent) {
+    const known = new Set([...lib.toFeed(all, config, ctx).companies.map(c => c.cik), ...directoryCiks]);
+    const have = new Set(all.map(f => f.accession));
+    let found = 0;
+    for (const day of weekdaysAfter(dataSetsThrough)) {
+      const q = 'QTR' + Math.ceil(+day.slice(5, 7) / 3);
+      let idx;
+      try { idx = await get('https://www.sec.gov/Archives/edgar/daily-index/' + day.slice(0, 4) + '/' + q + '/company.' + day.replace(/-/g, '') + '.idx'); }
+      catch (e) { if (/HTTP (403|404)/.test(e.message)) continue; throw e; }   // holidays have no index
+      recentThrough = day;
+      for (const line of lib.parseCompanyIdx(idx)) {
+        if (!known.has(line.cik) || have.has(line.accession)) continue;
+        const xml = await get(line.xmlUrl);
+        fresh.push(...lib.buildFilings(lib.formDXmlTables(xml, line.filed, line.accession), config));
+        have.add(line.accession); found++;
+      }
+    }
+    console.log('Daily index ' + dataSetsThrough + ' to ' + (recentThrough || '(none yet)') + ': ' + found + ' new filings from known companies');
+    all = lib.mergeFilings(lib.filingsFromFeed(prev), fresh);
+  }
+  const { companies, excluded, vehiclesSkipped } = lib.toFeed(all, config, ctx);
   const keys = new Set([...((prev && prev.quarters) || []), ...wanted.map(s => s.key)]);
   const quarters = [...keys].sort().reverse();
   const nFilings = companies.reduce((n, c) => n + c.filings.length, 0);
   console.log(companies.length + ' Charlotte-area companies, ' + nFilings + ' filings, ' + quarters.length + ' quarters; ' + excluded.length + ' public/holding companies excluded; ' + vehiclesSkipped + ' funds/property vehicles skipped this run');
 
-  const feed = { generated: new Date().toISOString(), source: 'SEC EDGAR Form D data sets', quarters, companies, excluded };
+  const feed = { generated: new Date().toISOString(), source: 'SEC EDGAR Form D data sets', quarters, dataSetsThrough,
+    recentThrough: recentThrough || (prev && prev.recentThrough) || '', companies, excluded };
   if (prev && JSON.stringify({ ...prev, generated: 0, vehiclesSkipped: 0 }) === JSON.stringify({ ...feed, generated: 0, vehiclesSkipped: 0 })) { console.log('Feed unchanged.'); return; }
   if (dryRun) { console.log('(dry run — nothing written)'); return; }
   fs.writeFileSync(OUT, JSON.stringify(feed, null, 1) + '\n');

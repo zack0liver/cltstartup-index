@@ -145,7 +145,6 @@
         <div class="max-w-2xl mx-auto flex flex-col gap-3">
             <div class="flex items-center justify-between gap-3 flex-wrap">
                 <div id="viewToggle"></div>
-                <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--muted);">Mockup · pick a layout</span>
             </div>
             <div id="listControls" class="flex items-center justify-between gap-3 flex-wrap">
                 <div id="windowToggle"></div>
@@ -222,7 +221,7 @@
         const sectorOf = c => SECTOR[c.industry] || 'Other';
 
         let companies = [], win = '12m', sector = 'All', query = '', sort = 'recent';
-        let view = 'companies', yearMetric = 'amount', selYear = null, dataThrough = '';
+        let view = 'companies', yearMetric = 'amount', selYear = null, dataThrough = '', latestFiled = '', recentThrough = '';
 
         const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
         function money(n) {
@@ -241,7 +240,9 @@
                 const feed = await fetch(FUNDING_JSON_URL + '?t=' + Date.now()).then(r => { if (!r.ok) throw new Error('feed ' + r.status); return r.json(); });
                 companies = feed.companies || [];
                 companies.forEach(c => { c._rounds = roundsOf(c); });
-                dataThrough = companies.reduce((m, c) => c.lastFiled > m ? c.lastFiled : m, '');
+                latestFiled = companies.reduce((m, c) => c.lastFiled > m ? c.lastFiled : m, '');
+                dataThrough = feed.dataSetsThrough || latestFiled;     // complete through here (the latest quarterly data set)
+                recentThrough = feed.recentThrough || '';             // newer filings, known companies only
                 PulseFilters.buildToggle('viewToggle', {
                     active: view,
                     options: [{ value: 'companies', label: 'Companies' }, { value: 'year', label: 'By year' }, { value: 'raises', label: 'Raises' }],
@@ -422,7 +423,7 @@
         function historyChart(c) {
             const rs = c._rounds.slice().reverse();                       // oldest first
             const t = d => new Date(d + 'T12:00:00Z').getTime();
-            const y1 = +dataThrough.slice(0, 4), y0 = Math.min(+rs[0].opened.slice(0, 4), y1 - 2);   // ends now; short histories pad backward
+            const y1 = +latestFiled.slice(0, 4), y0 = Math.min(+rs[0].opened.slice(0, 4), y1 - 2);   // ends now; short histories pad backward
             const start = Date.UTC(y0, 0, 1), end = Date.UTC(y1, 11, 31);
             const max = Math.max(...rs.map(r => r.sold || 0), 1);
             const biggest = rs.reduce((m, r) => (r.sold || 0) > (m.sold || 0) ? r : m, rs[0]), latest = rs[rs.length - 1];
@@ -474,7 +475,7 @@
         // ── Alternative B: the whole ecosystem, year by year ─────────────────────
         function niceMax(v) { const p = Math.pow(10, Math.floor(Math.log10(v || 1))); return [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map(m => m * p).find(m => m >= v) || 10 * p; }
         function renderYears() {
-            const lastYear = +dataThrough.slice(0, 4);
+            const lastYear = +latestFiled.slice(0, 4);
             const years = []; for (let y = 2009; y <= lastYear; y++) years.push(y);
             const byYear = {}; years.forEach(y => byYear[y] = { firstAmt: 0, retAmt: 0, first: new Set(), ret: new Set(), rows: [] });
             const inSector = c => sector === 'All' || sectorOf(c) === sector;
@@ -484,7 +485,7 @@
                 c._rounds.forEach(r => {
                     const y = +r.opened.slice(0, 4), b = byYear[y];
                     if (!b) return;
-                    if (y === (selYear || lastYear)) sectorCounts[sectorOf(c)] = (sectorCounts[sectorOf(c)] || 0) + 1;
+                    if (y === (selYear || lastYear)) (sectorCounts[sectorOf(c)] = sectorCounts[sectorOf(c)] || new Set()).add(c.cik);
                     if (!inSector(c)) return;
                     const first = r === oldest;
                     if (first) { b.firstAmt += r.sold || 0; b.first.add(c.cik); } else { b.retAmt += r.sold || 0; b.ret.add(c.cik); }
@@ -494,17 +495,17 @@
             years.forEach(y => { const b = byYear[y]; b.ret.forEach(k => { if (b.first.has(k)) b.ret.delete(k); }); });
             if (!selYear || !byYear[selYear]) selYear = lastYear;
 
-            // sector chips (counts = offerings in the selected year)
+            // sector chips (counts = companies raising in the selected year, as in the hero and tiles)
             const order = ['Tech', 'Health', 'Biotech', 'Energy', 'Manufacturing', 'Services', 'Consumer', 'Other'].filter(x => sectorCounts[x]);
-            const all = Object.values(sectorCounts).reduce((a, b) => a + b, 0);
+            const all = Object.values(sectorCounts).reduce((a, b) => a + b.size, 0);
             document.getElementById('sectorChips').innerHTML = ['All'].concat(order).map(x =>
-                `<button class="chip ${x === sector ? 'active' : ''}" data-s="${esc(x)}">${esc(x)}<span class="n">${x === 'All' ? all : sectorCounts[x]}</span></button>`).join('');
+                `<button class="chip ${x === sector ? 'active' : ''}" data-s="${esc(x)}">${esc(x)}<span class="n">${x === 'All' ? all : sectorCounts[x].size}</span></button>`).join('');
             document.querySelectorAll('#sectorChips .chip').forEach(btn => btn.onclick = () => { sector = btn.dataset.s; render(); });
 
             const val = (b, part) => yearMetric === 'amount' ? (part === 'first' ? b.firstAmt : b.retAmt) : (part === 'first' ? b.first.size : b.ret.size);
             const fmt = v => yearMetric === 'amount' ? money(v) : String(v);
             const top = niceMax(Math.max(...years.map(y => val(byYear[y], 'first') + val(byYear[y], 'ret')), 1));
-            const partial = dataThrough.slice(5) < '12-31';
+            const partial = dataThrough < lastYear + '-12-31';
             const grid = [0.5, 1].map(f => `<div class="absolute left-0 right-0" style="bottom: ${f * 100}%; border-top: 1px solid var(--grid);"><span class="absolute -top-2 -left-1 -translate-x-full text-[10px] font-semibold" style="color: var(--axis);">${esc(fmt(top * f))}</span></div>`).join('');
             const cols = years.map(y => {
                 const b = byYear[y], f = val(b, 'first'), rr = val(b, 'ret');
@@ -526,7 +527,7 @@
             const amounts = rows.map(x => x.r.sold || 0).filter(Boolean).sort((p, q) => p - q);
             const median = amounts.length ? amounts[Math.floor(amounts.length / 2)] : null;
             const companiesN = b.first.size + b.ret.size;
-            const throughLabel = partial && selYear === lastYear ? ' · through ' + fmtDate(dataThrough) : '';
+            const throughLabel = partial && selYear === lastYear ? ' · complete through ' + fmtDate(dataThrough) : '';
 
             document.getElementById('heroRaised').textContent = money(b.firstAmt + b.retAmt);
             document.getElementById('heroCompanies').textContent = companiesN;
@@ -543,7 +544,7 @@
                 <div class="relative ml-10" style="height: 180px; margin-top: 22px;">${grid}<div class="absolute inset-0 flex items-end gap-0.5">${cols}</div></div>
                 <div class="ml-10" style="border-top: 1.5px solid var(--border);"></div>
                 <div class="ml-10 flex gap-0.5 mt-1">${xl}</div>
-                ${partial ? `<p class="text-[11px] font-medium mt-2 ml-10" style="color: var(--muted);">* ${lastYear} through ${esc(fmtDate(dataThrough))}; the SEC publishes each quarter’s data after it ends.</p>` : ''}
+                ${partial ? `<p class="text-[11px] font-medium mt-2 ml-10" style="color: var(--muted);">* ${lastYear} complete through ${esc(fmtDate(dataThrough))}; the SEC publishes each quarter’s data after it ends.${recentThrough > dataThrough ? ` Later filings, through ${esc(fmtDate(recentThrough))}, are included only for companies already listed.` : ''}</p>` : ''}
             </div>
 
             <div class="flex items-baseline justify-between mt-8 mb-3">

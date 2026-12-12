@@ -85,6 +85,46 @@
       "cik": "2050309",
       "name": "Links Car Wash, LLC",
       "why": "car wash, not a startup"
+    },
+    {
+      "cik": "2133766",
+      "name": "Kona Wave M7 LLC",
+      "why": "sponsor vehicle: same four managers file a new single-purpose LLC every few months (see Pearl Crest)"
+    },
+    {
+      "cik": "2144169",
+      "name": "Pearl Crest LLC",
+      "why": "sponsor vehicle: same managers as Kona Wave M7"
+    },
+    {
+      "cik": "2059280",
+      "name": "YI Willow Lake, LLC",
+      "why": "investment vehicle (Y Investments, Noah Yates)"
+    },
+    {
+      "cik": "2106657",
+      "name": "YI Willow Lake 2, LLC",
+      "why": "investment vehicle (Y Investments, Noah Yates)"
+    },
+    {
+      "cik": "2059367",
+      "name": "Y INVESTMENTS SGPUSA, LLC",
+      "why": "investment vehicle (Y Investments, Noah Yates)"
+    },
+    {
+      "cik": "1872288",
+      "name": "Aspen Equity Partners, LP",
+      "why": "pooled LP: 52 investors, run by a manager-of-manager"
+    },
+    {
+      "cik": "1498145",
+      "name": "PARTNERS SOLUTIONS, LLC",
+      "why": "capital-call vehicle ($251M with additional funding obligations)"
+    },
+    {
+      "cik": "2049973",
+      "name": "Susquehanna Solar, LLC",
+      "why": "solar project company"
     }
   ],
   "practicePattern": "\\b(PLLC|P\\.?C\\.?|P\\.?A\\.?)\\s*$|surgery center|anesthesia",
