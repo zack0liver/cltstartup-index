@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T05:56:25.598Z",
+ "generated": "2026-12-12T20:51:13.296Z",
  "source": "SEC EDGAR Form D data sets",
  "quarters": [
   "2026q3",
@@ -84,6 +84,7 @@
   {
    "cik": "1995626",
    "name": "Spakl Tech, Inc.",
+   "displayName": "Craftwork",
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -92,7 +93,7 @@
    "firstFiled": "2023-10-05",
    "lastFiled": "2026-11-18",
    "matureAtFirstFiling": false,
-   "inDirectory": false,
+   "inDirectory": true,
    "filings": [
     {
      "accession": "0001231919-26-001595",
@@ -106,6 +107,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "dba": [
+      "Craftwork"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1995626/000123191926001595/0001231919-26-001595-index.htm"
     },
     {
@@ -127,6 +131,10 @@
   {
    "cik": "1926185",
    "name": "Siftwell Analytics, Inc.",
+   "alsoKnownAs": [
+    "Periscope Health Analytics, Inc.",
+    "Integrated Health Research, Inc."
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -163,6 +171,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Periscope Health Analytics, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1926185/000192618526000003/0001926185-26-000003-index.htm"
     },
     {
@@ -177,6 +188,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Periscope Health Analytics, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1926185/000192618525000004/0001926185-25-000004-index.htm"
     },
     {
@@ -191,6 +205,10 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Integrated Health Research, Inc.",
+      "Periscope Health Analytics, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1926185/000192618524000001/0001926185-24-000001-index.htm"
     },
     {
@@ -205,6 +223,10 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Integrated Health Research, Inc.",
+      "Periscope Health Analytics, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1926185/000192618523000003/0001926185-23-000003-index.htm"
     },
     {
@@ -219,6 +241,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Integrated Health Research, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1926185/000192618522000001/0001926185-22-000001-index.htm"
     }
    ]
@@ -426,6 +451,9 @@
   {
    "cik": "2149977",
    "name": "Florence Corp.",
+   "alsoKnownAs": [
+    "Moxie CLT, Inc."
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -448,6 +476,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Moxie CLT, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/2149977/000214997726000002/0002149977-26-000002-index.htm"
     }
    ]
@@ -515,8 +546,7 @@
    "name": "Fifth Asset, Inc.",
    "displayName": "Monetary",
    "alsoKnownAs": [
-    "DebtBook",
-    "Fifth Asset"
+    "DebtBook"
    ],
    "city": "CHARLOTTE",
    "state": "NC",
@@ -749,6 +779,10 @@
   {
    "cik": "1730363",
    "name": "Skipper Pets, Inc.",
+   "alsoKnownAs": [
+    "Waggle Co",
+    "The Waggle Company, L.L.C."
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -771,6 +805,9 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Waggle Co"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1730363/000173036326000001/0001730363-26-000001-index.htm"
     },
     {
@@ -785,6 +822,9 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Waggle Co"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1730363/000173036325000003/0001730363-25-000003-index.htm"
     },
     {
@@ -799,6 +839,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Waggle Co"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1730363/000173036322000004/0001730363-22-000004-index.htm"
     },
     {
@@ -813,6 +856,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "The Waggle Company, L.L.C."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1730363/000173036318000002/0001730363-18-000002-index.htm"
     },
     {
@@ -827,6 +873,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "The Waggle Company, L.L.C."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1730363/000173036318000001/0001730363-18-000001-index.htm"
     }
    ]
@@ -934,6 +983,9 @@
   {
    "cik": "1999250",
    "name": "Finzly, Inc.",
+   "alsoKnownAs": [
+    "Swapstech Incorporated"
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -956,6 +1008,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Swapstech Incorporated"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1999250/000199925026000004/0001999250-26-000004-index.htm"
     },
     {
@@ -970,6 +1025,9 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Swapstech Incorporated"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1999250/000195986123000002/0001959861-23-000002-index.htm"
     }
    ]
@@ -1006,6 +1064,10 @@
   {
    "cik": "1731695",
    "name": "InfraSight Software Corp",
+   "alsoKnownAs": [
+    "Cloud Pricing Services, Inc.",
+    "Carolina Cloud Exchange Inc"
+   ],
    "city": "HUNTERSVILLE",
    "state": "NC",
    "entityType": "Corporation",
@@ -1028,6 +1090,10 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Cloud Pricing Services, Inc.",
+      "Carolina Cloud Exchange Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1731695/000173169526000002/0001731695-26-000002-index.htm"
     },
     {
@@ -1042,6 +1108,10 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Cloud Pricing Services, Inc.",
+      "Carolina Cloud Exchange Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1731695/000173169526000001/0001731695-26-000001-index.htm"
     },
     {
@@ -1056,6 +1126,10 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Cloud Pricing Services, Inc.",
+      "Carolina Cloud Exchange Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1731695/000173169525000006/0001731695-25-000006-index.htm"
     },
     {
@@ -1070,6 +1144,10 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Cloud Pricing Services, Inc.",
+      "Carolina Cloud Exchange Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1731695/000173169525000005/0001731695-25-000005-index.htm"
     },
     {
@@ -1084,6 +1162,10 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Cloud Pricing Services, Inc.",
+      "Carolina Cloud Exchange Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1731695/000173169525000004/0001731695-25-000004-index.htm"
     },
     {
@@ -1098,6 +1180,10 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Cloud Pricing Services, Inc.",
+      "Carolina Cloud Exchange Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1731695/000173169525000003/0001731695-25-000003-index.htm"
     },
     {
@@ -1112,6 +1198,10 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Cloud Pricing Services, Inc.",
+      "Carolina Cloud Exchange Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1731695/000173169524000003/0001731695-24-000003-index.htm"
     },
     {
@@ -1126,6 +1216,10 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Cloud Pricing Services, Inc.",
+      "Carolina Cloud Exchange Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1731695/000173169524000002/0001731695-24-000002-index.htm"
     },
     {
@@ -1140,6 +1234,10 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Cloud Pricing Services, Inc.",
+      "Carolina Cloud Exchange Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1731695/000173169524000001/0001731695-24-000001-index.htm"
     },
     {
@@ -1154,6 +1252,10 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Cloud Pricing Services, Inc.",
+      "Carolina Cloud Exchange Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1731695/000173169523000003/0001731695-23-000003-index.htm"
     },
     {
@@ -1168,6 +1270,10 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Cloud Pricing Services, Inc.",
+      "Carolina Cloud Exchange Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1731695/000173169523000002/0001731695-23-000002-index.htm"
     },
     {
@@ -1182,6 +1288,10 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Cloud Pricing Services, Inc.",
+      "Carolina Cloud Exchange Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1731695/000173169523000001/0001731695-23-000001-index.htm"
     },
     {
@@ -1196,6 +1306,10 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Cloud Pricing Services, Inc.",
+      "Carolina Cloud Exchange Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1731695/000173169522000004/0001731695-22-000004-index.htm"
     },
     {
@@ -1210,6 +1324,10 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Cloud Pricing Services, Inc.",
+      "Carolina Cloud Exchange Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1731695/000173169522000003/0001731695-22-000003-index.htm"
     },
     {
@@ -1224,6 +1342,10 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Cloud Pricing Services, Inc.",
+      "Carolina Cloud Exchange Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1731695/000173169521000007/0001731695-21-000007-index.htm"
     },
     {
@@ -1238,6 +1360,10 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Cloud Pricing Services, Inc.",
+      "Carolina Cloud Exchange Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1731695/000173169521000006/0001731695-21-000006-index.htm"
     },
     {
@@ -1252,6 +1378,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Carolina Cloud Exchange Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1731695/000173169521000002/0001731695-21-000002-index.htm"
     },
     {
@@ -1502,6 +1631,9 @@
   {
    "cik": "1971026",
    "name": "Lucem Health, Inc.",
+   "alsoKnownAs": [
+    "Lightning Bolt Holdings, Inc."
+   ],
    "city": "DAVIDSON",
    "state": "NC",
    "entityType": "Corporation",
@@ -1552,6 +1684,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Lightning Bolt Holdings, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1971026/000197102623000001/0001971026-23-000001-index.htm"
     }
    ]
@@ -2493,6 +2628,9 @@
   {
    "cik": "1970342",
    "name": "Foro Holdings, Inc.",
+   "alsoKnownAs": [
+    "Fintag Holdings, LLC"
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -2515,6 +2653,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Fintag Holdings, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1970342/000197034225000003/0001970342-25-000003-index.htm"
     },
     {
@@ -2536,6 +2677,10 @@
   {
    "cik": "2018311",
    "name": "CRC Insurance Aggregator, L.P.",
+   "alsoKnownAs": [
+    "TIH Insurance Aggregator, L.P.",
+    "Panther Aggregator, L.P."
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Limited Partnership",
@@ -2558,6 +2703,10 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "TIH Insurance Aggregator, L.P.",
+      "Panther Aggregator, L.P."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/2018311/000201831125000002/0002018311-25-000002-index.htm"
     }
    ]
@@ -2565,6 +2714,10 @@
   {
    "cik": "2018331",
    "name": "CRC Management Aggregator, L.P.",
+   "alsoKnownAs": [
+    "TIH Management Aggregator, L.P.",
+    "Panther Management Aggregator, L.P."
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Limited Partnership",
@@ -2587,6 +2740,10 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "TIH Management Aggregator, L.P.",
+      "Panther Management Aggregator, L.P."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/2018331/000201833125000002/0002018331-25-000002-index.htm"
     },
     {
@@ -2601,6 +2758,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Panther Management Aggregator, L.P."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/2018331/000203344524000003/0002033445-24-000003-index.htm"
     }
    ]
@@ -2896,6 +3056,10 @@
   {
    "cik": "1814915",
    "name": "Momtech Inc.",
+   "alsoKnownAs": [
+    "Alto Corporation",
+    "MOMI Brands, Inc."
+   ],
    "city": "MATTHEWS",
    "state": "NC",
    "entityType": "Corporation",
@@ -2918,6 +3082,10 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Alto Corporation",
+      "MOMI Brands, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1814915/000181491525000003/0001814915-25-000003-index.htm"
     },
     {
@@ -2932,6 +3100,10 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Alto Corporation",
+      "MOMI Brands, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1814915/000181491524000002/0001814915-24-000002-index.htm"
     },
     {
@@ -2946,6 +3118,10 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Alto Corporation",
+      "MOMI Brands, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1814915/000181491524000001/0001814915-24-000001-index.htm"
     },
     {
@@ -2960,6 +3136,10 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Alto Corporation",
+      "MOMI Brands, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1814915/000181491523000002/0001814915-23-000002-index.htm"
     }
    ]
@@ -3025,6 +3205,9 @@
   {
    "cik": "2053942",
    "name": "Frenos Inc.",
+   "alsoKnownAs": [
+    "Vybee Inc."
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -3047,6 +3230,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Vybee Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/2053942/000205394225000001/0002053942-25-000001-index.htm"
     }
    ]
@@ -3126,6 +3312,9 @@
   {
    "cik": "1985790",
    "name": "Petfolk Inc.",
+   "alsoKnownAs": [
+    "One Vet Inc."
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -3148,6 +3337,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "One Vet Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1985790/000198579024000001/0001985790-24-000001-index.htm"
     },
     {
@@ -3162,6 +3354,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "One Vet Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1985790/000198579023000001/0001985790-23-000001-index.htm"
     }
    ]
@@ -5276,6 +5471,10 @@
   {
    "cik": "1773954",
    "name": "Boomerang Water, LLC",
+   "alsoKnownAs": [
+    "WatergenX, LLC",
+    "Bioforge, LLC"
+   ],
    "city": "Davidson",
    "state": "NC",
    "entityType": "Limited Liability Company",
@@ -5298,6 +5497,10 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "WatergenX, LLC",
+      "Bioforge, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1773954/000177395423000001/0001773954-23-000001-index.htm"
     },
     {
@@ -5312,6 +5515,10 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "WatergenX, LLC",
+      "Bioforge, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1773954/000177395422000001/0001773954-22-000001-index.htm"
     },
     {
@@ -5326,6 +5533,10 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "WatergenX, LLC",
+      "Bioforge, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1773954/000177395421000002/0001773954-21-000002-index.htm"
     },
     {
@@ -5340,6 +5551,10 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "WatergenX, LLC",
+      "Bioforge, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1773954/000177395421000001/0001773954-21-000001-index.htm"
     },
     {
@@ -5354,6 +5569,10 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "WatergenX, LLC",
+      "Bioforge, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1773954/000177395419000002/0001773954-19-000002-index.htm"
     }
    ]
@@ -5453,9 +5672,9 @@
    "entityType": "Corporation",
    "yearOfInc": "",
    "industry": "Other Banking and Financial Services",
-   "firstFiled": "2023-04-03",
+   "firstFiled": "2014-04-14",
    "lastFiled": "2023-04-03",
-   "matureAtFirstFiling": true,
+   "matureAtFirstFiling": false,
    "inDirectory": true,
    "filings": [
     {
@@ -5471,6 +5690,34 @@
      "sic": "",
      "businessCombination": false,
      "url": "https://www.sec.gov/Archives/edgar/data/1605339/000160533923000003/0001605339-23-000003-index.htm"
+    },
+    {
+     "accession": "0001605339-15-000004",
+     "filed": "2015-02-03",
+     "form": "D",
+     "offered": 3000000,
+     "sold": 1500000,
+     "investors": 5,
+     "firstSale": "2015-01-19",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1605339/000160533915000004/0001605339-15-000004-index.htm"
+    },
+    {
+     "accession": "0001605339-14-000001",
+     "filed": "2014-04-14",
+     "form": "D",
+     "offered": 3123543,
+     "sold": 3123543,
+     "investors": 11,
+     "firstSale": "2014-03-28",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/1605339/000160533914000001/0001605339-14-000001-index.htm"
     }
    ]
   },
@@ -5794,6 +6041,9 @@
   {
    "cik": "1950987",
    "name": "MOVES Managed Services, Inc.",
+   "alsoKnownAs": [
+    "Mobile Veterinary Specialists Inc."
+   ],
    "city": "DAVIDSON",
    "state": "NC",
    "entityType": "Corporation",
@@ -5816,6 +6066,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Mobile Veterinary Specialists Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1950987/000123994422000002/0001239944-22-000002-index.htm"
     }
    ]
@@ -6716,6 +6969,9 @@
   {
    "cik": "1709913",
    "name": "Sleepme Inc.",
+   "alsoKnownAs": [
+    "Kryo, LLC"
+   ],
    "city": "MOORESVILLE",
    "state": "NC",
    "entityType": "Corporation",
@@ -6738,6 +6994,9 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Kryo, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1709913/000170991322000002/0001709913-22-000002-index.htm"
     },
     {
@@ -6989,9 +7248,6 @@
    "cik": "1873841",
    "name": "Anduin Inc.",
    "displayName": "Aiwyn",
-   "alsoKnownAs": [
-    "Anduin"
-   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -7021,6 +7277,9 @@
   {
    "cik": "1871219",
    "name": "Hatch Compliance, Inc.",
+   "alsoKnownAs": [
+    "Hatch Consulting, LLC"
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -7043,6 +7302,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Hatch Consulting, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1871219/000187121921000001/0001871219-21-000001-index.htm"
     }
    ]
@@ -7207,6 +7469,9 @@
   {
    "cik": "1625784",
    "name": "Payzer Holdings, Inc.",
+   "alsoKnownAs": [
+    "Just Push Pay Holdings, Inc."
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -7229,6 +7494,9 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Just Push Pay Holdings, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1625784/000162578421000001/0001625784-21-000001-index.htm"
     },
     {
@@ -7243,6 +7511,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Just Push Pay Holdings, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1625784/000162578418000002/0001625784-18-000002-index.htm"
     },
     {
@@ -7257,6 +7528,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Just Push Pay Holdings, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1625784/000162578418000001/0001625784-18-000001-index.htm"
     },
     {
@@ -7271,6 +7545,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Just Push Pay Holdings, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1625784/000162578416000004/0001625784-16-000004-index.htm"
     },
     {
@@ -7537,6 +7814,9 @@
   {
    "cik": "1743603",
    "name": "Rent Ready Holdings, Inc.",
+   "alsoKnownAs": [
+    "ServiceAll Holdings, Inc."
+   ],
    "city": "Charlotte",
    "state": "NC",
    "entityType": "Corporation",
@@ -7559,6 +7839,9 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "ServiceAll Holdings, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1743603/000174360321000001/0001743603-21-000001-index.htm"
     },
     {
@@ -7573,6 +7856,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "ServiceAll Holdings, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1743603/000146137318000034/0001461373-18-000034-index.htm"
     }
    ]
@@ -9106,7 +9392,7 @@
    "firstFiled": "2016-11-14",
    "lastFiled": "2019-12-10",
    "matureAtFirstFiling": false,
-   "inDirectory": false,
+   "inDirectory": true,
    "filings": [
     {
      "accession": "0001461373-19-000067",
@@ -9155,6 +9441,9 @@
   {
    "cik": "1785036",
    "name": "Carolina CannaTech LLC",
+   "alsoKnownAs": [
+    "M&H Extractions of the Carlinas LLC"
+   ],
    "city": "Charlotte",
    "state": "NC",
    "entityType": "Limited Liability Company",
@@ -9177,6 +9466,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "M&H Extractions of the Carlinas LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1785036/000120919119057414/0001209191-19-057414-index.htm"
     }
    ]
@@ -9488,6 +9780,9 @@
   {
    "cik": "1634594",
    "name": "Stratifyd, Inc.",
+   "alsoKnownAs": [
+    "Taste Analytics Inc."
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -9510,6 +9805,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Taste Analytics Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1634594/000163459419000003/0001634594-19-000003-index.htm"
     },
     {
@@ -9524,6 +9822,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Taste Analytics Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1634594/000163459419000002/0001634594-19-000002-index.htm"
     },
     {
@@ -9538,6 +9839,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Taste Analytics Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1634594/000163459418000001/0001634594-18-000001-index.htm"
     },
     {
@@ -9552,6 +9856,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Taste Analytics Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1634594/000158641617000002/0001586416-17-000002-index.htm"
     },
     {
@@ -9566,6 +9873,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Taste Analytics Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1634594/000138296316000146/0001382963-16-000146-index.htm"
     },
     {
@@ -9580,6 +9890,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Taste Analytics Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1634594/000138296315000090/0001382963-15-000090-index.htm"
     },
     {
@@ -9594,6 +9907,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Taste Analytics Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1634594/000163459415000001/0001634594-15-000001-index.htm"
     }
    ]
@@ -10665,6 +10981,9 @@
   {
    "cik": "1553431",
    "name": "SmartSky Networks, LLC",
+   "alsoKnownAs": [
+    "Jetpool Ventures, LLC"
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Limited Liability Company",
@@ -10687,6 +11006,9 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Jetpool Ventures, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1553431/000155343118000001/0001553431-18-000001-index.htm"
     },
     {
@@ -10701,6 +11023,9 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Jetpool Ventures, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1553431/000155343117000003/0001553431-17-000003-index.htm"
     },
     {
@@ -10715,6 +11040,9 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Jetpool Ventures, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1553431/000155343117000002/0001553431-17-000002-index.htm"
     },
     {
@@ -10729,6 +11057,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Jetpool Ventures, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1553431/000155343115000001/0001553431-15-000001-index.htm"
     },
     {
@@ -10743,6 +11074,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Jetpool Ventures, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1553431/000155343114000002/0001553431-14-000002-index.htm"
     },
     {
@@ -10757,6 +11091,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Jetpool Ventures, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1553431/000155343114000001/0001553431-14-000001-index.htm"
     },
     {
@@ -10771,6 +11108,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Jetpool Ventures, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1553431/000155343113000001/0001553431-13-000001-index.htm"
     },
     {
@@ -10785,6 +11125,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Jetpool Ventures, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1553431/000155343112000001/0001553431-12-000001-index.htm"
     }
    ]
@@ -11512,6 +11855,9 @@
   {
    "cik": "1594329",
    "name": "Passport Labs, Inc.",
+   "alsoKnownAs": [
+    "PassportParking, Inc."
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -11534,6 +11880,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "PassportParking, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1594329/000159432917000002/0001594329-17-000002-index.htm"
     },
     {
@@ -11714,6 +12063,9 @@
   {
    "cik": "1623325",
    "name": "Blue Blaze Brewing, Inc.",
+   "alsoKnownAs": [
+    "AT Brewing Company Inc."
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -11736,6 +12088,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "AT Brewing Company Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1623325/000162332517000002/0001623325-17-000002-index.htm"
     },
     {
@@ -11750,6 +12105,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "AT Brewing Company, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1623325/000162332514000001/0001623325-14-000001-index.htm"
     }
    ]
@@ -12116,6 +12474,9 @@
   {
    "cik": "1683827",
    "name": "Good Kitchen, LLC",
+   "alsoKnownAs": [
+    "modpaleo, LLC"
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Limited Liability Company",
@@ -12138,6 +12499,9 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "modpaleo, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1683827/000168382717000001/0001683827-17-000001-index.htm"
     },
     {
@@ -12152,6 +12516,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "modpaleo, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1683827/000168382716000001/0001683827-16-000001-index.htm"
     }
    ]
@@ -12330,6 +12697,9 @@
   {
    "cik": "1701517",
    "name": "International Agriculture Group, LLC",
+   "alsoKnownAs": [
+    "IAG NewCo, LLC"
+   ],
    "city": "MOORESVILLE",
    "state": "NC",
    "entityType": "Limited Liability Company",
@@ -12352,6 +12722,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "IAG NewCo, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1701517/000170151717000001/0001701517-17-000001-index.htm"
     }
    ]
@@ -12835,6 +13208,9 @@
   {
    "cik": "1550135",
    "name": "Niyato Industries, Inc.",
+   "alsoKnownAs": [
+    "Walter Management Inc."
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -12857,6 +13233,9 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Walter Management Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1550135/000155013516000002/0001550135-16-000002-index.htm"
     },
     {
@@ -12871,6 +13250,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Walter Management Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1550135/000155013512000001/0001550135-12-000001-index.htm"
     }
    ]
@@ -12936,6 +13318,9 @@
   {
    "cik": "1675483",
    "name": "Levvel, LLC",
+   "alsoKnownAs": [
+    "Latta Partners LLC"
+   ],
    "city": "Charlotte",
    "state": "NC",
    "entityType": "Limited Liability Company",
@@ -12958,6 +13343,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Latta Partners LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1675483/000120919116123883/0001209191-16-123883-index.htm"
     }
    ]
@@ -13311,6 +13699,9 @@
   {
    "cik": "1661172",
    "name": "Group 6 Holdings, Inc",
+   "alsoKnownAs": [
+    "Torque Power, Inc."
+   ],
    "city": "DENVER",
    "state": "NC",
    "entityType": "Corporation",
@@ -13333,6 +13724,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Torque Power, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1661172/000166117215000003/0001661172-15-000003-index.htm"
     }
    ]
@@ -13743,6 +14137,9 @@
   {
    "cik": "1645484",
    "name": "Remodeez LLC",
+   "alsoKnownAs": [
+    "Stankz LLC"
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Limited Liability Company",
@@ -13765,6 +14162,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Stankz LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1645484/000164548415000001/0001645484-15-000001-index.htm"
     }
    ]
@@ -13772,6 +14172,9 @@
   {
    "cik": "1644799",
    "name": "Greater Gaston Endoscopy Center, LLC",
+   "alsoKnownAs": [
+    "Greater Gaston Center, LLC"
+   ],
    "city": "GASTONIA",
    "state": "NC",
    "entityType": "Limited Liability Company",
@@ -13794,6 +14197,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Greater Gaston Center, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1644799/000164479915000001/0001644799-15-000001-index.htm"
     }
    ]
@@ -14291,6 +14697,9 @@
   {
    "cik": "1339021",
    "name": "iVerify.US Inc",
+   "alsoKnownAs": [
+    "Interactive Business Solutions, Inc."
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -14313,6 +14722,9 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Interactive Business Solutions, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1339021/000133902114000004/0001339021-14-000004-index.htm"
     }
    ]
@@ -14796,6 +15208,10 @@
   {
    "cik": "1499272",
    "name": "Conclusive Analytics, Inc.",
+   "alsoKnownAs": [
+    "Mailnet Services, Inc.",
+    "Conclusive Marketing, Inc."
+   ],
    "city": "Charlotte",
    "state": "NC",
    "entityType": "Corporation",
@@ -14818,6 +15234,10 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Mailnet Services, Inc.",
+      "Conclusive Marketing, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1499272/000149927213000003/0001499272-13-000003-index.htm"
     },
     {
@@ -14832,6 +15252,9 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Conclusive Marketing, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1499272/000149927212000001/0001499272-12-000001-index.htm"
     },
     {
@@ -14846,6 +15269,9 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Conclusive Marketing, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1499272/000149927211000005/0001499272-11-000005-index.htm"
     }
    ]
@@ -16172,6 +16598,9 @@
   {
    "cik": "1545805",
    "name": "HVM L.L.C.",
+   "alsoKnownAs": [
+    "Homestead Village Management LLC"
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Limited Liability Company",
@@ -16194,6 +16623,9 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Homestead Village Management LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1545805/000114036112019854/0001140361-12-019854-index.htm"
     }
    ]
@@ -17095,6 +17527,9 @@
   {
    "cik": "1125755",
    "name": "SCENTAIR TECHNOLOGIES INC",
+   "alsoKnownAs": [
+    "Fragrance Technologies, Inc."
+   ],
    "city": "Charlotte",
    "state": "NC",
    "entityType": "Corporation",
@@ -17117,6 +17552,9 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Fragrance Technologies, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1125755/000112575511000001/0001125755-11-000001-index.htm"
     },
     {
@@ -17173,6 +17611,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Fragrance Technologies, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1125755/000112575509000003/0001125755-09-000003-index.htm"
     }
    ]
@@ -17716,6 +18157,9 @@
   {
    "cik": "1468799",
    "name": "DesignLine International Corp",
+   "alsoKnownAs": [
+    "DesignLine USA, LLC"
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -17752,6 +18196,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": true,
+     "previousNames": [
+      "DesignLine USA, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1468799/000146879909000004/0001468799-09-000004-index.htm"
     },
     {
@@ -17766,6 +18213,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": true,
+     "previousNames": [
+      "DesignLine USA, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1468799/000146879909000003/0001468799-09-000003-index.htm"
     },
     {
@@ -17780,6 +18230,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "DesignLine USA, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1468799/000146879909000002/0001468799-09-000002-index.htm"
     },
     {
@@ -17931,6 +18384,10 @@
   {
    "cik": "1113802",
    "name": "ADHESION WEALTH ADVISOR SOLUTIONS, INC.",
+   "alsoKnownAs": [
+    "ADHESION TECHNOLOGIES INC",
+    "CITYSUMMIT.COM INC."
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -17953,6 +18410,10 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "ADHESION TECHNOLOGIES INC",
+      "CITYSUMMIT.COM INC."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1113802/000111380209000004/0001113802-09-000004-index.htm"
     }
    ]
@@ -18018,6 +18479,9 @@
   {
    "cik": "1464993",
    "name": "NKS - Blakeney, LLC",
+   "alsoKnownAs": [
+    "Newk's Express Cafe - Blakeny, LLC"
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Limited Liability Company",
@@ -18040,6 +18504,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Newk's Express Cafe - Blakeny, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1464993/000146499309000001/0001464993-09-000001-index.htm"
     }
    ]
@@ -18076,6 +18543,11 @@
   {
    "cik": "1461104",
    "name": "Power Concepts, Inc.",
+   "alsoKnownAs": [
+    "Integrity Concepts, LLC",
+    "Carolina Golfgreens, Inc.",
+    "US Hong Kong Agents, LLC"
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -18098,6 +18570,11 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Integrity Concepts, LLC",
+      "Carolina Golfgreens, Inc.",
+      "US Hong Kong Agents, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1461104/000146110409000001/0001461104-09-000001-index.htm"
     }
    ]
@@ -18435,6 +18912,9 @@
    "excludedBecause": "public company",
    "cik": "1938571",
    "name": "ADAPTIN BIO, INC.",
+   "alsoKnownAs": [
+    "Unite Acquisition 1 Corp."
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -18457,6 +18937,9 @@
      "incSpan": "withinFiveYears",
      "sic": "2836",
      "businessCombination": false,
+     "previousNames": [
+      "Unite Acquisition 1 Corp."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1938571/000193857126000004/0001938571-26-000004-index.htm"
     },
     {
@@ -18471,6 +18954,9 @@
      "incSpan": "withinFiveYears",
      "sic": "2836",
      "businessCombination": false,
+     "previousNames": [
+      "Unite Acquisition 1 Corp."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1938571/000193857126000003/0001938571-26-000003-index.htm"
     },
     {
@@ -18485,6 +18971,9 @@
      "incSpan": "withinFiveYears",
      "sic": "2836",
      "businessCombination": false,
+     "previousNames": [
+      "Unite Acquisition 1 Corp."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1938571/000193857126000002/0001938571-26-000002-index.htm"
     },
     {
@@ -18499,6 +18988,9 @@
      "incSpan": "withinFiveYears",
      "sic": "2836",
      "businessCombination": false,
+     "previousNames": [
+      "Unite Acquisition 1 Corp."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1938571/000193857126000001/0001938571-26-000001-index.htm"
     },
     {
@@ -18513,6 +19005,9 @@
      "incSpan": "withinFiveYears",
      "sic": "6770",
      "businessCombination": true,
+     "previousNames": [
+      "Unite Acquisition 1 Corp."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1938571/000157856325000148/0001578563-25-000148-index.htm"
     }
    ]
@@ -18667,6 +19162,9 @@
    "excludedBecause": "public company",
    "cik": "2019804",
    "name": "Terrestrial Energy Inc. /DE/",
+   "alsoKnownAs": [
+    "HCM II Acquisition Corp."
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -18689,6 +19187,9 @@
      "incSpan": "withinFiveYears",
      "sic": "3443",
      "businessCombination": false,
+     "previousNames": [
+      "HCM II Acquisition Corp."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/2019804/000201980426000001/0002019804-26-000001-index.htm"
     }
    ]
@@ -18697,6 +19198,9 @@
    "excludedBecause": "manual: car wash, not a startup",
    "cik": "2050309",
    "name": "Links Car Wash, LLC",
+   "alsoKnownAs": [
+    "Go Wash It, LLC"
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Limited Liability Company",
@@ -18719,6 +19223,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Go Wash It, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/2050309/000205030926000001/0002050309-26-000001-index.htm"
     },
     {
@@ -19049,6 +19556,9 @@
    "excludedBecause": "public company",
    "cik": "1880343",
    "name": "Fresh Vine Wine, Inc.",
+   "alsoKnownAs": [
+    "FRESH GRAPES, LLC"
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -19071,6 +19581,9 @@
      "incSpan": "overFiveYears",
      "sic": "5812",
      "businessCombination": false,
+     "previousNames": [
+      "FRESH GRAPES, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1880343/000188034325000001/0001880343-25-000001-index.htm"
     }
    ]
@@ -19079,6 +19592,9 @@
    "excludedBecause": "holding company",
    "cik": "2053761",
    "name": "New Precision Parent, LLC",
+   "alsoKnownAs": [
+    "Precision Parent, LLC"
+   ],
    "city": "Charlotte",
    "state": "NC",
    "entityType": "Limited Liability Company",
@@ -19101,6 +19617,9 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": true,
+     "previousNames": [
+      "Precision Parent, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/2053761/000205376125000001/0002053761-25-000001-index.htm"
     }
    ]
@@ -19197,6 +19716,9 @@
    "excludedBecause": "public company",
    "cik": "1883984",
    "name": "Alternus Clean Energy, Inc.",
+   "alsoKnownAs": [
+    "Clean Earth Acquisitions Corp."
+   ],
    "city": "FORT MILL",
    "state": "SC",
    "entityType": "Corporation",
@@ -19219,6 +19741,9 @@
      "incSpan": "withinFiveYears",
      "sic": "4931",
      "businessCombination": false,
+     "previousNames": [
+      "Clean Earth Acquisitions Corp."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1883984/000188398424000003/0001883984-24-000003-index.htm"
     }
    ]
@@ -19377,6 +19902,11 @@
    "excludedBecause": "public company",
    "cik": "1898601",
    "name": "IPERIONX Ltd",
+   "alsoKnownAs": [
+    "Tao Commodities Limited",
+    "Hyperion Metals Limited",
+    "Hyperion Metals Ltd"
+   ],
    "city": "Charlotte",
    "state": "NC",
    "entityType": "Corporation",
@@ -19399,6 +19929,11 @@
      "incSpan": "overFiveYears",
      "sic": "1090",
      "businessCombination": false,
+     "previousNames": [
+      "Tao Commodities Limited",
+      "Hyperion Metals Limited",
+      "Hyperion Metals Ltd"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1898601/000156761922017258/0001567619-22-017258-index.htm"
     }
    ]
@@ -19903,6 +20438,9 @@
    "excludedBecause": "professional practice",
    "cik": "1425465",
    "name": "CHARLOTTE SURGERY CENTER LLC",
+   "alsoKnownAs": [
+    "CHARLOTTE SURGERY CENTER LIMITED PARTNERSHIP"
+   ],
    "city": "Charlotte",
    "state": "NC",
    "entityType": "Limited Liability Company",
@@ -19925,6 +20463,9 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "CHARLOTTE SURGERY CENTER LIMITED PARTNERSHIP"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1425465/000142546520000001/0001425465-20-000001-index.htm"
     }
    ]
@@ -20135,6 +20676,10 @@
    "excludedBecause": "public company",
    "cik": "1699932",
    "name": "CVR MEDICAL CORP.",
+   "alsoKnownAs": [
+    "Big Bar Gold Corporation",
+    "Big Bar Resources Corporation"
+   ],
    "city": "DENVER",
    "state": "NC",
    "entityType": "Corporation",
@@ -20157,6 +20702,10 @@
      "incSpan": "overFiveYears",
      "sic": "3841",
      "businessCombination": false,
+     "previousNames": [
+      "Big Bar Gold Corporation",
+      "Big Bar Resources Corporation"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1699932/000169993218000002/0001699932-18-000002-index.htm"
     }
    ]
@@ -20209,6 +20758,9 @@
    "excludedBecause": "public company",
    "cik": "1596961",
    "name": "RumbleON, Inc.",
+   "alsoKnownAs": [
+    "Smart Server, Inc"
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -20231,6 +20783,9 @@
      "incSpan": "overFiveYears",
      "sic": "7371",
      "businessCombination": true,
+     "previousNames": [
+      "Smart Server, Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1596961/000165495418011949/0001654954-18-011949-index.htm"
     },
     {
@@ -20245,6 +20800,9 @@
      "incSpan": "overFiveYears",
      "sic": "7371",
      "businessCombination": false,
+     "previousNames": [
+      "Smart Server, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1596961/000165495418011780/0001654954-18-011780-index.htm"
     },
     {
@@ -20259,6 +20817,9 @@
      "incSpan": "withinFiveYears",
      "sic": "7371",
      "businessCombination": false,
+     "previousNames": [
+      "Smart Server, Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1596961/000165495418004571/0001654954-18-004571-index.htm"
     },
     {
@@ -20273,6 +20834,9 @@
      "incSpan": "withinFiveYears",
      "sic": "7371",
      "businessCombination": false,
+     "previousNames": [
+      "Smart Server, Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1596961/000165495417008503/0001654954-17-008503-index.htm"
     },
     {
@@ -20287,6 +20851,9 @@
      "incSpan": "withinFiveYears",
      "sic": "7371",
      "businessCombination": true,
+     "previousNames": [
+      "Smart Server, Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1596961/000165495417006259/0001654954-17-006259-index.htm"
     },
     {
@@ -20301,6 +20868,9 @@
      "incSpan": "withinFiveYears",
      "sic": "7371",
      "businessCombination": false,
+     "previousNames": [
+      "Smart Server, Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1596961/000165495417006257/0001654954-17-006257-index.htm"
     },
     {
@@ -20315,6 +20885,9 @@
      "incSpan": "withinFiveYears",
      "sic": "7371",
      "businessCombination": false,
+     "previousNames": [
+      "Smart Server, Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1596961/000165495417006255/0001654954-17-006255-index.htm"
     },
     {
@@ -20539,6 +21112,9 @@
    "excludedBecause": "public company",
    "cik": "1584754",
    "name": "Akoustis Technologies, Inc.",
+   "alsoKnownAs": [
+    "DANLAX, CORP."
+   ],
    "city": "HUNTERSVILLE",
    "state": "NC",
    "entityType": "Corporation",
@@ -20561,6 +21137,9 @@
      "incSpan": "overFiveYears",
      "sic": "3661",
      "businessCombination": false,
+     "previousNames": [
+      "DANLAX, CORP."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1584754/000161577418004395/0001615774-18-004395-index.htm"
     },
     {
@@ -20575,6 +21154,9 @@
      "incSpan": "withinFiveYears",
      "sic": "3661",
      "businessCombination": false,
+     "previousNames": [
+      "Danlax, Corp."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1584754/000161577417007376/0001615774-17-007376-index.htm"
     },
     {
@@ -20589,6 +21171,9 @@
      "incSpan": "withinFiveYears",
      "sic": "3661",
      "businessCombination": false,
+     "previousNames": [
+      "Danlax, Corp."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1584754/000161577417007032/0001615774-17-007032-index.htm"
     },
     {
@@ -20603,6 +21188,9 @@
      "incSpan": "withinFiveYears",
      "sic": "3661",
      "businessCombination": false,
+     "previousNames": [
+      "Danlax, Corp."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1584754/000161577417002496/0001615774-17-002496-index.htm"
     },
     {
@@ -20617,6 +21205,9 @@
      "incSpan": "withinFiveYears",
      "sic": "3661",
      "businessCombination": false,
+     "previousNames": [
+      "Danlax, Corp."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1584754/000161577417000251/0001615774-17-000251-index.htm"
     },
     {
@@ -20631,6 +21222,9 @@
      "incSpan": "withinFiveYears",
      "sic": "3661",
      "businessCombination": false,
+     "previousNames": [
+      "Danlax, Corp."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1584754/000161577416009115/0001615774-16-009115-index.htm"
     },
     {
@@ -20645,6 +21239,9 @@
      "incSpan": "withinFiveYears",
      "sic": "3661",
      "businessCombination": false,
+     "previousNames": [
+      "Danlax, Corp."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1584754/000161577416008793/0001615774-16-008793-index.htm"
     },
     {
@@ -20659,6 +21256,9 @@
      "incSpan": "withinFiveYears",
      "sic": "3661",
      "businessCombination": false,
+     "previousNames": [
+      "Danlax, Corp."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1584754/000161577416004620/0001615774-16-004620-index.htm"
     },
     {
@@ -20673,6 +21273,9 @@
      "incSpan": "withinFiveYears",
      "sic": "3661",
      "businessCombination": true,
+     "previousNames": [
+      "Danlax, Corp."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1584754/000161577415001378/0001615774-15-001378-index.htm"
     },
     {
@@ -20687,6 +21290,9 @@
      "incSpan": "withinFiveYears",
      "sic": "3661",
      "businessCombination": true,
+     "previousNames": [
+      "Danlax, Corp."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1584754/000161577415001376/0001615774-15-001376-index.htm"
     }
    ]
@@ -20695,6 +21301,9 @@
    "excludedBecause": "public company",
    "cik": "1106838",
    "name": "Chanticleer Holdings, Inc.",
+   "alsoKnownAs": [
+    "TULVINE SYSTEMS INC"
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -20717,6 +21326,9 @@
      "incSpan": "overFiveYears",
      "sic": "5812",
      "businessCombination": false,
+     "previousNames": [
+      "TULVINE SYSTEMS INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1106838/000110683818000001/0001106838-18-000001-index.htm"
     },
     {
@@ -20731,6 +21343,9 @@
      "incSpan": "overFiveYears",
      "sic": "5812",
      "businessCombination": false,
+     "previousNames": [
+      "TULVINE SYSTEMS INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1106838/000110683817000002/0001106838-17-000002-index.htm"
     },
     {
@@ -20745,6 +21360,9 @@
      "incSpan": "overFiveYears",
      "sic": "5812",
      "businessCombination": false,
+     "previousNames": [
+      "TULVINE SYSTEMS INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1106838/000114420415016863/0001144204-15-016863-index.htm"
     },
     {
@@ -20759,6 +21377,9 @@
      "incSpan": "overFiveYears",
      "sic": "5812",
      "businessCombination": false,
+     "previousNames": [
+      "TULVINE SYSTEMS INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1106838/000114420415002595/0001144204-15-002595-index.htm"
     },
     {
@@ -20773,6 +21394,9 @@
      "incSpan": "overFiveYears",
      "sic": "5812",
      "businessCombination": false,
+     "previousNames": [
+      "TULVINE SYSTEMS INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1106838/000114420413063177/0001144204-13-063177-index.htm"
     },
     {
@@ -20787,6 +21411,9 @@
      "incSpan": "overFiveYears",
      "sic": "5812",
      "businessCombination": false,
+     "previousNames": [
+      "TULVINE SYSTEMS INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1106838/000114420413056232/0001144204-13-056232-index.htm"
     },
     {
@@ -20801,6 +21428,9 @@
      "incSpan": "overFiveYears",
      "sic": "5812",
      "businessCombination": true,
+     "previousNames": [
+      "TULVINE SYSTEMS INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1106838/000114420413055120/0001144204-13-055120-index.htm"
     },
     {
@@ -20815,6 +21445,9 @@
      "incSpan": "overFiveYears",
      "sic": "5812",
      "businessCombination": false,
+     "previousNames": [
+      "TULVINE SYSTEMS INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1106838/000114420413044863/0001144204-13-044863-index.htm"
     },
     {
@@ -20829,6 +21462,9 @@
      "incSpan": "overFiveYears",
      "sic": "5812",
      "businessCombination": false,
+     "previousNames": [
+      "Tulvine Systems, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1106838/000114420411067564/0001144204-11-067564-index.htm"
     }
    ]
@@ -20837,6 +21473,11 @@
    "excludedBecause": "public company",
    "cik": "931799",
    "name": "GlyEco, Inc.",
+   "alsoKnownAs": [
+    "Environmental Credits, Inc.",
+    "BOYSTOYS COM INC",
+    "ALTERNATIVE ENTERTAINMENT INC"
+   ],
    "city": "ROCK HILL",
    "state": "SC",
    "entityType": "Corporation",
@@ -20859,6 +21500,11 @@
      "incSpan": "overFiveYears",
      "sic": "2890",
      "businessCombination": false,
+     "previousNames": [
+      "Environmental Credits, Inc.",
+      "BOYSTOYS COM INC",
+      "ALTERNATIVE ENTERTAINMENT INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/931799/000161577418003918/0001615774-18-003918-index.htm"
     },
     {
@@ -20873,6 +21519,11 @@
      "incSpan": "overFiveYears",
      "sic": "2890",
      "businessCombination": false,
+     "previousNames": [
+      "Environmental Credits, Inc.",
+      "BOYSTOYS COM INC",
+      "ALTERNATIVE ENTERTAINMENT INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/931799/000161577418002726/0001615774-18-002726-index.htm"
     }
    ]
@@ -21059,6 +21710,9 @@
    "excludedBecause": "public company",
    "cik": "1419582",
    "name": "BLUE SPHERE CORP.",
+   "alsoKnownAs": [
+    "Jin Jie Corp."
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -21081,6 +21735,9 @@
      "incSpan": "overFiveYears",
      "sic": "7370",
      "businessCombination": false,
+     "previousNames": [
+      "Jin Jie Corp."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1419582/000141958216000003/0001419582-16-000003-index.htm"
     },
     {
@@ -21095,6 +21752,9 @@
      "incSpan": "overFiveYears",
      "sic": "7370",
      "businessCombination": false,
+     "previousNames": [
+      "JIN JIE CORP"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1419582/000138713116006089/0001387131-16-006089-index.htm"
     },
     {
@@ -21109,6 +21769,9 @@
      "incSpan": "overFiveYears",
      "sic": "7370",
      "businessCombination": false,
+     "previousNames": [
+      "JIN JIE  CORP."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1419582/000138713115003718/0001387131-15-003718-index.htm"
     }
    ]
@@ -21189,6 +21852,10 @@
    "excludedBecause": "public company",
    "cik": "1272550",
    "name": "root9B Technologies, Inc.",
+   "alsoKnownAs": [
+    "PREMIER ALLIANCE GROUP, INC.",
+    "CONTINUUM GROUP C INC"
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -21211,6 +21878,10 @@
      "incSpan": "overFiveYears",
      "sic": "8742",
      "businessCombination": false,
+     "previousNames": [
+      "PREMIER ALLIANCE GROUP, INC.",
+      "CONTINUUM GROUP C INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1272550/000165495416002381/0001654954-16-002381-index.htm"
     },
     {
@@ -21225,6 +21896,10 @@
      "incSpan": "overFiveYears",
      "sic": "8742",
      "businessCombination": false,
+     "previousNames": [
+      "PREMIER ALLIANCE GROUP, INC.",
+      "CONTINUUM GROUP C INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1272550/000135448815005360/0001354488-15-005360-index.htm"
     },
     {
@@ -21239,6 +21914,10 @@
      "incSpan": "overFiveYears",
      "sic": "8742",
      "businessCombination": false,
+     "previousNames": [
+      "PREMIER ALLIANCE GROUP, INC.",
+      "CONTINUUM GROUP C INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1272550/000114036115031632/0001140361-15-031632-index.htm"
     },
     {
@@ -21253,6 +21932,10 @@
      "incSpan": "overFiveYears",
      "sic": "8742",
      "businessCombination": false,
+     "previousNames": [
+      "PREMIER ALLIANCE GROUP, INC.",
+      "CONTINUUM GROUP C INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1272550/000114036115012113/0001140361-15-012113-index.htm"
     },
     {
@@ -21267,6 +21950,10 @@
      "incSpan": "overFiveYears",
      "sic": "8742",
      "businessCombination": false,
+     "previousNames": [
+      "PREMIER ALLIANCE GROUP, INC.",
+      "CONTINUUM GROUP C INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1272550/000114036115008143/0001140361-15-008143-index.htm"
     },
     {
@@ -21281,6 +21968,10 @@
      "incSpan": "overFiveYears",
      "sic": "8742",
      "businessCombination": false,
+     "previousNames": [
+      "Premier Alliance Group, Inc.",
+      "Continuum Group C Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1272550/000114036114043999/0001140361-14-043999-index.htm"
     },
     {
@@ -21295,6 +21986,9 @@
      "incSpan": "overFiveYears",
      "sic": "8742",
      "businessCombination": false,
+     "previousNames": [
+      "Continuum Group C Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1272550/000114036114040538/0001140361-14-040538-index.htm"
     },
     {
@@ -21309,6 +22003,9 @@
      "incSpan": "overFiveYears",
      "sic": "8742",
      "businessCombination": false,
+     "previousNames": [
+      "CONTINUUM GROUP C INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1272550/000114036113026996/0001140361-13-026996-index.htm"
     },
     {
@@ -21323,6 +22020,9 @@
      "incSpan": "overFiveYears",
      "sic": "8742",
      "businessCombination": false,
+     "previousNames": [
+      "CONTINUUM GROUP C INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1272550/000114036113011159/0001140361-13-011159-index.htm"
     },
     {
@@ -21337,6 +22037,9 @@
      "incSpan": "overFiveYears",
      "sic": "8742",
      "businessCombination": false,
+     "previousNames": [
+      "CONTINUUM GROUP C INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1272550/000114036113003909/0001140361-13-003909-index.htm"
     },
     {
@@ -21351,6 +22054,9 @@
      "incSpan": "overFiveYears",
      "sic": "8742",
      "businessCombination": false,
+     "previousNames": [
+      "CONTINUUM GROUP C INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1272550/000114036113001419/0001140361-13-001419-index.htm"
     },
     {
@@ -21365,6 +22071,9 @@
      "incSpan": "overFiveYears",
      "sic": "8742",
      "businessCombination": false,
+     "previousNames": [
+      "CONTINUUM GROUP C INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1272550/000114036113001416/0001140361-13-001416-index.htm"
     },
     {
@@ -21379,6 +22088,9 @@
      "incSpan": "overFiveYears",
      "sic": "8742",
      "businessCombination": false,
+     "previousNames": [
+      "CONTINUUM GROUP C INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1272550/000135074411000001/0001350744-11-000001-index.htm"
     },
     {
@@ -21393,6 +22105,9 @@
      "incSpan": "overFiveYears",
      "sic": "8742",
      "businessCombination": false,
+     "previousNames": [
+      "CONTINUUM GROUP C INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1272550/000135074410000005/0001350744-10-000005-index.htm"
     },
     {
@@ -21407,6 +22122,9 @@
      "incSpan": "overFiveYears",
      "sic": "8742",
      "businessCombination": false,
+     "previousNames": [
+      "CONTINUUM GROUP C INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1272550/000135074410000004/0001350744-10-000004-index.htm"
     },
     {
@@ -21421,6 +22139,9 @@
      "incSpan": "overFiveYears",
      "sic": "8742",
      "businessCombination": false,
+     "previousNames": [
+      "CONTINUUM GROUP C INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1272550/000135074410000003/0001350744-10-000003-index.htm"
     },
     {
@@ -21435,6 +22156,9 @@
      "incSpan": "overFiveYears",
      "sic": "8742",
      "businessCombination": false,
+     "previousNames": [
+      "CONTINUUM GROUP C INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1272550/000135074410000002/0001350744-10-000002-index.htm"
     },
     {
@@ -21449,6 +22173,9 @@
      "incSpan": "overFiveYears",
      "sic": "8742",
      "businessCombination": false,
+     "previousNames": [
+      "CONTINUUM GROUP C INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1272550/000135074410000001/0001350744-10-000001-index.htm"
     }
    ]
@@ -21517,6 +22244,9 @@
    "excludedBecause": "public company",
    "cik": "1604930",
    "name": "Life Clips, Inc.",
+   "alsoKnownAs": [
+    "Blue Sky Media Corp"
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -21539,6 +22269,9 @@
      "incSpan": "withinFiveYears",
      "sic": "3861",
      "businessCombination": false,
+     "previousNames": [
+      "Blue Sky Media Corp"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1604930/000101532516000057/0001015325-16-000057-index.htm"
     }
    ]
@@ -21651,6 +22384,9 @@
    "excludedBecause": "holding company",
    "cik": "1607276",
    "name": "Garland RSN Holdings, LLC",
+   "alsoKnownAs": [
+    "Garland Search Capital, LLC"
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Limited Liability Company",
@@ -21673,6 +22409,9 @@
      "incSpan": "withinFiveYears",
      "sic": "",
      "businessCombination": true,
+     "previousNames": [
+      "Garland Search Capital, LLC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1607276/000160727615000003/0001607276-15-000003-index.htm"
     },
     {
@@ -21695,6 +22434,9 @@
    "excludedBecause": "public company",
    "cik": "1065860",
    "name": "LIME ENERGY CO.",
+   "alsoKnownAs": [
+    "ELECTRIC CITY CORP"
+   ],
    "city": "HUNTERSVILLE",
    "state": "NC",
    "entityType": "Corporation",
@@ -21717,6 +22459,9 @@
      "incSpan": "overFiveYears",
      "sic": "1700",
      "businessCombination": true,
+     "previousNames": [
+      "ELECTRIC CITY CORP"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1065860/000106586015000017/0001065860-15-000017-index.htm"
     }
    ]
@@ -21725,6 +22470,9 @@
    "excludedBecause": "public company",
    "cik": "1397047",
    "name": "FlexShopper, Inc.",
+   "alsoKnownAs": [
+    "Anchor Funding Services, Inc."
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -21747,6 +22495,9 @@
      "incSpan": "overFiveYears",
      "sic": "7359",
      "businessCombination": false,
+     "previousNames": [
+      "Anchor Funding Services, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1397047/000146812814000002/0001468128-14-000002-index.htm"
     },
     {
@@ -21761,6 +22512,9 @@
      "incSpan": "overFiveYears",
      "sic": "7359",
      "businessCombination": false,
+     "previousNames": [
+      "Anchor Funding Services, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1397047/000146812813000005/0001468128-13-000005-index.htm"
     }
    ]
@@ -22149,6 +22903,10 @@
    "excludedBecause": "public company",
    "cik": "1423239",
    "name": "DesignLine Corp",
+   "alsoKnownAs": [
+    "Jasper Ventures Inc.",
+    "DesignLine International Holdings, LLC"
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -22171,6 +22929,9 @@
      "incSpan": "withinFiveYears",
      "sic": "3713",
      "businessCombination": false,
+     "previousNames": [
+      "Jasper Ventures Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1423239/000142323911000001/0001423239-11-000001-index.htm"
     },
     {
@@ -22185,6 +22946,9 @@
      "incSpan": "withinFiveYears",
      "sic": "3713",
      "businessCombination": false,
+     "previousNames": [
+      "Jasper Ventures Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1423239/000150324910000003/0001503249-10-000003-index.htm"
     },
     {
@@ -22199,6 +22963,10 @@
      "incSpan": "withinFiveYears",
      "sic": "3713",
      "businessCombination": false,
+     "previousNames": [
+      "DesignLine International Holdings, LLC",
+      "Jasper Ventures Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1423239/000142323910000002/0001423239-10-000002-index.htm"
     },
     {
@@ -22221,6 +22989,11 @@
    "excludedBecause": "public company",
    "cik": "842722",
    "name": "Double Eagle Holdings, Ltd.",
+   "alsoKnownAs": [
+    "ONSPAN NETWORKING INC",
+    "NETWORK SYSTEMS INTERNATIONAL INC",
+    "AQUA AUSTRALIS INC"
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -22243,6 +23016,11 @@
      "incSpan": "overFiveYears",
      "sic": "4581",
      "businessCombination": false,
+     "previousNames": [
+      "ONSPAN NETWORKING INC",
+      "NETWORK SYSTEMS INTERNATIONAL INC",
+      "AQUA AUSTRALIS INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/842722/000114420411053482/0001144204-11-053482-index.htm"
     },
     {
@@ -22257,6 +23035,11 @@
      "incSpan": "overFiveYears",
      "sic": "4581",
      "businessCombination": false,
+     "previousNames": [
+      "ONSPAN NETWORKING INC",
+      "NETWORK SYSTEMS INTERNATIONAL INC",
+      "AQUA AUSTRALIS INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/842722/000114420411039282/0001144204-11-039282-index.htm"
     }
    ]
@@ -22265,6 +23048,10 @@
    "excludedBecause": "public company",
    "cik": "1504747",
    "name": "Swisher Hygiene Inc.",
+   "alsoKnownAs": [
+    "Yogen Fruz World-Wide Inc.",
+    "Coolbrands International Inc."
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -22287,6 +23074,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000031/0001504747-11-000031-index.htm"
     },
     {
@@ -22301,6 +23092,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000030/0001504747-11-000030-index.htm"
     },
     {
@@ -22315,6 +23110,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000029/0001504747-11-000029-index.htm"
     },
     {
@@ -22329,6 +23128,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000028/0001504747-11-000028-index.htm"
     },
     {
@@ -22343,6 +23146,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000027/0001504747-11-000027-index.htm"
     },
     {
@@ -22357,6 +23164,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000026/0001504747-11-000026-index.htm"
     },
     {
@@ -22371,6 +23182,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000025/0001504747-11-000025-index.htm"
     },
     {
@@ -22385,6 +23200,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000024/0001504747-11-000024-index.htm"
     },
     {
@@ -22399,6 +23218,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000023/0001504747-11-000023-index.htm"
     },
     {
@@ -22413,6 +23236,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000022/0001504747-11-000022-index.htm"
     },
     {
@@ -22427,6 +23254,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000021/0001504747-11-000021-index.htm"
     },
     {
@@ -22441,6 +23272,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000020/0001504747-11-000020-index.htm"
     },
     {
@@ -22455,6 +23290,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000019/0001504747-11-000019-index.htm"
     },
     {
@@ -22469,6 +23308,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000018/0001504747-11-000018-index.htm"
     },
     {
@@ -22483,6 +23326,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000017/0001504747-11-000017-index.htm"
     },
     {
@@ -22497,6 +23344,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000016/0001504747-11-000016-index.htm"
     },
     {
@@ -22511,6 +23362,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": false,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000015/0001504747-11-000015-index.htm"
     },
     {
@@ -22525,6 +23380,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": false,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000014/0001504747-11-000014-index.htm"
     },
     {
@@ -22539,6 +23398,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000013/0001504747-11-000013-index.htm"
     },
     {
@@ -22553,6 +23416,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000012/0001504747-11-000012-index.htm"
     },
     {
@@ -22567,6 +23434,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000011/0001504747-11-000011-index.htm"
     },
     {
@@ -22581,6 +23452,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000010/0001504747-11-000010-index.htm"
     },
     {
@@ -22595,6 +23470,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000009/0001504747-11-000009-index.htm"
     },
     {
@@ -22609,6 +23488,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000008/0001504747-11-000008-index.htm"
     },
     {
@@ -22623,6 +23506,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000007/0001504747-11-000007-index.htm"
     },
     {
@@ -22637,6 +23524,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000006/0001504747-11-000006-index.htm"
     },
     {
@@ -22651,6 +23542,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000005/0001504747-11-000005-index.htm"
     },
     {
@@ -22665,6 +23560,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000004/0001504747-11-000004-index.htm"
     },
     {
@@ -22679,6 +23578,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000003/0001504747-11-000003-index.htm"
     },
     {
@@ -22693,6 +23596,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000002/0001504747-11-000002-index.htm"
     },
     {
@@ -22707,6 +23614,10 @@
      "incSpan": "overFiveYears",
      "sic": "2840",
      "businessCombination": true,
+     "previousNames": [
+      "Yogen Fruz World-Wide Inc.",
+      "Coolbrands International Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1504747/000150474711000001/0001504747-11-000001-index.htm"
     }
    ]
@@ -22805,6 +23716,9 @@
    "excludedBecause": "public company",
    "cik": "1088566",
    "name": "JMI Telecom Corp.",
+   "alsoKnownAs": [
+    "CENTROCOM CORP"
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -22827,6 +23741,9 @@
      "incSpan": "overFiveYears",
      "sic": "7371",
      "businessCombination": false,
+     "previousNames": [
+      "CENTROCOM CORP"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1088566/000108856610000004/0001088566-10-000004-index.htm"
     }
    ]
@@ -22969,6 +23886,9 @@
    "excludedBecause": "public company",
    "cik": "1310527",
    "name": "Anpath Group, Inc.",
+   "alsoKnownAs": [
+    "Telecomm Sales Network Inc"
+   ],
    "city": "MOORESVILLE",
    "state": "NC",
    "entityType": "Corporation",
@@ -22991,6 +23911,9 @@
      "incSpan": "withinFiveYears",
      "sic": "2842",
      "businessCombination": false,
+     "previousNames": [
+      "Telecomm Sales Network Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1310527/000108994009000011/0001089940-09-000011-index.htm"
     },
     {
@@ -23005,6 +23928,9 @@
      "incSpan": "withinFiveYears",
      "sic": "2842",
      "businessCombination": false,
+     "previousNames": [
+      "Telecomm Sales Network Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1310527/000108994009000007/0001089940-09-000007-index.htm"
     },
     {
@@ -23019,6 +23945,9 @@
      "incSpan": "withinFiveYears",
      "sic": "2842",
      "businessCombination": false,
+     "previousNames": [
+      "Telecomm Sales Network Inc"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1310527/000108994009000005/0001089940-09-000005-index.htm"
     }
    ]
@@ -23027,6 +23956,9 @@
    "excludedBecause": "public company",
    "cik": "917523",
    "name": "Nexxus Lighting, Inc.",
+   "alsoKnownAs": [
+    "SUPER VISION INTERNATIONAL INC"
+   ],
    "city": "Charlotte",
    "state": "NC",
    "entityType": "Corporation",
@@ -23049,6 +23981,9 @@
      "incSpan": "overFiveYears",
      "sic": "3640",
      "businessCombination": false,
+     "previousNames": [
+      "SUPER VISION INTERNATIONAL INC"
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/917523/000146929709000002/0001469297-09-000002-index.htm"
     },
     {
@@ -23063,6 +23998,9 @@
      "incSpan": "overFiveYears",
      "sic": "3640",
      "businessCombination": false,
+     "previousNames": [
+      "Super Vision International, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/917523/000118143109033546/0001181431-09-033546-index.htm"
     }
    ]
@@ -23115,6 +24053,9 @@
    "excludedBecause": "manual: not a startup: same $85.6M 2009 deal as SRE Alabama 2",
    "cik": "1071703",
    "name": "CORNERSTONE ACCEPTANCE Corp",
+   "alsoKnownAs": [
+    "Sonic Automotive - 3741 S Nova Rd., PO, Inc."
+   ],
    "city": "Charlotte",
    "state": "NC",
    "entityType": "Corporation",
@@ -23137,6 +24078,9 @@
      "incSpan": "overFiveYears",
      "sic": "",
      "businessCombination": false,
+     "previousNames": [
+      "Sonic Automotive - 3741 S Nova Rd., PO, Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1071703/000118143109024665/0001181431-09-024665-index.htm"
     }
    ]
@@ -23145,6 +24089,9 @@
    "excludedBecause": "public company",
    "cik": "1043509",
    "name": "SONIC AUTOMOTIVE INC",
+   "alsoKnownAs": [
+    "Sonic Auto World Inc."
+   ],
    "city": "Charlotte",
    "state": "NC",
    "entityType": "Corporation",
@@ -23167,6 +24114,9 @@
      "incSpan": "overFiveYears",
      "sic": "5500",
      "businessCombination": false,
+     "previousNames": [
+      "Sonic Auto World Inc."
+     ],
      "url": "https://www.sec.gov/Archives/edgar/data/1043509/000118143109024658/0001181431-09-024658-index.htm"
     }
    ]

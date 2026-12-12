@@ -82,7 +82,8 @@ function buildFilings(tables, config) {
       const loc = officerLocation(people[a], config);
       if (loc) { city = loc.city; state = loc.state; locatedBy = 'executive officer'; }
     }
-    out.push({ locatedBy,
+    const other = otherNamesOf(r, people[a]);
+    out.push({ locatedBy, dba: other.dba, previousNames: other.previous,
       accession: a, cik: r.CIK.replace(/^0+/, ''), name: r.ENTITYNAME, city, state,
       entityType: r.ENTITYTYPE, yearOfInc: r.YEAROFINC_VALUE_ENTERED || '', incSpan: r.YEAROFINC_TIMESPAN_CHOICE || '',
       sic: (s.SIC_CODE || '').trim(), businessCombination: o.ISBUSINESSCOMBINATIONTRANS === 'true',
@@ -122,7 +123,8 @@ function filingsFromFeed(feed) {
         yearOfInc: c.yearOfInc, industry: c.industry, fundType: '', is40Act: false,
         incSpan: f.incSpan || '', sic: f.sic || '', businessCombination: !!f.businessCombination, locatedBy: f.locatedBy || '',
         filed: f.filed, form: f.form, amendment: f.form === 'D/A', firstSale: f.firstSale,
-        offered: f.offered, sold: f.sold, investors: f.investors, exemptions: f.exemptions
+        offered: f.offered, sold: f.sold, investors: f.investors, exemptions: f.exemptions,
+        dba: f.dba || [], previousNames: f.previousNames || []
       });
     }
   }
@@ -148,9 +150,38 @@ function normName(n) {
 // ctx: { publicCiks: Set of CIKs with a stock ticker, directory: Set of normName(title) }
 // All names a company goes by: its Form D name plus any aliases (renames the
 // SEC filings don't show yet, e.g. Fifth Asset -> DebtBook -> Monetary).
-function namesFor(cik, name, config) {
+function namesFor(cik, name, config, extra) {
   const a = (config.aliases || []).find(x => String(x.cik) === String(cik));
-  return [name].concat(a ? [a.name].concat(a.also || []) : []);
+  return [name].concat(a ? [a.name].concat(a.also || []) : [], extra || []);
+}
+
+// "Spakl Tech, Inc. d/b/a Craftwork" -> "Craftwork". Form D has no field for a trade name,
+// so filers put it in the name or an address line.
+function dbaName(text) {
+  const m = (text || '').match(/(?:\bd\s*\/\s*b\s*\/\s*a\b|\bdba\b|\bdoing business as\b)[\s:.,]*(.+)$/i);
+  return m ? m[1].replace(/[\s,.;:]+$/, '').trim() : '';
+}
+// Same name up to spacing, suffixes or a typo or two ("QuintEvents, LL", "BLUE RIDGE ANALYTICS").
+function sameName(a, b) {
+  const x = normName(a).replace(/ /g, ''), y = normName(b).replace(/ /g, '');
+  if (x === y) return true;
+  if (Math.min(x.length, y.length) < 6 || Math.abs(x.length - y.length) > 2) return false;
+  let prev = Array.from({ length: y.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= x.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= y.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[y.length] <= 2;
+}
+// Other names a filing gives for its issuer: trade names (d/b/a) and previous names.
+function otherNamesOf(issuer, people) {
+  const dba = [], previous = [];
+  const add = (list, n) => { n = (n || '').trim(); if (n && !/^none$/i.test(n) && normName(n) && !sameName(n, issuer.ENTITYNAME) && !list.some(x => sameName(x, n))) list.push(n); };
+  [issuer.ENTITYNAME, issuer.STREET1, issuer.STREET2, ...(people || []).flatMap(p => [p.STREET1, p.STREET2])].forEach(t => add(dba, dbaName(t)));
+  ['ISSUER_PREVIOUSNAME_1', 'ISSUER_PREVIOUSNAME_2', 'ISSUER_PREVIOUSNAME_3', 'EDGAR_PREVIOUSNAME_1', 'EDGAR_PREVIOUSNAME_2', 'EDGAR_PREVIOUSNAME_3']
+    .forEach(k => add(previous, issuer[k]));
+  return { dba, previous: previous.filter(n => !dba.some(d => sameName(d, n))) };
 }
 function aliasFields(cik, config) {
   const a = (config.aliases || []).find(x => String(x.cik) === String(cik));
@@ -158,11 +189,11 @@ function aliasFields(cik, config) {
 }
 // Spaces don't count: the directory's "RentReady" is Form D's "Rent Ready Holdings, Inc.".
 const compactSets = new WeakMap();
-function inDirectory(cik, name, config, ctx) {
+function inDirectory(cik, name, config, ctx, extra) {
   if (!ctx.directory) return false;
   if (!compactSets.has(ctx.directory)) compactSets.set(ctx.directory, new Set([...ctx.directory].map(n => n.replace(/ /g, ''))));
   const set = compactSets.get(ctx.directory);
-  return namesFor(cik, name, config).some(n => set.has(normName(n).replace(/ /g, '')));
+  return namesFor(cik, name, config, extra).some(n => set.has(normName(n).replace(/ /g, '')));
 }
 
 // A CIK the directory (its sec_cik column) or config.include names outright.
@@ -172,7 +203,8 @@ function knownCik(cik, config, ctx) {
 }
 
 function exclusionReason(cik, name, entityType, filings, config, ctx) {
-  if (inDirectory(cik, name, config, ctx) || knownCik(cik, config, ctx)) return '';  // the directory always wins
+  const other = filings.flatMap(f => (f.dba || []).concat(f.previousNames || []));
+  if (inDirectory(cik, name, config, ctx, other) || knownCik(cik, config, ctx)) return '';  // the directory always wins
   if ((config.include || []).some(e => String(e.cik) === String(cik))) return '';  // kept by hand
   const manual = (config.exclude || []).find(e => String(e.cik) === String(cik));
   if (manual) return 'manual: ' + (manual.why || 'excluded by hand');
@@ -194,22 +226,31 @@ function toFeed(filings, config, ctx) {
     // vehicle filter (Form D's industry list puts Tradier under banking, Rent Ready under real estate).
     const known = knownCik(f.cik, config, ctx);
     if (!known && !inRegion(f, config)) continue;
-    if (!known && !inDirectory(f.cik, f.name, config, ctx) && isVehicle(f, config)) { vehicles++; continue; }
+    if (!known && !inDirectory(f.cik, f.name, config, ctx, (f.dba || []).concat(f.previousNames || [])) && isVehicle(f, config)) { vehicles++; continue; }
     (byCik[f.cik] = byCik[f.cik] || []).push(f);
   }
   const companies = [], excluded = [];
   for (const cik of Object.keys(byCik)) {
     const fs_ = byCik[cik].sort((a, b) => b.filed.localeCompare(a.filed) || b.accession.localeCompare(a.accession));
     const latest = fs_[0], first = fs_[fs_.length - 1];
+    const uniq = list => list.filter((n, i) => n && list.findIndex(x => sameName(x, n)) === i);
+    const dba = uniq(fs_.flatMap(f => f.dba || [])), previous = uniq(fs_.flatMap(f => f.previousNames || []));
+    // The brand a company trades under (its latest d/b/a) is the name people know; config aliases win.
+    const names = aliasFields(cik, config);
+    if (!names.displayName && dba.length) names.displayName = dba[0];
+    const aka = uniq([...(names.alsoKnownAs || []), ...dba, ...previous]).filter(n => !sameName(n, names.displayName || latest.name) && !sameName(n, latest.name));
+    if (aka.length) names.alsoKnownAs = aka; else delete names.alsoKnownAs;
     const c = {
-      cik, name: latest.name, ...aliasFields(cik, config), city: latest.city, state: latest.state, entityType: latest.entityType, yearOfInc: latest.yearOfInc,
+      cik, name: latest.name, ...names, city: latest.city, state: latest.state, entityType: latest.entityType, yearOfInc: latest.yearOfInc,
       industry: latest.industry, firstFiled: first.filed, lastFiled: latest.filed,
       matureAtFirstFiling: first.incSpan === 'overFiveYears',   // over five years old at its first Form D here
-      inDirectory: inDirectory(cik, latest.name, config, ctx) || !!(ctx.directoryCiks && ctx.directoryCiks.has(String(cik))),
+      inDirectory: inDirectory(cik, latest.name, config, ctx, dba.concat(previous)) || !!(ctx.directoryCiks && ctx.directoryCiks.has(String(cik))),
       filings: fs_.map(f => ({
         accession: f.accession, filed: f.filed, form: f.form, offered: f.offered, sold: f.sold, investors: f.investors,
         firstSale: f.firstSale, exemptions: f.exemptions, incSpan: f.incSpan, sic: f.sic, businessCombination: f.businessCombination,
         ...(f.locatedBy ? { locatedBy: f.locatedBy } : {}),
+        ...(f.dba && f.dba.length ? { dba: f.dba } : {}),
+        ...(f.previousNames && f.previousNames.length ? { previousNames: f.previousNames } : {}),
         url: 'https://www.sec.gov/Archives/edgar/data/' + cik + '/' + f.accession.replace(/-/g, '') + '/' + f.accession + '-index.htm'
       }))
     };
@@ -263,14 +304,16 @@ function formDXmlTables(xml, filed, accession) {
   const amt = v => v === '' ? '' : v;
   const people = all(tag(xml, 'relatedPersonsList'), 'relatedPersonInfo').map(p => {
     const rel = all(tag(p, 'relatedPersonRelationshipList'), 'relationship'), a = tag(p, 'relatedPersonAddress');
-    return { ACCESSIONNUMBER: accession, FIRSTNAME: tag(p, 'firstName'), LASTNAME: tag(p, 'lastName'), CITY: tag(a, 'city'), STATEORCOUNTRY: tag(a, 'stateOrCountry'),
+    return { ACCESSIONNUMBER: accession, FIRSTNAME: tag(p, 'firstName'), LASTNAME: tag(p, 'lastName'), STREET1: tag(a, 'street1'), STREET2: tag(a, 'street2'), CITY: tag(a, 'city'), STATEORCOUNTRY: tag(a, 'stateOrCountry'),
       RELATIONSHIP_1: rel[0] || '', RELATIONSHIP_2: rel[1] || '', RELATIONSHIP_3: rel[2] || '' };
   });
   return {
     FORMDSUBMISSION: [{ ACCESSIONNUMBER: accession, FILING_DATE: filed, SUBMISSIONTYPE: tag(xml, 'submissionType'), TESTORLIVE: tag(xml, 'testOrLive') || 'LIVE', SIC_CODE: '' }],
-    ISSUERS: [{ ACCESSIONNUMBER: accession, IS_PRIMARYISSUER_FLAG: 'YES', CIK: tag(issuer, 'cik'), ENTITYNAME: tag(issuer, 'entityName'),
-      CITY: tag(addr, 'city'), STATEORCOUNTRY: tag(addr, 'stateOrCountry'), ENTITYTYPE: tag(issuer, 'entityType'),
-      YEAROFINC_VALUE_ENTERED: tag(yoi, 'value'), YEAROFINC_TIMESPAN_CHOICE: span }],
+    ISSUERS: [Object.assign({ ACCESSIONNUMBER: accession, IS_PRIMARYISSUER_FLAG: 'YES', CIK: tag(issuer, 'cik'), ENTITYNAME: tag(issuer, 'entityName'),
+      STREET1: tag(addr, 'street1'), STREET2: tag(addr, 'street2'), CITY: tag(addr, 'city'), STATEORCOUNTRY: tag(addr, 'stateOrCountry'), ENTITYTYPE: tag(issuer, 'entityType'),
+      YEAROFINC_VALUE_ENTERED: tag(yoi, 'value'), YEAROFINC_TIMESPAN_CHOICE: span },
+      ...all(tag(issuer, 'issuerPreviousNameList'), 'value').slice(0, 3).map((v, i) => ({ ['ISSUER_PREVIOUSNAME_' + (i + 1)]: v })),
+      ...all(tag(issuer, 'edgarPreviousNameList'), 'value').slice(0, 3).map((v, i) => ({ ['EDGAR_PREVIOUSNAME_' + (i + 1)]: v })))],
     OFFERING: [{ ACCESSIONNUMBER: accession, INDUSTRYGROUPTYPE: tag(tag(offering, 'industryGroup'), 'industryGroupType'),
       INVESTMENTFUNDTYPE: tag(fund, 'investmentFundType'), IS40ACT: tag(fund, 'is40Act') || 'false',
       ISAMENDMENT: tag(offering, 'isAmendment') || 'false', SALE_DATE: tag(tag(offering, 'dateOfFirstSale'), 'value'),
@@ -282,4 +325,4 @@ function formDXmlTables(xml, filed, accession) {
   };
 }
 
-module.exports = { parseCompanyIdx, formDXmlTables, normName, exclusionReason, inRegion, readZip, parseTSV, parseDate, parseAmount, buildFilings, isVehicle, toFeed, filingsFromFeed, mergeFilings, parseDataSetLinks };
+module.exports = { dbaName, parseCompanyIdx, formDXmlTables, normName, exclusionReason, inRegion, readZip, parseTSV, parseDate, parseAmount, buildFilings, isVehicle, toFeed, filingsFromFeed, mergeFilings, parseDataSetLinks };

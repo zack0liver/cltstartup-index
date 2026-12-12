@@ -122,7 +122,9 @@ async function zipFor(ds) {
   let recentThrough = '';
   if (!noRecent) {
     const known = new Set([...lib.toFeed(all, config, ctx).companies.map(c => c.cik), ...directoryCiks]);
-    const have = new Set(all.map(f => f.accession));
+    // Re-read recent filings every run (a few requests), so parser improvements reach them too;
+    // only accessions the quarterly data sets already cover are skipped.
+    const have = new Set(fresh.map(f => f.accession));
     let found = 0;
     for (const day of weekdaysAfter(dataSetsThrough)) {
       const q = 'QTR' + Math.ceil(+day.slice(5, 7) / 3);
