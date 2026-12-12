@@ -220,3 +220,21 @@ test('singular holding names, numbered holdcos and professional practices are ex
   assert.deepEqual(companies.map(c => c.name), ['Petfolk Inc.']);
   assert.equal(excluded.length, 5);
 });
+
+test('a Delaware registered-agent address is relocated by a Charlotte-area executive officer', () => {
+  const t = tables([
+    filing('0001-26-000070', '05-AUG-2026', 'D', 'Rollers Co.', 'DE', 'Other Technology', '500000', '500000', { CITY: 'WILMINGTON' }),
+    filing('0001-26-000071', '05-AUG-2026', 'D', 'Board Seat Only Inc.', 'DE', 'Other Technology', '1', '1', { CITY: 'DOVER' }),
+    filing('0001-26-000072', '05-AUG-2026', 'D', 'Dover Robotics Inc.', 'DE', 'Other Technology', '1', '1', { CITY: 'DOVER' })
+  ]);
+  t.RELATEDPERSONS = [
+    { ACCESSIONNUMBER: '0001-26-000070', CITY: 'Charlotte', STATEORCOUNTRY: 'NC', RELATIONSHIP_1: 'Executive Officer', RELATIONSHIP_2: 'Director', RELATIONSHIP_3: '' },
+    { ACCESSIONNUMBER: '0001-26-000071', CITY: 'Charlotte', STATEORCOUNTRY: 'NC', RELATIONSHIP_1: 'Director', RELATIONSHIP_2: '', RELATIONSHIP_3: '' },
+    { ACCESSIONNUMBER: '0001-26-000072', CITY: 'Austin', STATEORCOUNTRY: 'TX', RELATIONSHIP_1: 'Executive Officer', RELATIONSHIP_2: '', RELATIONSHIP_3: '' }
+  ];
+  const filings = lib.buildFilings(t, config);
+  const { companies } = lib.toFeed(filings, config, {});
+  assert.deepEqual(companies.map(c => [c.name, c.city, c.filings[0].locatedBy]), [['Rollers Co.', 'Charlotte', 'executive officer']]);
+  const again = lib.toFeed(lib.filingsFromFeed(JSON.parse(JSON.stringify({ companies }))), config, {});
+  assert.equal(again.companies[0].filings[0].locatedBy, 'executive officer');   // survives a save
+});

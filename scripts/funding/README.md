@@ -18,6 +18,10 @@ keeps Charlotte-metro issuers (city lists for NC and SC in `config.json`), drops
   2008 Q1 (the first data set). A normal run re-reads only the latest `quartersBack` quarters
   and merges them in by accession number; `--from <quarter>` re-reads everything since then.
   Zip links are read off the data sets page because the SEC's file names are irregular.
+- **Location** is the issuer's business address, not its state of incorporation, so Delaware
+  corporations based here are included. When the address is a Delaware registered agent
+  (Dover, Wilmington), a Charlotte-area executive officer's address places the company here
+  instead (`locatedBy: "executive officer"` on the filing).
 - **Not startups:** public companies (CIK on the SEC ticker list, or a SIC code on any filing,
   which only reporting companies get), private holding companies (Parent / Topco / Holdco /
   Acquisition / "Holding Company" names, or "Holdings" with a business-combination filing) and

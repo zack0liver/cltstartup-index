@@ -57,8 +57,19 @@ function parseAmount(s) { // "Indefinite" / blank -> null
 }
 
 // ---- joining the tables -----------------------------------------------------
-function buildFilings(tables) {
-  const sub = {}, off = {};
+// Some companies give their Delaware registered agent (Dover, Wilmington) as their
+// address. For those, an executive officer's address says where the company is.
+function officerLocation(people, config) {
+  for (const p of people || []) {
+    const rel = [p.RELATIONSHIP_1, p.RELATIONSHIP_2, p.RELATIONSHIP_3].join(' ');
+    if (/executive officer/i.test(rel) && inRegion({ state: p.STATEORCOUNTRY, city: p.CITY }, config)) return { state: p.STATEORCOUNTRY, city: p.CITY };
+  }
+  return null;
+}
+
+function buildFilings(tables, config) {
+  const sub = {}, off = {}, people = {};
+  if (tables.RELATEDPERSONS) tables.RELATEDPERSONS.forEach(r => { (people[r.ACCESSIONNUMBER] = people[r.ACCESSIONNUMBER] || []).push(r); });
   tables.FORMDSUBMISSION.forEach(r => { sub[r.ACCESSIONNUMBER] = r; });
   tables.OFFERING.forEach(r => { off[r.ACCESSIONNUMBER] = r; });
   const out = [];
@@ -66,8 +77,13 @@ function buildFilings(tables) {
     if (r.IS_PRIMARYISSUER_FLAG !== 'YES') continue;
     const a = r.ACCESSIONNUMBER, s = sub[a] || {}, o = off[a] || {};
     if (s.TESTORLIVE && s.TESTORLIVE !== 'LIVE') continue;
-    out.push({
-      accession: a, cik: r.CIK.replace(/^0+/, ''), name: r.ENTITYNAME, city: r.CITY, state: r.STATEORCOUNTRY,
+    let city = r.CITY, state = r.STATEORCOUNTRY, locatedBy = '';
+    if (state === 'DE' && config) {
+      const loc = officerLocation(people[a], config);
+      if (loc) { city = loc.city; state = loc.state; locatedBy = 'executive officer'; }
+    }
+    out.push({ locatedBy,
+      accession: a, cik: r.CIK.replace(/^0+/, ''), name: r.ENTITYNAME, city, state,
       entityType: r.ENTITYTYPE, yearOfInc: r.YEAROFINC_VALUE_ENTERED || '', incSpan: r.YEAROFINC_TIMESPAN_CHOICE || '',
       sic: (s.SIC_CODE || '').trim(), businessCombination: o.ISBUSINESSCOMBINATIONTRANS === 'true',
       industry: o.INDUSTRYGROUPTYPE || '', fundType: o.INVESTMENTFUNDTYPE || '', is40Act: o.IS40ACT === 'true',
@@ -104,7 +120,7 @@ function filingsFromFeed(feed) {
       out.push({
         accession: f.accession, cik: c.cik, name: c.name, city: c.city, state: c.state, entityType: c.entityType,
         yearOfInc: c.yearOfInc, industry: c.industry, fundType: '', is40Act: false,
-        incSpan: f.incSpan || '', sic: f.sic || '', businessCombination: !!f.businessCombination,
+        incSpan: f.incSpan || '', sic: f.sic || '', businessCombination: !!f.businessCombination, locatedBy: f.locatedBy || '',
         filed: f.filed, form: f.form, amendment: f.form === 'D/A', firstSale: f.firstSale,
         offered: f.offered, sold: f.sold, investors: f.investors, exemptions: f.exemptions
       });
@@ -163,6 +179,7 @@ function toFeed(filings, config, ctx) {
       filings: fs_.map(f => ({
         accession: f.accession, filed: f.filed, form: f.form, offered: f.offered, sold: f.sold, investors: f.investors,
         firstSale: f.firstSale, exemptions: f.exemptions, incSpan: f.incSpan, sic: f.sic, businessCombination: f.businessCombination,
+        ...(f.locatedBy ? { locatedBy: f.locatedBy } : {}),
         url: 'https://www.sec.gov/Archives/edgar/data/' + cik + '/' + f.accession.replace(/-/g, '') + '/' + f.accession + '-index.htm'
       }))
     };

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T01:17:27.374Z",
+ "generated": "2026-12-12T02:45:40.888Z",
  "source": "SEC EDGAR Form D data sets",
  "quarters": [
   "2026q3",
@@ -462,6 +462,51 @@
      "sic": "",
      "businessCombination": false,
      "url": "https://www.sec.gov/Archives/edgar/data/1793078/000179307819000001/0001793078-19-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2130203",
+   "name": "Rollers Co.",
+   "city": "Charlotte",
+   "state": "NC",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Other",
+   "firstFiled": "2026-04-24",
+   "lastFiled": "2026-07-22",
+   "matureAtFirstFiling": false,
+   "inDirectory": false,
+   "filings": [
+    {
+     "accession": "0002130203-26-000004",
+     "filed": "2026-07-22",
+     "form": "D/A",
+     "offered": 250000,
+     "sold": 50000,
+     "investors": 2,
+     "firstSale": "2026-03-24",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "locatedBy": "executive officer",
+     "url": "https://www.sec.gov/Archives/edgar/data/2130203/000213020326000004/0002130203-26-000004-index.htm"
+    },
+    {
+     "accession": "0002130203-26-000003",
+     "filed": "2026-04-24",
+     "form": "D",
+     "offered": 150000,
+     "sold": 40000,
+     "investors": 2,
+     "firstSale": "2026-03-24",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "locatedBy": "executive officer",
+     "url": "https://www.sec.gov/Archives/edgar/data/2130203/000213020326000003/0002130203-26-000003-index.htm"
     }
    ]
   },
@@ -3275,6 +3320,36 @@
    ]
   },
   {
+   "cik": "2045640",
+   "name": "Gaia Agricultural Technology Inc",
+   "city": "Charlotte",
+   "state": "NC",
+   "entityType": "Corporation",
+   "yearOfInc": "2024",
+   "industry": "Other Technology",
+   "firstFiled": "2024-11-20",
+   "lastFiled": "2024-11-20",
+   "matureAtFirstFiling": false,
+   "inDirectory": false,
+   "filings": [
+    {
+     "accession": "0002045640-24-000002",
+     "filed": "2024-11-20",
+     "form": "D",
+     "offered": null,
+     "sold": 120000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "locatedBy": "executive officer",
+     "url": "https://www.sec.gov/Archives/edgar/data/2045640/000204564024000002/0002045640-24-000002-index.htm"
+    }
+   ]
+  },
+  {
    "cik": "1895404",
    "name": "Cyclum Renewables, LLC",
    "city": "Cornelius",
@@ -3339,7 +3414,7 @@
    "entityType": "Corporation",
    "yearOfInc": "2021",
    "industry": "Other",
-   "firstFiled": "2024-10-01",
+   "firstFiled": "2021-02-23",
    "lastFiled": "2024-10-01",
    "matureAtFirstFiling": false,
    "inDirectory": false,
@@ -3357,6 +3432,66 @@
      "sic": "",
      "businessCombination": false,
      "url": "https://www.sec.gov/Archives/edgar/data/1844788/000184478824000002/0001844788-24-000002-index.htm"
+    },
+    {
+     "accession": "0001213900-23-015403",
+     "filed": "2023-02-28",
+     "form": "D",
+     "offered": 5250000,
+     "sold": 5250000,
+     "investors": 2,
+     "firstSale": "2022-08-10",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "locatedBy": "executive officer",
+     "url": "https://www.sec.gov/Archives/edgar/data/1844788/000121390023015403/0001213900-23-015403-index.htm"
+    },
+    {
+     "accession": "0001213900-21-011085",
+     "filed": "2021-02-23",
+     "form": "D",
+     "offered": 1200000,
+     "sold": 0,
+     "investors": 0,
+     "firstSale": "",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "locatedBy": "executive officer",
+     "url": "https://www.sec.gov/Archives/edgar/data/1844788/000121390021011085/0001213900-21-011085-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2034121",
+   "name": "GreenSpark Financial Services, Inc",
+   "city": "Cornelius",
+   "state": "NC",
+   "entityType": "Corporation",
+   "yearOfInc": "2022",
+   "industry": "Other Technology",
+   "firstFiled": "2024-09-24",
+   "lastFiled": "2024-09-24",
+   "matureAtFirstFiling": false,
+   "inDirectory": false,
+   "filings": [
+    {
+     "accession": "0002034121-24-000002",
+     "filed": "2024-09-24",
+     "form": "D",
+     "offered": 500000,
+     "sold": 315000,
+     "investors": 7,
+     "firstSale": "2024-07-30",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "locatedBy": "executive officer",
+     "url": "https://www.sec.gov/Archives/edgar/data/2034121/000203412124000002/0002034121-24-000002-index.htm"
     }
    ]
   },

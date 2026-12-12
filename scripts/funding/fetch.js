@@ -69,11 +69,11 @@ async function zipFor(ds) {
   const fresh = [];
   for (const ds of wanted) {
     const files = lib.readZip(await zipFor(ds)), t = {};
-    for (const n of ['FORMDSUBMISSION', 'ISSUERS', 'OFFERING']) {
+    for (const n of ['FORMDSUBMISSION', 'ISSUERS', 'OFFERING', 'RELATEDPERSONS']) {
       if (!files[n + '.tsv']) throw new Error(ds.key + ': ' + n + '.tsv missing');
       t[n] = lib.parseTSV(files[n + '.tsv'].toString('utf8'));
     }
-    const f = lib.buildFilings(t);
+    const f = lib.buildFilings(t, config);
     fresh.push(...f);
     console.log(ds.key + ': ' + f.length + ' primary-issuer filings');
   }
