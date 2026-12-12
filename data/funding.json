@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T02:45:40.888Z",
+ "generated": "2026-12-12T02:47:29.887Z",
  "source": "SEC EDGAR Form D data sets",
  "quarters": [
   "2026q3",
@@ -369,6 +369,11 @@
   {
    "cik": "1793078",
    "name": "Fifth Asset, Inc.",
+   "displayName": "Monetary",
+   "alsoKnownAs": [
+    "DebtBook",
+    "Fifth Asset"
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -377,7 +382,7 @@
    "firstFiled": "2019-11-08",
    "lastFiled": "2026-07-30",
    "matureAtFirstFiling": false,
-   "inDirectory": false,
+   "inDirectory": true,
    "filings": [
     {
      "accession": "0001793078-26-000004",

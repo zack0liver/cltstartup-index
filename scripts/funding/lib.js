@@ -146,8 +146,22 @@ function normName(n) {
 
 // Why a Charlotte-area operating company is not a startup for this feed, or ''.
 // ctx: { publicCiks: Set of CIKs with a stock ticker, directory: Set of normName(title) }
+// All names a company goes by: its Form D name plus any aliases (renames the
+// SEC filings don't show yet, e.g. Fifth Asset -> DebtBook -> Monetary).
+function namesFor(cik, name, config) {
+  const a = (config.aliases || []).find(x => String(x.cik) === String(cik));
+  return [name].concat(a ? [a.name].concat(a.also || []) : []);
+}
+function aliasFields(cik, config) {
+  const a = (config.aliases || []).find(x => String(x.cik) === String(cik));
+  return a ? { displayName: a.name, alsoKnownAs: a.also || [] } : {};
+}
+function inDirectory(cik, name, config, ctx) {
+  return !!(ctx.directory && namesFor(cik, name, config).some(n => ctx.directory.has(normName(n))));
+}
+
 function exclusionReason(cik, name, entityType, filings, config, ctx) {
-  if (ctx.directory && ctx.directory.has(normName(name))) return '';      // the directory always wins
+  if (inDirectory(cik, name, config, ctx)) return '';      // the directory always wins
   if ((config.include || []).some(e => String(e.cik) === String(cik))) return '';  // kept by hand
   const manual = (config.exclude || []).find(e => String(e.cik) === String(cik));
   if (manual) return 'manual: ' + (manual.why || 'excluded by hand');
@@ -172,10 +186,10 @@ function toFeed(filings, config, ctx) {
     const fs_ = byCik[cik].sort((a, b) => b.filed.localeCompare(a.filed) || b.accession.localeCompare(a.accession));
     const latest = fs_[0], first = fs_[fs_.length - 1];
     const c = {
-      cik, name: latest.name, city: latest.city, state: latest.state, entityType: latest.entityType, yearOfInc: latest.yearOfInc,
+      cik, name: latest.name, ...aliasFields(cik, config), city: latest.city, state: latest.state, entityType: latest.entityType, yearOfInc: latest.yearOfInc,
       industry: latest.industry, firstFiled: first.filed, lastFiled: latest.filed,
       matureAtFirstFiling: first.incSpan === 'overFiveYears',   // over five years old at its first Form D here
-      inDirectory: !!(ctx.directory && ctx.directory.has(normName(latest.name))),
+      inDirectory: inDirectory(cik, latest.name, config, ctx),
       filings: fs_.map(f => ({
         accession: f.accession, filed: f.filed, form: f.form, offered: f.offered, sold: f.sold, investors: f.investors,
         firstSale: f.firstSale, exemptions: f.exemptions, incSpan: f.incSpan, sic: f.sic, businessCombination: f.businessCombination,

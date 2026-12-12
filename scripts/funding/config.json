@@ -88,5 +88,15 @@
     }
   ],
   "practicePattern": "\\b(PLLC|P\\.?C\\.?|P\\.?A\\.?)\\s*$|surgery center|anesthesia",
-  "include": []
+  "include": [],
+  "aliases": [
+    {
+      "cik": "1793078",
+      "name": "Monetary",
+      "also": [
+        "DebtBook",
+        "Fifth Asset"
+      ]
+    }
+  ]
 }

@@ -238,3 +238,16 @@ test('a Delaware registered-agent address is relocated by a Charlotte-area execu
   const again = lib.toFeed(lib.filingsFromFeed(JSON.parse(JSON.stringify({ companies }))), config, {});
   assert.equal(again.companies[0].filings[0].locatedBy, 'executive officer');   // survives a save
 });
+
+test('aliases give a renamed company its current name and match the directory by any name', () => {
+  const filings = lib.buildFilings(tables([
+    filing('0001-26-000080', '30-JUL-2026', 'D', 'Fifth Asset, Inc.', 'NC', 'Other Technology', '997177', '997177')
+  ]), config);
+  const cik = filings[0].cik;
+  const cfg = Object.assign({}, config, { aliases: [{ cik, name: 'Monetary', also: ['DebtBook'] }] });
+  const { companies } = lib.toFeed(filings, cfg, { directory: new Set([lib.normName('Monetary')]) });
+  assert.equal(companies[0].name, 'Fifth Asset, Inc.');          // the legal name as filed
+  assert.equal(companies[0].displayName, 'Monetary');
+  assert.deepEqual(companies[0].alsoKnownAs, ['DebtBook']);
+  assert.equal(companies[0].inDirectory, true);
+});
