@@ -34,7 +34,8 @@
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        .hero-pill { border: 1px solid rgba(255,255,255,0.1); border-radius: 100px; padding: 6px 16px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.55); }
+        .beta-tag { display: inline-block; vertical-align: middle; border: 1px solid rgba(0,229,160,0.45); color: var(--accent); border-radius: 100px; padding: 2px 8px; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.4; }
+        #heroSummary b { color: #fff; font-weight: 900; }
 
         /* Chips — same idiom as the directory's category pills */
         .chip {
@@ -113,30 +114,28 @@
             <div class="flex items-center gap-3 sm:gap-4">
                 <a href="index.html" class="text-xs sm:text-sm font-bold transition-all hover:opacity-70" style="color: rgba(255,255,255,0.5);">Directory</a>
                 <a href="pulse.html" class="text-xs sm:text-sm font-bold transition-all hover:opacity-70" style="color: rgba(255,255,255,0.5);">Pulse</a>
-                <a href="funding.html" class="text-xs sm:text-sm font-bold" style="color: var(--accent);">Funding</a>
+                <a href="funding.html" class="text-xs sm:text-sm font-bold whitespace-nowrap" style="color: var(--accent);">Funding <span class="beta-tag hidden sm:inline-block" style="font-size: 9px; padding: 1px 6px;">Beta</span></a>
                 <a href="jobs.html" class="text-xs sm:text-sm font-bold transition-all hover:opacity-70" style="color: rgba(255,255,255,0.5);">Careers</a>
             </div>
         </div>
     </nav>
 
     <!-- Hero -->
-    <section style="background: var(--dark);" class="relative overflow-hidden px-6 py-20">
+    <section style="background: var(--dark);" class="relative overflow-hidden px-6 py-12 sm:py-20">
         <div class="hero-grid"></div>
         <div class="max-w-7xl mx-auto relative z-10">
-            <div class="inline-flex items-center gap-2 mb-6"
-                 style="background: rgba(0,229,160,0.1); border: 1px solid rgba(0,229,160,0.2); border-radius: 100px; padding: 6px 14px;">
-                <span style="color: var(--accent);" class="text-xs font-bold uppercase tracking-widest">From SEC Form D filings</span>
-            </div>
-            <h1 class="font-black text-white tracking-tighter leading-none mb-4" style="font-size: clamp(2.5rem, 6vw, 4.5rem);">Funding</h1>
-            <p class="text-lg font-medium max-w-xl mb-8" style="color: rgba(255,255,255,0.45);">
-                Every private raise Charlotte startups report to the SEC — including the ones that never make the news.
+            <h1 class="font-black text-white tracking-tighter leading-none mb-4 flex items-center gap-4" style="font-size: clamp(2.5rem, 6vw, 4.5rem);">
+                Funding <span class="beta-tag" style="font-size: 12px; padding: 4px 12px;">Beta</span>
+            </h1>
+            <p class="text-base sm:text-lg font-medium max-w-xl mb-6" style="color: rgba(255,255,255,0.55);">
+                Who in Charlotte is raising money, and how much. When a startup sells shares privately, it files a short
+                notice with the SEC called a Form D. We collect those notices, including the raises that never make the news.
             </p>
-            <div class="flex flex-wrap gap-3">
-                <div class="hero-pill"><span id="heroRaised" class="text-white font-black">—</span> raised</div>
-                <div class="hero-pill"><span id="heroCompanies" class="text-white font-black">—</span> companies</div>
-                <div class="hero-pill"><span id="heroRounds" class="text-white font-black">—</span> offerings</div>
-                <div class="hero-pill"><span id="heroWindow" class="text-white font-black">last 12 months</span></div>
-            </div>
+            <p id="heroSummary" class="text-base sm:text-lg font-semibold max-w-xl" style="color: rgba(255,255,255,0.7);">&nbsp;</p>
+            <p id="heroNote" class="text-xs font-medium max-w-xl mt-4" style="color: rgba(255,255,255,0.4);">
+                Beta: companies are matched to filings automatically, so a raise may be missing or attached to the wrong name.
+                Form D shows amounts, not investors, and not every company files one.
+            </p>
         </div>
     </section>
 
@@ -234,6 +233,13 @@
         const fmtDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
         const titleCase = s => (s || '').toLowerCase().replace(/\b\w/g, ch => ch.toUpperCase());
         const nameOf = c => c.displayName || c.name;
+        // One sentence for the hero, following whatever the page is showing.
+        function setHero(amount, nCompanies, nOfferings, period) {
+            const el = document.getElementById('heroSummary'), b = t => { const x = document.createElement('b'); x.textContent = t; return x; };
+            const who = (sector === 'All' ? '' : sector + ' ') + (nCompanies === 1 ? 'company' : 'companies');
+            el.replaceChildren(b(amount), ' raised by ', b(String(nCompanies)), ' ' + who + ' ' + period +
+                ', across ' + nOfferings + (nOfferings === 1 ? ' offering.' : ' offerings.'));
+        }
 
         window.onload = async () => {
             try {
@@ -317,10 +323,8 @@
             if (view === 'companies') rows.sort(sort === 'amount' ? (a, b) => raised(b.c._rounds) - raised(a.c._rounds) : (a, b) => b.fs[0].last.localeCompare(a.fs[0].last));
             else rows.sort(sort === 'amount' ? (a, b) => (b.lead.sold || 0) - (a.lead.sold || 0) : (a, b) => b.fs[0].last.localeCompare(a.fs[0].last));
 
-            document.getElementById('heroRaised').textContent = money(rows.reduce((n, x) => n + raised(x.fs), 0));
-            document.getElementById('heroCompanies').textContent = rows.length;
-            document.getElementById('heroRounds').textContent = rows.reduce((n, x) => n + x.fs.length, 0);
-            document.getElementById('heroWindow').textContent = WINDOWS[win].label;
+            setHero(money(rows.reduce((n, x) => n + raised(x.fs), 0)), rows.length, rows.reduce((n, x) => n + x.fs.length, 0),
+                (win === 'all' ? '' : 'in the ') + WINDOWS[win].label);
 
             document.getElementById('loadingState').classList.add('hidden');
             document.getElementById('footnote').classList.remove('hidden');
@@ -529,10 +533,8 @@
             const companiesN = b.first.size + b.ret.size;
             const throughLabel = partial && selYear === lastYear ? ' · complete through ' + fmtDate(dataThrough) : '';
 
-            document.getElementById('heroRaised').textContent = money(b.firstAmt + b.retAmt);
-            document.getElementById('heroCompanies').textContent = companiesN;
-            document.getElementById('heroRounds').textContent = rows.length;
-            document.getElementById('heroWindow').textContent = selYear + (throughLabel ? ' so far' : '');
+            setHero(money(b.firstAmt + b.retAmt), companiesN, rows.length,
+                'in ' + selYear + (throughLabel ? ' so far' : ''));
 
             const el = document.getElementById('yearView');
             el.innerHTML = `
