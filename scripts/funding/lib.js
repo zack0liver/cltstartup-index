@@ -90,12 +90,35 @@ function inRegion(f, config) {
   return cities.includes(normCity(f.city));
 }
 
-function toFeed(filings, config, now) {
-  const cutoff = new Date(now - config.windowDays * 86400000).toISOString().slice(0, 10);
+// The feed keeps every filing it has ever seen (the "database"); a run only
+// adds or replaces filings by accession number. filingsFromFeed turns a saved
+// feed back into flat filings so new quarters can be merged in.
+function filingsFromFeed(feed) {
+  const out = [];
+  for (const c of (feed && feed.companies) || []) {
+    for (const f of c.filings) {
+      out.push({
+        accession: f.accession, cik: c.cik, name: c.name, city: c.city, state: c.state, entityType: c.entityType,
+        yearOfInc: c.yearOfInc, industry: c.industry, fundType: '', is40Act: false,
+        filed: f.filed, form: f.form, amendment: f.form === 'D/A', firstSale: f.firstSale,
+        offered: f.offered, sold: f.sold, investors: f.investors, exemptions: f.exemptions
+      });
+    }
+  }
+  return out;
+}
+function mergeFilings(older, newer) {
+  const byAcc = new Map();
+  for (const f of older) byAcc.set(f.accession, f);
+  for (const f of newer) byAcc.set(f.accession, f); // a fresh copy of a filing wins
+  return [...byAcc.values()];
+}
+
+function toFeed(filings, config) {
   const byCik = {};
   let vehicles = 0;
   for (const f of filings) {
-    if (!inRegion(f, config) || !f.filed || f.filed < cutoff) continue;
+    if (!inRegion(f, config) || !f.filed) continue;
     if (isVehicle(f, config)) { vehicles++; continue; }
     (byCik[f.cik] = byCik[f.cik] || []).push(f);
   }
@@ -103,10 +126,10 @@ function toFeed(filings, config, now) {
     const fs_ = byCik[cik].sort((a, b) => b.filed.localeCompare(a.filed) || b.accession.localeCompare(a.accession));
     const latest = fs_[0];
     return {
-      cik, name: latest.name, city: latest.city, entityType: latest.entityType, yearOfInc: latest.yearOfInc,
-      industry: latest.industry, lastFiled: latest.filed,
+      cik, name: latest.name, city: latest.city, state: latest.state, entityType: latest.entityType, yearOfInc: latest.yearOfInc,
+      industry: latest.industry, firstFiled: fs_[fs_.length - 1].filed, lastFiled: latest.filed,
       filings: fs_.map(f => ({
-        filed: f.filed, form: f.form, offered: f.offered, sold: f.sold, investors: f.investors,
+        accession: f.accession, filed: f.filed, form: f.form, offered: f.offered, sold: f.sold, investors: f.investors,
         firstSale: f.firstSale, exemptions: f.exemptions,
         url: 'https://www.sec.gov/Archives/edgar/data/' + cik + '/' + f.accession.replace(/-/g, '') + '/' + f.accession + '-index.htm'
       }))
@@ -115,12 +138,19 @@ function toFeed(filings, config, now) {
   return { companies, vehiclesSkipped: vehicles };
 }
 
-// quarters to fetch, newest first: [{y:2026,q:4}, ...]
-function quarters(now, back) {
-  const d = new Date(now); let y = d.getUTCFullYear(), q = Math.floor(d.getUTCMonth() / 3) + 1;
-  const out = [];
-  for (let i = 0; i < back; i++) { out.push({ y, q }); if (--q === 0) { q = 4; y--; } }
-  return out;
+// The SEC's zip names are irregular (2013q4_d_0.zip, 2026q3_d.zip, two folders),
+// so read them off the data sets page. Newest first: [{y, q, key:'2026q3', url}]
+function parseDataSetLinks(html, origin) {
+  const seen = {}, out = [];
+  const re = /href="([^"]*\/form-d-data-sets\/(\d{4})q([1-4])_d[^"\/]*\.zip)"/gi;
+  let m;
+  while ((m = re.exec(html))) {
+    const key = m[2] + 'q' + m[3];
+    if (seen[key]) continue;
+    seen[key] = 1;
+    out.push({ y: +m[2], q: +m[3], key, url: new URL(m[1], origin).href });
+  }
+  return out.sort((a, b) => b.y - a.y || b.q - a.q);
 }
 
-module.exports = { inRegion, readZip, parseTSV, parseDate, parseAmount, buildFilings, isVehicle, toFeed, quarters };
+module.exports = { inRegion, readZip, parseTSV, parseDate, parseAmount, buildFilings, isVehicle, toFeed, filingsFromFeed, mergeFilings, parseDataSetLinks };

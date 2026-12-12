@@ -28,7 +28,6 @@ function tables(fs_) {
     OFFERING: lib.parseTSV(tsv(OFF, fs_.map(f => f.off)))
   };
 }
-const NOW = Date.parse('2026-12-11T00:00:00Z');
 
 test('dates and amounts', () => {
   assert.equal(lib.parseDate('30-SEP-2026'), '2026-09-30');
@@ -87,7 +86,7 @@ test('keeps Charlotte-area operating companies; drops other cities, funds and pr
     filing('0001-26-000009', '05-AUG-2026', 'D', 'Durham Biotech, Inc.', 'NC', 'Biotechnology', '5000000', '5000000', { CITY: 'DURHAM' }),
     filing('0001-26-000013', '05-AUG-2026', 'D', 'Fort Mill Software, Inc.', 'SC', 'Other Technology', '1000000', '1000000', { CITY: 'FORT MILL' })
   ]);
-  const { companies, vehiclesSkipped } = lib.toFeed(lib.buildFilings(t), config, NOW);
+  const { companies, vehiclesSkipped } = lib.toFeed(lib.buildFilings(t), config);
   assert.deepEqual(companies.map(c => c.name).sort(), ['Fort Mill Software, Inc.', 'Levee Medical, Inc.', 'Relay, Inc.', 'Skipper Pets, Inc.']);
   assert.equal(vehiclesSkipped, 4);
 });
@@ -98,7 +97,7 @@ test('amendments group under one company, newest first, with amounts and filing 
     filing('0009-26-001999', '02-NOV-2026', 'D/A', 'Aclarity Genomics, Inc.', 'NC', 'Biotechnology', '4625000', '4625000')
   ]);
   t.ISSUERS.forEach(r => { r.CIK = '0000123456'; });
-  const { companies } = lib.toFeed(lib.buildFilings(t), config, NOW);
+  const { companies } = lib.toFeed(lib.buildFilings(t), config);
   assert.equal(companies.length, 1);
   const c = companies[0];
   assert.equal(c.cik, '123456');
@@ -108,20 +107,44 @@ test('amendments group under one company, newest first, with amounts and filing 
   assert.equal(c.filings[0].url, 'https://www.sec.gov/Archives/edgar/data/123456/000926001999/0009-26-001999-index.htm');
 });
 
-test('window drops old filings; test filings are ignored; indefinite offering is null', () => {
+test('history is kept: old filings stay; test filings are ignored; indefinite offering is null', () => {
   const t = tables([
-    filing('0001-26-000010', '05-JAN-2025', 'D', 'Old Co Inc', 'NC', 'Other Technology', '1', '1'),
+    filing('0001-09-000010', '05-JAN-2009', 'D', 'Old Co Inc', 'NC', 'Other Technology', '1', '1'),
     filing('0001-26-000011', '05-OCT-2026', 'D', 'Ongoing Co Inc', 'NC', 'Other Technology', 'Indefinite', '250000')
   ]);
   const test3 = filing('0001-26-000012', '05-OCT-2026', 'D', 'Test Co Inc', 'NC', 'Other Technology', '1', '1');
   test3.sub.TESTORLIVE = 'TEST';
-  const t2 = tables([test3]);
-  assert.equal(lib.buildFilings(t2).length, 0);
-  const { companies } = lib.toFeed(lib.buildFilings(t), config, NOW);
-  assert.deepEqual(companies.map(c => c.name), ['Ongoing Co Inc']);
+  assert.equal(lib.buildFilings(tables([test3])).length, 0);
+  const { companies } = lib.toFeed(lib.buildFilings(t), config);
+  assert.deepEqual(companies.map(c => c.name), ['Ongoing Co Inc', 'Old Co Inc']);
   assert.equal(companies[0].filings[0].offered, null);
 });
 
-test('quarters counts back across a year boundary', () => {
-  assert.deepEqual(lib.quarters(Date.parse('2026-02-10T00:00:00Z'), 3), [{ y: 2026, q: 1 }, { y: 2025, q: 4 }, { y: 2025, q: 3 }]);
+test('a saved feed round-trips and merges new quarters by accession', () => {
+  const q1 = lib.buildFilings(tables([
+    filing('0001-25-000020', '05-MAR-2025', 'D', 'Hub Corp', 'NC', 'Manufacturing', '1000000', '400000')
+  ]));
+  const saved = JSON.parse(JSON.stringify(lib.toFeed(q1, config)));
+  const back = lib.filingsFromFeed(saved);
+  assert.deepEqual(lib.toFeed(back, config), saved);           // nothing lost in the saved file
+  const q2 = lib.buildFilings(tables([
+    filing('0001-25-000020', '05-MAR-2025', 'D', 'Hub Corp', 'NC', 'Manufacturing', '1000000', '600000'), // re-published, amounts corrected
+    filing('0001-26-000021', '06-AUG-2026', 'D/A', 'Hub Corp', 'NC', 'Manufacturing', '1920000', '1920000')
+  ]));
+  q2.forEach(f => { f.cik = q1[0].cik; });
+  const { companies } = lib.toFeed(lib.mergeFilings(back, q2), config);
+  assert.equal(companies.length, 1);
+  assert.deepEqual(companies[0].filings.map(f => [f.filed, f.sold]), [['2026-08-06', 1920000], ['2025-03-05', 600000]]);
+  assert.equal(companies[0].firstFiled, '2025-03-05');
+  assert.equal(lib.filingsFromFeed(null).length, 0);
+});
+
+test('data set links are read off the SEC page, irregular names and all', () => {
+  const html = '<a href="/files/datastandardsinnovation/data/form-d-data-sets/2026q3_d.zip">x</a>' +
+    '<a href="/files/structureddata/data/form-d-data-sets/2013q4_d_0.zip">x</a>' +
+    '<a href="/files/structureddata/data/form-d-data-sets/2008q1_d.zip">x</a>' +
+    '<a href="/files/other/readme.pdf">x</a>';
+  const s = lib.parseDataSetLinks(html, 'https://www.sec.gov/data-research/x');
+  assert.deepEqual(s.map(x => x.key), ['2026q3', '2013q4', '2008q1']);
+  assert.equal(s[1].url, 'https://www.sec.gov/files/structureddata/data/form-d-data-sets/2013q4_d_0.zip');
 });
