@@ -1,0 +1,53 @@
+# Funding feed (SEC Form D)
+
+Startups must file a **Form D** with the SEC when they raise money through a private stock
+offering. Many never reach the news or the company directory. `fetch.js` reads the SEC's
+quarterly [Form D data sets](https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets),
+keeps Charlotte-metro issuers (city lists for NC and SC in `config.json`), drops funds and property deals, and writes `data/funding.json`.
+
+    SEC_CONTACT="you@example.com" node scripts/funding/fetch.js [--dry-run] [--cache-dir d]
+    SEC_CONTACT="you@example.com" node scripts/funding/fetch.js --from 2008q1   # backfill
+    node --test scripts/funding/test.js
+
+- **SEC_CONTACT** is required: the SEC blocks automated requests without a contact email in
+  the User-Agent. Pass it as an environment variable when running by hand; never commit it.
+  The weekly Action uses the repository secret `SEC_CONTACT` if one exists, and otherwise only
+  runs the tests (the feed is then refreshed by hand, at least once a quarter).
+- **What is skipped as a "vehicle":** investment-fund industry groups, anything with an
+  investment-fund type or Investment Company Act flag, and names that read like property
+  or fund deals (`vehicleNamePattern` in `config.json`). The count is in the feed as `vehiclesSkipped`.
+- **History:** `data/funding.json` is the database: it keeps every filing it has seen, back to
+  2008 Q1 (the first data set). A normal run re-reads only the latest `quartersBack` quarters
+  and merges them in by accession number; `--from <quarter>` re-reads everything since then.
+  Zip links are read off the data sets page because the SEC's file names are irregular.
+- **Location** is the issuer's business address, not its state of incorporation, so Delaware
+  corporations based here are included. When the address is a Delaware registered agent
+  (Dover, Wilmington), a Charlotte-area executive officer's address places the company here
+  instead (`locatedBy: "executive officer"` on the filing).
+- **Not startups:** public companies (CIK on the SEC ticker list, or a SIC code on any filing,
+  which only reporting companies get), private holding companies (Parent / Topco / Holdco /
+  Acquisition / "Holding Company" names, or "Holdings" with a business-combination filing) and
+  professional practices (PLLC, PC, surgery centers) go to `excluded` with `excludedBecause`.
+  Companies in the startup directory are always kept, and so is any CIK in `config.include`;
+  `config.exclude` drops a CIK by hand. After changing these rules, re-run with `--from 2008q1`.
+- **Renamed companies:** Form D keeps the legal name, which can lag a rebrand (DebtBook still
+  files as Fifth Asset, Inc., now Monetary). `config.aliases` maps a CIK to its current name
+  (`displayName`) and other names (`alsoKnownAs`); directory matching uses all of them.
+- **Directory matching:** names match without suffixes or spaces ("RentReady" = "Rent Ready
+  Holdings, Inc."). Directory companies skip the fund/property-vehicle filter (Form D lists
+  Tradier under banking). Rows whose `category` says Ecosystem (angel funds, accelerators) are
+  left out. An optional `sec_cik` column in the Sheet (one or more CIKs, comma-separated) ties a
+  company to its filings outright, including ones filed from an out-of-town address (Carewell,
+  Petfolk); after adding CIKs, re-run with `--from 2008q1` to pick up their older filings.
+- **Flag, not filter:** `matureAtFirstFiling` marks companies already over five years old at their
+  first Form D here. Many real startups (Finzly, T1V, Alpha Theory) raise first after year five.
+- **Lag:** the data sets publish after each quarter ends (Q3 covered through Sep 30; Q4 appears
+  in early 2027). For anything newer, each run reads the daily EDGAR index
+  (`Archives/edgar/daily-index/<year>/QTR<n>/company.<date>.idx`) and fetches the
+  `primary_doc.xml` of each Form D filed by a company already in the feed or named by CIK in
+  the directory (the index has no addresses, so new companies wait for their quarter's data
+  set). The feed records `dataSetsThrough` and `recentThrough`; `--no-recent` skips this step.
+- **Not in Form D:** investor names. Related persons (officers, directors) are in the data set
+  but not yet in the feed.
+- **Temporary:** `data/funding.json` is a working copy of the NC startup list (Charlotte area) while the feed is
+  built out. Longer term, keep the curated list private (see the owner's note on IP).
