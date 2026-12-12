@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funding | CLT Startups</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="assets/filters.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f5f2eb;
+            --dark: #0a0f1e;
+            --accent: #00e5a0;
+            --surface: #ffffff;
+            --border: #e8e4da;
+            --text: #0a0f1e;
+            --muted: #6b7280;
+            --warn: #f59e0b;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Outfit', sans-serif; background-color: var(--bg); color: var(--text); -webkit-tap-highlight-color: transparent; }
+
+        .hero-grid {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .spinner { animation: spin 1s linear infinite; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .hero-pill { border: 1px solid rgba(255,255,255,0.1); border-radius: 100px; padding: 6px 16px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.55); }
+
+        /* Chips — same idiom as the directory's category pills */
+        .chip {
+            white-space: nowrap; transition: all 0.2s; font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
+            cursor: pointer; padding: 6px 14px; border-radius: 999px; background: #fff; border: 1.5px solid var(--border);
+            color: var(--muted); box-shadow: 0 1px 3px rgba(10, 15, 30, 0.04);
+        }
+        .chip.active, .chip:not(.active):hover { background: var(--dark); color: #fff; border-color: var(--dark); }
+        .chip .n { opacity: 0.55; margin-left: 4px; font-weight: 600; }
+
+        #chipBar {
+            background: rgba(245, 242, 235, 0.92); border-bottom: 1px solid var(--border);
+            box-shadow: 0 4px 24px -4px rgba(10, 15, 30, 0.06);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        }
+
+        .sort-select {
+            font-family: inherit; font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+            background: #fff; border: 1.5px solid var(--border); border-radius: 999px; padding: 7px 14px; color: var(--dark); cursor: pointer;
+        }
+
+        /* Funding cards */
+        .raise-card {
+            background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 20px 24px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .raise-card:hover { transform: translateY(-2px); box-shadow: 0 12px 32px -8px rgba(10, 15, 30, 0.1); border-color: rgba(10, 15, 30, 0.25); }
+        .amount { font-size: 28px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
+        .bar { height: 6px; background: var(--bg); border-radius: 99px; overflow: hidden; }
+        .bar > div { height: 100%; background: var(--accent); border-radius: 99px; }
+        .tag {
+            display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 800; letter-spacing: 0.08em;
+            text-transform: uppercase; padding: 3px 9px; border-radius: 99px;
+        }
+        .tag-new  { background: rgba(0,229,160,0.12); color: #059669; border: 1px solid rgba(0,229,160,0.25); }
+        .tag-dir  { background: rgba(10,15,30,0.05); color: var(--muted); border: 1px solid var(--border); }
+        .tag-miss { background: rgba(245,158,11,0.09); color: #b45309; border: 1px solid rgba(245,158,11,0.2); }
+        .history-row { display: grid; grid-template-columns: 92px 1fr 130px; gap: 12px; align-items: center; font-size: 13px; }
+        .history-bar { height: 8px; background: var(--dark); border-radius: 99px; min-width: 3px; }
+        details > summary { list-style: none; cursor: pointer; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] .chev { transform: rotate(180deg); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Nav -->
+    <nav style="background: var(--dark);" class="px-6 py-4 relative z-10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-lg sm:text-xl font-black tracking-tight shrink-0 mr-3">
+                <span class="text-white">CLT</span><span style="color: var(--accent);">Startups</span>
+            </a>
+            <div class="flex items-center gap-3 sm:gap-4">
+                <a href="index.html" class="text-xs sm:text-sm font-bold transition-all hover:opacity-70" style="color: rgba(255,255,255,0.5);">Directory</a>
+                <a href="pulse.html" class="text-xs sm:text-sm font-bold transition-all hover:opacity-70" style="color: rgba(255,255,255,0.5);">Pulse</a>
+                <a href="funding.html" class="text-xs sm:text-sm font-bold" style="color: var(--accent);">Funding</a>
+                <a href="jobs.html" class="text-xs sm:text-sm font-bold transition-all hover:opacity-70" style="color: rgba(255,255,255,0.5);">Careers</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section style="background: var(--dark);" class="relative overflow-hidden px-6 py-20">
+        <div class="hero-grid"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="inline-flex items-center gap-2 mb-6"
+                 style="background: rgba(0,229,160,0.1); border: 1px solid rgba(0,229,160,0.2); border-radius: 100px; padding: 6px 14px;">
+                <span style="color: var(--accent);" class="text-xs font-bold uppercase tracking-widest">From SEC Form D filings</span>
+            </div>
+            <h1 class="font-black text-white tracking-tighter leading-none mb-4" style="font-size: clamp(2.5rem, 6vw, 4.5rem);">Funding</h1>
+            <p class="text-lg font-medium max-w-xl mb-8" style="color: rgba(255,255,255,0.45);">
+                Every private raise Charlotte startups report to the SEC — including the ones that never make the news.
+            </p>
+            <div class="flex flex-wrap gap-3">
+                <div class="hero-pill"><span id="heroRaised" class="text-white font-black">—</span> raised</div>
+                <div class="hero-pill"><span id="heroCompanies" class="text-white font-black">—</span> companies</div>
+                <div class="hero-pill"><span id="heroRounds" class="text-white font-black">—</span> offerings</div>
+                <div class="hero-pill"><span id="heroWindow" class="text-white font-black">last 12 months</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sticky filter bar -->
+    <div id="chipBar" class="sticky top-0 z-50 px-6 py-3">
+        <div class="max-w-2xl mx-auto flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-3 flex-wrap">
+                <div id="windowToggle"></div>
+                <select id="sortSelect" class="sort-select" aria-label="Sort">
+                    <option value="recent">Newest first</option>
+                    <option value="amount">Largest first</option>
+                </select>
+            </div>
+            <div class="pf-search-wrap">
+                <input type="text" id="search" class="pf-search" placeholder="Search companies, former names, cities...">
+                <svg class="pf-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
+            <div id="sectorChips" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+    </div>
+
+    <!-- Feed -->
+    <main class="flex-grow py-10 px-6">
+        <div class="max-w-2xl mx-auto">
+            <div id="loadingState" class="flex flex-col items-center py-24">
+                <div class="w-8 h-8 border-4 rounded-full spinner" style="border-color: var(--border); border-top-color: var(--dark);"></div>
+                <p class="mt-4 text-sm font-medium" style="color: var(--muted);">Reading the filings...</p>
+            </div>
+            <div id="emptyState" class="hidden text-center py-24 rounded-3xl border-2 border-dashed" style="border-color: var(--border);">
+                <p class="font-black text-lg" style="color: var(--dark);">No raises match</p>
+                <p class="text-sm mt-1" style="color: var(--muted);">Try a longer time window or clear the search.</p>
+            </div>
+            <div id="feed" class="space-y-4 hidden"></div>
+            <p id="footnote" class="hidden text-xs font-medium leading-relaxed mt-10" style="color: var(--muted);">
+                Amounts are per round: what each company reported on its latest Form D or amendment for that offering: <b>sold</b> so far of the total
+                <b>offered</b>. Form D does not name investors, and some startups never file one, so this is not every raise.
+                Funds, property deals, public companies and holding companies are left out.
+                <span id="updated"></span>
+            </p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: var(--dark);" class="mt-20 relative overflow-hidden">
+        <div class="hero-grid opacity-40"></div>
+        <div class="max-w-7xl mx-auto px-6 py-16 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-12">
+                <div>
+                    <div class="text-2xl font-black tracking-tight mb-3"><span class="text-white">CLT</span><span style="color: var(--accent);">Startups</span></div>
+                    <p class="font-medium max-w-xs text-sm" style="color: rgba(255,255,255,0.35);">A living index of startups building in Charlotte. Community-driven, always free.</p>
+                </div>
+                <div>
+                    <h2 class="text-xl font-black text-white mb-2">Raised and not in the directory?</h2>
+                    <p class="text-sm font-medium mb-5" style="color: rgba(255,255,255,0.4);">Add your company so your news and jobs show up too.</p>
+                    <a href="index.html" style="background: var(--accent); color: var(--dark);"
+                       class="px-6 py-3 rounded-full font-black text-sm hover:opacity-90 transition-all active:scale-95 inline-block">Browse Directory →</a>
+                </div>
+            </div>
+            <div class="mt-16 pt-8 border-t text-center text-xs font-bold uppercase tracking-widest"
+                 style="border-color: rgba(255,255,255,0.07); color: rgba(255,255,255,0.2);">&copy; 2025 Charlotte Startup Index · Built in the Queen City</div>
+        </div>
+    </footer>
+
+    <script src="assets/filters.js"></script>
+    <script>
+        // The feed is built by scripts/funding/fetch.js (.github/workflows/funding.yml).
+        const FUNDING_JSON_URL = 'data/funding.json';
+        const WINDOWS = { '12m': { label: 'last 12 months', days: 365 }, '3y': { label: 'last 3 years', days: 3 * 365 }, 'all': { label: 'since 2009', days: null } };
+        const SECTOR = {   // Form D industry groups → plain labels
+            'Other Technology': 'Tech', 'Computers': 'Tech', 'Telecommunications': 'Tech', 'Biotechnology': 'Biotech',
+            'Pharmaceuticals': 'Biotech', 'Other Health Care': 'Health', 'Health Insurance': 'Health', 'Hospitals and Physicians': 'Health',
+            'Manufacturing': 'Manufacturing', 'Other Energy': 'Energy', 'Energy Conservation': 'Energy', 'Environmental Services': 'Energy',
+            'Business Services': 'Services', 'Retailing': 'Consumer', 'Restaurants': 'Consumer', 'Agriculture': 'Other'
+        };
+        const sectorOf = c => SECTOR[c.industry] || 'Other';
+
+        let companies = [], win = '12m', sector = 'All', query = '', sort = 'recent';
+
+        const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        function money(n) {
+            if (n == null) return '—';
+            if (n >= 1e9) return '$' + (n / 1e9).toFixed(n >= 1e10 ? 0 : 1) + 'B';
+            if (n >= 1e6) return '$' + (n / 1e6).toFixed(n >= 1e8 ? 0 : 1).replace(/\.0$/, '') + 'M';
+            if (n >= 1e3) return '$' + Math.round(n / 1e3) + 'K';
+            return '$' + n;
+        }
+        const fmtDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        const titleCase = s => (s || '').toLowerCase().replace(/\b\w/g, ch => ch.toUpperCase());
+        const nameOf = c => c.displayName || c.name;
+
+        window.onload = async () => {
+            try {
+                const feed = await fetch(FUNDING_JSON_URL + '?t=' + Date.now()).then(r => { if (!r.ok) throw new Error('feed ' + r.status); return r.json(); });
+                companies = feed.companies || [];
+                if (feed.generated) document.getElementById('updated').textContent = 'Updated ' + fmtDate(feed.generated.slice(0, 10)) + '.';
+                PulseFilters.buildToggle('windowToggle', {
+                    active: win,
+                    options: [{ value: '12m', label: '12 months' }, { value: '3y', label: '3 years' }, { value: 'all', label: 'All time' }],
+                    onChange: v => { win = v; sector = 'All'; render(); }
+                });
+                document.getElementById('search').oninput = e => { query = e.target.value.trim().toLowerCase(); render(); };
+                document.getElementById('sortSelect').onchange = e => { sort = e.target.value; render(); };
+                render();
+            } catch (e) {
+                console.error(e);
+                document.getElementById('loadingState').innerHTML = '<p class="text-sm font-medium" style="color: var(--muted);">The funding feed could not be loaded.</p>';
+            }
+        };
+
+        // A Form D amendment (D/A) restates the same offering's running total, so
+        // filings are grouped into rounds: each D opens one, later D/As update it.
+        // A round counts once, at the most it reported sold.
+        function roundsOf(c) {
+            const rounds = [];
+            c.filings.slice().reverse().forEach(f => {           // oldest first
+                const cur = rounds[rounds.length - 1];
+                if (f.form === 'D/A' && cur) {
+                    cur.filings.unshift(f); cur.last = f.filed;
+                    if ((f.sold || 0) >= (cur.sold || 0)) { cur.sold = f.sold; cur.offered = f.offered; cur.investors = f.investors; cur.url = f.url; }
+                } else {
+                    rounds.push({ opened: f.filed, last: f.filed, sold: f.sold, offered: f.offered, investors: f.investors, url: f.url, filings: [f] });
+                }
+            });
+            return rounds.reverse();                              // newest first
+        }
+        // Rounds with any filing inside the window; a company shows when it has one.
+        function inWindow(c) {
+            const days = WINDOWS[win].days;
+            const rs = c._rounds || (c._rounds = roundsOf(c));
+            if (!days) return rs;
+            const cutoff = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+            return rs.filter(r => r.last >= cutoff);
+        }
+        const raised = rs => rs.reduce((n, r) => n + (r.sold || 0), 0);
+
+        function render() {
+            const scoped = companies.map(c => ({ c, fs: inWindow(c) })).filter(x => x.fs.length);
+            const matches = x => !query || [nameOf(x.c), x.c.name, x.c.city].concat(x.c.alsoKnownAs || []).some(s => (s || '').toLowerCase().includes(query));
+
+            // Sector chips count what the search would show
+            const counts = {};
+            scoped.filter(matches).forEach(x => { const s = sectorOf(x.c); counts[s] = (counts[s] || 0) + 1; });
+            const order = ['Tech', 'Health', 'Biotech', 'Energy', 'Manufacturing', 'Services', 'Consumer', 'Other'].filter(s => counts[s]);
+            const total = Object.values(counts).reduce((a, b) => a + b, 0);
+            document.getElementById('sectorChips').innerHTML = ['All'].concat(order).map(s =>
+                `<button class="chip ${s === sector ? 'active' : ''}" data-s="${esc(s)}">${esc(s)}<span class="n">${s === 'All' ? total : counts[s]}</span></button>`).join('');
+            document.querySelectorAll('#sectorChips .chip').forEach(b => b.onclick = () => { sector = b.dataset.s; render(); });
+
+            let rows = scoped.filter(matches).filter(x => sector === 'All' || sectorOf(x.c) === sector);
+            // Largest = biggest single round in the window; that round is the card's headline.
+            const top = x => x.fs.reduce((m, r) => (r.sold || 0) > (m.sold || 0) ? r : m, x.fs[0]);
+            rows.forEach(x => { x.lead = sort === 'amount' ? top(x) : x.fs[0]; });
+            rows.sort(sort === 'amount' ? (a, b) => (b.lead.sold || 0) - (a.lead.sold || 0) : (a, b) => b.fs[0].last.localeCompare(a.fs[0].last));
+
+            document.getElementById('heroRaised').textContent = money(rows.reduce((n, x) => n + raised(x.fs), 0));
+            document.getElementById('heroCompanies').textContent = rows.length;
+            document.getElementById('heroRounds').textContent = rows.reduce((n, x) => n + x.fs.length, 0);
+            document.getElementById('heroWindow').textContent = WINDOWS[win].label;
+
+            document.getElementById('loadingState').classList.add('hidden');
+            document.getElementById('footnote').classList.remove('hidden');
+            const feedEl = document.getElementById('feed');
+            document.getElementById('emptyState').classList.toggle('hidden', rows.length > 0);
+            feedEl.classList.toggle('hidden', !rows.length);
+            feedEl.innerHTML = rows.slice(0, 150).map(x => card(x.c, x.lead)).join('');
+        }
+
+        function card(c, lead) {
+            const rounds = c._rounds, latest = lead;
+            const sold = latest.sold, offered = latest.offered;
+            const pct = sold != null && offered ? Math.min(100, Math.round(100 * sold / offered)) : (offered == null && sold ? 100 : 0);
+            const headline = sold ? money(sold) : (offered ? money(offered) : 'Undisclosed');
+            const sub = sold && offered && offered > sold ? `raised of ${money(offered)} round`
+                      : sold && offered ? 'round fully raised'
+                      : sold ? 'raised · open-ended round'
+                      : offered ? 'round opened · nothing sold yet' : '';
+            const first = rounds.length === 1;
+            const aka = (c.alsoKnownAs || []).filter(n => n.toLowerCase() !== nameOf(c).toLowerCase());
+            const legal = c.displayName && c.displayName !== c.name ? c.name : '';
+            const tags = [
+                first ? '<span class="tag tag-new">First filing</span>' : '',
+                c.inDirectory ? '<span class="tag tag-dir">In directory</span>' : '<span class="tag tag-miss">Not in directory</span>'
+            ].join('');
+            const maxSold = Math.max(...rounds.map(r => r.sold || 0), 1);
+            const history = rounds.length > 1 ? `
+                <details class="mt-4 pt-4 border-t" style="border-color: var(--border);">
+                    <summary class="flex items-center justify-between text-xs font-extrabold uppercase tracking-widest" style="color: var(--muted);">
+                        <span>${rounds.length} offerings since ${c.firstFiled.slice(0, 4)} · ${money(raised(rounds))} total</span>
+                        <svg class="chev w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                    </summary>
+                    <div class="mt-3 space-y-2">
+                        ${rounds.map(r => `
+                        <a class="history-row hover:opacity-70" href="${esc(r.url)}" target="_blank" rel="noopener" title="${r.filings.length} filing${r.filings.length === 1 ? '' : 's'}">
+                            <span style="color: var(--muted);" class="font-semibold">${esc(fmtDate(r.opened))}</span>
+                            <span><div class="history-bar" style="width: ${Math.max(1, Math.round(100 * (r.sold || 0) / maxSold))}%;"></div></span>
+                            <span class="text-right font-black">${esc(money(r.sold))}${r.filings.length > 1 ? ' <span style="color: var(--muted); font-weight: 600;">+' + (r.filings.length - 1) + ' amend.</span>' : ''}</span>
+                        </a>`).join('')}
+                    </div>
+                </details>` : '';
+            return `
+            <article class="raise-card">
+                <div class="flex items-start justify-between gap-4">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap mb-1">${tags}</div>
+                        <h3 class="text-lg font-black tracking-tight leading-tight" style="color: var(--dark);">${esc(nameOf(c))}</h3>
+                        <p class="text-[13px] font-medium mt-0.5" style="color: var(--muted);">
+                            ${esc(titleCase(c.city))} · ${esc(sectorOf(c))}${aka.length ? ' · formerly ' + esc(aka.join(', ')) : ''}${legal ? ' · files as ' + esc(legal) : ''}
+                        </p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <div class="amount" style="color: var(--dark);">${esc(headline)}</div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider mt-1" style="color: var(--muted);">${esc(fmtDate(latest.opened))}</div>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <div class="bar"><div style="width: ${pct}%;"></div></div>
+                    <div class="flex items-center justify-between mt-2 text-xs font-semibold" style="color: var(--muted);">
+                        <span>${esc(sub)}${latest.investors ? ' · ' + latest.investors + ' investor' + (latest.investors === 1 ? '' : 's') : ''}</span>
+                        <a href="${esc(latest.url)}" target="_blank" rel="noopener" class="font-extrabold hover:opacity-70" style="color: var(--dark);">SEC filing ↗</a>
+                    </div>
+                </div>
+                ${history}
+            </article>`;
+        }
+    </script>
+</body>
+</html>
