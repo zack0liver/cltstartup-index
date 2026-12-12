@@ -1,0 +1,62 @@
+name: Funding feed
+
+# Builds data/funding.json from the SEC's quarterly Form D data sets: North Carolina
+# companies that filed notice of a private stock offering, with funds and property
+# deals filtered out (scripts/funding/lib.js). Commits only when the data changed.
+# Needs the repository secret SEC_CONTACT (an email for the SEC User-Agent; the SEC
+# blocks automated requests without one). Never put that address in a committed file.
+
+on:
+  schedule:
+    - cron: '43 9 * * 1'          # Mondays; the SEC data sets update quarterly, so daily is unnecessary
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/funding/**'
+      - '.github/workflows/funding.yml'
+  pull_request:
+    paths:
+      - 'scripts/funding/**'
+      - '.github/workflows/funding.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: funding-feed
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: Unit tests
+        run: node --test scripts/funding/test.js
+
+      - name: Build the feed
+        if: github.event_name != 'pull_request'
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: node scripts/funding/fetch.js
+
+      - name: Commit the feed if it changed
+        if: github.event_name != 'pull_request'
+        run: |
+          if [ -z "$(git status --porcelain data/funding.json)" ]; then
+            echo "Feed unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/funding.json
+          git commit -m "Update Funding feed"
+          git pull --rebase
+          git push

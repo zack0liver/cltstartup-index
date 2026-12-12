@@ -1,0 +1,3670 @@
+{
+ "generated": "2026-12-12T00:54:22.847Z",
+ "source": "SEC EDGAR Form D data sets",
+ "quarters": [
+  "2026Q3",
+  "2026Q2",
+  "2026Q1",
+  "2025Q4"
+ ],
+ "vehiclesSkipped": 567,
+ "companies": [
+  {
+   "cik": "2157564",
+   "name": "Bounce Systems, Inc.",
+   "city": "CHARLOTTE",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Other Technology",
+   "lastFiled": "2026-09-29",
+   "filings": [
+    {
+     "filed": "2026-09-29",
+     "form": "D",
+     "offered": 3000000,
+     "sold": 35000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2157564/000215756426000002/0002157564-26-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2155537",
+   "name": "GHPT, LLC",
+   "city": "Raleigh",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2026",
+   "industry": "Other",
+   "lastFiled": "2026-09-29",
+   "filings": [
+    {
+     "filed": "2026-09-29",
+     "form": "D",
+     "offered": null,
+     "sold": 302500,
+     "investors": 13,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2155537/000215553726000001/0002155537-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1967300",
+   "name": "Left Main REI Inc.",
+   "city": "CHARLOTTE",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Other Technology",
+   "lastFiled": "2026-09-28",
+   "filings": [
+    {
+     "filed": "2026-09-28",
+     "form": "D",
+     "offered": 5500000,
+     "sold": 1424898,
+     "investors": 5,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1967300/000196730026000001/0001967300-26-000001-index.htm"
+    },
+    {
+     "filed": "2025-12-29",
+     "form": "D/A",
+     "offered": 4000000,
+     "sold": 3722500,
+     "investors": 9,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1967300/000196730025000008/0001967300-25-000008-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2155553",
+   "name": "SPRTN TECHNOLOGIES INC.",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "2026",
+   "industry": "Other Technology",
+   "lastFiled": "2026-09-28",
+   "filings": [
+    {
+     "filed": "2026-09-28",
+     "form": "D",
+     "offered": 1000000,
+     "sold": 50000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2155553/000215555326000001/0002155553-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1622906",
+   "name": "Dignify Therapeutics, LLC",
+   "city": "RESEARCH TRIANGLE PARK",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "",
+   "industry": "Pharmaceuticals",
+   "lastFiled": "2026-09-25",
+   "filings": [
+    {
+     "filed": "2026-09-25",
+     "form": "D",
+     "offered": 3000000,
+     "sold": 800000,
+     "investors": 2,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1622906/000162290626000003/0001622906-26-000003-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2100351",
+   "name": "Ordo Sports, Inc.",
+   "city": "WEDDINGTON",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Other Technology",
+   "lastFiled": "2026-09-25",
+   "filings": [
+    {
+     "filed": "2026-09-25",
+     "form": "D",
+     "offered": 1000000,
+     "sold": 100000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2100351/000210035126000001/0002100351-26-000001-index.htm"
+    },
+    {
+     "filed": "2025-12-10",
+     "form": "D",
+     "offered": 1000000,
+     "sold": 1000000,
+     "investors": 5,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2100351/000210035125000001/0002100351-25-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2117135",
+   "name": "Swift Cardiovascular, Inc.",
+   "city": "DURHAM",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Biotechnology",
+   "lastFiled": "2026-09-24",
+   "filings": [
+    {
+     "filed": "2026-09-24",
+     "form": "D",
+     "offered": 1500000,
+     "sold": 810000,
+     "investors": 7,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2117135/000211713526000001/0002117135-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2155415",
+   "name": "Theia Imaging LLC",
+   "city": "DURHAM",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "",
+   "industry": "Other Health Care",
+   "lastFiled": "2026-09-17",
+   "filings": [
+    {
+     "filed": "2026-09-17",
+     "form": "D",
+     "offered": 1000000,
+     "sold": 160000,
+     "investors": 3,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2155415/000215541526000001/0002155415-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2069594",
+   "name": "Clinware Solutions, Inc.",
+   "city": "APEX",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Computers",
+   "lastFiled": "2026-09-10",
+   "filings": [
+    {
+     "filed": "2026-09-10",
+     "form": "D",
+     "offered": 5000000,
+     "sold": 4916000,
+     "investors": 8,
+     "firstSale": "",
+     "exemptions": "06c",
+     "url": "https://www.sec.gov/Archives/edgar/data/2069594/000206959426000002/0002069594-26-000002-index.htm"
+    },
+    {
+     "filed": "2026-05-04",
+     "form": "D/A",
+     "offered": 5500000,
+     "sold": 2000000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2069594/000206959426000001/0002069594-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2058697",
+   "name": "One Intelligence Holdings Inc.",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "2024",
+   "industry": "Other Technology",
+   "lastFiled": "2026-09-10",
+   "filings": [
+    {
+     "filed": "2026-09-10",
+     "form": "D",
+     "offered": 10000000,
+     "sold": 3850000,
+     "investors": 7,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2058697/000205869726000001/0002058697-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1376277",
+   "name": "KURTOSYS SYSTEMS INC",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other Technology",
+   "lastFiled": "2026-09-09",
+   "filings": [
+    {
+     "filed": "2026-09-09",
+     "form": "D",
+     "offered": 2999999,
+     "sold": 2999999,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1376277/000137627726000006/0001376277-26-000006-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1934871",
+   "name": "Archaius Inc.",
+   "city": "MORRISVILLE",
+   "entityType": "Corporation",
+   "yearOfInc": "2022",
+   "industry": "Other Technology",
+   "lastFiled": "2026-09-04",
+   "filings": [
+    {
+     "filed": "2026-09-04",
+     "form": "D",
+     "offered": 1000000,
+     "sold": 1000000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1934871/000193487126000002/0001934871-26-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1989412",
+   "name": "Arpio, Inc.",
+   "city": "Durham",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other Technology",
+   "lastFiled": "2026-09-03",
+   "filings": [
+    {
+     "filed": "2026-09-03",
+     "form": "D",
+     "offered": 15862978,
+     "sold": 15862978,
+     "investors": 9,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1989412/000198941226000002/0001989412-26-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2153126",
+   "name": "Aclarity Genomics, Inc.",
+   "city": "MORRISVILLE",
+   "entityType": "Corporation",
+   "yearOfInc": "2024",
+   "industry": "Biotechnology",
+   "lastFiled": "2026-09-02",
+   "filings": [
+    {
+     "filed": "2026-09-02",
+     "form": "D",
+     "offered": 4625000,
+     "sold": 4625000,
+     "investors": 8,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2153126/000215312626000001/0002153126-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1663509",
+   "name": "Sift Media, Inc.",
+   "city": "DURHAM",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other Technology",
+   "lastFiled": "2026-09-02",
+   "filings": [
+    {
+     "filed": "2026-09-02",
+     "form": "D/A",
+     "offered": 500000,
+     "sold": 474211,
+     "investors": 16,
+     "firstSale": "",
+     "exemptions": "06b, 4a5",
+     "url": "https://www.sec.gov/Archives/edgar/data/1663509/000166350926000003/0001663509-26-000003-index.htm"
+    },
+    {
+     "filed": "2026-06-26",
+     "form": "D/A",
+     "offered": 500000,
+     "sold": 350303,
+     "investors": 16,
+     "firstSale": "",
+     "exemptions": "06b, 4a5",
+     "url": "https://www.sec.gov/Archives/edgar/data/1663509/000166350926000002/0001663509-26-000002-index.htm"
+    },
+    {
+     "filed": "2026-03-12",
+     "form": "D",
+     "offered": 500000,
+     "sold": 225793,
+     "investors": 14,
+     "firstSale": "",
+     "exemptions": "06b, 4a5",
+     "url": "https://www.sec.gov/Archives/edgar/data/1663509/000166350926000001/0001663509-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2152248",
+   "name": "Worthy Industrial Holdings, Inc.",
+   "city": "CHARLOTTE",
+   "entityType": "Corporation",
+   "yearOfInc": "2026",
+   "industry": "Manufacturing",
+   "lastFiled": "2026-09-02",
+   "filings": [
+    {
+     "filed": "2026-09-02",
+     "form": "D",
+     "offered": 3600000,
+     "sold": 1299000,
+     "investors": 6,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2152248/000215224826000001/0002152248-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2093447",
+   "name": "CIT Parent, LLC",
+   "city": "RALEIGH",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2025",
+   "industry": "Other",
+   "lastFiled": "2026-08-31",
+   "filings": [
+    {
+     "filed": "2026-08-31",
+     "form": "D",
+     "offered": null,
+     "sold": 0,
+     "investors": 0,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2093447/000209344726000003/0002093447-26-000003-index.htm"
+    },
+    {
+     "filed": "2025-11-12",
+     "form": "D",
+     "offered": null,
+     "sold": 0,
+     "investors": 0,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2093447/000209344725000001/0002093447-25-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2149977",
+   "name": "Florence Corp.",
+   "city": "CHARLOTTE",
+   "entityType": "Corporation",
+   "yearOfInc": "2026",
+   "industry": "Other",
+   "lastFiled": "2026-08-31",
+   "filings": [
+    {
+     "filed": "2026-08-31",
+     "form": "D",
+     "offered": 3000000,
+     "sold": 200000,
+     "investors": 2,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2149977/000214997726000002/0002149977-26-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2106485",
+   "name": "Scale Social AI, Inc.",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "2024",
+   "industry": "Other Technology",
+   "lastFiled": "2026-08-31",
+   "filings": [
+    {
+     "filed": "2026-08-31",
+     "form": "D",
+     "offered": 736697,
+     "sold": 736697,
+     "investors": 7,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2106485/000210648526000002/0002106485-26-000002-index.htm"
+    },
+    {
+     "filed": "2026-03-06",
+     "form": "D",
+     "offered": 1261900,
+     "sold": 1261900,
+     "investors": 16,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2106485/000210648526000001/0002106485-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2148251",
+   "name": "Waitly, Inc.",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Business Services",
+   "lastFiled": "2026-08-31",
+   "filings": [
+    {
+     "filed": "2026-08-31",
+     "form": "D",
+     "offered": 2500000,
+     "sold": 2500000,
+     "investors": 6,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2148251/000214825126000001/0002148251-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2083570",
+   "name": "Russellville Rentals LLC",
+   "city": "WINSTON SALEM",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "",
+   "industry": "Business Services",
+   "lastFiled": "2026-08-26",
+   "filings": [
+    {
+     "filed": "2026-08-26",
+     "form": "D/A",
+     "offered": 6000000,
+     "sold": 5320216,
+     "investors": 16,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2083570/000208357026000002/0002083570-26-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1914365",
+   "name": "Gradient Health, Inc.",
+   "city": "DURHAM",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other Health Care",
+   "lastFiled": "2026-08-25",
+   "filings": [
+    {
+     "filed": "2026-08-25",
+     "form": "D",
+     "offered": 3000000,
+     "sold": 3000000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1914365/000191436526000002/0001914365-26-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2127806",
+   "name": "Buildz, LLC",
+   "city": "FOREST CITY",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "",
+   "industry": "Manufacturing",
+   "lastFiled": "2026-08-21",
+   "filings": [
+    {
+     "filed": "2026-08-21",
+     "form": "D/A",
+     "offered": 50000000,
+     "sold": 15000000,
+     "investors": 2,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2127806/000212780626000003/0002127806-26-000003-index.htm"
+    },
+    {
+     "filed": "2026-07-17",
+     "form": "D/A",
+     "offered": 40000000,
+     "sold": 10000000,
+     "investors": 2,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2127806/000212780626000002/0002127806-26-000002-index.htm"
+    },
+    {
+     "filed": "2026-05-12",
+     "form": "D",
+     "offered": 30000000,
+     "sold": 5000000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2127806/000212780626000001/0002127806-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2096701",
+   "name": "Highland Myco LLC",
+   "city": "LITTLE SWITZERLAND",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2025",
+   "industry": "Other",
+   "lastFiled": "2026-08-21",
+   "filings": [
+    {
+     "filed": "2026-08-21",
+     "form": "D/A",
+     "offered": 3685000,
+     "sold": 3685000,
+     "investors": 12,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2096701/000209670126000001/0002096701-26-000001-index.htm"
+    },
+    {
+     "filed": "2025-11-14",
+     "form": "D",
+     "offered": 2750000,
+     "sold": 737500,
+     "investors": 3,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2096701/000209670125000001/0002096701-25-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2106954",
+   "name": "Union Grove Farms, LLC",
+   "city": "CHAPEL HILL",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2025",
+   "industry": "Agriculture",
+   "lastFiled": "2026-08-20",
+   "filings": [
+    {
+     "filed": "2026-08-20",
+     "form": "D",
+     "offered": 6000000,
+     "sold": 1600000,
+     "investors": 4,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2106954/000210695426000001/0002106954-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1959576",
+   "name": "Aer Therapeutics, Inc.",
+   "city": "Research Triangle Park",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Biotechnology",
+   "lastFiled": "2026-08-19",
+   "filings": [
+    {
+     "filed": "2026-08-19",
+     "form": "D",
+     "offered": 3000000,
+     "sold": 3000000,
+     "investors": 7,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1959576/000195957626000001/0001959576-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2146313",
+   "name": "SwabBot, Inc.",
+   "city": "MORRISVILLE",
+   "entityType": "Corporation",
+   "yearOfInc": "2026",
+   "industry": "Other Technology",
+   "lastFiled": "2026-08-18",
+   "filings": [
+    {
+     "filed": "2026-08-18",
+     "form": "D",
+     "offered": 500000,
+     "sold": 250000,
+     "investors": 4,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2146313/000214631326000001/0002146313-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1577636",
+   "name": "Reveal Mobile, Inc.",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other Technology",
+   "lastFiled": "2026-08-10",
+   "filings": [
+    {
+     "filed": "2026-08-10",
+     "form": "D/A",
+     "offered": 650000,
+     "sold": 490753,
+     "investors": 35,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1577636/000157763626000001/0001577636-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2147399",
+   "name": "Grove CHS, LLC",
+   "city": "CHARLOTTE",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2026",
+   "industry": "Retailing",
+   "lastFiled": "2026-08-06",
+   "filings": [
+    {
+     "filed": "2026-08-06",
+     "form": "D",
+     "offered": 4500000,
+     "sold": 0,
+     "investors": 4,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2147399/000214739926000001/0002147399-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2148604",
+   "name": "Hub Corp",
+   "city": "CHARLOTTE",
+   "entityType": "Corporation",
+   "yearOfInc": "2024",
+   "industry": "Manufacturing",
+   "lastFiled": "2026-08-06",
+   "filings": [
+    {
+     "filed": "2026-08-06",
+     "form": "D",
+     "offered": 1915000,
+     "sold": 1915000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2148604/000214860426000001/0002148604-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2126486",
+   "name": "Pellucid Network, Inc.",
+   "city": "CARY",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Other Technology",
+   "lastFiled": "2026-08-06",
+   "filings": [
+    {
+     "filed": "2026-08-06",
+     "form": "D",
+     "offered": 500000,
+     "sold": 500000,
+     "investors": 2,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2126486/000212648626000002/0002126486-26-000002-index.htm"
+    },
+    {
+     "filed": "2026-04-07",
+     "form": "D",
+     "offered": 250000,
+     "sold": 225000,
+     "investors": 4,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2126486/000212648626000001/0002126486-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2148209",
+   "name": "Senza Research, Inc.",
+   "city": "APEX",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Other Health Care",
+   "lastFiled": "2026-08-03",
+   "filings": [
+    {
+     "filed": "2026-08-03",
+     "form": "D",
+     "offered": 16000000,
+     "sold": 2150000,
+     "investors": 3,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2148209/000214820926000002/0002148209-26-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1793078",
+   "name": "Fifth Asset, Inc.",
+   "city": "CHARLOTTE",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other Technology",
+   "lastFiled": "2026-07-30",
+   "filings": [
+    {
+     "filed": "2026-07-30",
+     "form": "D",
+     "offered": 997177,
+     "sold": 997177,
+     "investors": 14,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1793078/000179307826000004/0001793078-26-000004-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2123939",
+   "name": "FINFUEGO, INC.",
+   "city": "WILMINGTON",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Other Technology",
+   "lastFiled": "2026-07-29",
+   "filings": [
+    {
+     "filed": "2026-07-29",
+     "form": "D/A",
+     "offered": 1550000,
+     "sold": 1250000,
+     "investors": 9,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2123939/000212393926000004/0002123939-26-000004-index.htm"
+    },
+    {
+     "filed": "2026-07-16",
+     "form": "D",
+     "offered": null,
+     "sold": 300000,
+     "investors": 5,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2123939/000212393926000003/0002123939-26-000003-index.htm"
+    },
+    {
+     "filed": "2026-04-23",
+     "form": "D",
+     "offered": 530000,
+     "sold": 495000,
+     "investors": 8,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2123939/000212393926000002/0002123939-26-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2144585",
+   "name": "Truss Veterinary Alliance, LLC",
+   "city": "DURHAM",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2021",
+   "industry": "Other",
+   "lastFiled": "2026-07-29",
+   "filings": [
+    {
+     "filed": "2026-07-29",
+     "form": "D",
+     "offered": 7132335,
+     "sold": 7132335,
+     "investors": 24,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2144585/000214458526000001/0002144585-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2147093",
+   "name": "PreventiveMD, Inc.",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "2026",
+   "industry": "Other Health Care",
+   "lastFiled": "2026-07-27",
+   "filings": [
+    {
+     "filed": "2026-07-27",
+     "form": "D",
+     "offered": 2000000,
+     "sold": 1699999,
+     "investors": 2,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2147093/000214709326000001/0002147093-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2143913",
+   "name": "Social Value Inc.",
+   "city": "CHAPEL HILL",
+   "entityType": "Corporation",
+   "yearOfInc": "2023",
+   "industry": "Other Technology",
+   "lastFiled": "2026-07-24",
+   "filings": [
+    {
+     "filed": "2026-07-24",
+     "form": "D",
+     "offered": 500000,
+     "sold": 100000,
+     "investors": 4,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2143913/000214391326000001/0002143913-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1973161",
+   "name": "Reselute, Inc.",
+   "city": "Durham",
+   "entityType": "Corporation",
+   "yearOfInc": "2021",
+   "industry": "Other",
+   "lastFiled": "2026-07-23",
+   "filings": [
+    {
+     "filed": "2026-07-23",
+     "form": "D",
+     "offered": 4000000,
+     "sold": 1000000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1973161/000114036126029403/0001140361-26-029403-index.htm"
+    },
+    {
+     "filed": "2026-04-27",
+     "form": "D/A",
+     "offered": 4000000,
+     "sold": 2391276,
+     "investors": 23,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1973161/000197316126000003/0001973161-26-000003-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1796232",
+   "name": "Asheville Tea Co L.L.C.",
+   "city": "ASHEVILLE",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "",
+   "industry": "Manufacturing",
+   "lastFiled": "2026-07-21",
+   "filings": [
+    {
+     "filed": "2026-07-21",
+     "form": "D",
+     "offered": 275000,
+     "sold": 205000,
+     "investors": 3,
+     "firstSale": "",
+     "exemptions": "04",
+     "url": "https://www.sec.gov/Archives/edgar/data/1796232/000179623226000004/0001796232-26-000004-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2011121",
+   "name": "UVIQUITY, INC.",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "2022",
+   "industry": "Other",
+   "lastFiled": "2026-07-21",
+   "filings": [
+    {
+     "filed": "2026-07-21",
+     "form": "D",
+     "offered": 3600000,
+     "sold": 2500000,
+     "investors": 3,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2011121/000201112126000001/0002011121-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2145722",
+   "name": "Botsource, Inc.",
+   "city": "CHARLOTTE",
+   "entityType": "Corporation",
+   "yearOfInc": "2026",
+   "industry": "Other Technology",
+   "lastFiled": "2026-07-20",
+   "filings": [
+    {
+     "filed": "2026-07-20",
+     "form": "D",
+     "offered": 9,
+     "sold": 9,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2145722/000214572226000001/0002145722-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2139006",
+   "name": "Runwayz Corp.",
+   "city": "CHARLOTTE",
+   "entityType": "Corporation",
+   "yearOfInc": "2024",
+   "industry": "Other",
+   "lastFiled": "2026-07-17",
+   "filings": [
+    {
+     "filed": "2026-07-17",
+     "form": "D",
+     "offered": 2000000,
+     "sold": 127580,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2139006/000213900626000001/0002139006-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1630050",
+   "name": "410 Medical, Inc.",
+   "city": "DURHAM",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other Health Care",
+   "lastFiled": "2026-07-15",
+   "filings": [
+    {
+     "filed": "2026-07-15",
+     "form": "D",
+     "offered": 12000000,
+     "sold": 10323798,
+     "investors": 11,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1630050/000163005026000002/0001630050-26-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2145518",
+   "name": "SelSym Biotech, Inc.",
+   "city": "DURHAM",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Biotechnology",
+   "lastFiled": "2026-07-15",
+   "filings": [
+    {
+     "filed": "2026-07-15",
+     "form": "D",
+     "offered": 1500000,
+     "sold": 500000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2145518/000214551826000001/0002145518-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1840693",
+   "name": "ZealCare, Inc.",
+   "city": "DURHAM",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other Health Care",
+   "lastFiled": "2026-07-15",
+   "filings": [
+    {
+     "filed": "2026-07-15",
+     "form": "D",
+     "offered": 600000,
+     "sold": 410872,
+     "investors": 7,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1840693/000184069326000002/0001840693-26-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2140517",
+   "name": "Gen 6 Solutions, Inc.",
+   "city": "MOYOCK",
+   "entityType": "Corporation",
+   "yearOfInc": "2026",
+   "industry": "Other Technology",
+   "lastFiled": "2026-07-13",
+   "filings": [
+    {
+     "filed": "2026-07-13",
+     "form": "D",
+     "offered": 2500000,
+     "sold": 150000,
+     "investors": 2,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2140517/000214051726000001/0002140517-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2144169",
+   "name": "Pearl Crest LLC",
+   "city": "MOORESVILLE",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2026",
+   "industry": "Other",
+   "lastFiled": "2026-07-10",
+   "filings": [
+    {
+     "filed": "2026-07-10",
+     "form": "D",
+     "offered": null,
+     "sold": 650000,
+     "investors": 6,
+     "firstSale": "",
+     "exemptions": "06c",
+     "url": "https://www.sec.gov/Archives/edgar/data/2144169/000214416926000001/0002144169-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1331342",
+   "name": "Piedmont Stone Center PLLC",
+   "city": "Winston-Salem",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "",
+   "industry": "Other Health Care",
+   "lastFiled": "2026-07-10",
+   "filings": [
+    {
+     "filed": "2026-07-10",
+     "form": "D",
+     "offered": 79282,
+     "sold": 79282,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "04, 06c",
+     "url": "https://www.sec.gov/Archives/edgar/data/1331342/000133134226000004/0001331342-26-000004-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2144303",
+   "name": "Global Defense, Inc.",
+   "city": "PINEHURST",
+   "entityType": "Corporation",
+   "yearOfInc": "2024",
+   "industry": "Other Technology",
+   "lastFiled": "2026-07-09",
+   "filings": [
+    {
+     "filed": "2026-07-09",
+     "form": "D",
+     "offered": null,
+     "sold": 50000,
+     "investors": 2,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2144303/000214430326000001/0002144303-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2135680",
+   "name": "North Carolina Cabinetry INC.",
+   "city": "Charlotte",
+   "entityType": "Corporation",
+   "yearOfInc": "2026",
+   "industry": "Other",
+   "lastFiled": "2026-07-08",
+   "filings": [
+    {
+     "filed": "2026-07-08",
+     "form": "D",
+     "offered": 300000,
+     "sold": 300000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2135680/000213568026000001/0002135680-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1718943",
+   "name": "Capstone Event Group, Inc.",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other",
+   "lastFiled": "2026-07-07",
+   "filings": [
+    {
+     "filed": "2026-07-07",
+     "form": "D",
+     "offered": 2000000,
+     "sold": 1295000,
+     "investors": 9,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1718943/000171894326000004/0001718943-26-000004-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2143026",
+   "name": "Villagers IRL, Inc.",
+   "city": "DURHAM",
+   "entityType": "Corporation",
+   "yearOfInc": "2024",
+   "industry": "Other Technology",
+   "lastFiled": "2026-07-02",
+   "filings": [
+    {
+     "filed": "2026-07-02",
+     "form": "D",
+     "offered": 1000000,
+     "sold": 750000,
+     "investors": 4,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2143026/000214302626000001/0002143026-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2140182",
+   "name": "IT Practice Holdings, LLC",
+   "city": "RALEIGH",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2026",
+   "industry": "Business Services",
+   "lastFiled": "2026-07-01",
+   "filings": [
+    {
+     "filed": "2026-07-01",
+     "form": "D",
+     "offered": 2000000,
+     "sold": 2000000,
+     "investors": 6,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2140182/000214018226000002/0002140182-26-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1701794",
+   "name": "Pneuma Respiratory, Inc.",
+   "city": "BOONE",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Pharmaceuticals",
+   "lastFiled": "2026-07-01",
+   "filings": [
+    {
+     "filed": "2026-07-01",
+     "form": "D",
+     "offered": null,
+     "sold": 3570115,
+     "investors": 19,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1701794/000093583626000338/0000935836-26-000338-index.htm"
+    },
+    {
+     "filed": "2025-12-03",
+     "form": "D/A",
+     "offered": 3304000,
+     "sold": 3304000,
+     "investors": 14,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1701794/000093583625000714/0000935836-25-000714-index.htm"
+    },
+    {
+     "filed": "2025-12-03",
+     "form": "D/A",
+     "offered": 2996000,
+     "sold": 2996000,
+     "investors": 26,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1701794/000093583625000713/0000935836-25-000713-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2141881",
+   "name": "Capitano Strategic Energy, Limited Partnership",
+   "city": "ABERDEEN",
+   "entityType": "Limited Partnership",
+   "yearOfInc": "2026",
+   "industry": "Oil and Gas",
+   "lastFiled": "2026-06-25",
+   "filings": [
+    {
+     "filed": "2026-06-25",
+     "form": "D",
+     "offered": 4500000,
+     "sold": 0,
+     "investors": 0,
+     "firstSale": "",
+     "exemptions": "06c, 3C, 3C.1",
+     "url": "https://www.sec.gov/Archives/edgar/data/2141881/000214188126000001/0002141881-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2141023",
+   "name": "College Health TV Inc.",
+   "city": "DURHAM",
+   "entityType": "Corporation",
+   "yearOfInc": "2026",
+   "industry": "Other Technology",
+   "lastFiled": "2026-06-25",
+   "filings": [
+    {
+     "filed": "2026-06-25",
+     "form": "D",
+     "offered": 250000,
+     "sold": 125000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2141023/000214102326000002/0002141023-26-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2136445",
+   "name": "Southeastern Fiber Corp",
+   "city": "HICKORY",
+   "entityType": "Corporation",
+   "yearOfInc": "2022",
+   "industry": "Agriculture",
+   "lastFiled": "2026-06-24",
+   "filings": [
+    {
+     "filed": "2026-06-24",
+     "form": "D/A",
+     "offered": 4500000,
+     "sold": 0,
+     "investors": 0,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2136445/000213644526000003/0002136445-26-000003-index.htm"
+    },
+    {
+     "filed": "2026-05-26",
+     "form": "D",
+     "offered": 280000,
+     "sold": 280000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2136445/000213644526000002/0002136445-26-000002-index.htm"
+    },
+    {
+     "filed": "2026-05-22",
+     "form": "D",
+     "offered": 4500000,
+     "sold": 0,
+     "investors": 0,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2136445/000213644526000001/0002136445-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1478192",
+   "name": "Gateway Ambulatory Surgery Center, LLC",
+   "city": "CONCORD",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "",
+   "industry": "Hospitals and Physicians",
+   "lastFiled": "2026-06-23",
+   "filings": [
+    {
+     "filed": "2026-06-23",
+     "form": "D",
+     "offered": 507586,
+     "sold": 0,
+     "investors": 0,
+     "firstSale": "",
+     "exemptions": "06b, 4a5",
+     "url": "https://www.sec.gov/Archives/edgar/data/1478192/000147819226000002/0001478192-26-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1951025",
+   "name": "LabVoice Inc.",
+   "city": "CARRBORO",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Biotechnology",
+   "lastFiled": "2026-06-23",
+   "filings": [
+    {
+     "filed": "2026-06-23",
+     "form": "D/A",
+     "offered": 1200000,
+     "sold": 1200000,
+     "investors": 4,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1951025/000195102526000001/0001951025-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1938571",
+   "name": "ADAPTIN BIO, INC.",
+   "city": "CHARLOTTE",
+   "entityType": "Corporation",
+   "yearOfInc": "2022",
+   "industry": "Biotechnology",
+   "lastFiled": "2026-06-22",
+   "filings": [
+    {
+     "filed": "2026-06-22",
+     "form": "D/A",
+     "offered": 4000000,
+     "sold": 1912000,
+     "investors": 19,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1938571/000193857126000004/0001938571-26-000004-index.htm"
+    },
+    {
+     "filed": "2026-03-23",
+     "form": "D/A",
+     "offered": 4000000,
+     "sold": 1652000,
+     "investors": 13,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1938571/000193857126000003/0001938571-26-000003-index.htm"
+    },
+    {
+     "filed": "2026-02-20",
+     "form": "D/A",
+     "offered": 4000000,
+     "sold": 1297000,
+     "investors": 10,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1938571/000193857126000002/0001938571-26-000002-index.htm"
+    },
+    {
+     "filed": "2026-01-05",
+     "form": "D",
+     "offered": 4000000,
+     "sold": 1000000,
+     "investors": 7,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1938571/000193857126000001/0001938571-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2134783",
+   "name": "Alpine Fitness Ventures LLC",
+   "city": "HENDERSONVILLE",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2025",
+   "industry": "Other",
+   "lastFiled": "2026-06-15",
+   "filings": [
+    {
+     "filed": "2026-06-15",
+     "form": "D/A",
+     "offered": 400005,
+     "sold": 337014,
+     "investors": 4,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2134783/000213478326000002/0002134783-26-000002-index.htm"
+    },
+    {
+     "filed": "2026-05-22",
+     "form": "D",
+     "offered": 400005,
+     "sold": 292005,
+     "investors": 4,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2134783/000213478326000001/0002134783-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2133970",
+   "name": "RNG Maritime Holdings LLC",
+   "city": "WRIGHTSVILLE BEACH",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2025",
+   "industry": "Other",
+   "lastFiled": "2026-06-15",
+   "filings": [
+    {
+     "filed": "2026-06-15",
+     "form": "D",
+     "offered": 20000000,
+     "sold": 0,
+     "investors": 0,
+     "firstSale": "",
+     "exemptions": "06c",
+     "url": "https://www.sec.gov/Archives/edgar/data/2133970/000213397026000001/0002133970-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2085470",
+   "name": "Alternative Canning Solutions dba Aqua Beato",
+   "city": "WINSTON-SALEM",
+   "entityType": "Corporation",
+   "yearOfInc": "2023",
+   "industry": "Manufacturing",
+   "lastFiled": "2026-06-10",
+   "filings": [
+    {
+     "filed": "2026-06-10",
+     "form": "D/A",
+     "offered": 300000,
+     "sold": 180000,
+     "investors": 3,
+     "firstSale": "",
+     "exemptions": "06c",
+     "url": "https://www.sec.gov/Archives/edgar/data/2085470/000208547026000005/0002085470-26-000005-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2139026",
+   "name": "Ember Health Inc.",
+   "city": "SUMMERFIELD",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Other Technology",
+   "lastFiled": "2026-06-05",
+   "filings": [
+    {
+     "filed": "2026-06-05",
+     "form": "D",
+     "offered": 1500000,
+     "sold": 250000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2139026/000213902626000001/0002139026-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2135933",
+   "name": "KindSight, Inc.",
+   "city": "DURHAM",
+   "entityType": "Corporation",
+   "yearOfInc": "2026",
+   "industry": "Other Health Care",
+   "lastFiled": "2026-06-05",
+   "filings": [
+    {
+     "filed": "2026-06-05",
+     "form": "D",
+     "offered": 250000,
+     "sold": 50000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2135933/000213593326000001/0002135933-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1730363",
+   "name": "Skipper Pets, Inc.",
+   "city": "CHARLOTTE",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other",
+   "lastFiled": "2026-06-05",
+   "filings": [
+    {
+     "filed": "2026-06-05",
+     "form": "D/A",
+     "offered": null,
+     "sold": 9029249,
+     "investors": 10,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730363/000173036326000001/0001730363-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1792316",
+   "name": "Protect3d, Inc.",
+   "city": "DURHAM",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other Health Care",
+   "lastFiled": "2026-06-04",
+   "filings": [
+    {
+     "filed": "2026-06-04",
+     "form": "D",
+     "offered": 1000000,
+     "sold": 845000,
+     "investors": 15,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1792316/000179231626000002/0001792316-26-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1462444",
+   "name": "Galaxy Diagnostics, Inc.",
+   "city": "Durham",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Biotechnology",
+   "lastFiled": "2026-06-03",
+   "filings": [
+    {
+     "filed": "2026-06-03",
+     "form": "D",
+     "offered": 5699460,
+     "sold": 3019645,
+     "investors": 45,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1462444/000146244426000002/0001462444-26-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2136781",
+   "name": "Uniform Bio Inc.",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "2026",
+   "industry": "Biotechnology",
+   "lastFiled": "2026-06-02",
+   "filings": [
+    {
+     "filed": "2026-06-02",
+     "form": "D",
+     "offered": 2680000,
+     "sold": 1680000,
+     "investors": 7,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2136781/000213678126000001/0002136781-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1613899",
+   "name": "Koolbridge Energy, Inc.",
+   "city": "Wrightsville Beach",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other Energy",
+   "lastFiled": "2026-05-26",
+   "filings": [
+    {
+     "filed": "2026-05-26",
+     "form": "D",
+     "offered": 870000,
+     "sold": 870000,
+     "investors": 3,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1613899/000147793226003426/0001477932-26-003426-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2135299",
+   "name": "E DRAY 20/20, LLC",
+   "city": "CHARLOTTE",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "",
+   "industry": "Other",
+   "lastFiled": "2026-05-19",
+   "filings": [
+    {
+     "filed": "2026-05-19",
+     "form": "D",
+     "offered": 3000000,
+     "sold": 3000000,
+     "investors": 2,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2135299/000213529926000005/0002135299-26-000005-index.htm"
+    },
+    {
+     "filed": "2026-05-19",
+     "form": "D",
+     "offered": 1000000,
+     "sold": 1000000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2135299/000213529926000004/0002135299-26-000004-index.htm"
+    },
+    {
+     "filed": "2026-05-19",
+     "form": "D",
+     "offered": 5453453,
+     "sold": 5453453,
+     "investors": 5,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2135299/000213529926000003/0002135299-26-000003-index.htm"
+    },
+    {
+     "filed": "2026-05-19",
+     "form": "D",
+     "offered": 1445000,
+     "sold": 1445000,
+     "investors": 6,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2135299/000213529926000002/0002135299-26-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2067257",
+   "name": "Tencarva Coinvest, LLC",
+   "city": "GREENSBORO",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2021",
+   "industry": "Other",
+   "lastFiled": "2026-05-18",
+   "filings": [
+    {
+     "filed": "2026-05-18",
+     "form": "D",
+     "offered": 971344,
+     "sold": 971344,
+     "investors": 20,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2067257/000206725726000001/0002067257-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2005209",
+   "name": "Scope Anesthesia of North Carolina, PLLC",
+   "city": "CHARLOTTE",
+   "entityType": "Other",
+   "yearOfInc": "",
+   "industry": "Other Health Care",
+   "lastFiled": "2026-05-15",
+   "filings": [
+    {
+     "filed": "2026-05-15",
+     "form": "D",
+     "offered": 77270,
+     "sold": 77270,
+     "investors": 5,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2005209/000200520926000003/0002005209-26-000003-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2021912",
+   "name": "Tencarva Holdings I, Inc.",
+   "city": "GREENSBORO",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other",
+   "lastFiled": "2026-05-15",
+   "filings": [
+    {
+     "filed": "2026-05-15",
+     "form": "D",
+     "offered": 4776131,
+     "sold": 4776131,
+     "investors": 60,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2021912/000202191226000003/0002021912-26-000003-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2133766",
+   "name": "Kona Wave M7 LLC",
+   "city": "MOORESVILLE",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2026",
+   "industry": "Other",
+   "lastFiled": "2026-05-07",
+   "filings": [
+    {
+     "filed": "2026-05-07",
+     "form": "D",
+     "offered": null,
+     "sold": 1155000,
+     "investors": 11,
+     "firstSale": "",
+     "exemptions": "06c",
+     "url": "https://www.sec.gov/Archives/edgar/data/2133766/000213376626000001/0002133766-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2130122",
+   "name": "ReFiBuy, Inc.",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Other",
+   "lastFiled": "2026-05-06",
+   "filings": [
+    {
+     "filed": "2026-05-06",
+     "form": "D",
+     "offered": 15415000,
+     "sold": 15315000,
+     "investors": 28,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2130122/000213012226000001/0002130122-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1965382",
+   "name": "Scalpel Ventures, LLC",
+   "city": "APEX",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2023",
+   "industry": "Biotechnology",
+   "lastFiled": "2026-05-06",
+   "filings": [
+    {
+     "filed": "2026-05-06",
+     "form": "D/A",
+     "offered": 10000000,
+     "sold": 2586305,
+     "investors": 43,
+     "firstSale": "",
+     "exemptions": "06c, 3C, 3C.1",
+     "url": "https://www.sec.gov/Archives/edgar/data/1965382/000196538226000001/0001965382-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1877814",
+   "name": "Levee Medical, Inc.",
+   "city": "DURHAM",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other Health Care",
+   "lastFiled": "2026-05-05",
+   "filings": [
+    {
+     "filed": "2026-05-05",
+     "form": "D/A",
+     "offered": 12500000,
+     "sold": 12500000,
+     "investors": 130,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1877814/000187781426000002/0001877814-26-000002-index.htm"
+    },
+    {
+     "filed": "2025-11-12",
+     "form": "D",
+     "offered": 10000000,
+     "sold": 4458934,
+     "investors": 57,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1877814/000187781425000002/0001877814-25-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1971027",
+   "name": "Relay, Inc.",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other Technology",
+   "lastFiled": "2026-05-05",
+   "filings": [
+    {
+     "filed": "2026-05-05",
+     "form": "D",
+     "offered": 42060525,
+     "sold": 42060525,
+     "investors": 16,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1971027/000197102726000002/0001971027-26-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2129607",
+   "name": "Zenprexi, Inc.",
+   "city": "CHARLOTTE",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Computers",
+   "lastFiled": "2026-05-05",
+   "filings": [
+    {
+     "filed": "2026-05-05",
+     "form": "D",
+     "offered": 1500000,
+     "sold": 50000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06c",
+     "url": "https://www.sec.gov/Archives/edgar/data/2129607/000212960726000001/0002129607-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1790201",
+   "name": "Arbiom, Inc.",
+   "city": "DURHAM",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other",
+   "lastFiled": "2026-05-01",
+   "filings": [
+    {
+     "filed": "2026-05-01",
+     "form": "D/A",
+     "offered": 21000000,
+     "sold": 18900000,
+     "investors": 9,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1790201/000179020126000001/0001790201-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2132715",
+   "name": "Ballcrank LLC",
+   "city": "WEAVERVILLE",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2026",
+   "industry": "Other",
+   "lastFiled": "2026-04-30",
+   "filings": [
+    {
+     "filed": "2026-04-30",
+     "form": "D",
+     "offered": 450000,
+     "sold": 450000,
+     "investors": 4,
+     "firstSale": "",
+     "exemptions": "06c",
+     "url": "https://www.sec.gov/Archives/edgar/data/2132715/000213271526000001/0002132715-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1999250",
+   "name": "Finzly, Inc.",
+   "city": "CHARLOTTE",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Other Technology",
+   "lastFiled": "2026-04-30",
+   "filings": [
+    {
+     "filed": "2026-04-30",
+     "form": "D",
+     "offered": 6000000,
+     "sold": 6000000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1999250/000199925026000004/0001999250-26-000004-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1970543",
+   "name": "LadeRx, LLC",
+   "city": "DURHAM",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "",
+   "industry": "Pharmaceuticals",
+   "lastFiled": "2026-04-29",
+   "filings": [
+    {
+     "filed": "2026-04-29",
+     "form": "D",
+     "offered": 3000000,
+     "sold": 0,
+     "investors": 0,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1970543/000197054326000003/0001970543-26-000003-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2132679",
+   "name": "VDSC Holdings Garner LLC",
+   "city": "FAYETTEVILLE",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2026",
+   "industry": "Hospitals and Physicians",
+   "lastFiled": "2026-04-29",
+   "filings": [
+    {
+     "filed": "2026-04-29",
+     "form": "D",
+     "offered": 6330000,
+     "sold": 6330000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2132679/000213267926000001/0002132679-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2113559",
+   "name": "Ignite Sports Complex, LLC",
+   "city": "MIDLAND",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2025",
+   "industry": "Other",
+   "lastFiled": "2026-04-24",
+   "filings": [
+    {
+     "filed": "2026-04-24",
+     "form": "D",
+     "offered": 5000000,
+     "sold": 50000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2113559/000211355926000001/0002113559-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1731695",
+   "name": "InfraSight Software Corp",
+   "city": "HUNTERSVILLE",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other Technology",
+   "lastFiled": "2026-04-23",
+   "filings": [
+    {
+     "filed": "2026-04-23",
+     "form": "D/A",
+     "offered": 2500000,
+     "sold": 1035000,
+     "investors": 11,
+     "firstSale": "",
+     "exemptions": "06c",
+     "url": "https://www.sec.gov/Archives/edgar/data/1731695/000173169526000002/0001731695-26-000002-index.htm"
+    },
+    {
+     "filed": "2026-03-04",
+     "form": "D/A",
+     "offered": 2500000,
+     "sold": 910000,
+     "investors": 9,
+     "firstSale": "",
+     "exemptions": "06c",
+     "url": "https://www.sec.gov/Archives/edgar/data/1731695/000173169526000001/0001731695-26-000001-index.htm"
+    },
+    {
+     "filed": "2025-12-03",
+     "form": "D/A",
+     "offered": 2500000,
+     "sold": 775000,
+     "investors": 8,
+     "firstSale": "",
+     "exemptions": "06c",
+     "url": "https://www.sec.gov/Archives/edgar/data/1731695/000173169525000006/0001731695-25-000006-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1926185",
+   "name": "Siftwell Analytics, Inc.",
+   "city": "CHARLOTTE",
+   "entityType": "Corporation",
+   "yearOfInc": "2021",
+   "industry": "Other Technology",
+   "lastFiled": "2026-04-21",
+   "filings": [
+    {
+     "filed": "2026-04-21",
+     "form": "D",
+     "offered": 104025,
+     "sold": 104025,
+     "investors": 4,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1926185/000192618526000003/0001926185-26-000003-index.htm"
+    },
+    {
+     "filed": "2025-11-19",
+     "form": "D",
+     "offered": 3500000,
+     "sold": 3500000,
+     "investors": 9,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1926185/000192618525000004/0001926185-25-000004-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2127047",
+   "name": "Campus Swap, Inc.",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "2024",
+   "industry": "Other",
+   "lastFiled": "2026-04-17",
+   "filings": [
+    {
+     "filed": "2026-04-17",
+     "form": "D",
+     "offered": 100000,
+     "sold": 86000,
+     "investors": 5,
+     "firstSale": "",
+     "exemptions": "06b, 4a5",
+     "url": "https://www.sec.gov/Archives/edgar/data/2127047/000212704726000001/0002127047-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2128907",
+   "name": "Placed PCI-1, LLC",
+   "city": "CHARLOTTE",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2026",
+   "industry": "Manufacturing",
+   "lastFiled": "2026-04-17",
+   "filings": [
+    {
+     "filed": "2026-04-17",
+     "form": "D",
+     "offered": 816000,
+     "sold": 816000,
+     "investors": 11,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2128907/000212890726000001/0002128907-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1807191",
+   "name": "Precision Fermentation, Inc.",
+   "city": "DURHAM",
+   "entityType": "Corporation",
+   "yearOfInc": "2021",
+   "industry": "Other Technology",
+   "lastFiled": "2026-04-15",
+   "filings": [
+    {
+     "filed": "2026-04-15",
+     "form": "D",
+     "offered": 10000000,
+     "sold": 10000000,
+     "investors": 2,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1807191/000180719126000002/0001807191-26-000002-index.htm"
+    },
+    {
+     "filed": "2026-04-08",
+     "form": "D",
+     "offered": 10000000,
+     "sold": 10000000,
+     "investors": 2,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1807191/000180719126000001/0001807191-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2122890",
+   "name": "Background Investigation Bureau, LLC",
+   "city": "HUNTERSVILLE",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "",
+   "industry": "Other",
+   "lastFiled": "2026-04-14",
+   "filings": [
+    {
+     "filed": "2026-04-14",
+     "form": "D/A",
+     "offered": 1300000,
+     "sold": 1300000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2122890/000212289026000002/0002122890-26-000002-index.htm"
+    },
+    {
+     "filed": "2026-04-13",
+     "form": "D",
+     "offered": 1300000,
+     "sold": 1300000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2122890/000212289026000001/0002122890-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2108636",
+   "name": "Aetheric Technology Corp.",
+   "city": "SMITHFIELD",
+   "entityType": "Corporation",
+   "yearOfInc": "2026",
+   "industry": "Other Technology",
+   "lastFiled": "2026-04-13",
+   "filings": [
+    {
+     "filed": "2026-04-13",
+     "form": "D",
+     "offered": 5000000,
+     "sold": 50000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2108636/000210863626000001/0002108636-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2127986",
+   "name": "4rivrs, Inc.",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "2023",
+   "industry": "Other Technology",
+   "lastFiled": "2026-04-09",
+   "filings": [
+    {
+     "filed": "2026-04-09",
+     "form": "D",
+     "offered": 1500000,
+     "sold": 200000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2127986/000212798626000001/0002127986-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2009239",
+   "name": "ASTON LABS CO.",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "2022",
+   "industry": "Energy Conservation",
+   "lastFiled": "2026-04-08",
+   "filings": [
+    {
+     "filed": "2026-04-08",
+     "form": "D",
+     "offered": 7508519,
+     "sold": 7508519,
+     "investors": 18,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2009239/000200923926000004/0002009239-26-000004-index.htm"
+    },
+    {
+     "filed": "2026-04-08",
+     "form": "D",
+     "offered": 22442999,
+     "sold": 17240207,
+     "investors": 15,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2009239/000200923926000002/0002009239-26-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2048056",
+   "name": "Ooga Technologies, Inc.",
+   "city": "DURHAM",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other Technology",
+   "lastFiled": "2026-04-08",
+   "filings": [
+    {
+     "filed": "2026-04-08",
+     "form": "D",
+     "offered": 50000,
+     "sold": 50000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2048056/000204805626000002/0002048056-26-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2126968",
+   "name": "RockPoint Holdings, LLC",
+   "city": "WHISPERING PINES",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2025",
+   "industry": "Business Services",
+   "lastFiled": "2026-04-08",
+   "filings": [
+    {
+     "filed": "2026-04-08",
+     "form": "D",
+     "offered": 6150000,
+     "sold": 6150000,
+     "investors": 11,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2126968/000212696826000001/0002126968-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1891749",
+   "name": "Subsalt Inc.",
+   "city": "CHARLOTTE",
+   "entityType": "Corporation",
+   "yearOfInc": "2021",
+   "industry": "Other Technology",
+   "lastFiled": "2026-04-08",
+   "filings": [
+    {
+     "filed": "2026-04-08",
+     "form": "D",
+     "offered": 3099994,
+     "sold": 2938997,
+     "investors": 6,
+     "firstSale": "",
+     "exemptions": "06b, 4a5",
+     "url": "https://www.sec.gov/Archives/edgar/data/1891749/000189174926000004/0001891749-26-000004-index.htm"
+    },
+    {
+     "filed": "2026-04-01",
+     "form": "D",
+     "offered": 100000,
+     "sold": 100000,
+     "investors": 2,
+     "firstSale": "",
+     "exemptions": "06b, 4a5",
+     "url": "https://www.sec.gov/Archives/edgar/data/1891749/000189174926000003/0001891749-26-000003-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2070094",
+   "name": "Sky Bite Corp",
+   "city": "MOORESVILLE",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Other Technology",
+   "lastFiled": "2026-04-07",
+   "filings": [
+    {
+     "filed": "2026-04-07",
+     "form": "D",
+     "offered": 500000,
+     "sold": 25000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2070094/000207009426000001/0002070094-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2125460",
+   "name": "Federal Financial Technologies Corp",
+   "city": "CLYDE",
+   "entityType": "Corporation",
+   "yearOfInc": "2026",
+   "industry": "Other Technology",
+   "lastFiled": "2026-04-06",
+   "filings": [
+    {
+     "filed": "2026-04-06",
+     "form": "D",
+     "offered": null,
+     "sold": 150000,
+     "investors": 2,
+     "firstSale": "",
+     "exemptions": "06c",
+     "url": "https://www.sec.gov/Archives/edgar/data/2125460/000212546026000002/0002125460-26-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2125775",
+   "name": "Vulcan Elements Holdings Corp.",
+   "city": "Durham",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Other Technology",
+   "lastFiled": "2026-04-02",
+   "filings": [
+    {
+     "filed": "2026-04-02",
+     "form": "D",
+     "offered": 545000000,
+     "sold": 430723746,
+     "investors": 32,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2125775/000131586326000258/0001315863-26-000258-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2105778",
+   "name": "GoCombine Corp.",
+   "city": "GRANITE FALLS",
+   "entityType": "Corporation",
+   "yearOfInc": "2024",
+   "industry": "Other Technology",
+   "lastFiled": "2026-03-31",
+   "filings": [
+    {
+     "filed": "2026-03-31",
+     "form": "D",
+     "offered": 500000,
+     "sold": 60000,
+     "investors": 3,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2105778/000210577826000001/0002105778-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2123512",
+   "name": "SGP - BB Financial, LLC",
+   "city": "CHARLOTTE",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2025",
+   "industry": "Business Services",
+   "lastFiled": "2026-03-31",
+   "filings": [
+    {
+     "filed": "2026-03-31",
+     "form": "D",
+     "offered": 600000,
+     "sold": 600000,
+     "investors": 8,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2123512/000212351226000001/0002123512-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2019804",
+   "name": "Terrestrial Energy Inc. /DE/",
+   "city": "CHARLOTTE",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Other Energy",
+   "lastFiled": "2026-03-31",
+   "filings": [
+    {
+     "filed": "2026-03-31",
+     "form": "D",
+     "offered": 85320,
+     "sold": 85320,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2019804/000201980426000001/0002019804-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2125729",
+   "name": "Ammortal Inc.",
+   "city": "MARS HILL",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other Technology",
+   "lastFiled": "2026-03-30",
+   "filings": [
+    {
+     "filed": "2026-03-30",
+     "form": "D",
+     "offered": 25000000,
+     "sold": 24999989,
+     "investors": 31,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2125729/000212572926000001/0002125729-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1971026",
+   "name": "Lucem Health, Inc.",
+   "city": "DAVIDSON",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other Technology",
+   "lastFiled": "2026-03-30",
+   "filings": [
+    {
+     "filed": "2026-03-30",
+     "form": "D",
+     "offered": 8397541,
+     "sold": 8397541,
+     "investors": 6,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1971026/000197102626000001/0001971026-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2104978",
+   "name": "Roboro, Inc.",
+   "city": "CARY",
+   "entityType": "Corporation",
+   "yearOfInc": "2023",
+   "industry": "Other Technology",
+   "lastFiled": "2026-03-25",
+   "filings": [
+    {
+     "filed": "2026-03-25",
+     "form": "D",
+     "offered": 725000,
+     "sold": 625000,
+     "investors": 4,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2104978/000210497826000001/0002104978-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2083173",
+   "name": "Recovery Nexus, Inc",
+   "city": "Lenoir",
+   "entityType": "Corporation",
+   "yearOfInc": "2024",
+   "industry": "Other",
+   "lastFiled": "2026-03-23",
+   "filings": [
+    {
+     "filed": "2026-03-23",
+     "form": "D",
+     "offered": 299948,
+     "sold": 199966,
+     "investors": 2,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2083173/000208317326000003/0002083173-26-000003-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2044037",
+   "name": "LPV Company, Inc.",
+   "city": "OXFORD",
+   "entityType": "Corporation",
+   "yearOfInc": "2021",
+   "industry": "Manufacturing",
+   "lastFiled": "2026-03-20",
+   "filings": [
+    {
+     "filed": "2026-03-20",
+     "form": "D",
+     "offered": 850000,
+     "sold": 600000,
+     "investors": 5,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2044037/000204403726000004/0002044037-26-000004-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2115412",
+   "name": "SetSale, Inc.",
+   "city": "CHARLOTTE",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Other Technology",
+   "lastFiled": "2026-03-17",
+   "filings": [
+    {
+     "filed": "2026-03-17",
+     "form": "D",
+     "offered": 2688000,
+     "sold": 2617998,
+     "investors": 9,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2115412/000211541226000001/0002115412-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1971839",
+   "name": "BioCytics, Inc.",
+   "city": "HUNTERSVILLE",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Biotechnology",
+   "lastFiled": "2026-03-13",
+   "filings": [
+    {
+     "filed": "2026-03-13",
+     "form": "D",
+     "offered": 7000000,
+     "sold": 25000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1971839/000197183926000001/0001971839-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1841317",
+   "name": "Ramona Optics, Inc.",
+   "city": "DURHAM",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Biotechnology",
+   "lastFiled": "2026-03-12",
+   "filings": [
+    {
+     "filed": "2026-03-12",
+     "form": "D",
+     "offered": 31037360,
+     "sold": 26037360,
+     "investors": 32,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1841317/000184131726000001/0001841317-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2117019",
+   "name": "Grefort Electrical Inc.",
+   "city": "DURHAM",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Manufacturing",
+   "lastFiled": "2026-03-09",
+   "filings": [
+    {
+     "filed": "2026-03-09",
+     "form": "D",
+     "offered": 2000000,
+     "sold": 2000000,
+     "investors": 2,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2117019/000211701926000002/0002117019-26-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1537373",
+   "name": "Hurricanes Holdings, L.L.C.",
+   "city": "RALEIGH",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "",
+   "industry": "Other",
+   "lastFiled": "2026-03-05",
+   "filings": [
+    {
+     "filed": "2026-03-05",
+     "form": "D",
+     "offered": null,
+     "sold": 0,
+     "investors": 0,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1537373/000153737326000003/0001537373-26-000003-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1953948",
+   "name": "Plant Path Inc.",
+   "city": "Durham",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Agriculture",
+   "lastFiled": "2026-03-05",
+   "filings": [
+    {
+     "filed": "2026-03-05",
+     "form": "D",
+     "offered": 5000000,
+     "sold": 3655000,
+     "investors": 6,
+     "firstSale": "",
+     "exemptions": "06c",
+     "url": "https://www.sec.gov/Archives/edgar/data/1953948/000195394826000003/0001953948-26-000003-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2059108",
+   "name": "DG Matrix Inc.",
+   "city": "Morrisville",
+   "entityType": "Corporation",
+   "yearOfInc": "2022",
+   "industry": "Other Technology",
+   "lastFiled": "2026-03-04",
+   "filings": [
+    {
+     "filed": "2026-03-04",
+     "form": "D",
+     "offered": 59999971,
+     "sold": 29999988,
+     "investors": 35,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2059108/000205910826000001/0002059108-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2113809",
+   "name": "Velvet Affair LLC",
+   "city": "DALLAS",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2025",
+   "industry": "Other",
+   "lastFiled": "2026-03-03",
+   "filings": [
+    {
+     "filed": "2026-03-03",
+     "form": "D",
+     "offered": 350000,
+     "sold": 0,
+     "investors": 0,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2113809/000109690626000275/0001096906-26-000275-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2114443",
+   "name": "White Horse Stable, LLC",
+   "city": "BLACK MOUNTAIN",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2023",
+   "industry": "Other",
+   "lastFiled": "2026-02-27",
+   "filings": [
+    {
+     "filed": "2026-02-27",
+     "form": "D",
+     "offered": 1750000,
+     "sold": 625000,
+     "investors": 4,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2114443/000211444326000001/0002114443-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2050309",
+   "name": "Links Car Wash, LLC",
+   "city": "CHARLOTTE",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2023",
+   "industry": "Other",
+   "lastFiled": "2026-02-24",
+   "filings": [
+    {
+     "filed": "2026-02-24",
+     "form": "D/A",
+     "offered": 15000000,
+     "sold": 7461971,
+     "investors": 88,
+     "firstSale": "",
+     "exemptions": "06c",
+     "url": "https://www.sec.gov/Archives/edgar/data/2050309/000205030926000001/0002050309-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2067355",
+   "name": "Truentity Corp",
+   "city": "PITTSBORO",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other Technology",
+   "lastFiled": "2026-02-18",
+   "filings": [
+    {
+     "filed": "2026-02-18",
+     "form": "D",
+     "offered": 6263673,
+     "sold": 5463673,
+     "investors": 44,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2067355/000206735526000001/0002067355-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2111585",
+   "name": "NEXT CENTURY SPIRITS, INC",
+   "city": "ZEBULON",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Other",
+   "lastFiled": "2026-02-17",
+   "filings": [
+    {
+     "filed": "2026-02-17",
+     "form": "D",
+     "offered": 15000000,
+     "sold": 6000000,
+     "investors": 5,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2111585/000211158526000001/0002111585-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2110508",
+   "name": "Eldec Pharmaceuticals, Inc.",
+   "city": "CHAPEL HILL",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Pharmaceuticals",
+   "lastFiled": "2026-02-12",
+   "filings": [
+    {
+     "filed": "2026-02-12",
+     "form": "D",
+     "offered": 1500000,
+     "sold": 200000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2110508/000211050826000001/0002110508-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1990913",
+   "name": "Fuel Better, Inc.",
+   "city": "ASHEVILLE",
+   "entityType": "Corporation",
+   "yearOfInc": "2023",
+   "industry": "Other",
+   "lastFiled": "2026-02-12",
+   "filings": [
+    {
+     "filed": "2026-02-12",
+     "form": "D/A",
+     "offered": 1500000,
+     "sold": 960000,
+     "investors": 12,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1990913/000199091326000001/0001990913-26-000001-index.htm"
+    },
+    {
+     "filed": "2025-12-17",
+     "form": "D/A",
+     "offered": 1500000,
+     "sold": 685000,
+     "investors": 11,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1990913/000199091325000002/0001990913-25-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1961311",
+   "name": "Cloneable, Inc.",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "2022",
+   "industry": "Other Technology",
+   "lastFiled": "2026-02-11",
+   "filings": [
+    {
+     "filed": "2026-02-11",
+     "form": "D",
+     "offered": 4715401,
+     "sold": 4715401,
+     "investors": 5,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1961311/000196131126000001/0001961311-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1899946",
+   "name": "ELO LIFE SYSTEMS, INC.",
+   "city": "Durham",
+   "entityType": "Corporation",
+   "yearOfInc": "2021",
+   "industry": "Other Technology",
+   "lastFiled": "2026-02-11",
+   "filings": [
+    {
+     "filed": "2026-02-11",
+     "form": "D",
+     "offered": null,
+     "sold": 5406221,
+     "investors": 5,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1899946/000189994626000001/0001899946-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2102037",
+   "name": "Elysia Creative Biology, Inc.",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "2024",
+   "industry": "Biotechnology",
+   "lastFiled": "2026-02-11",
+   "filings": [
+    {
+     "filed": "2026-02-11",
+     "form": "D",
+     "offered": 465000,
+     "sold": 464875,
+     "investors": 3,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2102037/000210203726000001/0002102037-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1831050",
+   "name": "NALA Membranes, Inc.",
+   "city": "MORRISVILLE",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Manufacturing",
+   "lastFiled": "2026-01-30",
+   "filings": [
+    {
+     "filed": "2026-01-30",
+     "form": "D",
+     "offered": 12765777,
+     "sold": 10765773,
+     "investors": 22,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1831050/000183105026000001/0001831050-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "911513",
+   "name": "BLUE RIDGE DAY SURGERY CENTER L P",
+   "city": "RALEIGH",
+   "entityType": "Limited Partnership",
+   "yearOfInc": "",
+   "industry": "Other Health Care",
+   "lastFiled": "2026-01-29",
+   "filings": [
+    {
+     "filed": "2026-01-29",
+     "form": "D",
+     "offered": 1129025,
+     "sold": 347392,
+     "investors": 4,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/911513/000091151326000001/0000911513-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2106427",
+   "name": "Ferra, Inc.",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Other Technology",
+   "lastFiled": "2026-01-29",
+   "filings": [
+    {
+     "filed": "2026-01-29",
+     "form": "D",
+     "offered": 3315000,
+     "sold": 3315000,
+     "investors": 5,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2106427/000210642726000001/0002106427-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2108308",
+   "name": "LOB, LLC",
+   "city": "SURF CITY",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2024",
+   "industry": "Other Technology",
+   "lastFiled": "2026-01-29",
+   "filings": [
+    {
+     "filed": "2026-01-29",
+     "form": "D",
+     "offered": 1000000,
+     "sold": 200000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2108308/000109690626000162/0001096906-26-000162-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2106657",
+   "name": "YI Willow Lake 2, LLC",
+   "city": "CHARLOTTE",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2025",
+   "industry": "Other",
+   "lastFiled": "2026-01-27",
+   "filings": [
+    {
+     "filed": "2026-01-27",
+     "form": "D",
+     "offered": 513325,
+     "sold": 513325,
+     "investors": 18,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2106657/000210665726000001/0002106657-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1814250",
+   "name": "inSoma Bio, Inc.",
+   "city": "DURHAM",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Biotechnology",
+   "lastFiled": "2026-01-22",
+   "filings": [
+    {
+     "filed": "2026-01-22",
+     "form": "D/A",
+     "offered": 4000000,
+     "sold": 2689372,
+     "investors": 15,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1814250/000181425026000001/0001814250-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2105448",
+   "name": "Flourish Health & Nutrition Partners, Inc.",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "2023",
+   "industry": "Other Health Care",
+   "lastFiled": "2026-01-21",
+   "filings": [
+    {
+     "filed": "2026-01-21",
+     "form": "D",
+     "offered": 250000,
+     "sold": 250000,
+     "investors": 4,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2105448/000210544826000001/0002105448-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2015349",
+   "name": "Old Well Labs, Inc.",
+   "city": "CHARLOTTE",
+   "entityType": "Corporation",
+   "yearOfInc": "2022",
+   "industry": "Other",
+   "lastFiled": "2026-01-20",
+   "filings": [
+    {
+     "filed": "2026-01-20",
+     "form": "D",
+     "offered": 4000004,
+     "sold": 4000004,
+     "investors": 15,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2015349/000201534926000001/0002015349-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1879970",
+   "name": "Stork Exchange, Inc.",
+   "city": "CHARLOTTE",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other",
+   "lastFiled": "2026-01-20",
+   "filings": [
+    {
+     "filed": "2026-01-20",
+     "form": "D",
+     "offered": 2000000,
+     "sold": 375000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1879970/000187997026000001/0001879970-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1903784",
+   "name": "Vogenx, Inc.",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "2021",
+   "industry": "Pharmaceuticals",
+   "lastFiled": "2026-01-07",
+   "filings": [
+    {
+     "filed": "2026-01-07",
+     "form": "D",
+     "offered": 5000000,
+     "sold": 750000,
+     "investors": 3,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1903784/000190378426000002/0001903784-26-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1906204",
+   "name": "Cycle Labs, Inc.",
+   "city": "Fleetwood",
+   "entityType": "Corporation",
+   "yearOfInc": "2022",
+   "industry": "Other Technology",
+   "lastFiled": "2026-01-06",
+   "filings": [
+    {
+     "filed": "2026-01-06",
+     "form": "D/A",
+     "offered": 9500000,
+     "sold": 5699993,
+     "investors": 12,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1906204/000190620426000003/0001906204-26-000003-index.htm"
+    },
+    {
+     "filed": "2026-01-06",
+     "form": "D/A",
+     "offered": 9500000,
+     "sold": 5699993,
+     "investors": 12,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1906204/000190620426000002/0001906204-26-000002-index.htm"
+    },
+    {
+     "filed": "2026-01-06",
+     "form": "D",
+     "offered": 9500000,
+     "sold": 5699993,
+     "investors": 12,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1906204/000190620426000001/0001906204-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2101392",
+   "name": "ClinTrial Research, Inc.",
+   "city": "HOLLY SPRINGS",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Other Technology",
+   "lastFiled": "2026-01-05",
+   "filings": [
+    {
+     "filed": "2026-01-05",
+     "form": "D",
+     "offered": 5004626,
+     "sold": 5000001,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2101392/000210139226000001/0002101392-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2093731",
+   "name": "Tomahawk 404, LLC",
+   "city": "RALEIGH",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2025",
+   "industry": "Restaurants",
+   "lastFiled": "2026-01-05",
+   "filings": [
+    {
+     "filed": "2026-01-05",
+     "form": "D",
+     "offered": 10169030,
+     "sold": 10169030,
+     "investors": 24,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2093731/000209373126000001/0002093731-26-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2103413",
+   "name": "North State Processing Corp.",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Other",
+   "lastFiled": "2025-12-31",
+   "filings": [
+    {
+     "filed": "2025-12-31",
+     "form": "D",
+     "offered": 25000000,
+     "sold": 0,
+     "investors": 0,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2103413/000210341325000001/0002103413-25-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2083872",
+   "name": "Vega Health Inc.",
+   "city": "DURHAM",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Other",
+   "lastFiled": "2025-12-31",
+   "filings": [
+    {
+     "filed": "2025-12-31",
+     "form": "D/A",
+     "offered": 5000000,
+     "sold": 5000000,
+     "investors": 15,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2083872/000208387225000002/0002083872-25-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1758821",
+   "name": "Windlift, Inc.",
+   "city": "Durham",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other Technology",
+   "lastFiled": "2025-12-31",
+   "filings": [
+    {
+     "filed": "2025-12-31",
+     "form": "D",
+     "offered": 3000000,
+     "sold": 175013,
+     "investors": 5,
+     "firstSale": "",
+     "exemptions": "06c",
+     "url": "https://www.sec.gov/Archives/edgar/data/1758821/000175882125000002/0001758821-25-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1898157",
+   "name": "Phinite Inc.",
+   "city": "Turkey",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other Technology",
+   "lastFiled": "2025-12-29",
+   "filings": [
+    {
+     "filed": "2025-12-29",
+     "form": "D",
+     "offered": 10000000,
+     "sold": 5827980,
+     "investors": 12,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1898157/000189815725000003/0001898157-25-000003-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2102525",
+   "name": "Clustertund 1 - Wilmington, LLC",
+   "city": "WILMINGTON",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "2025",
+   "industry": "Business Services",
+   "lastFiled": "2025-12-23",
+   "filings": [
+    {
+     "filed": "2025-12-23",
+     "form": "D",
+     "offered": null,
+     "sold": 25000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2102525/000210252525000001/0002102525-25-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2102460",
+   "name": "Lafayette Standard Co",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Business Services",
+   "lastFiled": "2025-12-22",
+   "filings": [
+    {
+     "filed": "2025-12-22",
+     "form": "D",
+     "offered": 1250000,
+     "sold": 600000,
+     "investors": 2,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2102460/000210246025000001/0002102460-25-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1826498",
+   "name": "ArenaCX, Inc.",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "2020",
+   "industry": "Other Technology",
+   "lastFiled": "2025-12-18",
+   "filings": [
+    {
+     "filed": "2025-12-18",
+     "form": "D",
+     "offered": 1250000,
+     "sold": 1050000,
+     "investors": 2,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1826498/000182649825000002/0001826498-25-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1732312",
+   "name": "Looma Project, Inc.",
+   "city": "DURHAM",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other Technology",
+   "lastFiled": "2025-12-17",
+   "filings": [
+    {
+     "filed": "2025-12-17",
+     "form": "D",
+     "offered": 9999999,
+     "sold": 9999999,
+     "investors": 58,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1732312/000173231225000003/0001732312-25-000003-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1995178",
+   "name": "Opine Market, Inc.",
+   "city": "DURHAM",
+   "entityType": "Corporation",
+   "yearOfInc": "2023",
+   "industry": "Other Technology",
+   "lastFiled": "2025-12-09",
+   "filings": [
+    {
+     "filed": "2025-12-09",
+     "form": "D",
+     "offered": 3000000,
+     "sold": 2774993,
+     "investors": 8,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1995178/000199517825000002/0001995178-25-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1612369",
+   "name": "uMETHOD Health, Inc.",
+   "city": "RALEIGH",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Other Health Care",
+   "lastFiled": "2025-12-09",
+   "filings": [
+    {
+     "filed": "2025-12-09",
+     "form": "D",
+     "offered": 10000000,
+     "sold": 4559500,
+     "investors": 8,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1612369/000161236925000005/0001612369-25-000005-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1923584",
+   "name": "Lumos Technologies, Inc.",
+   "city": "WILMINGTON",
+   "entityType": "Corporation",
+   "yearOfInc": "2021",
+   "industry": "Other Technology",
+   "lastFiled": "2025-12-03",
+   "filings": [
+    {
+     "filed": "2025-12-03",
+     "form": "D",
+     "offered": 2000000,
+     "sold": 1108903,
+     "investors": 18,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1923584/000192358425000002/0001923584-25-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2097489",
+   "name": "Montford Alpaca Corp",
+   "city": "ASHEVILLE",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Business Services",
+   "lastFiled": "2025-12-01",
+   "filings": [
+    {
+     "filed": "2025-12-01",
+     "form": "D",
+     "offered": 50000,
+     "sold": 0,
+     "investors": 0,
+     "firstSale": "",
+     "exemptions": "06c",
+     "url": "https://www.sec.gov/Archives/edgar/data/2097489/000209748925000001/0002097489-25-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1979681",
+   "name": "Ohanafy, Inc.",
+   "city": "WILMINGTON",
+   "entityType": "Corporation",
+   "yearOfInc": "2021",
+   "industry": "Other Technology",
+   "lastFiled": "2025-11-26",
+   "filings": [
+    {
+     "filed": "2025-11-26",
+     "form": "D",
+     "offered": 4999992,
+     "sold": 4999992,
+     "investors": 14,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1979681/000123191925000555/0001231919-25-000555-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2087223",
+   "name": "Futureproof Ops, Inc",
+   "city": "HOLLY SPRINGS",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Other Technology",
+   "lastFiled": "2025-11-24",
+   "filings": [
+    {
+     "filed": "2025-11-24",
+     "form": "D",
+     "offered": 25000,
+     "sold": 25000,
+     "investors": 1,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2087223/000208722325000002/0002087223-25-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1919246",
+   "name": "Pelthos Therapeutics Inc.",
+   "city": "DURHAM",
+   "entityType": "Corporation",
+   "yearOfInc": "2021",
+   "industry": "Pharmaceuticals",
+   "lastFiled": "2025-11-19",
+   "filings": [
+    {
+     "filed": "2025-11-19",
+     "form": "D",
+     "offered": 18000000,
+     "sold": 18000000,
+     "investors": 8,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1919246/000191924625000006/0001919246-25-000006-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1463992",
+   "name": "Surgical Center of Greensboro, LLC",
+   "city": "Greensboro",
+   "entityType": "Limited Liability Company",
+   "yearOfInc": "",
+   "industry": "Other Health Care",
+   "lastFiled": "2025-11-14",
+   "filings": [
+    {
+     "filed": "2025-11-14",
+     "form": "D",
+     "offered": 996398,
+     "sold": 0,
+     "investors": 0,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1463992/000146399225000003/0001463992-25-000003-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "2096691",
+   "name": "Carolina Molecular Inc.",
+   "city": "MORRISVILLE",
+   "entityType": "Corporation",
+   "yearOfInc": "2025",
+   "industry": "Biotechnology",
+   "lastFiled": "2025-11-13",
+   "filings": [
+    {
+     "filed": "2025-11-13",
+     "form": "D",
+     "offered": 1700000,
+     "sold": 1125000,
+     "investors": 8,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/2096691/000209669125000001/0002096691-25-000001-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1687466",
+   "name": "PIPr Therapeutics, Inc.",
+   "city": "DURHAM",
+   "entityType": "Corporation",
+   "yearOfInc": "",
+   "industry": "Biotechnology",
+   "lastFiled": "2025-11-12",
+   "filings": [
+    {
+     "filed": "2025-11-12",
+     "form": "D",
+     "offered": 2499992,
+     "sold": 1499995,
+     "investors": 3,
+     "firstSale": "",
+     "exemptions": "06b",
+     "url": "https://www.sec.gov/Archives/edgar/data/1687466/000168746625000004/0001687466-25-000004-index.htm"
+    }
+   ]
+  }
+ ]
+}

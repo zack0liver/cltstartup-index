@@ -1,0 +1,17 @@
+{
+  "state": "NC",
+  "windowDays": 400,
+  "quartersBack": 5,
+  "requestDelayMs": 300,
+  "minOfferedOrSold": 0,
+  "fundIndustries": [
+    "Pooled Investment Fund", "Other Real Estate", "Commercial", "Residential",
+    "REITS and Finance", "Investing", "Construction", "Other Banking and Financial Services",
+    "Insurance", "Commercial Banking", "Hedge Fund", "Private Equity Fund", "Venture Capital Fund"
+  ],
+  "vehicleNamePattern": "\\b(fund|funds|investors?|investment|properties|property|realty|apartments?|townhomes?|duplexes|villas?|TIC|DST|GP|JV|holdco|royalty|rental|capital partners|EB-5|portfolio|opportunity)\\b|\\b(I|II|III|IV|V)\\b,? (LP|LLC|L\\.P\\.)$",
+  "baseUrls": [
+    "https://www.sec.gov/files/datastandardsinnovation/data/form-d-data-sets/",
+    "https://www.sec.gov/files/structureddata/data/form-d-data-sets/"
+  ]
+}
