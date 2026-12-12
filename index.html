@@ -193,22 +193,19 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- Nav -->
-    <nav style="background: var(--dark);" class="px-6 py-4 relative z-10">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <div class="text-lg sm:text-xl font-black tracking-tight whitespace-nowrap">
+    <!-- Nav: one row on desktop; on phones the links get their own row under the logo -->
+    <nav style="background: var(--dark);" class="px-6 pt-4 pb-3 sm:py-4 relative z-10">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-y-3">
+            <div class="text-xl font-black tracking-tight whitespace-nowrap">
                 <span class="text-white">CLT</span><span style="color: var(--accent);">Startups</span>
             </div>
-            <div class="flex items-center gap-3 sm:gap-4">
-                <a href="pulse.html" class="flex items-center gap-1.5 text-sm font-bold transition-all hover:opacity-70" style="color: rgba(255,255,255,0.65);">
-                    <div class="pulse-dot" style="width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0;"></div>
-                    Pulse
-                </a>
-                <a href="funding.html" class="text-sm font-bold transition-all hover:opacity-70" style="color: rgba(255,255,255,0.65);">Funding <span class="hidden sm:inline-block" style="vertical-align: middle; margin-left: 2px; border: 1px solid rgba(0,229,160,0.45); color: var(--accent); border-radius: 100px; padding: 1px 6px; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.4;">Beta</span></a>
-                <a href="jobs.html" class="text-sm font-bold transition-all hover:opacity-70" style="color: rgba(255,255,255,0.65);">Careers</a>
-                <button onclick="openAddModal()" style="background: var(--accent); color: var(--dark);" class="px-3.5 sm:px-5 py-2 rounded-full text-sm font-black whitespace-nowrap hover:opacity-90 transition-all active:scale-95">
-                    + Submit
-                </button>
+            <button onclick="openAddModal()" style="background: var(--accent); color: var(--dark);" class="sm:order-last sm:ml-6 px-4 sm:px-5 py-2 rounded-full text-sm font-black whitespace-nowrap hover:opacity-90 transition-all active:scale-95">
+                + Submit
+            </button>
+            <div class="w-full sm:w-auto order-last sm:order-none sm:ml-auto flex items-center justify-start sm:justify-end gap-6 pt-3 sm:pt-0 border-t sm:border-t-0" style="border-color: rgba(255,255,255,0.08);">
+                <a href="pulse.html" class="flex items-center gap-1.5 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);"><span class="pulse-dot" style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0;"></span>Pulse</a>
+                <a href="jobs.html" class="flex items-center gap-1.5 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);">Careers</a>
+                <a href="funding.html" class="flex items-center gap-0 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);">Funding<span style="display: inline-block; vertical-align: middle; margin-left: 6px; margin-top: -2px; border: 1px solid rgba(0,229,160,0.5); color: var(--accent); border-radius: 100px; padding: 1px 6px; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.4;">Beta</span></a>
             </div>
         </div>
     </nav>
