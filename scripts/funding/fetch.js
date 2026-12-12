@@ -70,7 +70,7 @@ function weekdaysAfter(date) {
 }
 
 async function zipFor(ds) {
-  const cached = cacheDir && path.join(cacheDir, ds.key + '_d.zip');
+  const cached = cacheDir && path.join(cacheDir, ds.key + '_' + (ds.kind || 'd') + '.zip');
   if (cached && fs.existsSync(cached)) return fs.readFileSync(cached);
   const buf = await get(ds.url, true);
   if (cached) { fs.mkdirSync(cacheDir, { recursive: true }); fs.writeFileSync(cached, buf); }
@@ -92,6 +92,21 @@ async function zipFor(ds) {
     const f = lib.buildFilings(t, config);
     fresh.push(...f);
     console.log(ds.key + ': ' + f.length + ' primary-issuer filings');
+  }
+
+  // Reg CF community rounds (Form C, amendments, progress updates), from 2016q2 on.
+  const cfSets = lib.parseDataSetLinks(await get(config.cfDataSetsPage), config.cfDataSetsPage, 'cf').map(s => ({ ...s, kind: 'cf' }));
+  if (!cfSets.length) throw new Error('No Reg CF data set links found on ' + config.cfDataSetsPage + ' (page layout changed?)');
+  const cfWanted = from ? cfSets.filter(s => s.key >= from) : cfSets.slice(0, config.quartersBack);
+  for (const ds of cfWanted) {
+    const files = lib.readZip(await zipFor(ds)), t = {};
+    for (const n of ['FORM_C_SUBMISSION', 'FORM_C_ISSUER_INFORMATION', 'FORM_C_DISCLOSURE']) {
+      if (!files[n + '.tsv']) throw new Error(ds.key + ' (Reg CF): ' + n + '.tsv missing');
+      t[n] = lib.parseTSV(files[n + '.tsv'].toString('utf8'));
+    }
+    const f = lib.buildCrowdfunding(t, config);
+    fresh.push(...f);
+    console.log(ds.key + ' Reg CF: ' + f.length + ' Form C filings');
   }
 
   // Public companies: the SEC's list of CIKs with a stock ticker (plus a SIC code on any filing, in lib.js).
@@ -148,7 +163,9 @@ async function zipFor(ds) {
   const nFilings = companies.reduce((n, c) => n + c.filings.length, 0);
   console.log(companies.length + ' Charlotte-area companies, ' + nFilings + ' filings, ' + quarters.length + ' quarters; ' + excluded.length + ' public/holding companies excluded; ' + vehiclesSkipped + ' funds/property vehicles skipped this run');
 
-  const feed = { generated: new Date().toISOString(), source: 'SEC EDGAR Form D data sets', quarters, dataSetsThrough,
+  const cfKeys = new Set([...((prev && prev.cfQuarters) || []), ...cfWanted.map(s => s.key)]);
+  const cfQuarters = [...cfKeys].sort().reverse();
+  const feed = { generated: new Date().toISOString(), source: 'SEC EDGAR Form D and Reg CF data sets', quarters, cfQuarters, dataSetsThrough,
     recentThrough: recentThrough || (prev && prev.recentThrough) || '', companies, excluded };
   if (prev && JSON.stringify({ ...prev, generated: 0, vehiclesSkipped: 0 }) === JSON.stringify({ ...feed, generated: 0, vehiclesSkipped: 0 })) { console.log('Feed unchanged.'); return; }
   if (dryRun) { console.log('(dry run — nothing written)'); return; }

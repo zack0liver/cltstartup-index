@@ -332,3 +332,53 @@ test('a d/b/a in the name or an address line, and previous names, match the dire
   assert.deepEqual(pc.companies[0].alsoKnownAs, ['Lucid Drone Technologies, Inc.']);
   assert.equal(pc.companies[0].inDirectory, true);
 });
+
+test('progress updates: the amount raised, not the target', () => {
+  assert.equal(lib.parseRaised('Total raised $36,250'), 36250);
+  assert.equal(lib.parseRaised('The Offering closed successfully on 6/13/2024, having received investment commitments of $132,496, although a final accounting has not taken place.'), 132496);
+  assert.equal(lib.parseRaised('HAF Holdings II LLC has exceeded the target amount for the offering. The target was $250,000 and a total of $261,000 was raised.'), 261000);
+  assert.equal(lib.parseRaised('The final number is $1,008,943.80 in investments.'), 1008943.8);
+  assert.equal(lib.parseRaised('We raised $1.2 million'), 1200000);
+  assert.equal(lib.parseRaised('At the close of the offering, the issuer closed on $X.00 and 0 number of securities.'), null);
+  assert.equal(lib.parseRaised('The issuer has reached 50% of its target.'), null);
+});
+
+test('Reg CF rounds join a company placed here by its Form D, even from a Delaware agent address', () => {
+  const SUBC = ['ACCESSION_NUMBER', 'SUBMISSION_TYPE', 'FILING_DATE', 'CIK', 'FILE_NUMBER'];
+  const ISSC = ['ACCESSION_NUMBER', 'NAMEOFISSUER', 'LEGALSTATUSFORM', 'DATEINCORPORATION', 'CITY', 'STATEORCOUNTRY', 'COMPANYNAME', 'PROGRESSUPDATE', 'ISSUERWEBSITE'];
+  const DISC = ['ACCESSION_NUMBER', 'SECURITYOFFEREDTYPE', 'SECURITYOFFEREDOTHERDESC', 'OFFERINGAMOUNT', 'MAXIMUMOFFERINGAMOUNT', 'DEADLINEDATE'];
+  const cf = lib.buildCrowdfunding({
+    FORM_C_SUBMISSION: lib.parseTSV(tsv(SUBC, [
+      { ACCESSION_NUMBER: 'a1', SUBMISSION_TYPE: 'C', FILING_DATE: '20240530', CIK: '0001994440', FILE_NUMBER: '020-34216' },
+      { ACCESSION_NUMBER: 'a2', SUBMISSION_TYPE: 'C-U', FILING_DATE: '20250505', CIK: '0001994440', FILE_NUMBER: '020-34216' },
+      { ACCESSION_NUMBER: 'a3', SUBMISSION_TYPE: 'C-AR', FILING_DATE: '20250505', CIK: '0001994440', FILE_NUMBER: '020-34216' },
+      { ACCESSION_NUMBER: 'a4', SUBMISSION_TYPE: 'C', FILING_DATE: '20240601', CIK: '0000000777', FILE_NUMBER: '020-1' }
+    ])),
+    FORM_C_ISSUER_INFORMATION: lib.parseTSV(tsv(ISSC, [
+      { ACCESSION_NUMBER: 'a1', NAMEOFISSUER: 'Linxy Inc', LEGALSTATUSFORM: 'Corporation', DATEINCORPORATION: '2023-01-27', CITY: 'Lewes', STATEORCOUNTRY: 'DE', COMPANYNAME: 'Wefunder Portal LLC', ISSUERWEBSITE: 'https://www.linxy.live' },
+      { ACCESSION_NUMBER: 'a2', NAMEOFISSUER: 'Linxy Inc', CITY: 'Lewes', STATEORCOUNTRY: 'DE', COMPANYNAME: 'Wefunder Portal LLC', PROGRESSUPDATE: 'Total raised $61,240' },
+      { ACCESSION_NUMBER: 'a3', NAMEOFISSUER: 'Linxy Inc', CITY: 'Lewes', STATEORCOUNTRY: 'DE' },
+      { ACCESSION_NUMBER: 'a4', NAMEOFISSUER: 'Somewhere Else Inc', CITY: 'Lewes', STATEORCOUNTRY: 'DE', COMPANYNAME: 'StartEngine Capital' }
+    ])),
+    FORM_C_DISCLOSURE: lib.parseTSV(tsv(DISC, [
+      { ACCESSION_NUMBER: 'a1', SECURITYOFFEREDTYPE: 'Other', SECURITYOFFEREDOTHERDESC: 'Simple Agreement for Future Equity (SAFE)', OFFERINGAMOUNT: '50000.0', MAXIMUMOFFERINGAMOUNT: '750000.0', DEADLINEDATE: '2025-04-30' }
+    ]))
+  }, config);
+  assert.equal(cf.length, 3);                                   // C-AR is not a round
+  assert.deepEqual([cf[0].filed, cf[0].offered, cf[0].maxOffered, cf[0].deadline, cf[0].platform, cf[0].security],
+    ['2024-05-30', 50000, 750000, '2025-04-30', 'Wefunder Portal LLC', 'Simple Agreement for Future Equity (SAFE)']);
+  assert.equal(cf[1].sold, 61240);
+
+  const d = lib.buildFilings(tables([filing('0001-23-000001', '26-SEP-2023', 'D', 'Linxy Inc.', 'NC', 'Other Technology', '400000', '250000')]), config);
+  d[0].cik = '1994440';
+  const { companies } = lib.toFeed(d.concat(cf), config, {});
+  assert.equal(companies.length, 1);                            // Somewhere Else has nothing tying it here
+  const c = companies[0];
+  assert.equal(c.city, 'CHARLOTTE');                            // not the Delaware agent
+  assert.equal(c.industry, 'Other Technology');
+  assert.deepEqual(c.filings.map(f => f.form), ['C-U', 'C', 'D']);
+  assert.equal(c.filings[1].crowdfunding, true);
+  assert.equal(c.filings[1].platform, 'Wefunder Portal LLC');
+  const again = lib.toFeed(lib.filingsFromFeed({ companies }), config, {});
+  assert.deepEqual(again.companies[0].filings, c.filings);
+});

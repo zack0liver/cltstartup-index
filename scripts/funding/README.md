@@ -1,9 +1,21 @@
-# Funding feed (SEC Form D)
+# Funding feed (SEC Form D and Reg CF)
 
 Startups must file a **Form D** with the SEC when they raise money through a private stock
 offering. Many never reach the news or the company directory. `fetch.js` reads the SEC's
 quarterly [Form D data sets](https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets),
 keeps Charlotte-metro issuers (city lists for NC and SC in `config.json`), drops funds and property deals, and writes `data/funding.json`.
+
+Community rounds (Regulation Crowdfunding, where anyone can invest through a portal such as
+Wefunder or StartEngine) are filed on **Form C** instead, and come from the SEC's
+[crowdfunding data sets](https://www.sec.gov/data-research/sec-markets-data/crowdfunding-offerings-data-sets)
+(`cfDataSetsPage`, from 2016 Q2). Those filings carry `crowdfunding: true`, `exemptions: "Reg CF"`,
+the goal (`offered`), the most the company may raise (`maxOffered`), `deadline`, `platform`
+(the portal) and `security`. Form C reports no amount raised: `sold` is set only from a
+progress update (C-U), read out of its free text by `parseRaised`, so most community rounds
+have no amount. Annual reports (C-AR) and terminations are not read. A Form C counts when its
+address is here, or when the company is already placed here by a Form D or is in the directory
+(crowdfunding issuers often list a Delaware agent's address). The vehicle filter applies to
+Form C too. On the page, a C opens a community round and its C/A and C-U filings join it.
 
     SEC_CONTACT="you@example.com" node scripts/funding/fetch.js [--dry-run] [--cache-dir d]
     SEC_CONTACT="you@example.com" node scripts/funding/fetch.js --from 2008q1   # backfill
