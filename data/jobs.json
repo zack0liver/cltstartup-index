@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T03:51:40.635Z",
+ "generated": "2026-12-12T03:45:05.216Z",
  "algorithm": "jobs-1",
  "companies": [
   {
@@ -47,20 +47,20 @@
    "board_url": "https://www.botsplash.com/careers"
   },
   {
-   "company": "Aiwyn",
-   "ecosystem": false,
-   "status": "board",
-   "open": 4,
-   "ats": "ashby",
-   "board_url": "https://jobs.ashbyhq.com/aiwyn"
-  },
-  {
    "company": "LeanTaaS",
    "ecosystem": false,
    "status": "board",
    "open": 4,
    "ats": "lever",
    "board_url": "https://jobs.lever.co/leantaas"
+  },
+  {
+   "company": "Aiwyn",
+   "ecosystem": false,
+   "status": "board",
+   "open": 3,
+   "ats": "ashby",
+   "board_url": "https://jobs.ashbyhq.com/aiwyn"
   },
   {
    "company": "Craftwork",
@@ -187,7 +187,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-04T23:53:33.473Z",
+    "checked": "2026-12-12T03:45:36.026Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -201,7 +201,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-04T23:53:31.273Z",
+    "checked": "2026-12-12T03:45:33.721Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -481,7 +481,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-04T23:53:27.104Z",
+    "checked": "2026-12-12T03:45:29.062Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -825,7 +825,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-04T23:53:21.187Z",
+    "checked": "2026-12-12T03:45:22.150Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -839,7 +839,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-04T23:53:24.105Z",
+    "checked": "2026-12-12T03:45:25.481Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -1814,19 +1814,6 @@
    "first_seen": "2026-11-30T04:29:43.646Z"
   },
   {
-   "key": "ashby:d32355d0-574e-47a2-8ab1-b5f8aaa05919",
-   "company": "Aiwyn",
-   "title": "Engineering Manager, Infrastructure",
-   "url": "https://jobs.ashbyhq.com/aiwyn/d32355d0-574e-47a2-8ab1-b5f8aaa05919",
-   "location": "Remote (US-based)",
-   "charlotte": false,
-   "remote": true,
-   "team": "Engineering",
-   "type": "Full-time",
-   "posted": "2026-11-18T22:52:50.713Z",
-   "first_seen": "2026-11-30T04:29:43.646Z"
-  },
-  {
    "key": "ashby:c643bd57-2ab8-43fc-8a5b-931aca6b174e",
    "company": "Aiwyn",
    "title": "Principal Security Engineer",
@@ -2219,6 +2206,24 @@
    "Laundry2U/Laundrolabs": 1,
    "Skiptown": 2,
    "Aiwyn": 4,
+   "Field Materials": 6,
+   "Siftwell Analytics": 1
+  },
+  "2026-12-12": {
+   "AvidXchange": 20,
+   "Monetary": 16,
+   "Subsalt": 1,
+   "Craftwork": 3,
+   "Pet Screening": 3,
+   "LeanTaaS": 4,
+   "PairPEO": 1,
+   "Botsplash": 5,
+   "CLT Startup House": 1,
+   "Tradier": 1,
+   "FastBreak.ai": 1,
+   "Laundry2U/Laundrolabs": 1,
+   "Skiptown": 2,
+   "Aiwyn": 3,
    "Field Materials": 6,
    "Siftwell Analytics": 1
   }
