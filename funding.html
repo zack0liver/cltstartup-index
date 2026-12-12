@@ -55,11 +55,6 @@
             backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
         }
 
-        .sort-select {
-            font-family: inherit; font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
-            background: #fff; border: 1.5px solid var(--border); border-radius: 999px; padding: 7px 14px; color: var(--dark); cursor: pointer;
-        }
-
         /* Funding cards */
         .raise-card {
             background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 20px 24px;
@@ -108,17 +103,17 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- Nav -->
-    <nav style="background: var(--dark);" class="px-6 py-4 relative z-10">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <a href="index.html" class="text-lg sm:text-xl font-black tracking-tight shrink-0 mr-3">
+    <!-- Nav: one row on desktop; on phones the links get their own row under the logo -->
+    <nav style="background: var(--dark);" class="px-6 pt-4 pb-3 sm:py-4 relative z-10">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-y-3">
+            <a href="index.html" class="text-xl font-black tracking-tight whitespace-nowrap">
                 <span class="text-white">CLT</span><span style="color: var(--accent);">Startups</span>
             </a>
-            <div class="flex items-center gap-3 sm:gap-4">
-                <a href="index.html" class="text-xs sm:text-sm font-bold transition-all hover:opacity-70" style="color: rgba(255,255,255,0.5);">Directory</a>
-                <a href="pulse.html" class="text-xs sm:text-sm font-bold transition-all hover:opacity-70" style="color: rgba(255,255,255,0.5);">Pulse</a>
-                <a href="funding.html" class="text-xs sm:text-sm font-bold whitespace-nowrap" style="color: var(--accent);">Funding <span class="beta-tag hidden sm:inline-block" style="font-size: 9px; padding: 1px 6px;">Beta</span></a>
-                <a href="jobs.html" class="text-xs sm:text-sm font-bold transition-all hover:opacity-70" style="color: rgba(255,255,255,0.5);">Careers</a>
+            <div class="w-full sm:w-auto order-last sm:order-none sm:ml-auto flex items-center justify-between sm:justify-end gap-2 sm:gap-6 pt-3 sm:pt-0 border-t sm:border-t-0" style="border-color: rgba(255,255,255,0.08);">
+                <a href="index.html" class="flex items-center gap-1.5 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);">Directory</a>
+                <a href="pulse.html" class="flex items-center gap-1.5 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);"><span class="pulse-dot" style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0;"></span>Pulse</a>
+                <a href="jobs.html" class="flex items-center gap-1.5 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);">Careers</a>
+                <a href="funding.html" class="flex items-center gap-0 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap" style="color: var(--accent);" aria-current="page">Funding<span style="display: inline-block; vertical-align: middle; margin-left: 6px; margin-top: -2px; border: 1px solid rgba(0,229,160,0.5); color: var(--accent); border-radius: 100px; padding: 1px 6px; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.4;">Beta</span></a>
             </div>
         </div>
     </nav>
@@ -145,16 +140,7 @@
     <!-- Sticky filter bar -->
     <div id="chipBar" class="sticky top-0 z-50 px-6 py-3">
         <div class="max-w-2xl mx-auto flex flex-col gap-3">
-            <div class="flex items-center justify-between gap-3 flex-wrap">
-                <div id="viewToggle"></div>
-            </div>
-            <div id="listControls" class="flex items-center justify-between gap-3 flex-wrap">
-                <div id="windowToggle"></div>
-                <select id="sortSelect" class="sort-select" aria-label="Sort">
-                    <option value="recent">Newest first</option>
-                    <option value="amount">Largest first</option>
-                </select>
-            </div>
+            <div id="viewToggle"></div>
             <div id="searchWrap" class="pf-search-wrap">
                 <input type="text" id="search" class="pf-search" placeholder="Search companies, former names, cities...">
                 <svg class="pf-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -174,10 +160,9 @@
             </div>
             <div id="emptyState" class="hidden text-center py-24 rounded-3xl border-2 border-dashed" style="border-color: var(--border);">
                 <p class="font-black text-lg" style="color: var(--dark);">No raises match</p>
-                <p class="text-sm mt-1" style="color: var(--muted);">Try a longer time window or clear the search.</p>
+                <p class="text-sm mt-1" style="color: var(--muted);">Try clearing the search or picking another sector.</p>
             </div>
             <div id="feed" class="space-y-4 hidden"></div>
-            <div id="yearView" class="hidden"></div>
             <p id="footnote" class="hidden text-xs font-medium leading-relaxed mt-10" style="color: var(--muted);">
                 Amounts are per round: what each company reported on its latest Form D or amendment for that offering: <b>sold</b> so far of the total
                 <b>offered</b>. Form D does not name investors, and some startups never file one, so this is not every raise.
@@ -213,7 +198,7 @@
     <script>
         // The feed is built by scripts/funding/fetch.js (.github/workflows/funding.yml).
         const FUNDING_JSON_URL = 'data/funding.json';
-        const WINDOWS = { '12m': { label: 'last 12 months', days: 365 }, '3y': { label: 'last 3 years', days: 3 * 365 }, 'all': { label: 'since 2009', days: null } };
+        const RECENT_DAYS = 365;
         const SECTOR = {   // Form D industry groups → plain labels
             'Other Technology': 'Tech', 'Computers': 'Tech', 'Telecommunications': 'Tech', 'Biotechnology': 'Biotech',
             'Pharmaceuticals': 'Biotech', 'Other Health Care': 'Health', 'Health Insurance': 'Health', 'Hospitals and Physicians': 'Health',
@@ -222,8 +207,10 @@
         };
         const sectorOf = c => SECTOR[c.industry] || 'Other';
 
-        let companies = [], win = '12m', sector = 'All', query = '', sort = 'recent';
-        let view = 'companies', yearMetric = 'amount', selYear = null, dataThrough = '', latestFiled = '', recentThrough = '';
+        // Two views: every company with its funding history (directory companies first),
+        // or the raises filed in the last 12 months, newest first.
+        let companies = [], sector = 'All', query = '', view = 'companies';
+        let dataThrough = '', latestFiled = '', recentThrough = '';
 
         const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
         function money(n) {
@@ -254,17 +241,14 @@
                 recentThrough = feed.recentThrough || '';             // newer filings, known companies only
                 PulseFilters.buildToggle('viewToggle', {
                     active: view,
-                    options: [{ value: 'companies', label: 'Companies' }, { value: 'year', label: 'By year' }, { value: 'raises', label: 'Raises' }],
+                    options: [{ value: 'companies', label: 'Companies' }, { value: 'raises', label: 'Recent raises' }],
                     onChange: v => { view = v; sector = 'All'; render(); }
                 });
-                if (feed.generated) document.getElementById('updated').textContent = 'Updated ' + fmtDate(feed.generated.slice(0, 10)) + '.';
-                PulseFilters.buildToggle('windowToggle', {
-                    active: win,
-                    options: [{ value: '12m', label: '12 months' }, { value: '3y', label: '3 years' }, { value: 'all', label: 'All time' }],
-                    onChange: v => { win = v; sector = 'All'; render(); }
-                });
+                document.getElementById('updated').textContent = [
+                    dataThrough ? 'Complete through ' + fmtDate(dataThrough) + (recentThrough > dataThrough ? '; later filings, through ' + fmtDate(recentThrough) + ', only for companies already listed.' : '.') : '',
+                    feed.generated ? 'Updated ' + fmtDate(feed.generated.slice(0, 10)) + '.' : ''
+                ].filter(Boolean).join(' ');
                 document.getElementById('search').oninput = e => { query = e.target.value.trim().toLowerCase(); render(); };
-                document.getElementById('sortSelect').onchange = e => { sort = e.target.value; render(); };
                 render();
             } catch (e) {
                 console.error(e);
@@ -288,26 +272,17 @@
             });
             return rounds.reverse();                              // newest first
         }
-        // Rounds with any filing inside the window; a company shows when it has one.
-        function inWindow(c) {
-            const days = WINDOWS[win].days;
+        // Companies: every round. Recent raises: rounds with a filing in the last 12 months.
+        function inView(c) {
             const rs = c._rounds || (c._rounds = roundsOf(c));
-            if (!days) return rs;
-            const cutoff = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+            if (view === 'companies') return rs;
+            const cutoff = new Date(Date.now() - RECENT_DAYS * 86400000).toISOString().slice(0, 10);
             return rs.filter(r => r.last >= cutoff);
         }
         const raised = rs => rs.reduce((n, r) => n + (r.sold || 0), 0);
 
         function render() {
-            const listMode = view !== 'year';
-            document.getElementById('listControls').classList.toggle('hidden', !listMode);
-            document.getElementById('searchWrap').classList.toggle('hidden', !listMode);
-            document.getElementById('feed').classList.toggle('hidden', !listMode);
-            document.getElementById('yearView').classList.toggle('hidden', listMode);
-            document.getElementById('loadingState').classList.add('hidden');
-            document.getElementById('footnote').classList.remove('hidden');
-            if (!listMode) return renderYears();
-            const scoped = companies.map(c => ({ c, fs: inWindow(c) })).filter(x => x.fs.length);
+            const scoped = companies.map(c => ({ c, fs: inView(c) })).filter(x => x.fs.length);
             const matches = x => !query || [nameOf(x.c), x.c.name, x.c.city].concat(x.c.alsoKnownAs || []).some(s => (s || '').toLowerCase().includes(query));
 
             // Sector chips count what the search would show
@@ -320,16 +295,12 @@
             document.querySelectorAll('#sectorChips .chip').forEach(b => b.onclick = () => { sector = b.dataset.s; render(); });
 
             let rows = scoped.filter(matches).filter(x => sector === 'All' || sectorOf(x.c) === sector);
-            // Largest = biggest single round in the window; that round is the card's headline.
-            const top = x => x.fs.reduce((m, r) => (r.sold || 0) > (m.sold || 0) ? r : m, x.fs[0]);
-            rows.forEach(x => { x.lead = sort === 'amount' ? top(x) : x.fs[0]; });
-            // Companies view: directory companies first, then everyone else, each group in the chosen order.
-            if (view === 'companies') rows.sort((a, b) => (b.c.inDirectory - a.c.inDirectory) ||
-                (sort === 'amount' ? raised(b.c._rounds) - raised(a.c._rounds) : b.fs[0].last.localeCompare(a.fs[0].last)));
-            else rows.sort(sort === 'amount' ? (a, b) => (b.lead.sold || 0) - (a.lead.sold || 0) : (a, b) => b.fs[0].last.localeCompare(a.fs[0].last));
+            // Newest activity first; in Companies, directory companies come before everyone else.
+            rows.forEach(x => { x.lead = x.fs[0]; });
+            rows.sort((a, b) => (view === 'companies' ? b.c.inDirectory - a.c.inDirectory : 0) || b.fs[0].last.localeCompare(a.fs[0].last));
 
             setHero(money(rows.reduce((n, x) => n + raised(x.fs), 0)), rows.length, rows.reduce((n, x) => n + x.fs.length, 0),
-                (win === 'all' ? '' : 'in the ') + WINDOWS[win].label);
+                view === 'companies' ? 'since 2009' : 'in the last 12 months');
 
             document.getElementById('loadingState').classList.add('hidden');
             document.getElementById('footnote').classList.remove('hidden');
@@ -485,110 +456,6 @@
                     <a href="${esc(latest.url)}" target="_blank" rel="noopener" class="font-extrabold hover:opacity-70 shrink-0" style="color: var(--dark);">SEC filing ↗</a>
                 </div>
             </article>`;
-        }
-
-        // ── Alternative B: the whole ecosystem, year by year ─────────────────────
-        function niceMax(v) { const p = Math.pow(10, Math.floor(Math.log10(v || 1))); return [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map(m => m * p).find(m => m >= v) || 10 * p; }
-        function renderYears() {
-            const lastYear = +latestFiled.slice(0, 4);
-            const years = []; for (let y = 2009; y <= lastYear; y++) years.push(y);
-            const byYear = {}; years.forEach(y => byYear[y] = { firstAmt: 0, retAmt: 0, first: new Set(), ret: new Set(), rows: [] });
-            const inSector = c => sector === 'All' || sectorOf(c) === sector;
-            const sectorCounts = {};
-            companies.forEach(c => {
-                const oldest = c._rounds[c._rounds.length - 1];
-                c._rounds.forEach(r => {
-                    const y = +r.opened.slice(0, 4), b = byYear[y];
-                    if (!b) return;
-                    if (y === (selYear || lastYear)) (sectorCounts[sectorOf(c)] = sectorCounts[sectorOf(c)] || new Set()).add(c.cik);
-                    if (!inSector(c)) return;
-                    const first = r === oldest;
-                    if (first) { b.firstAmt += r.sold || 0; b.first.add(c.cik); } else { b.retAmt += r.sold || 0; b.ret.add(c.cik); }
-                    b.rows.push({ c, r, first });
-                });
-            });
-            years.forEach(y => { const b = byYear[y]; b.ret.forEach(k => { if (b.first.has(k)) b.ret.delete(k); }); });
-            if (!selYear || !byYear[selYear]) selYear = lastYear;
-
-            // sector chips (counts = companies raising in the selected year, as in the hero and tiles)
-            const order = ['Tech', 'Health', 'Biotech', 'Energy', 'Manufacturing', 'Services', 'Consumer', 'Other'].filter(x => sectorCounts[x]);
-            const all = Object.values(sectorCounts).reduce((a, b) => a + b.size, 0);
-            document.getElementById('sectorChips').innerHTML = ['All'].concat(order).map(x =>
-                `<button class="chip ${x === sector ? 'active' : ''}" data-s="${esc(x)}">${esc(x)}<span class="n">${x === 'All' ? all : sectorCounts[x].size}</span></button>`).join('');
-            document.querySelectorAll('#sectorChips .chip').forEach(btn => btn.onclick = () => { sector = btn.dataset.s; render(); });
-
-            const val = (b, part) => yearMetric === 'amount' ? (part === 'first' ? b.firstAmt : b.retAmt) : (part === 'first' ? b.first.size : b.ret.size);
-            const fmt = v => yearMetric === 'amount' ? money(v) : String(v);
-            const top = niceMax(Math.max(...years.map(y => val(byYear[y], 'first') + val(byYear[y], 'ret')), 1));
-            const partial = dataThrough < lastYear + '-12-31';
-            const grid = [0.5, 1].map(f => `<div class="absolute left-0 right-0" style="bottom: ${f * 100}%; border-top: 1px solid var(--grid);"><span class="absolute -top-2 -left-1 -translate-x-full text-[10px] font-semibold" style="color: var(--axis);">${esc(fmt(top * f))}</span></div>`).join('');
-            const cols = years.map(y => {
-                const b = byYear[y], f = val(b, 'first'), rr = val(b, 'ret');
-                const hf = 100 * f / top, hr = 100 * rr / top;
-                const sel = y === selYear;
-                const ylab = partial && y === lastYear ? fmtDate(dataThrough).replace(/,? \d{4}$/, '') : '';
-                const tip = { v: fmt(f + rr) + (yearMetric === 'amount' ? ' raised' : ' companies'), l: y + (ylab ? ' (through ' + ylab + ')' : ''),
-                              rows: [['#00b894', 'first-time raisers', fmt(f)], ['#257de0', 'returning companies', fmt(rr)]], h: 'click for the year’s raises' };
-                return `<button class="mark relative flex-1 h-full flex flex-col justify-end items-center ${sel ? '' : 'dim-able'}" data-y="${y}" data-tip="${tipAttr(tip)}" aria-label="${y}: ${esc(fmt(f + rr))}">
-                    ${sel ? `<span class="absolute text-[11px] font-black whitespace-nowrap" style="bottom: calc(${hf + hr}% + 4px); color: var(--dark);">${esc(fmt(f + rr))}</span>` : ''}
-                    <span style="width: min(70%, 24px); height: ${hr}%; background: var(--series-2); border-radius: 4px 4px 0 0; ${hr && hf ? 'margin-bottom: 2px;' : ''} ${sel ? '' : 'opacity: .45;'}"></span>
-                    <span style="width: min(70%, 24px); height: ${hf}%; background: var(--series-1); border-radius: ${hr ? '0' : '4px 4px 0 0'}; ${sel ? '' : 'opacity: .45;'}"></span>
-                </button>`;
-            }).join('');
-            const xl = years.map(y => `<span class="flex-1 text-center text-[10px] font-semibold" style="color: ${y === selYear ? 'var(--dark)' : 'var(--axis)'}; ${y === selYear ? 'font-weight: 900;' : ''}">’${String(y).slice(2)}${partial && y === lastYear ? '*' : ''}</span>`).join('');
-
-            const b = byYear[selYear];
-            const rows = b.rows.slice().sort((p, q) => (q.r.sold || 0) - (p.r.sold || 0));
-            const amounts = rows.map(x => x.r.sold || 0).filter(Boolean).sort((p, q) => p - q);
-            const median = amounts.length ? amounts[Math.floor(amounts.length / 2)] : null;
-            const companiesN = b.first.size + b.ret.size;
-            const throughLabel = partial && selYear === lastYear ? ' · complete through ' + fmtDate(dataThrough) : '';
-
-            setHero(money(b.firstAmt + b.retAmt), companiesN, rows.length,
-                'in ' + selYear + (throughLabel ? ' so far' : ''));
-
-            const el = document.getElementById('yearView');
-            el.innerHTML = `
-            <div class="raise-card viz" style="padding: 20px 20px 16px;">
-                <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
-                    <div id="metricToggle"></div>
-                    <div class="legend"><span><i style="background: var(--series-1);"></i>First-time raisers</span><span><i style="background: var(--series-2);"></i>Returning</span></div>
-                </div>
-                <div class="relative ml-10" style="height: 180px; margin-top: 22px;">${grid}<div class="absolute inset-0 flex items-end gap-0.5">${cols}</div></div>
-                <div class="ml-10" style="border-top: 1.5px solid var(--border);"></div>
-                <div class="ml-10 flex gap-0.5 mt-1">${xl}</div>
-                ${partial ? `<p class="text-[11px] font-medium mt-2 ml-10" style="color: var(--muted);">* ${lastYear} complete through ${esc(fmtDate(dataThrough))}; the SEC publishes each quarter’s data after it ends.${recentThrough > dataThrough ? ` Later filings, through ${esc(fmtDate(recentThrough))}, are included only for companies already listed.` : ''}</p>` : ''}
-            </div>
-
-            <div class="flex items-baseline justify-between mt-8 mb-3">
-                <h2 class="text-2xl font-black tracking-tight" style="color: var(--dark);">${selYear}${throughLabel ? ' so far' : ''}</h2>
-                <span class="text-xs font-bold" style="color: var(--muted);">${esc(sector === 'All' ? 'All sectors' : sector)}${esc(throughLabel)}</span>
-            </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div class="stat"><div class="v">${esc(money(b.firstAmt + b.retAmt))}</div><div class="l">Raised</div></div>
-                <div class="stat"><div class="v">${companiesN}</div><div class="l">Companies</div></div>
-                <div class="stat"><div class="v">${b.first.size}</div><div class="l">First-time raisers</div></div>
-                <div class="stat"><div class="v">${esc(money(median))}</div><div class="l">Median raise</div></div>
-            </div>
-            <div class="raise-card mt-4" style="padding: 8px 8px;">
-                <table class="ytable">
-                    <thead><tr><th>Company</th><th class="hidden sm:table-cell">Sector</th><th class="hidden sm:table-cell">Filed</th><th class="num">Raised</th></tr></thead>
-                    <tbody>${rows.map(x => `<tr>
-                        <td><a href="${esc(x.r.url)}" target="_blank" rel="noopener" class="font-bold hover:opacity-70" style="color: var(--dark);">${esc(nameOf(x.c))}</a>
-                            ${x.first ? ' <span class="tag tag-new" style="margin-left: 4px;">First</span>' : ''}
-                            <div class="text-xs sm:hidden" style="color: var(--muted);">${esc(sectorOf(x.c))} · ${esc(fmtDate(x.r.opened))}</div></td>
-                        <td class="hidden sm:table-cell" style="color: var(--muted);">${esc(sectorOf(x.c))}</td>
-                        <td class="hidden sm:table-cell whitespace-nowrap" style="color: var(--muted);">${esc(fmtDate(x.r.opened))}</td>
-                        <td class="num font-black">${esc(money(x.r.sold))}</td></tr>`).join('') || '<tr><td colspan="4" style="color: var(--muted);">No raises this year.</td></tr>'}</tbody>
-                </table>
-            </div>`;
-            PulseFilters.buildToggle('metricToggle', {
-                active: yearMetric,
-                options: [{ value: 'amount', label: 'Amount raised' }, { value: 'count', label: 'Companies' }],
-                onChange: v => { yearMetric = v; render(); }
-            });
-            el.querySelectorAll('[data-y]').forEach(btn => btn.onclick = () => { selYear = +btn.dataset.y; tipEl().hidden = true; render(); });
-            bindTips(el);
         }
     </script>
 </body>
