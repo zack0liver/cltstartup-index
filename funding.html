@@ -74,6 +74,29 @@
         .tag-miss { background: rgba(245,158,11,0.09); color: #b45309; border: 1px solid rgba(245,158,11,0.2); }
         .history-row { display: grid; grid-template-columns: 92px 1fr 130px; gap: 12px; align-items: center; font-size: 13px; }
         .history-bar { height: 8px; background: var(--dark); border-radius: 99px; min-width: 3px; }
+        /* Charts — two validated series hues (dataviz validator: light, #fff surface).
+           Aqua is under 3:1 on white, so every chart carries visible labels and a table. */
+        .viz { --series-1: #00b894; --series-2: #257de0; --grid: #eeebe3; --axis: #9ca3af; }
+        .viz svg text { font-family: 'Outfit', sans-serif; }
+        .viz .mark { cursor: pointer; transition: opacity 0.15s; }
+        .viz .mark:hover, .viz .mark:focus { opacity: 0.8; outline: none; }
+        .viz .dim { opacity: 0.35; }
+        .legend { display: flex; gap: 16px; font-size: 12px; font-weight: 600; color: var(--muted); }
+        .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+        #tip {
+            position: fixed; z-index: 100; pointer-events: none; background: var(--dark); color: #fff; border-radius: 10px;
+            padding: 8px 12px; font-size: 12px; line-height: 1.45; box-shadow: 0 8px 24px rgba(10,15,30,0.25); max-width: 260px;
+        }
+        #tip b { font-size: 15px; font-weight: 900; }
+        #tip .k { display: inline-block; width: 10px; height: 2px; vertical-align: middle; margin-right: 6px; }
+        .stat { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+        .stat .v { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
+        .stat .l { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+        .ytable { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .ytable th { text-align: left; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 8px 10px; border-bottom: 1.5px solid var(--border); }
+        .ytable td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+        .ytable td.num, .ytable th.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .ytable tr:hover td { background: rgba(10,15,30,0.025); }
         details > summary { list-style: none; cursor: pointer; }
         details > summary::-webkit-details-marker { display: none; }
         details[open] .chev { transform: rotate(180deg); }
@@ -121,13 +144,17 @@
     <div id="chipBar" class="sticky top-0 z-50 px-6 py-3">
         <div class="max-w-2xl mx-auto flex flex-col gap-3">
             <div class="flex items-center justify-between gap-3 flex-wrap">
+                <div id="viewToggle"></div>
+                <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--muted);">Mockup · pick a layout</span>
+            </div>
+            <div id="listControls" class="flex items-center justify-between gap-3 flex-wrap">
                 <div id="windowToggle"></div>
                 <select id="sortSelect" class="sort-select" aria-label="Sort">
                     <option value="recent">Newest first</option>
                     <option value="amount">Largest first</option>
                 </select>
             </div>
-            <div class="pf-search-wrap">
+            <div id="searchWrap" class="pf-search-wrap">
                 <input type="text" id="search" class="pf-search" placeholder="Search companies, former names, cities...">
                 <svg class="pf-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -149,6 +176,7 @@
                 <p class="text-sm mt-1" style="color: var(--muted);">Try a longer time window or clear the search.</p>
             </div>
             <div id="feed" class="space-y-4 hidden"></div>
+            <div id="yearView" class="hidden"></div>
             <p id="footnote" class="hidden text-xs font-medium leading-relaxed mt-10" style="color: var(--muted);">
                 Amounts are per round: what each company reported on its latest Form D or amendment for that offering: <b>sold</b> so far of the total
                 <b>offered</b>. Form D does not name investors, and some startups never file one, so this is not every raise.
@@ -179,6 +207,7 @@
         </div>
     </footer>
 
+    <div id="tip" hidden></div>
     <script src="assets/filters.js"></script>
     <script>
         // The feed is built by scripts/funding/fetch.js (.github/workflows/funding.yml).
@@ -193,6 +222,7 @@
         const sectorOf = c => SECTOR[c.industry] || 'Other';
 
         let companies = [], win = '12m', sector = 'All', query = '', sort = 'recent';
+        let view = 'companies', yearMetric = 'amount', selYear = null, dataThrough = '';
 
         const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
         function money(n) {
@@ -210,6 +240,13 @@
             try {
                 const feed = await fetch(FUNDING_JSON_URL + '?t=' + Date.now()).then(r => { if (!r.ok) throw new Error('feed ' + r.status); return r.json(); });
                 companies = feed.companies || [];
+                companies.forEach(c => { c._rounds = roundsOf(c); });
+                dataThrough = companies.reduce((m, c) => c.lastFiled > m ? c.lastFiled : m, '');
+                PulseFilters.buildToggle('viewToggle', {
+                    active: view,
+                    options: [{ value: 'companies', label: 'Companies' }, { value: 'year', label: 'By year' }, { value: 'raises', label: 'Raises' }],
+                    onChange: v => { view = v; sector = 'All'; render(); }
+                });
                 if (feed.generated) document.getElementById('updated').textContent = 'Updated ' + fmtDate(feed.generated.slice(0, 10)) + '.';
                 PulseFilters.buildToggle('windowToggle', {
                     active: win,
@@ -252,6 +289,14 @@
         const raised = rs => rs.reduce((n, r) => n + (r.sold || 0), 0);
 
         function render() {
+            const listMode = view !== 'year';
+            document.getElementById('listControls').classList.toggle('hidden', !listMode);
+            document.getElementById('searchWrap').classList.toggle('hidden', !listMode);
+            document.getElementById('feed').classList.toggle('hidden', !listMode);
+            document.getElementById('yearView').classList.toggle('hidden', listMode);
+            document.getElementById('loadingState').classList.add('hidden');
+            document.getElementById('footnote').classList.remove('hidden');
+            if (!listMode) return renderYears();
             const scoped = companies.map(c => ({ c, fs: inWindow(c) })).filter(x => x.fs.length);
             const matches = x => !query || [nameOf(x.c), x.c.name, x.c.city].concat(x.c.alsoKnownAs || []).some(s => (s || '').toLowerCase().includes(query));
 
@@ -268,7 +313,8 @@
             // Largest = biggest single round in the window; that round is the card's headline.
             const top = x => x.fs.reduce((m, r) => (r.sold || 0) > (m.sold || 0) ? r : m, x.fs[0]);
             rows.forEach(x => { x.lead = sort === 'amount' ? top(x) : x.fs[0]; });
-            rows.sort(sort === 'amount' ? (a, b) => (b.lead.sold || 0) - (a.lead.sold || 0) : (a, b) => b.fs[0].last.localeCompare(a.fs[0].last));
+            if (view === 'companies') rows.sort(sort === 'amount' ? (a, b) => raised(b.c._rounds) - raised(a.c._rounds) : (a, b) => b.fs[0].last.localeCompare(a.fs[0].last));
+            else rows.sort(sort === 'amount' ? (a, b) => (b.lead.sold || 0) - (a.lead.sold || 0) : (a, b) => b.fs[0].last.localeCompare(a.fs[0].last));
 
             document.getElementById('heroRaised').textContent = money(rows.reduce((n, x) => n + raised(x.fs), 0));
             document.getElementById('heroCompanies').textContent = rows.length;
@@ -280,7 +326,8 @@
             const feedEl = document.getElementById('feed');
             document.getElementById('emptyState').classList.toggle('hidden', rows.length > 0);
             feedEl.classList.toggle('hidden', !rows.length);
-            feedEl.innerHTML = rows.slice(0, 150).map(x => card(x.c, x.lead)).join('');
+            feedEl.innerHTML = rows.slice(0, 150).map(x => view === 'companies' ? companyCard(x.c) : card(x.c, x.lead)).join('');
+            bindTips(feedEl);
         }
 
         function card(c, lead) {
@@ -339,6 +386,195 @@
                 </div>
                 ${history}
             </article>`;
+        }
+
+        // ── Shared tooltip: tip data is structured, rendered with textContent ──────
+        // data-tip = JSON {v: value, l: label, rows: [[color, name, value], ...], h: hint}
+        const tipEl = () => document.getElementById('tip');
+        function showTip(el, x, y) {
+            let d; try { d = JSON.parse(el.dataset.tip); } catch (e) { return; }
+            const t = tipEl(); t.textContent = '';
+            const v = document.createElement('b'); v.textContent = d.v; t.appendChild(v);
+            const l = document.createElement('div'); l.style.opacity = '0.7'; l.textContent = d.l; t.appendChild(l);
+            (d.rows || []).forEach(r => {
+                const row = document.createElement('div');
+                const k = document.createElement('span'); k.className = 'k'; k.style.background = r[0]; row.appendChild(k);
+                const strong = document.createElement('strong'); strong.textContent = r[2] + ' '; row.appendChild(strong);
+                row.appendChild(document.createTextNode(r[1])); t.appendChild(row);
+            });
+            if (d.h) { const h = document.createElement('div'); h.style.opacity = '0.55'; h.style.marginTop = '4px'; h.textContent = d.h; t.appendChild(h); }
+            t.hidden = false;
+            const r = t.getBoundingClientRect();
+            t.style.left = Math.min(window.innerWidth - r.width - 8, Math.max(8, x - r.width / 2)) + 'px';
+            t.style.top = Math.max(8, y - r.height - 14) + 'px';
+        }
+        function bindTips(root) {
+            root.querySelectorAll('[data-tip]').forEach(el => {
+                el.onpointermove = e => showTip(el, e.clientX, e.clientY);
+                el.onpointerleave = () => { tipEl().hidden = true; };
+                el.onfocus = () => { const b = el.getBoundingClientRect(); showTip(el, b.left + b.width / 2, b.top); };
+                el.onblur = () => { tipEl().hidden = true; };
+            });
+        }
+        const tipAttr = o => esc(JSON.stringify(o));
+
+        // ── Alternative A: company card with its funding history as a timeline ─────
+        function historyChart(c) {
+            const rs = c._rounds.slice().reverse();                       // oldest first
+            const t = d => new Date(d + 'T12:00:00Z').getTime();
+            const y1 = +dataThrough.slice(0, 4), y0 = Math.min(+rs[0].opened.slice(0, 4), y1 - 2);   // ends now; short histories pad backward
+            const start = Date.UTC(y0, 0, 1), end = Date.UTC(y1, 11, 31);
+            const max = Math.max(...rs.map(r => r.sold || 0), 1);
+            const biggest = rs.reduce((m, r) => (r.sold || 0) > (m.sold || 0) ? r : m, rs[0]), latest = rs[rs.length - 1];
+            const bars = rs.map(r => {
+                const left = 100 * (t(r.opened) - start) / (end - start);
+                const h = Math.max(3, 100 * (r.sold || 0) / max);
+                const label = (r === biggest || r === latest) && r.sold ? `<span class="absolute left-1/2 -translate-x-1/2 text-[11px] font-black whitespace-nowrap" style="bottom: calc(${h}% + 4px); color: var(--dark);">${esc(money(r.sold))}</span>` : '';
+                const tip = { v: money(r.sold) + ' sold', l: fmtDate(r.opened), rows: [], h: (r.offered ? 'of ' + money(r.offered) + ' offered · ' : '') + (r.investors ? r.investors + (r.investors === 1 ? ' investor · ' : ' investors · ') : '') + (r.filings.length > 1 ? (r.filings.length - 1) + ' amendment(s) · ' : '') + 'click for the SEC filing' };
+                return `<a class="mark absolute bottom-0 -translate-x-1/2 flex justify-center" style="left: ${left}%; width: 24px; height: 100%;" href="${esc(r.url)}" target="_blank" rel="noopener" data-tip="${tipAttr(tip)}" aria-label="${esc(money(r.sold) + ' on ' + fmtDate(r.opened))}">
+                    <span class="absolute bottom-0" style="width: 12px; height: ${h}%; background: var(--series-2); border-radius: 4px 4px 0 0;"></span>${label}</a>`;
+            }).join('');
+            const ticks = [];
+            const step = y1 - y0 > 10 ? 4 : y1 - y0 > 5 ? 2 : 1;
+            for (let y = y0; y <= y1; y += step) ticks.push(`<span class="absolute -translate-x-1/2 text-[11px] font-semibold" style="left: ${100 * (Date.UTC(y, 0, 1) - start) / (end - start)}%; color: var(--axis);">${y}</span>`);
+            return `<div class="viz mt-4">
+                <div class="relative mx-3" style="height: ${rs.length === 1 ? 40 : 84}px; margin-top: 18px;">${bars}</div>
+                <div class="mx-3" style="border-top: 1.5px solid var(--border);"></div>
+                <div class="relative mx-3 h-5 mt-1">${ticks.join('')}</div>
+            </div>`;
+        }
+        function companyCard(c) {
+            const rs = c._rounds, latest = rs[0], total = raised(rs);
+            const aka = (c.alsoKnownAs || []).filter(n => n.toLowerCase() !== nameOf(c).toLowerCase());
+            const tags = [
+                rs.length === 1 ? '<span class="tag tag-new">First filing</span>' : '',
+                c.inDirectory ? '<span class="tag tag-dir">In directory</span>' : '<span class="tag tag-miss">Not in directory</span>'
+            ].join('');
+            return `
+            <article class="raise-card">
+                <div class="flex items-start justify-between gap-4">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap mb-1">${tags}</div>
+                        <h3 class="text-lg font-black tracking-tight leading-tight" style="color: var(--dark);">${esc(nameOf(c))}</h3>
+                        <p class="text-[13px] font-medium mt-0.5" style="color: var(--muted);">${esc(titleCase(c.city))} · ${esc(sectorOf(c))}${aka.length ? ' · formerly ' + esc(aka.join(', ')) : ''}</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <div class="amount" style="color: var(--dark);">${esc(money(total))}</div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider mt-1" style="color: var(--muted);">${rs.length} offering${rs.length === 1 ? '' : 's'} since ${esc(rs[rs.length - 1].opened.slice(0, 4))}</div>
+                    </div>
+                </div>
+                ${historyChart(c)}
+                <div class="flex items-center justify-between mt-2 text-xs font-semibold gap-3" style="color: var(--muted);">
+                    <span>Latest: <b style="color: var(--dark);">${esc(money(latest.sold))}</b>${latest.offered && latest.offered > (latest.sold || 0) ? ' of ' + esc(money(latest.offered)) : ''} · ${esc(fmtDate(latest.opened))}${latest.investors ? ' · ' + latest.investors + (latest.investors === 1 ? ' investor' : ' investors') : ''}</span>
+                    <a href="${esc(latest.url)}" target="_blank" rel="noopener" class="font-extrabold hover:opacity-70 shrink-0" style="color: var(--dark);">SEC filing ↗</a>
+                </div>
+            </article>`;
+        }
+
+        // ── Alternative B: the whole ecosystem, year by year ─────────────────────
+        function niceMax(v) { const p = Math.pow(10, Math.floor(Math.log10(v || 1))); return [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map(m => m * p).find(m => m >= v) || 10 * p; }
+        function renderYears() {
+            const lastYear = +dataThrough.slice(0, 4);
+            const years = []; for (let y = 2009; y <= lastYear; y++) years.push(y);
+            const byYear = {}; years.forEach(y => byYear[y] = { firstAmt: 0, retAmt: 0, first: new Set(), ret: new Set(), rows: [] });
+            const inSector = c => sector === 'All' || sectorOf(c) === sector;
+            const sectorCounts = {};
+            companies.forEach(c => {
+                const oldest = c._rounds[c._rounds.length - 1];
+                c._rounds.forEach(r => {
+                    const y = +r.opened.slice(0, 4), b = byYear[y];
+                    if (!b) return;
+                    if (y === (selYear || lastYear)) sectorCounts[sectorOf(c)] = (sectorCounts[sectorOf(c)] || 0) + 1;
+                    if (!inSector(c)) return;
+                    const first = r === oldest;
+                    if (first) { b.firstAmt += r.sold || 0; b.first.add(c.cik); } else { b.retAmt += r.sold || 0; b.ret.add(c.cik); }
+                    b.rows.push({ c, r, first });
+                });
+            });
+            years.forEach(y => { const b = byYear[y]; b.ret.forEach(k => { if (b.first.has(k)) b.ret.delete(k); }); });
+            if (!selYear || !byYear[selYear]) selYear = lastYear;
+
+            // sector chips (counts = offerings in the selected year)
+            const order = ['Tech', 'Health', 'Biotech', 'Energy', 'Manufacturing', 'Services', 'Consumer', 'Other'].filter(x => sectorCounts[x]);
+            const all = Object.values(sectorCounts).reduce((a, b) => a + b, 0);
+            document.getElementById('sectorChips').innerHTML = ['All'].concat(order).map(x =>
+                `<button class="chip ${x === sector ? 'active' : ''}" data-s="${esc(x)}">${esc(x)}<span class="n">${x === 'All' ? all : sectorCounts[x]}</span></button>`).join('');
+            document.querySelectorAll('#sectorChips .chip').forEach(btn => btn.onclick = () => { sector = btn.dataset.s; render(); });
+
+            const val = (b, part) => yearMetric === 'amount' ? (part === 'first' ? b.firstAmt : b.retAmt) : (part === 'first' ? b.first.size : b.ret.size);
+            const fmt = v => yearMetric === 'amount' ? money(v) : String(v);
+            const top = niceMax(Math.max(...years.map(y => val(byYear[y], 'first') + val(byYear[y], 'ret')), 1));
+            const partial = dataThrough.slice(5) < '12-31';
+            const grid = [0.5, 1].map(f => `<div class="absolute left-0 right-0" style="bottom: ${f * 100}%; border-top: 1px solid var(--grid);"><span class="absolute -top-2 -left-1 -translate-x-full text-[10px] font-semibold" style="color: var(--axis);">${esc(fmt(top * f))}</span></div>`).join('');
+            const cols = years.map(y => {
+                const b = byYear[y], f = val(b, 'first'), rr = val(b, 'ret');
+                const hf = 100 * f / top, hr = 100 * rr / top;
+                const sel = y === selYear;
+                const ylab = partial && y === lastYear ? fmtDate(dataThrough).replace(/,? \d{4}$/, '') : '';
+                const tip = { v: fmt(f + rr) + (yearMetric === 'amount' ? ' raised' : ' companies'), l: y + (ylab ? ' (through ' + ylab + ')' : ''),
+                              rows: [['#00b894', 'first-time raisers', fmt(f)], ['#257de0', 'returning companies', fmt(rr)]], h: 'click for the year’s raises' };
+                return `<button class="mark relative flex-1 h-full flex flex-col justify-end items-center ${sel ? '' : 'dim-able'}" data-y="${y}" data-tip="${tipAttr(tip)}" aria-label="${y}: ${esc(fmt(f + rr))}">
+                    ${sel ? `<span class="absolute text-[11px] font-black whitespace-nowrap" style="bottom: calc(${hf + hr}% + 4px); color: var(--dark);">${esc(fmt(f + rr))}</span>` : ''}
+                    <span style="width: min(70%, 24px); height: ${hr}%; background: var(--series-2); border-radius: 4px 4px 0 0; ${hr && hf ? 'margin-bottom: 2px;' : ''} ${sel ? '' : 'opacity: .45;'}"></span>
+                    <span style="width: min(70%, 24px); height: ${hf}%; background: var(--series-1); border-radius: ${hr ? '0' : '4px 4px 0 0'}; ${sel ? '' : 'opacity: .45;'}"></span>
+                </button>`;
+            }).join('');
+            const xl = years.map(y => `<span class="flex-1 text-center text-[10px] font-semibold" style="color: ${y === selYear ? 'var(--dark)' : 'var(--axis)'}; ${y === selYear ? 'font-weight: 900;' : ''}">’${String(y).slice(2)}${partial && y === lastYear ? '*' : ''}</span>`).join('');
+
+            const b = byYear[selYear];
+            const rows = b.rows.slice().sort((p, q) => (q.r.sold || 0) - (p.r.sold || 0));
+            const amounts = rows.map(x => x.r.sold || 0).filter(Boolean).sort((p, q) => p - q);
+            const median = amounts.length ? amounts[Math.floor(amounts.length / 2)] : null;
+            const companiesN = b.first.size + b.ret.size;
+            const throughLabel = partial && selYear === lastYear ? ' · through ' + fmtDate(dataThrough) : '';
+
+            document.getElementById('heroRaised').textContent = money(b.firstAmt + b.retAmt);
+            document.getElementById('heroCompanies').textContent = companiesN;
+            document.getElementById('heroRounds').textContent = rows.length;
+            document.getElementById('heroWindow').textContent = selYear + (throughLabel ? ' so far' : '');
+
+            const el = document.getElementById('yearView');
+            el.innerHTML = `
+            <div class="raise-card viz" style="padding: 20px 20px 16px;">
+                <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
+                    <div id="metricToggle"></div>
+                    <div class="legend"><span><i style="background: var(--series-1);"></i>First-time raisers</span><span><i style="background: var(--series-2);"></i>Returning</span></div>
+                </div>
+                <div class="relative ml-10" style="height: 180px; margin-top: 22px;">${grid}<div class="absolute inset-0 flex items-end gap-0.5">${cols}</div></div>
+                <div class="ml-10" style="border-top: 1.5px solid var(--border);"></div>
+                <div class="ml-10 flex gap-0.5 mt-1">${xl}</div>
+                ${partial ? `<p class="text-[11px] font-medium mt-2 ml-10" style="color: var(--muted);">* ${lastYear} through ${esc(fmtDate(dataThrough))}; the SEC publishes each quarter’s data after it ends.</p>` : ''}
+            </div>
+
+            <div class="flex items-baseline justify-between mt-8 mb-3">
+                <h2 class="text-2xl font-black tracking-tight" style="color: var(--dark);">${selYear}${throughLabel ? ' so far' : ''}</h2>
+                <span class="text-xs font-bold" style="color: var(--muted);">${esc(sector === 'All' ? 'All sectors' : sector)}${esc(throughLabel)}</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="stat"><div class="v">${esc(money(b.firstAmt + b.retAmt))}</div><div class="l">Raised</div></div>
+                <div class="stat"><div class="v">${companiesN}</div><div class="l">Companies</div></div>
+                <div class="stat"><div class="v">${b.first.size}</div><div class="l">First-time raisers</div></div>
+                <div class="stat"><div class="v">${esc(money(median))}</div><div class="l">Median raise</div></div>
+            </div>
+            <div class="raise-card mt-4" style="padding: 8px 8px;">
+                <table class="ytable">
+                    <thead><tr><th>Company</th><th class="hidden sm:table-cell">Sector</th><th class="hidden sm:table-cell">Filed</th><th class="num">Raised</th></tr></thead>
+                    <tbody>${rows.map(x => `<tr>
+                        <td><a href="${esc(x.r.url)}" target="_blank" rel="noopener" class="font-bold hover:opacity-70" style="color: var(--dark);">${esc(nameOf(x.c))}</a>
+                            ${x.first ? ' <span class="tag tag-new" style="margin-left: 4px;">First</span>' : ''}
+                            <div class="text-xs sm:hidden" style="color: var(--muted);">${esc(sectorOf(x.c))} · ${esc(fmtDate(x.r.opened))}</div></td>
+                        <td class="hidden sm:table-cell" style="color: var(--muted);">${esc(sectorOf(x.c))}</td>
+                        <td class="hidden sm:table-cell whitespace-nowrap" style="color: var(--muted);">${esc(fmtDate(x.r.opened))}</td>
+                        <td class="num font-black">${esc(money(x.r.sold))}</td></tr>`).join('') || '<tr><td colspan="4" style="color: var(--muted);">No raises this year.</td></tr>'}</tbody>
+                </table>
+            </div>`;
+            PulseFilters.buildToggle('metricToggle', {
+                active: yearMetric,
+                options: [{ value: 'amount', label: 'Amount raised' }, { value: 'count', label: 'Companies' }],
+                onChange: v => { yearMetric = v; render(); }
+            });
+            el.querySelectorAll('[data-y]').forEach(btn => btn.onclick = () => { selYear = +btn.dataset.y; tipEl().hidden = true; render(); });
+            bindTips(el);
         }
     </script>
 </body>
