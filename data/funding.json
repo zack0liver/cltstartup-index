@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T02:47:29.887Z",
+ "generated": "2026-12-12T02:49:47.710Z",
  "source": "SEC EDGAR Form D data sets",
  "quarters": [
   "2026q3",
@@ -7117,6 +7117,10 @@
   {
    "cik": "1873841",
    "name": "Anduin Inc.",
+   "displayName": "Aiwyn",
+   "alsoKnownAs": [
+    "Anduin"
+   ],
    "city": "CHARLOTTE",
    "state": "NC",
    "entityType": "Corporation",
@@ -7125,7 +7129,7 @@
    "firstFiled": "2021-07-22",
    "lastFiled": "2021-07-22",
    "matureAtFirstFiling": false,
-   "inDirectory": false,
+   "inDirectory": true,
    "filings": [
     {
      "accession": "0001873841-21-000001",
