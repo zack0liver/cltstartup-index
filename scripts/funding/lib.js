@@ -84,12 +84,18 @@ function isVehicle(f, config) {
   return new RegExp(config.vehicleNamePattern, 'i').test(f.name);
 }
 
+const normCity = s => (s || '').toLowerCase().replace(/\./g, '').replace(/^(mt|mount)\b/, 'mount').replace(/\s+/g, ' ').trim();
+function inRegion(f, config) {
+  const cities = (config.region[f.state] || []).map(normCity);
+  return cities.includes(normCity(f.city));
+}
+
 function toFeed(filings, config, now) {
   const cutoff = new Date(now - config.windowDays * 86400000).toISOString().slice(0, 10);
   const byCik = {};
   let vehicles = 0;
   for (const f of filings) {
-    if (f.state !== config.state || !f.filed || f.filed < cutoff) continue;
+    if (!inRegion(f, config) || !f.filed || f.filed < cutoff) continue;
     if (isVehicle(f, config)) { vehicles++; continue; }
     (byCik[f.cik] = byCik[f.cik] || []).push(f);
   }
@@ -117,4 +123,4 @@ function quarters(now, back) {
   return out;
 }
 
-module.exports = { readZip, parseTSV, parseDate, parseAmount, buildFilings, isVehicle, toFeed, quarters };
+module.exports = { inRegion, readZip, parseTSV, parseDate, parseAmount, buildFilings, isVehicle, toFeed, quarters };

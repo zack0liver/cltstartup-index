@@ -17,7 +17,7 @@ const OFF = ['ACCESSIONNUMBER', 'INDUSTRYGROUPTYPE', 'INVESTMENTFUNDTYPE', 'IS40
 function filing(acc, filed, form, name, state, industry, offered, sold, extra) {
   return {
     sub: { ACCESSIONNUMBER: acc, FILING_DATE: filed, SUBMISSIONTYPE: form, TESTORLIVE: 'LIVE' },
-    iss: { ACCESSIONNUMBER: acc, IS_PRIMARYISSUER_FLAG: 'YES', CIK: '000' + acc.slice(-4), ENTITYNAME: name, CITY: 'DURHAM', STATEORCOUNTRY: state, ENTITYTYPE: 'Corporation', YEAROFINC_VALUE_ENTERED: '2024' },
+    iss: { ACCESSIONNUMBER: acc, IS_PRIMARYISSUER_FLAG: 'YES', CIK: '000' + acc.slice(-4), ENTITYNAME: name, CITY: (extra && extra.CITY) || 'CHARLOTTE', STATEORCOUNTRY: state, ENTITYTYPE: 'Corporation', YEAROFINC_VALUE_ENTERED: '2024' },
     off: Object.assign({ ACCESSIONNUMBER: acc, INDUSTRYGROUPTYPE: industry, TOTALOFFERINGAMOUNT: offered, TOTALAMOUNTSOLD: sold, IS40ACT: 'false', ISAMENDMENT: form === 'D/A' ? 'true' : 'false', SALE_DATE: '01-AUG-2026', FEDERALEXEMPTIONS_ITEMS_LIST: '06b' }, extra || {})
   };
 }
@@ -63,7 +63,18 @@ test('malformed TSV rows are skipped, not fatal', () => {
   assert.equal(lib.parseTSV('a\tb\n1\t2\nbad\n3\t4').length, 2);
 });
 
-test('keeps NC operating companies; drops other states, funds and property vehicles', () => {
+test('region is the Charlotte metro across NC and SC, matched by city', () => {
+  const f = (state, city) => ({ state, city });
+  assert.ok(lib.inRegion(f('NC', 'CHARLOTTE'), config));
+  assert.ok(lib.inRegion(f('NC', 'Mooresville'), config));
+  assert.ok(lib.inRegion(f('SC', 'Fort Mill'), config));
+  assert.ok(lib.inRegion(f('NC', 'Mt. Holly'), config));
+  assert.ok(!lib.inRegion(f('NC', 'Durham'), config));
+  assert.ok(!lib.inRegion(f('SC', 'Charlotte'), config));   // no Charlotte, SC
+  assert.ok(!lib.inRegion(f('TX', 'Charlotte'), config));
+});
+
+test('keeps Charlotte-area operating companies; drops other cities, funds and property vehicles', () => {
   const t = tables([
     filing('0001-26-000001', '05-AUG-2026', 'D', 'Relay, Inc.', 'NC', 'Other Technology', '42060525', '42060525'),
     filing('0001-26-000002', '05-AUG-2026', 'D', 'Texas Robotics Inc.', 'TX', 'Other Technology', '1000000', '500000'),
@@ -72,10 +83,12 @@ test('keeps NC operating companies; drops other states, funds and property vehic
     filing('0001-26-000005', '05-AUG-2026', 'D', 'Skipper Pets, Inc.', 'NC', 'Other', 'Indefinite', '9029249'),
     filing('0001-26-000006', '05-AUG-2026', 'D', 'Quiet Capital Partners', 'NC', 'Other', '100', '0', { INVESTMENTFUNDTYPE: 'Venture Capital Fund' }),
     filing('0001-26-000007', '05-AUG-2026', 'D', 'Oak Ridge Townhomes, LLC', 'NC', 'Other', '100', '0'),
-    filing('0001-26-000008', '05-AUG-2026', 'D', 'Levee Medical, Inc.', 'NC', 'Other Health Care', '12500000', '12500000')
+    filing('0001-26-000008', '05-AUG-2026', 'D', 'Levee Medical, Inc.', 'NC', 'Other Health Care', '12500000', '12500000'),
+    filing('0001-26-000009', '05-AUG-2026', 'D', 'Durham Biotech, Inc.', 'NC', 'Biotechnology', '5000000', '5000000', { CITY: 'DURHAM' }),
+    filing('0001-26-000013', '05-AUG-2026', 'D', 'Fort Mill Software, Inc.', 'SC', 'Other Technology', '1000000', '1000000', { CITY: 'FORT MILL' })
   ]);
   const { companies, vehiclesSkipped } = lib.toFeed(lib.buildFilings(t), config, NOW);
-  assert.deepEqual(companies.map(c => c.name).sort(), ['Levee Medical, Inc.', 'Relay, Inc.', 'Skipper Pets, Inc.']);
+  assert.deepEqual(companies.map(c => c.name).sort(), ['Fort Mill Software, Inc.', 'Levee Medical, Inc.', 'Relay, Inc.', 'Skipper Pets, Inc.']);
   assert.equal(vehiclesSkipped, 4);
 });
 
