@@ -68,7 +68,8 @@ function buildFilings(tables) {
     if (s.TESTORLIVE && s.TESTORLIVE !== 'LIVE') continue;
     out.push({
       accession: a, cik: r.CIK.replace(/^0+/, ''), name: r.ENTITYNAME, city: r.CITY, state: r.STATEORCOUNTRY,
-      entityType: r.ENTITYTYPE, yearOfInc: r.YEAROFINC_VALUE_ENTERED || '',
+      entityType: r.ENTITYTYPE, yearOfInc: r.YEAROFINC_VALUE_ENTERED || '', incSpan: r.YEAROFINC_TIMESPAN_CHOICE || '',
+      sic: (s.SIC_CODE || '').trim(), businessCombination: o.ISBUSINESSCOMBINATIONTRANS === 'true',
       industry: o.INDUSTRYGROUPTYPE || '', fundType: o.INVESTMENTFUNDTYPE || '', is40Act: o.IS40ACT === 'true',
       filed: parseDate(s.FILING_DATE), form: s.SUBMISSIONTYPE || '', amendment: o.ISAMENDMENT === 'true' || s.SUBMISSIONTYPE === 'D/A',
       firstSale: parseDate(o.SALE_DATE), offered: parseAmount(o.TOTALOFFERINGAMOUNT), sold: parseAmount(o.TOTALAMOUNTSOLD),
@@ -97,11 +98,13 @@ function inRegion(f, config) {
 // feed back into flat filings so new quarters can be merged in.
 function filingsFromFeed(feed) {
   const out = [];
-  for (const c of (feed && feed.companies) || []) {
+  const all = ((feed && feed.companies) || []).concat((feed && feed.excluded) || []);
+  for (const c of all) {
     for (const f of c.filings) {
       out.push({
         accession: f.accession, cik: c.cik, name: c.name, city: c.city, state: c.state, entityType: c.entityType,
         yearOfInc: c.yearOfInc, industry: c.industry, fundType: '', is40Act: false,
+        incSpan: f.incSpan || '', sic: f.sic || '', businessCombination: !!f.businessCombination,
         filed: f.filed, form: f.form, amendment: f.form === 'D/A', firstSale: f.firstSale,
         offered: f.offered, sold: f.sold, investors: f.investors, exemptions: f.exemptions
       });
@@ -116,7 +119,31 @@ function mergeFilings(older, newer) {
   return [...byAcc.values()];
 }
 
-function toFeed(filings, config) {
+// Company names as the directory and Form D write them differ in suffixes and
+// punctuation: "Subsalt" vs "Subsalt Inc.".
+function normName(n) {
+  return (n || '').toLowerCase().replace(/\/[a-z]{2}\/\s*$/, '').replace(/&/g, ' and ')
+    .replace(/[^a-z0-9 ]/g, ' ')
+    .replace(/\b(inc|incorporated|llc|l l c|ltd|corp|corporation|co|company|pbc|pllc|pc|lp|l p|holdings?|technologies|labs)\b/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+
+// Why a Charlotte-area operating company is not a startup for this feed, or ''.
+// ctx: { publicCiks: Set of CIKs with a stock ticker, directory: Set of normName(title) }
+function exclusionReason(cik, name, entityType, filings, config, ctx) {
+  if (ctx.directory && ctx.directory.has(normName(name))) return '';      // the directory always wins
+  if ((config.include || []).some(e => String(e.cik) === String(cik))) return '';  // kept by hand
+  const manual = (config.exclude || []).find(e => String(e.cik) === String(cik));
+  if (manual) return 'manual: ' + (manual.why || 'excluded by hand');
+  if ((ctx.publicCiks && ctx.publicCiks.has(String(cik))) || filings.some(f => f.sic)) return 'public company';
+  if (new RegExp(config.holdingCompanyPattern, 'i').test(name)) return 'holding company';
+  if (/\bholdings?\b/i.test(name) && filings.some(f => f.businessCombination)) return 'holding company';
+  if (config.practicePattern && new RegExp(config.practicePattern, 'i').test(name)) return 'professional practice';
+  return '';
+}
+
+function toFeed(filings, config, ctx) {
+  ctx = ctx || {};
   const byCik = {};
   let vehicles = 0;
   for (const f of filings) {
@@ -124,20 +151,26 @@ function toFeed(filings, config) {
     if (isVehicle(f, config)) { vehicles++; continue; }
     (byCik[f.cik] = byCik[f.cik] || []).push(f);
   }
-  const companies = Object.keys(byCik).map(cik => {
+  const companies = [], excluded = [];
+  for (const cik of Object.keys(byCik)) {
     const fs_ = byCik[cik].sort((a, b) => b.filed.localeCompare(a.filed) || b.accession.localeCompare(a.accession));
-    const latest = fs_[0];
-    return {
+    const latest = fs_[0], first = fs_[fs_.length - 1];
+    const c = {
       cik, name: latest.name, city: latest.city, state: latest.state, entityType: latest.entityType, yearOfInc: latest.yearOfInc,
-      industry: latest.industry, firstFiled: fs_[fs_.length - 1].filed, lastFiled: latest.filed,
+      industry: latest.industry, firstFiled: first.filed, lastFiled: latest.filed,
+      matureAtFirstFiling: first.incSpan === 'overFiveYears',   // over five years old at its first Form D here
+      inDirectory: !!(ctx.directory && ctx.directory.has(normName(latest.name))),
       filings: fs_.map(f => ({
         accession: f.accession, filed: f.filed, form: f.form, offered: f.offered, sold: f.sold, investors: f.investors,
-        firstSale: f.firstSale, exemptions: f.exemptions,
+        firstSale: f.firstSale, exemptions: f.exemptions, incSpan: f.incSpan, sic: f.sic, businessCombination: f.businessCombination,
         url: 'https://www.sec.gov/Archives/edgar/data/' + cik + '/' + f.accession.replace(/-/g, '') + '/' + f.accession + '-index.htm'
       }))
     };
-  }).sort((a, b) => b.lastFiled.localeCompare(a.lastFiled) || a.name.localeCompare(b.name));
-  return { companies, vehiclesSkipped: vehicles };
+    const why = exclusionReason(cik, c.name, c.entityType, fs_, config, ctx);
+    if (why) excluded.push(Object.assign({ excludedBecause: why }, c)); else companies.push(c);
+  }
+  const order = (a, b) => b.lastFiled.localeCompare(a.lastFiled) || a.name.localeCompare(b.name);
+  return { companies: companies.sort(order), excluded: excluded.sort(order), vehiclesSkipped: vehicles };
 }
 
 // The SEC's zip names are irregular (2013q4_d_0.zip, 2026q3_d.zip, two folders),
@@ -155,4 +188,4 @@ function parseDataSetLinks(html, origin) {
   return out.sort((a, b) => b.y - a.y || b.q - a.q);
 }
 
-module.exports = { inRegion, readZip, parseTSV, parseDate, parseAmount, buildFilings, isVehicle, toFeed, filingsFromFeed, mergeFilings, parseDataSetLinks };
+module.exports = { normName, exclusionReason, inRegion, readZip, parseTSV, parseDate, parseAmount, buildFilings, isVehicle, toFeed, filingsFromFeed, mergeFilings, parseDataSetLinks };

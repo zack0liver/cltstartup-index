@@ -9,6 +9,9 @@
 //   node scripts/funding/fetch.js --from 2008q1   backfill every quarter since then
 //   node scripts/funding/fetch.js --dry-run       report, write nothing
 //   node scripts/funding/fetch.js --cache-dir d   reuse downloaded zips (development)
+//   node scripts/funding/fetch.js --directory f.csv   read the startup directory from a file
+//   node scripts/funding/fetch.js --no-directory  skip it (development only: directory companies
+//                                                 that look public or like holding companies get excluded)
 //
 // SEC refuses automated requests without a contact in the User-Agent, so
 // SEC_CONTACT is required (a GitHub Actions secret; never committed).
@@ -26,6 +29,10 @@ const opt = k => argv.includes(k) ? argv[argv.indexOf(k) + 1] : null;
 const dryRun = argv.includes('--dry-run');
 const cacheDir = opt('--cache-dir');
 const from = opt('--from');
+const directoryFile = opt('--directory');
+const noDirectory = argv.includes('--no-directory');
+const pulseLib = require('../pulse/lib.js');
+const pulseConfig = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'pulse', 'config.json'), 'utf8'));
 const contact = process.env.SEC_CONTACT;
 if (!contact) { console.error('SEC_CONTACT is not set (SEC requires a contact in the User-Agent).'); process.exit(2); }
 if (from && !/^\d{4}q[1-4]$/.test(from)) { console.error('--from takes a quarter like 2008q1'); process.exit(2); }
@@ -71,15 +78,26 @@ async function zipFor(ds) {
     console.log(ds.key + ': ' + f.length + ' primary-issuer filings');
   }
 
+  // Public companies: the SEC's list of CIKs with a stock ticker (plus a SIC code on any filing, in lib.js).
+  const tickers = JSON.parse(await get(config.tickersUrl));
+  const publicCiks = new Set(Object.values(tickers).map(t => String(t.cik_str)));
+  // The startup directory overrides every exclusion.
+  let directory = null;
+  if (!noDirectory) {
+    const csv = directoryFile ? fs.readFileSync(directoryFile, 'utf8') : await get(pulseConfig.directoryCsvUrl);
+    directory = new Set(pulseLib.parseCSV(csv).filter(r => /approved/i.test(r.status || 'approved')).map(r => lib.normName(r.title)).filter(Boolean));
+    console.log('Directory: ' + directory.size + ' companies');
+  }
+
   let prev = null; try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) { /* first run */ }
   const all = lib.mergeFilings(lib.filingsFromFeed(prev), fresh);
-  const { companies, vehiclesSkipped } = lib.toFeed(all, config);
+  const { companies, excluded, vehiclesSkipped } = lib.toFeed(all, config, { publicCiks, directory });
   const keys = new Set([...((prev && prev.quarters) || []), ...wanted.map(s => s.key)]);
   const quarters = [...keys].sort().reverse();
   const nFilings = companies.reduce((n, c) => n + c.filings.length, 0);
-  console.log(companies.length + ' Charlotte-area companies, ' + nFilings + ' filings, ' + quarters.length + ' quarters; ' + vehiclesSkipped + ' funds/property vehicles skipped this run');
+  console.log(companies.length + ' Charlotte-area companies, ' + nFilings + ' filings, ' + quarters.length + ' quarters; ' + excluded.length + ' public/holding companies excluded; ' + vehiclesSkipped + ' funds/property vehicles skipped this run');
 
-  const feed = { generated: new Date().toISOString(), source: 'SEC EDGAR Form D data sets', quarters, companies };
+  const feed = { generated: new Date().toISOString(), source: 'SEC EDGAR Form D data sets', quarters, companies, excluded };
   if (prev && JSON.stringify({ ...prev, generated: 0, vehiclesSkipped: 0 }) === JSON.stringify({ ...feed, generated: 0, vehiclesSkipped: 0 })) { console.log('Feed unchanged.'); return; }
   if (dryRun) { console.log('(dry run — nothing written)'); return; }
   fs.writeFileSync(OUT, JSON.stringify(feed, null, 1) + '\n');

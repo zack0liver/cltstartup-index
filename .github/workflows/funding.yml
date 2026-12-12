@@ -10,6 +10,10 @@ on:
   schedule:
     - cron: '43 9 * * 1'          # Mondays; the SEC data sets update quarterly, so daily is unnecessary
   workflow_dispatch:
+    inputs:
+      from:
+        description: 'Re-read every quarter since (e.g. 2008q1) — after changing the rules in config.json'
+        required: false
   push:
     branches: [main]
     paths:
@@ -45,7 +49,8 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
-        run: node scripts/funding/fetch.js
+          FROM: ${{ github.event.inputs.from }}
+        run: node scripts/funding/fetch.js ${FROM:+--from "$FROM"}
 
       - name: Commit the feed if it changed
         if: github.event_name != 'pull_request'

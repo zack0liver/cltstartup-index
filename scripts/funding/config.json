@@ -66,6 +66,27 @@
     "Private Equity Fund",
     "Venture Capital Fund"
   ],
-  "vehicleNamePattern": "\\b(fund|funds|investors?|investment|properties|property|realty|apartments?|townhomes?|duplexes|villas?|TIC|DST|GP|JV|holdco|royalty|rental|capital partners|EB-5|portfolio|opportunity)\\b|\\b(I|II|III|IV|V)\\b,? (LP|LLC|L\\.P\\.)$",
-  "dataSetsPage": "https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets"
+  "vehicleNamePattern": "\\b(fund|funds|investors?|investment|properties|property|realty|apartments?|townhomes?|duplexes|villas?|TIC|DST|GP|JV|holdco|royalty|rental|capital partners|EB-5|portfolio|funding|hotel|motel|opportunity)\\b|\\b(I|II|III|IV|V)\\b,? (LP|LLC|L\\.P\\.)$",
+  "dataSetsPage": "https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets",
+  "holdingCompanyPattern": "\\b(parent|topco|midco|holdco|bidco|intermediate|acquisitions?|investco|buyer|merger ?sub)\\b|\\bholding (company|corp|corporation|co)\\b|\\bholdings? (I|II|III|IV|V|\\d)\\b",
+  "tickersUrl": "https://www.sec.gov/files/company_tickers.json",
+  "exclude": [
+    {
+      "cik": "1117900",
+      "name": "SRE ALABAMA 2 LLC",
+      "why": "not a startup: same $85.6M 2009 deal as Cornerstone Acceptance"
+    },
+    {
+      "cik": "1071703",
+      "name": "CORNERSTONE ACCEPTANCE Corp",
+      "why": "not a startup: same $85.6M 2009 deal as SRE Alabama 2"
+    },
+    {
+      "cik": "2050309",
+      "name": "Links Car Wash, LLC",
+      "why": "car wash, not a startup"
+    }
+  ],
+  "practicePattern": "\\b(PLLC|P\\.?C\\.?|P\\.?A\\.?)\\s*$|surgery center|anesthesia",
+  "include": []
 }

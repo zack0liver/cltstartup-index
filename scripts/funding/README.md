@@ -18,6 +18,14 @@ keeps Charlotte-metro issuers (city lists for NC and SC in `config.json`), drops
   2008 Q1 (the first data set). A normal run re-reads only the latest `quartersBack` quarters
   and merges them in by accession number; `--from <quarter>` re-reads everything since then.
   Zip links are read off the data sets page because the SEC's file names are irregular.
+- **Not startups:** public companies (CIK on the SEC ticker list, or a SIC code on any filing,
+  which only reporting companies get), private holding companies (Parent / Topco / Holdco /
+  Acquisition / "Holding Company" names, or "Holdings" with a business-combination filing) and
+  professional practices (PLLC, PC, surgery centers) go to `excluded` with `excludedBecause`.
+  Companies in the startup directory are always kept, and so is any CIK in `config.include`;
+  `config.exclude` drops a CIK by hand. After changing these rules, re-run with `--from 2008q1`.
+- **Flag, not filter:** `matureAtFirstFiling` marks companies already over five years old at their
+  first Form D here. Many real startups (Finzly, T1V, Alpha Theory) raise first after year five.
 - **Lag:** the data sets publish after each quarter ends (Q3 covered through Sep 30; Q4 appears
   in early 2027). Filings newer than the latest data set are not in the feed yet. The daily
   EDGAR index (`Archives/edgar/daily-index/<year>/QTR<n>/company.<date>.idx`) lists them;

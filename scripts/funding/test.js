@@ -150,3 +150,73 @@ test('data set links are read off the SEC page, irregular names and all', () => 
   assert.deepEqual(s.map(x => x.key), ['2026q3', '2013q4', '2008q1']);
   assert.equal(s[1].url, 'https://www.sec.gov/files/structureddata/data/form-d-data-sets/2013q4_d_0.zip');
 });
+
+test('names normalise across directory and Form D spellings', () => {
+  assert.equal(lib.normName('Subsalt Inc.'), lib.normName('Subsalt'));
+  assert.equal(lib.normName('Terrestrial Energy Inc. /DE/'), lib.normName('Terrestrial Energy'));
+  assert.equal(lib.normName('Petfolk Inc.'), 'petfolk');
+  assert.notEqual(lib.normName('Relay, Inc.'), lib.normName('Relay Payments'));
+});
+
+test('public companies and private holding companies are excluded, with a reason', () => {
+  const t = tables([
+    filing('0001-26-000030', '05-AUG-2026', 'D', 'Relay, Inc.', 'NC', 'Other Technology', '1', '1'),
+    filing('0001-26-000031', '05-AUG-2026', 'D', 'Sonic Automotive Inc', 'NC', 'Retailing', '1', '1'),
+    filing('0001-26-000032', '05-AUG-2026', 'D', 'Akoustis Technologies, Inc.', 'NC', 'Other Technology', '1', '1'),
+    filing('0001-26-000033', '05-AUG-2026', 'D', 'New Precision Parent, LLC', 'NC', 'Manufacturing', '1', '1'),
+    filing('0001-26-000034', '05-AUG-2026', 'D', 'Insource Holdings, LLC', 'NC', 'Other', '1', '1', { ISBUSINESSCOMBINATIONTRANS: 'true' }),
+    filing('0001-26-000035', '05-AUG-2026', 'D', 'ServiceTrade Holdings, Inc.', 'NC', 'Other', '1', '1', { ISBUSINESSCOMBINATIONTRANS: 'true' }),
+    filing('0001-26-000036', '05-AUG-2026', 'D', 'Tencarva Holdings, LLC', 'NC', 'Other', '1', '1')
+  ]);
+  t.FORMDSUBMISSION.find(r => r.ACCESSIONNUMBER === '0001-26-000032').SIC_CODE = '3674';
+  t.ISSUERS.forEach(r => { if (/Insource|Tencarva/.test(r.ENTITYNAME)) r.ENTITYTYPE = 'Limited Liability Company'; });
+  t.OFFERING.forEach(r => { r.ISBUSINESSCOMBINATIONTRANS = ['0001-26-000034', '0001-26-000035'].includes(r.ACCESSIONNUMBER) ? 'true' : 'false'; });
+  const filings = lib.buildFilings(t);
+  const sonicCik = filings.find(f => /Sonic/.test(f.name)).cik;
+  const { companies, excluded } = lib.toFeed(filings, config, { publicCiks: new Set([sonicCik]) });
+  assert.deepEqual(companies.map(c => c.name).sort(), ['Relay, Inc.', 'Tencarva Holdings, LLC']);
+  const why = Object.fromEntries(excluded.map(c => [c.name, c.excludedBecause]));
+  assert.deepEqual(why, {
+    'Sonic Automotive Inc': 'public company', 'Akoustis Technologies, Inc.': 'public company',
+    'New Precision Parent, LLC': 'holding company', 'Insource Holdings, LLC': 'holding company',
+    'ServiceTrade Holdings, Inc.': 'holding company'   // a real startup: keep it via the directory or config.include
+  });
+  const st = filings.find(f => /ServiceTrade/.test(f.name));
+  const kept = lib.toFeed(filings, Object.assign({}, config, { include: [{ cik: st.cik }] }), { publicCiks: new Set([sonicCik]) });
+  assert.ok(kept.companies.some(c => c.name === 'ServiceTrade Holdings, Inc.'));
+  // excluded companies survive a save and reload, so rule changes can bring them back
+  const saved = JSON.parse(JSON.stringify(lib.toFeed(filings, config, { publicCiks: new Set([sonicCik]) })));
+  assert.equal(lib.filingsFromFeed(saved).length, 7);
+  assert.equal(lib.filingsFromFeed(saved).find(f => /Akoustis/.test(f.name)).sic, '3674');
+});
+
+test('the startup directory overrides every exclusion; manual excludes work by CIK', () => {
+  const filings = lib.buildFilings(tables([
+    filing('0001-26-000040', '05-AUG-2026', 'D', 'Terrestrial Energy Inc. /DE/', 'NC', 'Other Energy', '1', '1'),
+    filing('0001-26-000041', '05-AUG-2026', 'D', 'Links Car Wash, LLC', 'NC', 'Other', '1', '1')
+  ]));
+  const te = filings.find(f => /Terrestrial/.test(f.name)), lw = filings.find(f => /Links/.test(f.name));
+  const cfg = Object.assign({}, config, { exclude: [{ cik: lw.cik, why: 'car wash' }] });
+  const ctx = { publicCiks: new Set([te.cik]), directory: new Set([lib.normName('Terrestrial Energy')]) };
+  const { companies, excluded } = lib.toFeed(filings, cfg, ctx);
+  assert.deepEqual(companies.map(c => [c.name, c.inDirectory]), [['Terrestrial Energy Inc. /DE/', true]]);
+  assert.deepEqual(excluded.map(c => [c.name, c.excludedBecause]), [['Links Car Wash, LLC', 'manual: car wash']]);
+});
+
+test('companies over five years old at their first filing are flagged, not dropped', () => {
+  const filings = lib.buildFilings(tables([
+    filing('0001-26-000050', '05-AUG-2026', 'D', 'Finzly, Inc.', 'NC', 'Other Technology', '6000000', '6000000')
+  ]));
+  filings[0].incSpan = 'overFiveYears';
+  const { companies } = lib.toFeed(filings, config, {});
+  assert.equal(companies.length, 1);
+  assert.equal(companies[0].matureAtFirstFiling, true);
+});
+
+test('singular holding names, numbered holdcos and professional practices are excluded', () => {
+  const names = ['Cedar I Holding Company, Inc.', 'PTI-LMS Holding Corp.', 'SMS-THL Holdings I, Inc.', 'Scope Anesthesia of North Carolina, PLLC', 'Carolina Surgery Center, LLC', 'Petfolk Inc.'];
+  const filings = lib.buildFilings(tables(names.map((n, i) => filing('0001-26-00006' + i, '05-AUG-2026', 'D', n, 'NC', 'Other', '1', '1'))));
+  const { companies, excluded } = lib.toFeed(filings, config, {});
+  assert.deepEqual(companies.map(c => c.name), ['Petfolk Inc.']);
+  assert.equal(excluded.length, 5);
+});
