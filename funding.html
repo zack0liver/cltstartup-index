@@ -44,6 +44,9 @@
             color: var(--muted); box-shadow: 0 1px 3px rgba(10, 15, 30, 0.04);
         }
         .chip.active, .chip:not(.active):hover { background: var(--dark); color: #fff; border-color: var(--dark); }
+        .group-head { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 8px 4px 0; }
+        .group-head span { opacity: 0.6; margin-left: 4px; }
+        #feed .group-head:not(:first-child) { margin-top: 32px; }
         .chip .n { opacity: 0.55; margin-left: 4px; font-weight: 600; }
 
         #chipBar {
@@ -320,7 +323,9 @@
             // Largest = biggest single round in the window; that round is the card's headline.
             const top = x => x.fs.reduce((m, r) => (r.sold || 0) > (m.sold || 0) ? r : m, x.fs[0]);
             rows.forEach(x => { x.lead = sort === 'amount' ? top(x) : x.fs[0]; });
-            if (view === 'companies') rows.sort(sort === 'amount' ? (a, b) => raised(b.c._rounds) - raised(a.c._rounds) : (a, b) => b.fs[0].last.localeCompare(a.fs[0].last));
+            // Companies view: directory companies first, then everyone else, each group in the chosen order.
+            if (view === 'companies') rows.sort((a, b) => (b.c.inDirectory - a.c.inDirectory) ||
+                (sort === 'amount' ? raised(b.c._rounds) - raised(a.c._rounds) : b.fs[0].last.localeCompare(a.fs[0].last)));
             else rows.sort(sort === 'amount' ? (a, b) => (b.lead.sold || 0) - (a.lead.sold || 0) : (a, b) => b.fs[0].last.localeCompare(a.fs[0].last));
 
             setHero(money(rows.reduce((n, x) => n + raised(x.fs), 0)), rows.length, rows.reduce((n, x) => n + x.fs.length, 0),
@@ -331,7 +336,12 @@
             const feedEl = document.getElementById('feed');
             document.getElementById('emptyState').classList.toggle('hidden', rows.length > 0);
             feedEl.classList.toggle('hidden', !rows.length);
-            feedEl.innerHTML = rows.slice(0, 150).map(x => view === 'companies' ? companyCard(x.c) : card(x.c, x.lead)).join('');
+            const shown = rows.slice(0, 150), nDir = shown.filter(x => x.c.inDirectory).length;
+            const groupHead = (text, n) => `<h2 class="group-head">${esc(text)} <span>${n}</span></h2>`;
+            feedEl.innerHTML = view === 'companies'
+                ? (nDir ? groupHead('In the directory', nDir) : '') + shown.map((x, i) =>
+                    (i === nDir && nDir ? groupHead('Other Charlotte-area filers', rows.length - nDir) : '') + companyCard(x.c)).join('')
+                : shown.map(x => card(x.c, x.lead)).join('');
             bindTips(feedEl);
         }
 
@@ -451,6 +461,7 @@
         function companyCard(c) {
             const rs = c._rounds, latest = rs[0], total = raised(rs);
             const aka = (c.alsoKnownAs || []).filter(n => n.toLowerCase() !== nameOf(c).toLowerCase());
+            const filesAs = c.displayName && c.displayName !== c.name ? ' · files as ' + esc(c.name) : '';
             const tags = [
                 rs.length === 1 ? '<span class="tag tag-new">First filing</span>' : '',
                 c.inDirectory ? '<span class="tag tag-dir">In directory</span>' : '<span class="tag tag-miss">Not in directory</span>'
@@ -461,7 +472,7 @@
                     <div class="min-w-0">
                         <div class="flex items-center gap-2 flex-wrap mb-1">${tags}</div>
                         <h3 class="text-lg font-black tracking-tight leading-tight" style="color: var(--dark);">${esc(nameOf(c))}</h3>
-                        <p class="text-[13px] font-medium mt-0.5" style="color: var(--muted);">${esc(titleCase(c.city))} · ${esc(sectorOf(c))}${aka.length ? ' · formerly ' + esc(aka.join(', ')) : ''}</p>
+                        <p class="text-[13px] font-medium mt-0.5" style="color: var(--muted);">${esc(titleCase(c.city))} · ${esc(sectorOf(c))}${filesAs}${aka.length ? ' · formerly ' + esc(aka.join(', ')) : ''}</p>
                     </div>
                     <div class="text-right shrink-0">
                         <div class="amount" style="color: var(--dark);">${esc(money(total))}</div>

@@ -303,3 +303,32 @@ test('daily index lines and a Form D XML become the same filings the data sets g
   assert.equal(f.exemptions, '06b, 3C');
   assert.equal(f.firstSale, '2026-07-01');
 });
+
+test('a d/b/a in the name or an address line, and previous names, match the directory', () => {
+  assert.equal(lib.dbaName('Spakl Tech, Inc. d/b/a Craftwork'), 'Craftwork');
+  assert.equal(lib.dbaName('Acme LLC DBA Rocket Co.'), 'Rocket Co');
+  assert.equal(lib.dbaName('Doing business as: Widget'), 'Widget');
+  assert.equal(lib.dbaName('2108 S Boulevard, Unit 213'), '');
+  const t = tables([
+    filing('0001-26-000095', '18-NOV-2026', 'D', 'Spakl Tech, Inc.', 'NC', 'Other Technology', '14726689', '14726689'),
+    filing('0001-26-000096', '05-OCT-2023', 'D', 'Spakl Tech, Inc.', 'NC', 'Other Technology', '5000000', '5000000')
+  ]);
+  t.ISSUERS.forEach(r => { r.CIK = '0001995626'; });
+  t.ISSUERS[0].STREET1 = 'Spakl Tech, Inc. d/b/a Craftwork';
+  t.ISSUERS[1].ISSUER_PREVIOUSNAME_1 = 'SPAKL TECH INC';  // normalizes to the same name: ignored
+  const filings = lib.buildFilings(t, config);
+  assert.deepEqual(filings[0].dba, ['Craftwork']);
+  assert.deepEqual(filings[1].previousNames, []);
+  const { companies } = lib.toFeed(filings, config, { directory: new Set([lib.normName('Craftwork')]) });
+  assert.equal(companies[0].displayName, 'Craftwork');
+  assert.equal(companies[0].inDirectory, true);
+  // survives a save and reload
+  const again = lib.toFeed(lib.filingsFromFeed({ companies }), config, { directory: new Set([lib.normName('Craftwork')]) });
+  assert.equal(again.companies[0].displayName, 'Craftwork');
+
+  const p = tables([filing('0001-26-000097', '01-MAR-2018', 'D', 'Lucid Bots Inc.', 'NC', 'Other Technology', '1', '1')]);
+  p.ISSUERS[0].ISSUER_PREVIOUSNAME_1 = 'Lucid Drone Technologies, Inc.';
+  const pc = lib.toFeed(lib.buildFilings(p, config), config, { directory: new Set([lib.normName('Lucid Drone Technologies')]) });
+  assert.deepEqual(pc.companies[0].alsoKnownAs, ['Lucid Drone Technologies, Inc.']);
+  assert.equal(pc.companies[0].inDirectory, true);
+});
