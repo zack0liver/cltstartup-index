@@ -1,5 +1,5 @@
 {
-  "_help": "Hand corrections applied every time the feed is built. excludeUrls: exact story links to drop. excludeTitles: a headline, or a distinctive part of one, to drop wherever it appears. add: stories to always show, each {company (as in the directory), url, title, published (YYYY-MM-DD)}; optional source and companies (other directory companies it is about).",
+  "_help": "Hand corrections applied every time the feed is built. excludeUrls: exact story links to drop. excludeTitles: a headline, or a distinctive part of one, to drop wherever it appears. add: stories to always show, each {company (as in the directory; leave it out for a story about the Charlotte startup scene in general), url, title, published (YYYY-MM-DD)}; optional source and companies (other directory companies it is about). See scripts/pulse/README.md, 'Adding a story by hand'.",
   "excludeUrls": [],
   "excludeTitles": [],
   "add": [

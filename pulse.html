@@ -279,6 +279,7 @@
         // ── State ────────────────────────────────────────────────────────────────
         let allArticles   = [];    // display-eligible; already deduped when the feed is built
         let companyIsEco  = {};    // lowercased company name → true if Ecosystem org
+        let sceneName     = '';    // stand-in company for stories about the Charlotte startup scene in general
         let activeCompany = 'all';
         let currentType   = DEFAULT_TYPE;
         let feedGenerated = '';
@@ -302,6 +303,7 @@
 
                 companyIsEco = buildCompanyTypeMap(dirResult);
                 feedGenerated = feed.generated || '';
+                sceneName = feed.scene || '';
 
                 // Scoring, exclusions and dedup all happen when the feed is built;
                 // the page only applies the display score and the one-year window.
@@ -355,7 +357,9 @@
         }
 
         // Article's company classified as Ecosystem? Unknown companies default to startup.
+        // Stories about the startup scene in general are shown with the Ecosystem.
         function isCompanyEco(company) {
+            if (sceneName && company === sceneName) return true;
             return companyIsEco[(company || '').trim().toLowerCase()] === true;
         }
 
@@ -452,6 +456,8 @@
             const q = companySearch.trim().toLowerCase();
             let companies = [...new Set(typePool().flatMap(a => a.companies).filter(c => c && companyMatchesType(c)))].sort();
             if (q) companies = companies.filter(c => c.toLowerCase().includes(q));
+            // The scene's chip leads the Ecosystem row.
+            if (companies.includes(sceneName)) companies = [sceneName].concat(companies.filter(c => c !== sceneName));
             const container = document.getElementById('companyChips');
 
             const allActive = activeCompany === 'all';
