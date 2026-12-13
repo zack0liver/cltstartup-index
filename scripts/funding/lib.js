@@ -405,4 +405,48 @@ function formDXmlTables(xml, filed, accession) {
   };
 }
 
-module.exports = { isLocalBusiness, parseRaised, buildCrowdfunding, dbaName, parseCompanyIdx, formDXmlTables, normName, exclusionReason, inRegion, readZip, parseTSV, parseDate, parseAmount, buildFilings, isVehicle, toFeed, filingsFromFeed, mergeFilings, parseDataSetLinks };
+// Weekly check for the directory's owner (printed in the job summary, never published):
+// Charlotte-area companies that raised money recently and look like startups but aren't in
+// the directory, and submissions left Pending too long. rows: the directory Sheet, every status.
+function directoryReport(feed, rows, config, today) {
+  const rc = config.report || {};
+  const day = 86400000, now = new Date(today || Date.now()).getTime();
+  const since = new Date(now - (rc.recentDays || 365) * day).toISOString().slice(0, 10);
+  const skip = new RegExp(rc.skipIndustries || '^$', 'i');
+  const ignore = rc.ignore || {};
+  const sheetCiks = new Set(), sheetNames = new Set();
+  rows.forEach(r => {
+    String(r.sec_cik || '').split(/[,;\s]+/).map(c => c.replace(/^0+/, '')).filter(Boolean).forEach(c => sheetCiks.add(c));
+    if (r.title) sheetNames.add(normName(r.title));
+  });
+  const largest = c => c.filings.reduce((m, f) => Math.max(m, f.sold || 0, f.offered || 0), 0);
+  const candidates = ((feed && feed.companies) || []).filter(c =>
+    !c.inDirectory && !c.localBusiness && !c.matureAtFirstFiling &&
+    /corporation/i.test(c.entityType || '') && !skip.test(c.industry || '') &&
+    (c.lastFiled || '') >= since && !ignore[String(c.cik)] &&
+    !sheetCiks.has(String(c.cik)) && !sheetNames.has(normName(c.displayName || c.name)))
+    .map(c => ({ cik: String(c.cik), name: c.displayName || c.name, city: c.city, industry: c.industry || '', lastFiled: c.lastFiled, largest: largest(c) }))
+    .sort((a, b) => b.largest - a.largest || (b.lastFiled > a.lastFiled ? 1 : -1));
+  const pendingDays = rc.pendingDays || 30;
+  const pending = rows.filter(r => /pending/i.test(r.status || '')).map(r => {
+    const t = Date.parse(r.submission_time || '');
+    return { title: r.title, age: isNaN(t) ? null : Math.floor((now - t) / day) };
+  }).filter(p => p.title && (p.age === null || p.age > pendingDays));
+  return { candidates, pending, since, pendingDays };
+}
+
+function reportMarkdown(rep) {
+  const money = n => n >= 1e6 ? '$' + (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? '$' + Math.round(n / 1e3) + 'K' : n ? '$' + n : '';
+  const out = ['## Directory check', '', '### Raised money since ' + rep.since + ', not in the directory (' + rep.candidates.length + ')', ''];
+  if (rep.candidates.length) {
+    out.push('| Company | City | Industry | Last filed | Largest round | SEC |', '|---|---|---|---|---|---|');
+    rep.candidates.forEach(c => out.push('| ' + [c.name, c.city, c.industry, c.lastFiled, money(c.largest),
+      '[' + c.cik + '](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=' + c.cik + '&type=D)'].join(' | ') + ' |'));
+  } else out.push('None.');
+  out.push('', '### Pending in the Sheet for more than ' + rep.pendingDays + ' days (' + rep.pending.length + ')', '');
+  if (rep.pending.length) rep.pending.forEach(p => out.push('- ' + p.title + ' (' + (p.age === null ? 'no submission date' : p.age + ' days') + ')'));
+  else out.push('None.');
+  return out.join('\n') + '\n';
+}
+
+module.exports = { directoryReport, reportMarkdown, isLocalBusiness, parseRaised, buildCrowdfunding, dbaName, parseCompanyIdx, formDXmlTables, normName, exclusionReason, inRegion, readZip, parseTSV, parseDate, parseAmount, buildFilings, isVehicle, toFeed, filingsFromFeed, mergeFilings, parseDataSetLinks };

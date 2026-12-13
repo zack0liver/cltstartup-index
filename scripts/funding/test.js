@@ -397,3 +397,33 @@ test('community rounds by local businesses and property deals stay in the feed, 
   assert.deepEqual(flagged, { 'Ghostface Brewing LLC': true, 'Corner Tavern LLC': true, 'Film Co LLC': true, 'Gymble Inc': false, 'Directory Brewing Inc': false });
   assert.equal(companies.find(c => c.name === 'Corner Tavern LLC').filings[0].localBusiness, true);
 });
+
+test('directoryReport lists recent startups outside the directory and stale Pending rows', () => {
+  const co = (cik, name, extra) => Object.assign({ cik, name, displayName: name, city: 'CHARLOTTE', entityType: 'Corporation', industry: 'Other Technology',
+    lastFiled: '2026-10-01', inDirectory: false, matureAtFirstFiling: false, filings: [{ sold: 1000000, offered: 2000000 }] }, extra || {});
+  const feed = { companies: [
+    co(1, 'Alpha Inc.'),
+    co(2, 'Beta Inc.', { inDirectory: true }),
+    co(3, 'Gamma LLC', { entityType: 'Limited Liability Company' }),
+    co(4, 'Delta Inc.', { lastFiled: '2024-01-01' }),
+    co(5, 'Echo Grill Inc.', { industry: 'Restaurants' }),
+    co(6, 'Foxtrot Inc.'),
+    co(7, 'Golf Inc.'),
+    co(8, 'Hotel Inc.', { filings: [{ sold: 5000000 }] })
+  ] };
+  const rows = [
+    { title: 'Foxtrot', status: 'PENDING', sec_cik: '', submission_time: '2026-12-01' },
+    { title: 'Old Idea', status: 'PENDING', submission_time: '2026-07-08' },
+    { title: 'No Date', status: 'PENDING', submission_time: '' },
+    { title: 'Golfers', status: 'APPROVED', sec_cik: '0000007' }
+  ];
+  const cfg = { report: { recentDays: 365, pendingDays: 30, skipIndustries: 'restaurant', ignore: { 8: 'test' } } };
+  const rep = lib.directoryReport(feed, rows, cfg, '2026-12-13');
+  assert.deepEqual(rep.candidates.map(c => c.name), ['Alpha Inc.']);
+  assert.equal(rep.candidates[0].largest, 2000000);
+  assert.deepEqual(rep.pending.map(p => p.title), ['Old Idea', 'No Date']);
+  assert.equal(rep.pending[0].age, 158);
+  const md = lib.reportMarkdown(rep);
+  assert.match(md, /\| Alpha Inc\. \| CHARLOTTE \| Other Technology \| 2026-10-01 \| \$2\.0M \|/);
+  assert.match(md, /- No Date \(no submission date\)/);
+});

@@ -73,3 +73,18 @@ hides them. Directory companies are never flagged.
   but not yet in the feed.
 - **Temporary:** `data/funding.json` is a working copy of the NC startup list (Charlotte area) while the feed is
   built out. Longer term, keep the curated list private (see the owner's note on IP).
+
+## Weekly directory check
+
+`report.js` runs after the build in the Funding workflow and adds a short report to the job
+summary. Anyone can open job summaries in this public repo, so the report uses only public data
+(`data/funding.json` and the published Sheet CSV). It lists:
+
+- Charlotte-area **corporations** that filed a Form D in the last `report.recentDays` days, are not
+  marked as funds, local businesses or mature companies, are not in an industry matching
+  `report.skipIndustries`, and are not in the Sheet under any status (by CIK or name). These are
+  candidates to add to the directory.
+- Sheet rows still **Pending** after `report.pendingDays` days (or with no submission date).
+
+Add a CIK to `report.ignore` (with a note on why) to stop it being listed. Run it locally with
+`node scripts/funding/report.js --directory sheet.csv`.

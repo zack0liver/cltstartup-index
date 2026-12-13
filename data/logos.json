@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T04:26:33.221Z",
+ "generated": "2026-12-13T05:16:08.745Z",
  "logos": {
   "24hrpr": {
    "file": "assets/logos/24hrpr.png",
@@ -152,6 +152,10 @@
   "ls adaptive": {
    "file": "assets/logos/ls-adaptive.png",
    "source": "https://www.google.com/s2/favicons?domain=lsadaptive.com&sz=128"
+  },
+  "lucem health": {
+   "file": "assets/logos/lucem-health.jpg",
+   "source": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvAueLTbad08WnSbRxGV6IYXw2Db711mYOdg&s"
   },
   "lucid bots": {
    "file": "assets/logos/lucid-bots.png",
