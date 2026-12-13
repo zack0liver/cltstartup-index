@@ -9,6 +9,11 @@ on:
   schedule:
     - cron: '17 10 * * *'         # once a day, about 5-6am in Charlotte; off the hour (GitHub delays on-the-hour jobs)
   workflow_dispatch:
+    inputs:
+      feeds_only:
+        description: 'Only preview the local newsletters (writes nothing)'
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -42,12 +47,17 @@ jobs:
       - name: Unit tests
         run: node --test scripts/pulse/test.js
 
+      - name: Preview the local newsletters (writes nothing)
+        if: github.event_name == 'pull_request' || inputs.feeds_only
+        continue-on-error: true
+        run: node scripts/pulse/fetch.js --feeds-only
+
       - name: Build the feed
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && !inputs.feeds_only
         run: node scripts/pulse/fetch.js
 
       - name: Commit the feed if it changed
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && !inputs.feeds_only
         run: |
           if [ -z "$(git status --porcelain data/pulse.json)" ]; then
             echo "Feed unchanged."

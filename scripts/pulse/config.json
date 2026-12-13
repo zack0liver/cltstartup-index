@@ -46,6 +46,7 @@
     "wsoctv.com",
     "charlotteledger.substack.com",
     "thecharlotteledger.com",
+    "charlotteoptimist.beehiiv.com",
     "charlottemagazine.com",
     "charlottestories.com",
     "wccbcharlotte.com",
@@ -54,6 +55,8 @@
   ],
   "localPublishers": [
     "charlotteobserver.com",
+    "thecharlotteledger.com",
+    "charlotteoptimist.beehiiv.com",
     "qcitymetro.com",
     "wfae.org",
     "wcnc.com",
@@ -123,6 +126,12 @@
     "\\bfranchise costs\\b"
   ],
 
+  "localFeeds": [
+    { "name": "The Charlotte Ledger", "url": "https://www.thecharlotteledger.com/feed", "site": "www.thecharlotteledger.com" },
+    { "name": "The Charlotte Optimist", "url": "https://charlotteoptimist.beehiiv.com/", "site": "charlotteoptimist.beehiiv.com" }
+  ],
+  "_localFeeds_help": "Local newsletters read from their own RSS feeds, story text included, because their headlines often don't name the company. url: the feed, or a home page that links to its feed. A company named in the story counts when it is in the headline, in the opening (localFeedLedeChars), or named twice or more; names that are common words still need proof (a link to the company's site, or a hand-picked keyword next to the name).",
+  "localFeedLedeChars": 600,
   "_companies_help": "One line per company. name: 'unique' = an invented name, trusted on sight; 'shared' = also a common word or another brand, so every story needs proof; omitted = measured each run. keywords: hand-picked terms that prove a headline is about this company. aliases: other spellings. exclude_keywords: drop headlines containing these. searches: extra Google News queries. domainSearch: false skips the name+domain search. charlotteOnly: true shows only Charlotte-tied stories. These settings replace the sheet's pulse_query / pulse_keywords for the companies listed.",
   "companies": {
     "Aiwyn": {"name": "unique", "keywords": ["accounting", "practice management", "CPA"]},

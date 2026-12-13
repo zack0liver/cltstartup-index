@@ -44,6 +44,25 @@ never count as proof.
 Stories scoring 60+ are shown. Every story carries a `why` list in the JSON, and
 each run's summary on the Actions page lists the near-misses.
 
+## Local newsletters
+
+Local newsletters write feature headlines that don't name the company ("A Charlotte startup
+is calling the plays in global sports"), so the headline rule above would drop them. Their
+own RSS feeds are therefore read as well, story text included (`localFeeds` in
+`config.json`: The Charlotte Ledger and The Charlotte Optimist). Each story is checked for
+every directory company, sentence by sentence, with the same name rules as headlines
+(lowercase words and halves of other names don't count). A story is shown for a company when:
+
+- the company is in the headline, in the opening (`localFeedLedeChars`), or named twice or more
+  (a single mention deep in a roundup is stored but not shown: `passing-mention`), and
+- for names that are common words, there is proof: a link to the company's own site, or a
+  hand-picked keyword in the sentence that names it or the next one (`needs-proof` otherwise).
+
+`url` can be the feed itself or a home page that links to its feed. A feed that can't be read
+is noted in the run summary and doesn't stop the run; stories already stored stay. Paid-only
+posts may carry only their opening in the feed. To add an outlet, add a line to `localFeeds`
+and its domain to `localPublishers` and `charlottePublishers`.
+
 ## Tuning
 
 Per-company settings live in **`scripts/pulse/config.json`** under `companies`,
@@ -72,7 +91,10 @@ works before anyone tunes it. The sheet's `domain` / `link` always matter.
 Also in the repo:
 
 - `data/pulse-overrides.json` — `excludeUrls` / `excludeTitles` to remove a
-  specific story for good.
+  specific story for good; `add` to always show a story the search misses
+  (company as named in the directory, url, title, published date). A
+  hand-added story scores 100, so it shows until it is older than the
+  365-day window.
 - The rest of `config.json` — weights, the display score, Charlotte outlets,
   junk sources and headline patterns.
 

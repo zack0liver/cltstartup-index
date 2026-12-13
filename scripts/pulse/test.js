@@ -276,3 +276,75 @@ test('mergeWithPrevious keeps stored stories until they age out and preserves fi
   assert.equal(out[1].score, 85);
   assert.equal(out[0].first_seen, new Date(NOW).toISOString());
 });
+
+// ── Local newsletter feeds ──
+const feedXml = fs.readFileSync(path.join(__dirname, 'fixtures', 'newsletter-feed.xml'), 'utf8');
+const LEDGER = { name: 'The Charlotte Ledger', url: 'https://www.thecharlotteledger.com/feed', site: 'www.thecharlotteledger.com' };
+
+test('parseFeed reads titles, links, dates and story text from a newsletter feed', () => {
+  const items = lib.parseFeed(feedXml, LEDGER);
+  assert.equal(items.length, 6);
+  assert.equal(items[0].title, 'A Charlotte startup is calling the plays in global sports');
+  assert.equal(items[0].url, 'https://www.thecharlotteledger.com/p/sample-feature');
+  assert.equal(items[0].source, 'The Charlotte Ledger');
+  assert.equal(items[0].sourceUrl, 'https://www.thecharlotteledger.com');
+  assert.match(items[0].text, /^Fastbreak AI builds scheduling software/);
+  assert.doesNotMatch(items[0].text, /<a /);
+});
+
+test('discoverFeedUrl finds the feed a home page links to', () => {
+  const html = '<html><head><link rel="icon" href="/x.png"><link rel="alternate" type="application/rss+xml" title="RSS" href="https://rss.beehiiv.com/feeds/abc.xml"></head></html>';
+  assert.equal(lib.discoverFeedUrl(html, 'https://charlotteoptimist.beehiiv.com/'), 'https://rss.beehiiv.com/feeds/abc.xml');
+  assert.equal(lib.discoverFeedUrl('<link rel="alternate" type="application/rss+xml" href="/feed">', 'https://a.com/'), 'https://a.com/feed');
+  assert.equal(lib.discoverFeedUrl('<html></html>', 'https://a.com/'), '');
+});
+
+test('newsletter stories: a feature counts even when its headline does not name the company', () => {
+  const items = lib.parseFeed(feedXml, LEDGER);
+  const found = lib.scoreFeedItems(items, profiles, { Passport: 0.05, Path: 0.05, REBEL: 0.05, LeanTaaS: 1 }, config, NOW);
+  const get = (company, slug) => found.find(a => a.company === company && a.url.endsWith(slug));
+
+  const fb = get('FastBreak.ai', 'sample-feature');
+  assert.ok(fb.score >= config.showScore, JSON.stringify(fb));
+  assert.ok(fb.why.indexOf('links-to-site') !== -1 && fb.why.indexOf('mentions:3') !== -1);
+
+  // Named once, deep in a roundup: stored, not shown.
+  const lt = get('LeanTaaS', 'sample-roundup');
+  assert.ok(lt.score < config.showScore && lt.why.indexOf('passing-mention') !== -1, JSON.stringify(lt));
+
+  // Lowercase "path" and "Rebel Wilson" are not the companies.
+  assert.equal(get('Path', 'sample-path'), undefined);
+  assert.equal(get('REBEL', 'sample-path'), undefined);
+
+  // A shared name needs proof: a hand-picked keyword beside it…
+  const pp = get('Passport', 'sample-curb');
+  assert.ok(pp.score >= config.showScore && pp.why.some(w => /^keyword:parking/.test(w)), JSON.stringify(pp));
+  // …and without one it is held back.
+  const travel = get('Passport', 'sample-travel');
+  assert.ok(!travel || travel.score < config.showScore, JSON.stringify(travel));
+
+  // Older than the window: ignored.
+  assert.equal(found.find(a => a.url.endsWith('sample-old')), undefined);
+  // Newsletter stories carry the outlet as a local publisher, so they win over syndicated copies.
+  assert.ok(found.every(a => a.localPublisher === true));
+});
+
+test('stories added by hand are always shown, under each company named', () => {
+  const overrides = { add: [
+    { company: 'FastBreak.ai', companies: ['Lucid Bots'], url: 'https://www.thecharlotteledger.com/p/feature-be6e?utm_source=x', title: 'A Charlotte startup is calling the plays', published: '2026-11-20' },
+    { company: 'Not In Directory', url: 'https://a.com/x', title: 'X', published: '2026-11-20' },
+    { company: 'Finzly', url: 'https://a.com/no-date', title: 'No date' }
+  ] };
+  const added = lib.manualArticles(overrides, config, profiles.map(p => p.name));
+  assert.deepEqual(added.map(a => a.company), ['FastBreak.ai', 'Lucid Bots']);
+  assert.equal(added[0].source, 'The Charlotte Ledger');
+  assert.equal(added[0].sourceUrl, 'https://www.thecharlotteledger.com');
+  assert.equal(added[0].url, 'https://www.thecharlotteledger.com/p/feature-be6e');
+  assert.equal(added[0].score, 100);
+  const merged = lib.mergeArticles(added, config);
+  assert.equal(merged.length, 1);
+  assert.deepEqual(merged[0].companies, ['FastBreak.ai', 'Lucid Bots']);
+  // A hand-added story survives the merge with stored stories and the window.
+  const out = lib.mergeWithPrevious(merged, [], ['FastBreak.ai', 'Lucid Bots'], config, NOW);
+  assert.equal(out.length, 1);
+});

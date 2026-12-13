@@ -1,5 +1,13 @@
 {
-  "_help": "Hand corrections applied every time the feed is built. excludeUrls: exact story links to drop. excludeTitles: a headline, or a distinctive part of one, to drop wherever it appears.",
+  "_help": "Hand corrections applied every time the feed is built. excludeUrls: exact story links to drop. excludeTitles: a headline, or a distinctive part of one, to drop wherever it appears. add: stories to always show, each {company (as in the directory), url, title, published (YYYY-MM-DD)}; optional source and companies (other directory companies it is about).",
   "excludeUrls": [],
-  "excludeTitles": []
+  "excludeTitles": [],
+  "add": [
+    {
+      "company": "FastBreak.ai",
+      "url": "https://www.thecharlotteledger.com/p/a-charlotte-startup-is-calling-the-plays-in-global-sports-be6e",
+      "title": "A Charlotte startup is calling the plays in global sports",
+      "published": "2026-12-04"
+    }
+  ]
 }
