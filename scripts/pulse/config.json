@@ -132,6 +132,16 @@
   ],
   "_localFeeds_help": "Local newsletters read from their own RSS feeds, story text included, because their headlines often don't name the company. url: the feed, or a home page that links to its feed. A company named in the story counts when it is in the headline, in the opening (localFeedLedeChars), or named twice or more; names that are common words still need proof (a link to the company's site, or a hand-picked keyword next to the name).",
   "localFeedLedeChars": 600,
+  "scene": {
+    "name": "Charlotte startup scene",
+    "queries": ["Charlotte startups", "Charlotte startup", "Charlotte venture capital", "Charlotte entrepreneurship", "Charlotte accelerator", "Charlotte innovation district"],
+    "days": 30,
+    "places": ["Davidson", "Huntersville", "Cornelius", "Mooresville", "Matthews", "Mint Hill", "Pineville", "Concord", "Kannapolis", "Gastonia", "Belmont", "Indian Trail", "Waxhaw", "Rock Hill", "Fort Mill"],
+    "topics": ["startups?", "start-ups?", "venture capital", "venture funds?", "VC firms?", "accelerators?", "incubators?", "entrepreneurship", "seed rounds?", "angel investors?", "innovation district", "innovation hub", "tech hub", "pitch competition"],
+    "excludeTitle": ["restaurants?", "bakery", "brewery", "coffee", "cafe", "food truck", "salon", "boutique", "chefs?", "sandwich"],
+    "score": 70
+  },
+  "_scene_help": "Stories about Charlotte's startups in general, not one directory company. queries: broad Google News searches, run each time over the last `days` days; the Charlotte Ledger and other localFeeds are checked too. A headline counts when it names Charlotte (or one of `places`) AND one of `topics` (regular expressions, whole words), and none of `excludeTitle`. Matching stories are shown at `score` under `name`, in the Ecosystem view. A story also filed under a directory startup stays with that startup only.",
   "_companies_help": "One line per company. name: 'unique' = an invented name, trusted on sight; 'shared' = also a common word or another brand, so every story needs proof; omitted = measured each run. keywords: hand-picked terms that prove a headline is about this company. aliases: other spellings. exclude_keywords: drop headlines containing these. searches: extra Google News queries. domainSearch: false skips the name+domain search. charlotteOnly: true shows only Charlotte-tied stories. These settings replace the sheet's pulse_query / pulse_keywords for the companies listed.",
   "companies": {
     "Aiwyn": {"name": "unique", "keywords": ["accounting", "practice management", "CPA"]},

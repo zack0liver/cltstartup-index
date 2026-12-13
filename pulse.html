@@ -136,6 +136,9 @@
             <a href="index.html" class="text-xl font-black tracking-tight whitespace-nowrap">
                 <span class="text-white">CLT</span><span style="color: var(--accent);">Startups</span>
             </a>
+            <button onclick="CommunitySubmit.open('story')" style="background: var(--accent); color: var(--dark);" class="sm:order-last sm:ml-6 px-4 sm:px-5 py-2 rounded-full text-sm font-black whitespace-nowrap hover:opacity-90 transition-all active:scale-95">
+                + Submit
+            </button>
             <div class="w-full sm:w-auto order-last sm:order-none sm:ml-auto flex items-center justify-between sm:justify-end gap-2 sm:gap-6 pt-3 sm:pt-0 border-t sm:border-t-0" style="border-color: rgba(255,255,255,0.08);">
                 <a href="index.html" class="flex items-center gap-1.5 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);">Directory</a>
                 <a href="pulse.html" class="flex items-center gap-1.5 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap" style="color: var(--accent);" aria-current="page"><span class="pulse-dot" style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0;"></span>Pulse</a>
@@ -255,6 +258,7 @@
     </footer>
 
     <script src="assets/filters.js"></script>
+    <script src="assets/submit.js"></script>
     <script>
         // ── Config ──────────────────────────────────────────────────────────────
         // The feed is built by scripts/pulse/fetch.js (run on a schedule by
@@ -279,6 +283,8 @@
         // ── State ────────────────────────────────────────────────────────────────
         let allArticles   = [];    // display-eligible; already deduped when the feed is built
         let companyIsEco  = {};    // lowercased company name → true if Ecosystem org
+        let directoryNames = [];   // company names from the directory, for the submit form's suggestions
+        let sceneName     = '';    // stand-in company for stories about the Charlotte startup scene in general
         let activeCompany = 'all';
         let currentType   = DEFAULT_TYPE;
         let feedGenerated = '';
@@ -301,7 +307,9 @@
                 ]);
 
                 companyIsEco = buildCompanyTypeMap(dirResult);
+                if (window.CommunitySubmit) CommunitySubmit.setCompanies(directoryNames);
                 feedGenerated = feed.generated || '';
+                sceneName = feed.scene || '';
 
                 // Scoring, exclusions and dedup all happen when the feed is built;
                 // the page only applies the display score and the one-year window.
@@ -349,13 +357,15 @@
                 const values = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
                 const name = (values[titleIdx] || '').replace(/"/g, '').trim();
                 const cat  = (values[catIdx]   || '').replace(/"/g, '').trim();
-                if (name) map[name.toLowerCase()] = PulseFilters.isEcosystem(cat);
+                if (name) { map[name.toLowerCase()] = PulseFilters.isEcosystem(cat); directoryNames.push(name); }
             });
             return map;
         }
 
         // Article's company classified as Ecosystem? Unknown companies default to startup.
+        // Stories about the startup scene in general are shown with the Ecosystem.
         function isCompanyEco(company) {
+            if (sceneName && company === sceneName) return true;
             return companyIsEco[(company || '').trim().toLowerCase()] === true;
         }
 
@@ -452,6 +462,8 @@
             const q = companySearch.trim().toLowerCase();
             let companies = [...new Set(typePool().flatMap(a => a.companies).filter(c => c && companyMatchesType(c)))].sort();
             if (q) companies = companies.filter(c => c.toLowerCase().includes(q));
+            // The scene's chip leads the Ecosystem row.
+            if (companies.includes(sceneName)) companies = [sceneName].concat(companies.filter(c => c !== sceneName));
             const container = document.getElementById('companyChips');
 
             const allActive = activeCompany === 'all';

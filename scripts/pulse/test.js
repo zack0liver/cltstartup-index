@@ -1,4 +1,4 @@
-// Run with:  node --test scripts/pulse/
+// Run with:  node --test scripts/pulse/test.js
 // Fixtures are real: fixtures/directory.csv is a slice of the live directory and
 // fixtures/noise.json holds headlines the old fetcher stored for the wrong company
 // (most were marked `exclude` by hand in the Pulse sheet).
@@ -347,4 +347,76 @@ test('stories added by hand are always shown, under each company named', () => {
   // A hand-added story survives the merge with stored stories and the window.
   const out = lib.mergeWithPrevious(merged, [], ['FastBreak.ai', 'Lucid Bots'], config, NOW);
   assert.equal(out.length, 1);
+});
+
+test('Charlotte startup scene: headlines naming a Charlotte-area place and a startup topic', () => {
+  const scene = config.scene;
+  const yes = [
+    'Charlotte fintech conference sells out again as 35 startups pitch investors from other markets',
+    "Atrium's The Pearl innovation district in Charlotte gains new funding vehicle",
+    'NC IDEA to hold free Charlotte info session on business startup grants',
+    'UNC Charlotte Launches New Entrepreneurship School',
+    'Charlotte health accelerator selects five startups after widening search for second cohort',
+    'Davidson startup raises seed round'
+  ];
+  const no = [
+    'Sandwich shop launched by Chipotle and Peloton founders to open spot in Charlotte', // founders: not a topic
+    'Biscuit Jam founders talk Charlotte food scene',
+    'Startups Attracting Job Workers Who Want To Make An Impact',                       // no place
+    'SoftBank sold data center startup SkyVault over possible Alice Huang link',          // Charlotte only in the outlet's name
+    'Charlotte restaurant startup opens second spot',                                    // excluded topic
+    'Charlotte entrepreneur prepares to row across Atlantic',                            // entrepreneur(s): too broad
+    'Charlotte MacInnes on startups'                                                      // a person named Charlotte
+  ];
+  yes.forEach(t => assert.ok(lib.sceneMatch(t, scene), t));
+  no.forEach(t => assert.equal(lib.sceneMatch(t, scene), '', t));
+
+  const items = yes.concat(no).map((t, i) => art(t, 'The Business Journals', 'https://www.bizjournals.com', i + 1));
+  const found = lib.scoreScene(items, config, NOW);
+  assert.equal(found.length, yes.length);
+  assert.ok(found.every(a => a.company === scene.name && a.score >= config.showScore));
+  // Searches run over the last `days` days.
+  const qs = lib.sceneQueries(config, NOW);
+  assert.equal(qs.length, scene.queries.length);
+  assert.match(qs[0], /after:2026-10-31$/);
+});
+
+test('a scene story about a directory startup stays with the startup; one about an ecosystem org keeps both', () => {
+  const S = config.scene.name;
+  const articles = [
+    { company: S, companies: [S, 'FastBreak.ai'], title: 'a', url: 'u1' },
+    { company: 'RevTech Labs', companies: ['RevTech Labs', S], title: 'b', url: 'u2' },
+    { company: S, companies: [S], title: 'c', url: 'u3' }
+  ];
+  const out = lib.settleScene(articles, S, ['FastBreak.ai']);
+  assert.deepEqual(out.map(a => [a.company, a.companies]), [
+    ['FastBreak.ai', ['FastBreak.ai']],
+    ['RevTech Labs', ['RevTech Labs', S]],
+    [S, [S]]
+  ]);
+});
+
+test('a story added by hand with no company is filed under the scene', () => {
+  const added = lib.manualArticles({ add: [
+    { url: 'https://www.bizjournals.com/charlotte/news/2026/12/08/venture-135-startups-raise-funding-capital.html?csrc=6398&utm_source=linkedin',
+      title: 'Charlotte fintech conference sells out again as 35 startups pitch investors from other markets', published: '2026-12-08' }
+  ] }, config, profiles.map(p => p.name));
+  assert.equal(added.length, 1);
+  assert.equal(added[0].company, config.scene.name);
+  assert.equal(added[0].url, 'https://www.bizjournals.com/charlotte/news/2026/12/08/venture-135-startups-raise-funding-capital.html');
+});
+
+test('approved community stories: matched to the directory, or filed under the scene', () => {
+  const names = profiles.map(p => p.name);
+  const stories = lib.submittedStories({ stories: [
+    { id: 1, type: 'story', company: 'fastbreak.AI', url: 'https://a.com/1', title: 'One', date: '2026-11-20' },
+    { id: 2, type: 'story', company: 'Not In Directory', url: 'https://a.com/2', title: 'Two', date: '2026-11-21' },
+    { id: 3, type: 'story', url: 'https://a.com/3', title: 'Three', date: '2026-11-22' },
+    { id: 4, type: 'story', url: 'https://a.com/4', title: 'No date' }
+  ] }, names);
+  assert.equal(stories.length, 3);
+  const added = lib.manualArticles({ add: stories }, config, names);
+  assert.deepEqual(added.map(a => a.company), ['FastBreak.ai', config.scene.name, config.scene.name]);
+  assert.ok(added.every(a => a.score >= config.showScore));
+  assert.deepEqual(lib.submittedStories({}, names), []);
 });

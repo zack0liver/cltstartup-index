@@ -54,7 +54,7 @@ function canonicalUrl(url) {
   const q = u.indexOf('?');
   if (q !== -1) {
     const keep = u.slice(q + 1).split('&').filter(p =>
-      p && !/^(utm_[a-z]+|oc|fbclid|gclid|mc_cid|mc_eid|ref|ref_src|cmpid|ncid|sref|igshid)=/i.test(p));
+      p && !/^(utm_[a-z]+|oc|fbclid|gclid|mc_cid|mc_eid|ref|ref_src|cmpid|ncid|sref|igshid|csrc)=/i.test(p));
     u = u.slice(0, q) + (keep.length ? '?' + keep.join('&') : '');
   }
   return u.replace(/\/$/, '');
@@ -822,13 +822,87 @@ function scoreFeedItems(items, profiles, distinct, config, now) {
   return out;
 }
 
+// ── The Charlotte startup scene ──────────────────────────────
+// Stories about Charlotte's startups in general ("35 startups pitch investors at a
+// Charlotte fintech conference") name no single directory company, so the company
+// searches never find them. A few broad searches (config.scene.queries) collect
+// them, and a headline counts when it names a Charlotte-area place AND a startup
+// topic. They are filed under one stand-in name (config.scene.name), which the
+// page shows in the Ecosystem view.
+
+function sceneRegexes(scene) {
+  const words = list => new RegExp('\\b(' + (list || []).join('|') + ')\\b', 'i');
+  return {
+    places: words((scene.places || []).map(escapeRegex)),
+    topics: words(scene.topics || []),
+    exclude: (scene.excludeTitle || []).length ? words(scene.excludeTitle) : null
+  };
+}
+
+// Why a headline is about the Charlotte startup scene, or '' when it isn't.
+function sceneMatch(title, scene) {
+  if (!scene || !title) return '';
+  const re = sceneRegexes(scene);
+  const place = localityInTitle(title) ? 'Charlotte' : ((re.places.exec(title) || [])[1] || '');
+  if (!place) return '';
+  const topic = (re.topics.exec(title) || [])[1];
+  if (!topic) return '';
+  if (re.exclude && re.exclude.test(title)) return '';
+  return 'place:' + place.toLowerCase() + ',topic:' + topic.toLowerCase();
+}
+
+function sceneQueries(config, now) {
+  const scene = config.scene;
+  if (!scene || !scene.name) return [];
+  const after = new Date((now || Date.now()) - (scene.days || 30) * 86400000).toISOString().slice(0, 10);
+  return (scene.queries || []).map(q => q + ' after:' + after);
+}
+
+// Headlines (from the scene searches or a local feed) that pass sceneMatch.
+function scoreScene(items, config, now) {
+  const scene = config.scene;
+  if (!scene || !scene.name) return [];
+  const cutoff = new Date((now || Date.now()) - config.windowDays * 86400000).toISOString();
+  const out = [];
+  (items || []).forEach(it => {
+    if (!it || it.published < cutoff) return;
+    if (sourceMatches(it, config.junkSources || [])) return;
+    if ((config.junkTitlePatterns || []).some(p => new RegExp(p, 'i').test(it.title))) return;
+    const why = sceneMatch(it.title, scene);
+    if (!why) return;
+    out.push({ company: scene.name, score: scene.score || 70, why: ['scene'].concat(why.split(',')),
+      localPublisher: !!it.localPublisher || sourceMatches(it, config.localPublishers || []) ||
+        (config.localPublishers || []).some(d => { const h = hostOf(it.url); return h === d || h.endsWith('.' + d); }),
+      title: it.title, url: it.url, source: it.source, sourceUrl: it.sourceUrl, published: it.published });
+  });
+  return out;
+}
+
+// A scene story that is also filed under a directory startup belongs to that
+// startup (the Startups view), so it loses the scene tag; one filed under an
+// ecosystem organisation keeps both.
+function settleScene(articles, sceneName, startupNames) {
+  if (!sceneName) return articles;
+  const startups = new Set(startupNames || []);
+  return articles.map(a => {
+    const companies = a.companies || [a.company];
+    if (companies.indexOf(sceneName) === -1 || !companies.some(c => startups.has(c))) return a;
+    const rest = companies.filter(c => c !== sceneName);
+    return Object.assign({}, a, { company: a.company === sceneName ? rest[0] : a.company, companies: rest });
+  });
+}
+
 // Stories added by hand (data/pulse-overrides.json "add"): always shown, filed under the
-// company named, kept until they age out like any other story. Each needs company, url,
-// title and published (YYYY-MM-DD); source is taken from localFeeds or the link's site.
+// company named, kept until they age out like any other story. Each needs url, title and
+// published (YYYY-MM-DD); company is a directory name, or left out for a story about the
+// Charlotte startup scene in general (config.scene.name). source is taken from localFeeds
+// or the link's site.
 function manualArticles(overrides, config, companies) {
-  const known = new Set(companies || []);
+  const sceneName = config.scene && config.scene.name;
+  const known = new Set((companies || []).concat(sceneName ? [sceneName] : []));
   const out = [];
   ((overrides && overrides.add) || []).forEach(a => {
+    if (a && !a.company && sceneName) a = Object.assign({}, a, { company: sceneName });
     if (!a || !a.company || !a.url || !a.title || !a.published || isNaN(Date.parse(a.published))) return;
     const host = hostOf(a.url);
     const feed = (config.localFeeds || []).find(f => hostOf(f.site || f.url) === host);
@@ -847,8 +921,19 @@ function manualArticles(overrides, config, companies) {
   return out;
 }
 
+// Approved community stories (data/submissions.json "stories") in the shape of hand-added
+// ones. The company is matched to the directory ignoring case; a story whose company is
+// blank or not in the directory is filed under the Charlotte startup scene.
+function submittedStories(subs, companies) {
+  const byLower = new Map((companies || []).map(c => [c.toLowerCase(), c]));
+  return ((subs && subs.stories) || []).filter(s => s && s.url && s.title && s.date).map(s => {
+    const name = byLower.get(String(s.company || '').trim().toLowerCase());
+    return Object.assign({ url: s.url, title: s.title, published: s.date }, name ? { company: name } : {});
+  });
+}
+
 module.exports = {
-  manualArticles,
+  manualArticles, submittedStories, sceneMatch, sceneQueries, scoreScene, settleScene,
   htmlToText, parseFeed, discoverFeedUrl, splitSentences, findInStory, scoreStory, scoreFeedItems,
   escapeRegex, decodeEntities, normalizeTitle, titleSimilarity, hostOf, canonicalUrl,
   parseCSV, parseRSS, cleanTitle,

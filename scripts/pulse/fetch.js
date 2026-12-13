@@ -2,7 +2,8 @@
 // ============================================================
 // CLTStartups — Pulse feed runner.
 // Reads the company directory, searches Google News several ways
-// per company, reads local newsletters' own feeds (config.localFeeds),
+// per company, runs a few broad searches for the Charlotte startup
+// scene (config.scene), reads local newsletters' own feeds (config.localFeeds),
 // scores the results (lib.js) and writes data/pulse.json.
 //
 //   node scripts/pulse/fetch.js                 normal run
@@ -23,6 +24,8 @@ const lib = require('./lib.js');
 const ROOT = path.resolve(__dirname, '..', '..');
 let OUT_FILE = path.join(ROOT, 'data', 'pulse.json');
 const OVERRIDES_FILE = path.join(ROOT, 'data', 'pulse-overrides.json');
+// Stories sent in with the Submit form and approved by hand (scripts/submissions/).
+const SUBMISSIONS_FILE = path.join(ROOT, 'data', 'submissions.json');
 const ALGORITHM = 'evidence-1';
 
 function args() {
@@ -133,6 +136,16 @@ async function main() {
       'named ' + String(r.scored.length).padStart(3) + '  shown ' + String(shown.length).padStart(3));
   }
 
+  // The Charlotte startup scene: broad searches, kept when the headline names a
+  // Charlotte-area place and a startup topic (see lib.js, "The Charlotte startup scene").
+  const sceneName = config.scene && config.scene.name;
+  const sceneFound = [];
+  for (const q of (opt.feedsOnly || opt.only ? [] : lib.sceneQueries(config, now))) {
+    const articles = await search(q);
+    if (articles === null) continue;
+    lib.scoreScene(articles, config, now).forEach(a => { scored.push(a); sceneFound.push(a); });
+  }
+
   // Local newsletters, read from their own feeds (see lib.js, "Local newsletter feeds").
   const distinct = {};
   stats.forEach(s => { distinct[s.name] = s.distinctiveness; });
@@ -147,6 +160,11 @@ async function main() {
       lib.scoreFeedItems(items, profiles, distinct, config, now).forEach(a => {
         scored.push(a);
         fs_.matched.push(a);
+      });
+      lib.scoreScene(items, config, now).forEach(a => {
+        scored.push(a);
+        fs_.matched.push(a);
+        sceneFound.push(a);
       });
     } catch (e) {
       fs_.error = e.message;
@@ -164,16 +182,27 @@ async function main() {
   }
 
   lib.manualArticles(overrides, config, allNames).forEach(a => scored.push(a));
-  const fresh = lib.applyOverrides(lib.mergeArticles(scored, config), overrides);
+  const community = lib.submittedStories(readJson(SUBMISSIONS_FILE, {}), allNames);
+  lib.manualArticles({ add: community }, config, allNames).forEach(a => scored.push(Object.assign(a, { why: ['community'] })));
+  if (community.length) console.log(community.length + ' approved community stor' + (community.length === 1 ? 'y' : 'ies') + ' from data/submissions.json');
+  const startupNames = allProfiles.filter(p => !p.isEcosystem).map(p => p.name);
+  const fresh = lib.settleScene(lib.applyOverrides(lib.mergeArticles(scored, config), overrides), sceneName, startupNames);
   const previousFile = readJson(OUT_FILE, null);
   // A change of algorithm re-judges everything; otherwise keep stories Google no longer returns.
   let previous = previousFile && previousFile.algorithm === ALGORITHM ? previousFile.articles : [];
   previous = lib.applyOverrides(lib.renameCompanies(previous, config), overrides);
   // Stored stories survive a run that did not return them (Google samples its
   // results, and a company's searches can fail), until they age out.
-  const merged = lib.mergeWithPrevious(fresh, previous, allNames, config, now).map(lib.toOutput);
+  const merged = lib.mergeWithPrevious(fresh, previous, allNames.concat(sceneName ? [sceneName] : []), config, now).map(lib.toOutput);
 
-  const report = buildReport(stats, merged, config, { requests, failed, incomplete: Array.from(incomplete), feeds: feedStats });
+  const report = buildReport(stats, merged, config, { requests, failed, incomplete: Array.from(incomplete), feeds: feedStats, scene: sceneFound });
+  if (sceneFound.length) {
+    console.log('\n' + (sceneName || 'Scene') + ':');
+    const logged = new Set();
+    sceneFound.slice().sort((a, b) => b.published < a.published ? -1 : 1)
+      .filter(a => !logged.has(a.title) && logged.add(a.title))
+      .forEach(a => console.log('    ' + a.published.slice(0, 10) + '  ' + a.title + '  (' + a.source + ')'));
+  }
   if (opt.report) fs.writeFileSync(opt.report, report);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
 
@@ -193,6 +222,7 @@ async function main() {
     generated: new Date(now).toISOString(),
     algorithm: ALGORITHM,
     show_score: config.showScore,
+    scene: sceneName || undefined,
     articles: merged
   }, null, 1) + '\n');
   console.log('Wrote ' + path.relative(ROOT, OUT_FILE));
@@ -221,6 +251,15 @@ function buildReport(stats, merged, config, run) {
       f.matched.slice().sort((a, b) => b.score - a.score).slice(0, 15).forEach(a => {
         L.push('  - ' + a.score + ' · **' + a.company + '** · ' + a.title + ' _(' + a.why.join(', ') + ')_');
       });
+    });
+  }
+  if (run.scene && run.scene.length) {
+    const seen = new Set();
+    L.push('', '### ' + ((config.scene && config.scene.name) || 'Charlotte startup scene'), '');
+    run.scene.slice().sort((a, b) => b.published < a.published ? -1 : 1).forEach(a => {
+      if (seen.has(a.title)) return;
+      seen.add(a.title);
+      L.push('- ' + a.published.slice(0, 10) + ' · ' + a.title + ' _(' + a.source + '; ' + a.why.slice(1).join(', ') + ')_');
     });
   }
   const near = [];

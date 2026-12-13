@@ -19,6 +19,7 @@ on:
     paths:
       - 'scripts/pulse/**'
       - 'data/pulse-overrides.json'
+      - 'data/submissions.json'
       - '.github/workflows/pulse.yml'
   pull_request:
     paths:

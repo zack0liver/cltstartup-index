@@ -63,6 +63,42 @@ is noted in the run summary and doesn't stop the run; stories already stored sta
 posts may carry only their opening in the feed. To add an outlet, add a line to `localFeeds`
 and its domain to `localPublishers` and `charlottePublishers`.
 
+## The Charlotte startup scene
+
+Some stories are about Charlotte's startups in general, not one directory company ("Charlotte
+fintech conference sells out again as 35 startups pitch investors from other markets"). A few
+broad searches (`scene.queries` in `config.json`, over the last `scene.days` days) collect
+them, and the local newsletters' headlines are checked too. A headline counts when it names:
+
+- Charlotte (the same test as everywhere else, so "Charlotte MacInnes" doesn't count) or a
+  nearby town in `scene.places`, and
+- a startup topic in `scene.topics`: startup, venture capital, accelerator, incubator,
+  entrepreneurship, seed round, angel investors, innovation district, and so on. "Founder" and
+  "entrepreneur" are left out on purpose: they mostly bring restaurant and personal stories.
+
+Headlines with a word from `scene.excludeTitle` (restaurant, bakery, chef…) are dropped.
+Matching stories are shown at `scene.score` under one name, "Charlotte startup scene", which the
+Pulse page puts in the Ecosystem view with its own filter button. A story that is also filed
+under a directory startup stays with that startup only; one filed under an ecosystem
+organisation (RevTech Labs, NC IDEA…) is tagged with both. The run summary lists what the scene
+searches found.
+
+## Adding a story by hand
+
+For a story the searches miss, add it to `add` in `data/pulse-overrides.json` (edit the file on
+GitHub and commit to `main`; the Pulse build runs on every change and twice a day):
+
+```json
+{ "company": "FastBreak.ai", "url": "https://…", "title": "Headline as published", "published": "2026-12-04" }
+```
+
+- `company`: the name exactly as in the directory, or leave it out for a story about the
+  Charlotte startup scene in general. `companies` (a list) files it under more than one.
+- `source` is optional: it comes from `localFeeds` or the link's site.
+
+A hand-added story scores 100, so it is always shown until it is older than the 365-day window.
+To remove a story, put its link in `excludeUrls`.
+
 ## Tuning
 
 Per-company settings live in **`scripts/pulse/config.json`** under `companies`,
@@ -92,9 +128,7 @@ Also in the repo:
 
 - `data/pulse-overrides.json` — `excludeUrls` / `excludeTitles` to remove a
   specific story for good; `add` to always show a story the search misses
-  (company as named in the directory, url, title, published date). A
-  hand-added story scores 100, so it shows until it is older than the
-  365-day window.
+  (see "Adding a story by hand").
 - The rest of `config.json` — weights, the display score, Charlotte outlets,
   junk sources and headline patterns.
 
