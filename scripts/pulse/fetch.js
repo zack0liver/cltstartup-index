@@ -12,6 +12,7 @@
 //   node scripts/pulse/fetch.js --cache-dir d   reuse saved search results (development)
 //   node scripts/pulse/fetch.js --report f.md   also write the run report to a file
 //   node scripts/pulse/fetch.js --out f.json    write the feed somewhere else
+//   node scripts/pulse/fetch.js --feeds-only    read only the local newsletters, write nothing (a preview)
 // ============================================================
 'use strict';
 const fs = require('fs');
@@ -28,6 +29,7 @@ function args() {
   const a = process.argv.slice(2), o = {};
   for (let i = 0; i < a.length; i++) {
     if (a[i] === '--dry-run') o.dryRun = true;
+    else if (a[i] === '--feeds-only') { o.feedsOnly = true; o.dryRun = true; }
     else if (a[i].startsWith('--')) o[a[i].slice(2)] = a[++i];
   }
   return o;
@@ -105,7 +107,8 @@ async function main() {
   }
 
   const scored = [], stats = [], incomplete = new Set();
-  for (const profile of profiles) {
+  // --feeds-only skips Google; unmarked names then count as moderately distinctive (0.35).
+  for (const profile of (opt.feedsOnly ? [] : profiles)) {
     const results = [];
     for (const query of lib.buildQueries(profile, config, now)) {
       const articles = await search(query.q);
