@@ -475,10 +475,15 @@
             { name: 'Hubs & universities', test: /pearl|universit|center|hub@|house|campus/i },
             { name: 'Community, events & media', test: /./ }
         ];
-        const ecoGroupOf = r => ECO_GROUPS.find(g => g.test.test(r.title)).name;
+        // The Sheet's ecosystem_type column decides; a row without one is placed by its name.
+        const ecoGroupOf = r => (ECO_GROUPS.find(g => g.name.toLowerCase() === (r.ecosystem_type || '').trim().toLowerCase()) ||
+                                 ECO_GROUPS.find(g => g.test.test(r.title))).name;
         const isDesktop = () => window.matchMedia('(min-width: 1024px)').matches;
         const effectiveView = () => isDesktop() ? currentView : 'list';
-        const logoUrl = r => (r.logo && r.logo.trim()) ? r.logo : (r.link ? 'https://logo.clearbit.com/' + r.link.replace(/^https?:\/\//, '').split('/')[0] : '');
+        // Logos saved in the repo (scripts/logos, data/logos.json) first; else the Sheet's link.
+        let localLogos = {};
+        const logoUrl = r => (localLogos[r.title.toLowerCase()] || {}).file ||
+            ((r.logo && r.logo.trim()) ? r.logo : (r.link ? 'https://logo.clearbit.com/' + r.link.replace(/^https?:\/\//, '').split('/')[0] : ''));
         const matchesQuery = r => !searchQuery || r.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                                   (r.description || '').toLowerCase().includes(searchQuery.toLowerCase());
 
@@ -621,10 +626,12 @@
             try {
                 // Open roles per company from the Careers feed, for the "Hiring" badge. Optional:
                 // the directory renders the same without it.
-                const [response, jobs] = await Promise.all([
+                const [response, jobs, logos] = await Promise.all([
                     fetch(`${SHEET_CSV_URL}&t=${Date.now()}`),
-                    fetch('data/jobs.json?t=' + Date.now()).then(r => r.ok ? r.json() : {}).catch(() => ({}))
+                    fetch('data/jobs.json?t=' + Date.now()).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+                    fetch('data/logos.json?t=' + Date.now()).then(r => r.ok ? r.json() : {}).catch(() => ({}))
                 ]);
+                localLogos = logos.logos || {};
                 hiring = {};
                 (jobs.jobs || []).forEach(j => { const k = (j.company || '').toLowerCase(); hiring[k] = (hiring[k] || 0) + 1; });
                 const csvData = await response.text();
@@ -827,8 +834,7 @@
 
         // One directory card (the grid, and the map's pop-up).
         function cardHTML(r) {
-                const domainStr = r.link ? r.link.replace(/^https?:\/\//, '').split('/')[0] : '';
-                const finalLogoUrl = (r.logo && r.logo.trim()) ? r.logo : `https://logo.clearbit.com/${domainStr}`;
+                const finalLogoUrl = logoUrl(r);
                 const catColor = getCatColor(r.category);
 
                 const locationBadge = r.location ? `

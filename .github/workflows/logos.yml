@@ -1,0 +1,64 @@
+name: Directory logos
+
+# Saves every directory logo into the repo (assets/logos/, listed in data/logos.json)
+# so the directory and market map no longer depend on links to other sites that
+# can break. Runs weekly and on demand; a new company's logo arrives on the next
+# run, and until then the page uses the Sheet's link. On a pull request it runs
+# the tests and a dry run and writes nothing.
+
+on:
+  schedule:
+    - cron: '27 11 * * 1'         # Mondays
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/logos/**'
+      - '.github/workflows/logos.yml'
+  pull_request:
+    paths:
+      - 'scripts/logos/**'
+      - '.github/workflows/logos.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: directory-logos
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: Unit tests
+        run: node --test scripts/logos/test.js
+
+      - name: Dry run (pull requests)
+        if: github.event_name == 'pull_request'
+        run: node scripts/logos/fetch.js --dry-run
+
+      - name: Download the logos
+        if: github.event_name != 'pull_request'
+        run: node scripts/logos/fetch.js
+
+      - name: Commit the logos if they changed
+        if: github.event_name != 'pull_request'
+        run: |
+          if [ -z "$(git status --porcelain assets/logos data/logos.json)" ]; then
+            echo "Logos unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets/logos data/logos.json
+          git commit -m "Update directory logos"
+          git pull --rebase
+          git push
