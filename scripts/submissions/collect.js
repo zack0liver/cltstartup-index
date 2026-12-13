@@ -55,8 +55,19 @@ async function approvedIssues(opt) {
   return out;
 }
 
+// Creates any of config.labelSet the inbox doesn't have yet (so "approved" can be picked in the issue page).
+async function ensureLabels() {
+  const have = new Set((await gh('GET', '/repos/' + config.repo + '/labels?per_page=100')).map(l => l.name.toLowerCase()));
+  for (const [name, color, description] of config.labelSet || []) {
+    if (have.has(name.toLowerCase())) continue;
+    await gh('POST', '/repos/' + config.repo + '/labels', { name, color, description });
+    console.log('created label ' + name);
+  }
+}
+
 async function collect(opt) {
   const today = new Date().toISOString().slice(0, 10);
+  if (!opt.issues && !opt.dryrun) await ensureLabels();
   const issues = await approvedIssues(opt);
   const published = [], failed = [];
   issues.forEach(issue => {

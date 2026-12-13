@@ -39,17 +39,19 @@ hour across everyone.
 
 ## Setting it up (once)
 
-1. **Inbox repository.** A private repository named as in `config.json`, with the labels
-   `story`, `job`, `funding`, `pending`, `approved`, `published` and `needs-fix`.
-2. **Token.** GitHub → Settings → Developer settings → Fine-grained tokens. Repository access:
-   only the inbox repository. Permissions: Issues → Read and write. Nothing else.
-3. **Relay.** Follow the steps at the top of `apps-script.gs`: a new Apps Script project, the
-   token in its Script Properties, deployed as a web app. Put its `/exec` address in
+1. **Inbox repository.** On GitHub, New repository: the name in `config.json`
+   (`cltstartup-submissions`), **Private**, nothing else needed.
+2. **Token.** GitHub → Settings → Developer settings → Fine-grained tokens → Generate. Repository
+   access: only the inbox repository. Permissions: Issues → Read and write. Nothing else.
+3. **Publishing job.** Add the token to this repository as the Actions secret
+   `SUBMISSIONS_TOKEN` (Settings → Secrets and variables → Actions), then run the "Community
+   submissions" workflow once by hand (Actions → Community submissions → Run workflow). It
+   creates the inbox labels (`config.json` "labelSet") and finds nothing to publish yet.
+   Without the secret the workflow only runs its tests.
+4. **Relay.** Follow the steps at the top of `apps-script.gs`: a new Apps Script project, the
+   same token in its Script Properties, deployed as a web app. Put its `/exec` address in
    `SUBMIT_URL` in `assets/submit.js`. Until then the forms open but say submissions aren't
    open yet.
-4. **Publishing job.** Add the same token to this repository as the Actions secret
-   `SUBMISSIONS_TOKEN` (Settings → Secrets and variables → Actions). Without it the workflow
-   only runs its tests.
 
 When the directory moves to GitHub, its "Submit a Startup" form can use the same inbox.
 
