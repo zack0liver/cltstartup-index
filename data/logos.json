@@ -1,6 +1,18 @@
 {
- "generated": "2026-12-13T04:21:54.339Z",
+ "generated": "2026-12-13T04:26:33.221Z",
  "logos": {
+  "24hrpr": {
+   "file": "assets/logos/24hrpr.png",
+   "source": "https://www.google.com/s2/favicons?domain=24hrpr.com&sz=128"
+  },
+  "aiwyn": {
+   "file": "assets/logos/aiwyn.png",
+   "source": "https://www.aiwyn.ai/wp-content/uploads/2025/07/aiwyn-team-1.png"
+  },
+  "amissa": {
+   "file": "assets/logos/amissa.png",
+   "source": "https://www.google.com/s2/favicons?domain=amissa.com&sz=128"
+  },
   "avidxchange": {
    "file": "assets/logos/avidxchange.webp",
    "source": "https://images.crunchbase.com/image/upload/c_pad,f_auto,q_auto:eco,dpr_1/2911e5a763374e59bcbb99fa0682089f?ik-sanitizeSvg=true"
@@ -8,6 +20,10 @@
   "bartoptv": {
    "file": "assets/logos/bartoptv.jpg",
    "source": "https://media.licdn.com/dms/image/v2/D4E0BAQHoXop5zmx0RQ/company-logo_200_200/B4EZex8b_fHgAM-/0/1751037100322/waevtechnologies_logo?e=2147483647&v=beta&t=Puchsw_PUS38I_4oZ54j-zdHs4Zq33z6_TMk96_gHbQ"
+  },
+  "batteryxchange": {
+   "file": "assets/logos/batteryxchange.png",
+   "source": "https://www.batteryxchange.co/favicon.ico"
   },
   "botsi": {
    "file": "assets/logos/botsi.webp",
@@ -17,9 +33,21 @@
    "file": "assets/logos/botsplash.png",
    "source": "https://cdn.prod.website-files.com/634da4a9e528a855732297db/66bf8d52b161c028893e5c4a_stacked-logo-with-name-blue.png"
   },
+  "build-a-bookie": {
+   "file": "assets/logos/build-a-bookie.jpg",
+   "source": "https://www.google.com/s2/favicons?domain=build-a-bookie.com&sz=128"
+  },
   "carolina fintech hub": {
    "file": "assets/logos/carolina-fintech-hub.jpg",
    "source": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeiXCEx1Cup3FJmMT7vJ88PgAGmEusRcIWxEASSWaFif9GiEttIHo5cwTK&s=10"
+  },
+  "charlotte angel fund": {
+   "file": "assets/logos/charlotte-angel-fund.webp",
+   "source": "https://slopesoftware.com/wp-content/uploads/2023/07/Charlotte-Dark-1024x1024.png"
+  },
+  "charlotte fund": {
+   "file": "assets/logos/charlotte-fund.png",
+   "source": "https://www.google.com/s2/favicons?domain=charlottefund.com&sz=128"
   },
   "civiceye": {
    "file": "assets/logos/civiceye.webp",
@@ -33,6 +61,10 @@
    "file": "assets/logos/craftwork.png",
    "source": "https://craftwork.com/logo.png"
   },
+  "creativeco capital": {
+   "file": "assets/logos/creativeco-capital.jpg",
+   "source": "https://www.capboard.io/cms/assets/investor_listing/1249.png"
+  },
   "defiance ventures": {
    "file": "assets/logos/defiance-ventures.jpg",
    "source": "https://media.licdn.com/dms/image/v2/C4E0BAQF8l9QgpzR5Wg/company-logo_200_200/company-logo_200_200/0/1630597326589/defiance_ventures_logo?e=2147483647&v=beta&t=9f3QEKC0Jowirej_an2x589zIKzHrKZto5KdlltppIA"
@@ -44,6 +76,10 @@
   "dinkr": {
    "file": "assets/logos/dinkr.webp",
    "source": "https://images.squarespace-cdn.com/content/v1/66d87e71e7e6894ae8045240/c5064a1b-fcb9-4484-ab5f-07a3981a3641/app+icon.png"
+  },
+  "dualboot partners": {
+   "file": "assets/logos/dualboot-partners.jpg",
+   "source": "https://mms.businesswire.com/media/20250605614084/en/2490593/4/RGB_DBP_LOGO_VERTICAL.jpg"
   },
   "ekos": {
    "file": "assets/logos/ekos.jpg",
@@ -57,13 +93,45 @@
    "file": "assets/logos/field-materials.jpg",
    "source": "https://media.licdn.com/dms/image/v2/C560BAQFQ9xysqaiG3A/company-logo_200_200/company-logo_200_200/0/1643334529548/fieldmaterials_logo?e=2147483647&v=beta&t=C0bjL-EhWRF85GlGoAj4OsvQzohzApfepzE3Nx1-m50"
   },
+  "finzly": {
+   "file": "assets/logos/finzly.png",
+   "source": "https://www.google.com/s2/favicons?domain=finzly.com&sz=128"
+  },
+  "fixxr": {
+   "file": "assets/logos/fixxr.png",
+   "source": "https://www.google.com/s2/favicons?domain=apps.apple.com&sz=128"
+  },
+  "flightsuite.ai": {
+   "file": "assets/logos/flightsuite-ai.png",
+   "source": "https://assets.cdn.filesafe.space/U8wIM81zyIiw8xkuz2MS/media/67f76347c220401f3efae1aa.png"
+  },
+  "franzy": {
+   "file": "assets/logos/franzy.png",
+   "source": "https://www.google.com/s2/favicons?domain=franzy.com&sz=128"
+  },
+  "frontier growth": {
+   "file": "assets/logos/frontier-growth.png",
+   "source": "https://www.google.com/s2/favicons?domain=frontiergrowth.com&sz=128"
+  },
   "gbeta charlotte": {
    "file": "assets/logos/gbeta-charlotte.jpg",
    "source": "https://media.licdn.com/dms/image/v2/C560BAQH_KE70gN9jKg/company-logo_200_200/company-logo_200_200/0/1657306705736/gener8tor_logo?e=2147483647&v=beta&t=2a8i3B1U7T_N6-OPidvtbxNkXdfjbTO-wGO2Lns4N-w"
   },
+  "graphene integrations": {
+   "file": "assets/logos/graphene-integrations.png",
+   "source": "https://www.google.com/s2/favicons?domain=grapheneintegrations.com&sz=128"
+  },
+  "grepbeat": {
+   "file": "assets/logos/grepbeat.png",
+   "source": "https://www.google.com/s2/favicons?domain=grepbeat.com&sz=128"
+  },
   "innovate charlotte": {
    "file": "assets/logos/innovate-charlotte.png",
    "source": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3YrHNl_751WK07CGFLDQLmN2zEbt6Dk4hwjg9admKLErux_TzyGI6NGbE&s=10"
+  },
+  "joules accelerator": {
+   "file": "assets/logos/joules-accelerator.webp",
+   "source": "https://cdn.asp.events/CLIENT_CL_US_323E7AA7_5056_B733_8303D39C538813E0/sites/DTECH_2027/media/libraries/initiate-partners/Joules-Accelerator-Stacked-Logo-Dark-Lettering.png/fit-in/450x9999/filters:no_upscale()"
   },
   "launchclt": {
    "file": "assets/logos/launchclt.jpg",
@@ -73,9 +141,17 @@
    "file": "assets/logos/laundry2u-laundrolabs.jpg",
    "source": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYl4jCUHIhpH9_nrUoSUxP08m-GwGjZ1wGbQ&s"
   },
+  "leantaas": {
+   "file": "assets/logos/leantaas.png",
+   "source": "https://leantaas.com/wp-content/uploads/2023/10/imageedit_2_4674615650.png"
+  },
   "linxy": {
    "file": "assets/logos/linxy.jpg",
    "source": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5MRkiHXAz4gJ7Q6reazUeQbpTzjHoDWhQRQ&s"
+  },
+  "ls adaptive": {
+   "file": "assets/logos/ls-adaptive.png",
+   "source": "https://www.google.com/s2/favicons?domain=lsadaptive.com&sz=128"
   },
   "lucid bots": {
    "file": "assets/logos/lucid-bots.png",
@@ -84,6 +160,18 @@
   "monetary": {
    "file": "assets/logos/monetary.jpg",
    "source": "https://media.licdn.com/dms/image/v2/C560BAQFsJ-5vTraZAg/company-logo_200_200/company-logo_200_200/0/1654637493056/debtbook_logo?e=2147483647&v=beta&t=A_L7WFElWbpDS2Nj7CUCdSFC1LdNLImZv2rUrr8AV1c"
+  },
+  "msg2ai": {
+   "file": "assets/logos/msg2ai.png",
+   "source": "https://www.msg2ai.xyz/logo-msg2ai.png"
+  },
+  "nc idea": {
+   "file": "assets/logos/nc-idea.png",
+   "source": "https://www.google.com/s2/favicons?domain=ncidea.org&sz=128"
+  },
+  "nextglass": {
+   "file": "assets/logos/nextglass.jpg",
+   "source": "https://cdn.theorg.com/7e1c23f2-5fbf-4607-856f-dda4878b4ff7_thumb.jpg"
   },
   "old well labs": {
    "file": "assets/logos/old-well-labs.jpg",
@@ -105,6 +193,10 @@
    "file": "assets/logos/pet-screening.png",
    "source": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJOaVdiwvcYVuTIbJZ0LANypAotd3RM4rVWw&s"
   },
+  "petfolk": {
+   "file": "assets/logos/petfolk.png",
+   "source": "https://www.google.com/s2/favicons?domain=petfolk.com&sz=128"
+  },
   "phoozy": {
    "file": "assets/logos/phoozy.jpg",
    "source": "https://attachments.gorgias.help/cdn-cgi/image/quality=100,width=3840/https://attachments.gorgias.help/uploads.gorgias.io/z8QbV2P8ko2ogePy/phoozy-73de99da-8c10-478a-8188-2413980b7b0c.jpg"
@@ -112,6 +204,26 @@
   "pitchbreakfast": {
    "file": "assets/logos/pitchbreakfast.jpg",
    "source": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0bUj798OxfaG70ri8YzuQ5rHVGXMjBXBuEJHzEwt9F_rg0d_KnVbmXxXV&s=10"
+  },
+  "polymer": {
+   "file": "assets/logos/polymer.ico",
+   "source": "https://polymer.co/favicon.ico"
+  },
+  "rabbu": {
+   "file": "assets/logos/rabbu.png",
+   "source": "https://cdn-1.webcatalog.io/catalog/rabbu/rabbu-icon-filled.png?v=1730894507349"
+  },
+  "rebel": {
+   "file": "assets/logos/rebel.png",
+   "source": "https://www.google.com/s2/favicons?domain=fromrebel.com&sz=128"
+  },
+  "rentready": {
+   "file": "assets/logos/rentready.ico",
+   "source": "https://www.rentready.com/favicon.ico"
+  },
+  "revtech labs": {
+   "file": "assets/logos/revtech-labs.png",
+   "source": "https://www.revtechlabs.co/favicon.ico"
   },
   "roam ai": {
    "file": "assets/logos/roam-ai.webp",
@@ -121,13 +233,29 @@
    "file": "assets/logos/roboleanx.webp",
    "source": "https://images.squarespace-cdn.com/content/v1/68d99f6fb85e847b93040396/73d7bcd2-bbdb-43b2-9949-9b4e7e4bae5c/RoboLeanX_Logo_AI_Computer_Vision_Robotics.png"
   },
+  "rolara": {
+   "file": "assets/logos/rolara.svg",
+   "source": "https://rolarasport.com/cdn/shop/files/logo_-_black.svg?v=1722584466&width=220"
+  },
   "ryse": {
    "file": "assets/logos/ryse.webp",
    "source": "https://images.squarespace-cdn.com/content/v1/6699659ccb9ddc59b971a825/3f9c8428-e0e6-4645-b019-d772c7aa99c1/Ryse.png?format=1500w"
   },
+  "setsale": {
+   "file": "assets/logos/setsale.jpg",
+   "source": "https://www.google.com/s2/favicons?domain=setsale.ai&sz=128"
+  },
+  "sevii": {
+   "file": "assets/logos/sevii.png",
+   "source": "https://www.google.com/s2/favicons?domain=sevii.com&sz=128"
+  },
   "siftwell analytics": {
    "file": "assets/logos/siftwell-analytics.jpg",
    "source": "https://media.licdn.com/dms/image/v2/D4D0BAQF1qZImYGM8Bg/company-logo_200_200/company-logo_200_200/0/1714660696274/siftwell_logo?e=2147483647&v=beta&t=j5zBM2Jmlr6_uXy66vq2hS1UMVzLnzOAFFysXsbnEoo"
+  },
+  "skillpop": {
+   "file": "assets/logos/skillpop.ico",
+   "source": "https://www.skillpop.com/favicon.ico"
   },
   "skiptown": {
    "file": "assets/logos/skiptown.png",
@@ -157,6 +285,30 @@
    "file": "assets/logos/tada-ai.jpg",
    "source": "https://media.licdn.com/dms/image/v2/D4E0BAQEx_yy47HmkHA/company-logo_200_200/B4EZuaTGKdHUAI-/0/1767820256225/tadaai_logo?e=2147483647&v=beta&t=TXvHr3Bcm6bnc3dbzYQL5M3b-l1tRxKWMutUp8q6FUo"
   },
+  "the hurt hub@davidson": {
+   "file": "assets/logos/the-hurt-hub-davidson.png",
+   "source": "https://www.google.com/s2/favicons?domain=hurthub.davidson.edu&sz=128"
+  },
+  "the pearl": {
+   "file": "assets/logos/the-pearl.jpg",
+   "source": "https://pbs.twimg.com/profile_images/1499369258589073415/PpCOoja-_400x400.jpg"
+  },
+  "tinymoney": {
+   "file": "assets/logos/tinymoney.ico",
+   "source": "https://tinymoney.com/favicon.ico"
+  },
+  "topbins": {
+   "file": "assets/logos/topbins.png",
+   "source": "https://www.topbin90.com/favicon.ico"
+  },
+  "tradier": {
+   "file": "assets/logos/tradier.ico",
+   "source": "https://www.tradier.com/favicon.ico"
+  },
+  "ubora thrive ai": {
+   "file": "assets/logos/ubora-thrive-ai.png",
+   "source": "https://www.google.com/s2/favicons?domain=uborathrive.ai&sz=128"
+  },
   "unc charlotte center for entrepreneurship and innovation": {
    "file": "assets/logos/unc-charlotte-center-for-entrepreneurship-and-innovation.jpg",
    "source": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdmyJPrykNQaKcKXkaP2oKofcNaN7pYAJgtV4jQ9FONJLZpQzq66F-IPA&s=10"
@@ -168,6 +320,14 @@
   "wayhaven": {
    "file": "assets/logos/wayhaven.jpg",
    "source": "https://media.licdn.com/dms/image/v2/D4D0BAQGAsEhzEtf44A/company-logo_200_200/company-logo_200_200/0/1701962115425/wayhaven_logo?e=2147483647&v=beta&t=jpA4LCTBoMrzFYntLXUfRKP_FJbdERNpl27RoffAWFY"
+  },
+  "wheelprice": {
+   "file": "assets/logos/wheelprice.png",
+   "source": "https://www.google.com/s2/favicons?domain=wheelprice.com&sz=128"
+  },
+  "whip around": {
+   "file": "assets/logos/whip-around.png",
+   "source": "https://www.google.com/s2/favicons?domain=whiparound.com&sz=128"
   },
   "zinnia": {
    "file": "assets/logos/zinnia.jpg",
