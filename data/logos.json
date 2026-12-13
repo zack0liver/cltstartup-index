@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T05:16:08.745Z",
+ "generated": "2026-12-13T05:18:40.460Z",
  "logos": {
   "24hrpr": {
    "file": "assets/logos/24hrpr.png",
@@ -105,9 +105,17 @@
    "file": "assets/logos/flightsuite-ai.png",
    "source": "https://assets.cdn.filesafe.space/U8wIM81zyIiw8xkuz2MS/media/67f76347c220401f3efae1aa.png"
   },
+  "fortified insight": {
+   "file": "assets/logos/fortified-insight.png",
+   "source": "https://www.google.com/s2/favicons?domain=fortifiedinsight.com&sz=128"
+  },
   "franzy": {
    "file": "assets/logos/franzy.png",
    "source": "https://www.google.com/s2/favicons?domain=franzy.com&sz=128"
+  },
+  "frenos": {
+   "file": "assets/logos/frenos.png",
+   "source": "https://www.google.com/s2/favicons?domain=frenos.io&sz=128"
   },
   "frontier growth": {
    "file": "assets/logos/frontier-growth.png",
@@ -124,6 +132,10 @@
   "grepbeat": {
    "file": "assets/logos/grepbeat.png",
    "source": "https://www.google.com/s2/favicons?domain=grepbeat.com&sz=128"
+  },
+  "infinant": {
+   "file": "assets/logos/infinant.png",
+   "source": "https://www.google.com/s2/favicons?domain=infinant.com&sz=128"
   },
   "innovate charlotte": {
    "file": "assets/logos/innovate-charlotte.png",
@@ -142,8 +154,12 @@
    "source": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYl4jCUHIhpH9_nrUoSUxP08m-GwGjZ1wGbQ&s"
   },
   "leantaas": {
-   "file": "assets/logos/leantaas.png",
+   "file": "assets/logos/leantaas.webp",
    "source": "https://leantaas.com/wp-content/uploads/2023/10/imageedit_2_4674615650.png"
+  },
+  "left main rei": {
+   "file": "assets/logos/left-main-rei.png",
+   "source": "https://www.google.com/s2/favicons?domain=leftmainrei.co&sz=128"
   },
   "linxy": {
    "file": "assets/logos/linxy.jpg",
@@ -160,6 +176,10 @@
   "lucid bots": {
    "file": "assets/logos/lucid-bots.png",
    "source": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHLXNDm5RUzMtoGQO4GJ1RSlpG74QpthZ7UA&s"
+  },
+  "momtech (mōmi)": {
+   "file": "assets/logos/momtech-momi.png",
+   "source": "https://www.google.com/s2/favicons?domain=momi.baby&sz=128"
   },
   "monetary": {
    "file": "assets/logos/monetary.jpg",
@@ -324,6 +344,10 @@
   "wayhaven": {
    "file": "assets/logos/wayhaven.jpg",
    "source": "https://media.licdn.com/dms/image/v2/D4D0BAQGAsEhzEtf44A/company-logo_200_200/company-logo_200_200/0/1701962115425/wayhaven_logo?e=2147483647&v=beta&t=jpA4LCTBoMrzFYntLXUfRKP_FJbdERNpl27RoffAWFY"
+  },
+  "wellzesta": {
+   "file": "assets/logos/wellzesta.png",
+   "source": "https://www.google.com/s2/favicons?domain=wellzesta.com&sz=128"
   },
   "wheelprice": {
    "file": "assets/logos/wheelprice.png",
