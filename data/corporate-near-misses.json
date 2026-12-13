@@ -1,6 +1,6 @@
 {
  "_help": "Near misses for the Corporate tech role filter (ENH-009): Charlotte-area titles left out that look technical. reason: no-match (no role type fits: tune ROLES in scripts/jobs/corporate.js), or leadership / it-business / vehicle (out by policy, ENH-024). open: still listed at the last successful read. Forgotten 120 days after last seen.",
- "updated": "2026-12-13T04:55:37.143Z",
+ "updated": "2026-12-13T18:49:04.877Z",
  "titles": [
   {
    "company": "Belk",
@@ -32,7 +32,7 @@
   {
    "company": "Belk",
    "title": "Technical Designer, Hybrid",
-   "url": "https://belk.wd1.myworkdayjobs.com/Careers-Merchandising/job/Charlotte-NC---Corporate-Office---Merchandising/Technical-Designer--Hybrid_JR-107198",
+   "url": "https://belk.wd1.myworkdayjobs.com/Careers-Corporate/job/Charlotte-NC---Corporate-Office---Merchandising/Technical-Designer--Hybrid_JR-107198-1",
    "reason": "no-match",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-13",
@@ -1616,7 +1616,7 @@
   {
    "company": "Truist",
    "title": "Senior Technology Operations Specialist",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Raleigh-NC---3201-Beechleaf-Court/Senior-Technology-Operations-Specialist_R0120347",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Raleigh-NC---3201-Beechleaf-Court/Senior-Technology-Operations-Specialist_R0120348",
    "reason": "no-match",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-13",
@@ -1652,7 +1652,7 @@
   {
    "company": "Truist",
    "title": "Tech Lead – Senior Software Engineer (Salesforce) – Consumer Servicing & Contact Center Technology",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Tech-Lead---Senior-Software-Engineer--Salesforce----Consumer-Servicing---Contact-Center-Technology_R0121996",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Tech-Lead---Senior-Software-Engineer--Salesforce----Consumer-Servicing---Contact-Center-Technology_R0121910",
    "reason": "it-business",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-13",
