@@ -1,5 +1,28 @@
 # CLT Startup Index — Enhancements
 
+## Funding page (ENH-032)
+
+## ENH-032: Build the funding feed automatically every week
+
+The Funding workflow (`.github/workflows/funding.yml`) runs every Monday and after changes to
+`scripts/funding/`, but it skips the build: the SEC turns away automated downloads without a
+contact email in the User-Agent, and the repository has no `SEC_CONTACT` secret. So far every
+update to `data/funding.json` has been rebuilt by hand and merged in a PR (latest: #29, 2026-12-13).
+Run log: "Build the feed: skipped".
+
+**Fix (owner, about 2 minutes):** GitHub → repository Settings → Secrets and variables → Actions →
+New repository secret, name `SEC_CONTACT`, value a real email the SEC can reach (a dedicated
+address is fine; never a made-up one, and never in a committed file). Then run the workflow by
+hand once (Actions → Funding feed → Run workflow) and check that "Build the feed" runs and the
+bot commits "Update Funding feed".
+
+**What it gives:** new filings from directory companies (and any CIK added in the Sheet) within a
+week; new Charlotte-area companies when each quarter's SEC data set comes out; Sheet changes
+(approvals, CIKs) reach the funding page with no PR. The weekly directory check (`report.js`)
+already runs without the secret.
+
+---
+
 ## Careers page — closing gaps in coverage (ENH-008 to ENH-031)
 
 Filed 2026-11-30 after the Careers page (Startups + Corporate tech) went live. Each entry is
