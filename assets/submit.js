@@ -15,7 +15,7 @@
     'use strict';
 
     // The deployed relay's /exec address (Deploy → Manage deployments in the Apps Script editor).
-    // While empty, the forms open but say submissions aren't open yet.
+    // While empty, the + Submit buttons are hidden (and a form opened by hand says submissions aren't open yet).
     const SUBMIT_URL = '';
 
     let companies = [];
@@ -296,6 +296,14 @@
                         style="background: var(--bg); color: var(--dark);">Close</button>
             </div>`;
     }
+
+    // Until the relay is deployed, the pages' + Submit buttons stay hidden.
+    function hideButtonsIfClosed() {
+        if (SUBMIT_URL) return;
+        document.querySelectorAll('[onclick*="CommunitySubmit.open"]').forEach(b => { b.style.display = 'none'; });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hideButtonsIfClosed);
+    else hideButtonsIfClosed();
 
     window.CommunitySubmit = {
         open: open,
