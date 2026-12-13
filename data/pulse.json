@@ -1,7 +1,8 @@
 {
- "generated": "2026-12-13T13:12:12.390Z",
+ "generated": "2026-12-13T18:48:45.507Z",
  "algorithm": "evidence-1",
  "show_score": 60,
+ "scene": "Charlotte startup scene",
  "articles": [
   {
    "company": "Path",
@@ -237,6 +238,24 @@
    "first_seen": "2026-12-10T00:57:01.907Z"
   },
   {
+   "company": "Charlotte startup scene",
+   "companies": [
+    "Charlotte startup scene"
+   ],
+   "title": "Charlotte fintech conference sells out again as 35 startups pitch investors from other markets",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQUWF2RHM5VzZqOWF3dEg2eHhiQUxBeFcwcUc3SXVTN1FmcDhLLUFLbVQ4MnlRcFNad2RzTzNXZUVwV2xXVDVVSkx3cmtEMmhjY3piQXRFbHpiY3JjSFZqVXpyYjJlZ2RMSlNEV1JTVWdxM1h5Q1o1NGlUZEtWc191bW9zMW9hV21faVVzbmR2Rzg5dFV5dzJNTS16cEd6Wk9sMWs0",
+   "source": "The Business Journals",
+   "source_url": "https://www.bizjournals.com",
+   "published": "2026-12-08T19:20:00.000Z",
+   "score": 70,
+   "why": [
+    "scene",
+    "place:charlotte",
+    "topic:startups"
+   ],
+   "first_seen": "2026-12-13T18:48:45.507Z"
+  },
+  {
    "company": "FastBreak.ai",
    "companies": [
     "FastBreak.ai"
@@ -386,7 +405,8 @@
   {
    "company": "NC IDEA",
    "companies": [
-    "NC IDEA"
+    "NC IDEA",
+    "Charlotte startup scene"
    ],
    "title": "NC IDEA to hold free Charlotte info session on business startup grants",
    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQTjg2bEx2UlR1cTZGS2FwS3hBVHJTNWg2b09jekczbUo0QzRXTkhBOW1ES0RrVnROYWJ3QjlWbmNNUVZUSWtGREhUWWRNZXJRZlNOQmpIRFhINTl4VE84bHRQbHBjU3dsMV9GeVA1UG1EMGY2SG1hWENPamJyTXdTOVJPVTFlWGpHcEplU1R5aXI0a0pSZDRjbXZBbFhmaUVkUFRsNjVERFpRSWpsRldMNTNFTk5ySEo4dUE",
@@ -503,28 +523,6 @@
    "first_seen": "2026-12-04T19:10:50.216Z"
   },
   {
-   "company": "AvidXchange",
-   "companies": [
-    "AvidXchange"
-   ],
-   "title": "New AvidXchange Study Shows ERP Providers Are Racing to Embed AP Payments",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOM0FXenBNUVdid0J0NmZ3QmFvckp1akNybU1qRDVKNjJ2bTlQYWpoSzNtRFFPdlQtQW9hek53VUhWQU5OQkp5Tm84MURUSmxQYy0zMmxJbTdoYzNpa2J6akNiTU9LOS1qLUpmem9qWXJXMUJIZWRPb2owY1ZTVG1fRTE3OFVnQlhzYUZOR0trb1pVMGlIcFNFc0FIR3p4SXRmSFdF",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com",
-   "published": "2026-12-03T18:08:00.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
-    "keyword:payments",
-    "brand-spelling",
-    "maybe-other-name"
-   ],
-   "first_seen": "2026-12-08T21:57:29.979Z"
-  },
-  {
    "company": "gBETA Charlotte",
    "companies": [
     "gBETA Charlotte"
@@ -543,6 +541,28 @@
     "needs-proof"
    ],
    "first_seen": "2026-12-07T23:51:34.389Z"
+  },
+  {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "New AvidXchange Study Shows ERP Providers Are Racing to Embed AP Payments",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOM0FXenBNUVdid0J0NmZ3QmFvckp1akNybU1qRDVKNjJ2bTlQYWpoSzNtRFFPdlQtQW9hek53VUhWQU5OQkp5Tm84MURUSmxQYy0zMmxJbTdoYzNpa2J6akNiTU9LOS1qLUpmem9qWXJXMUJIZWRPb2owY1ZTVG1fRTE3OFVnQlhzYUZOR0trb1pVMGlIcFNFc0FIR3p4SXRmSFdF",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com",
+   "published": "2026-12-03T08:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
+    "keyword:payments",
+    "brand-spelling",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-12-08T21:57:29.979Z"
   },
   {
    "company": "The Pearl",
@@ -717,7 +737,8 @@
   {
    "company": "The Pearl",
    "companies": [
-    "The Pearl"
+    "The Pearl",
+    "Charlotte startup scene"
    ],
    "title": "Atrium's The Pearl innovation district in Charlotte gains new funding vehicle",
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNSlRNTHY1Y1RHdEdTbGtfQ0dJYi1XNXlRX0ViWHkyOUhHd0VlNmV2Y0JYVG15WFFkNm1tYnhJZ2JLZnROYzFVZ19RcGxCQ0JGd3A2eGU5eGZ2c055c19JWmhMRUYyTS0tNEtrckpkcjhHRm5IWWk0SXdSb1JZZXlfX18wSWJCVzQ0VzBydndIZDZWYkJRNEVpbWJ2SkF6SHpxZVE",
@@ -918,10 +939,11 @@
    "source": "Uprise RI",
    "source_url": "https://upriseri.com",
    "published": "2026-11-20T08:00:00.000Z",
-   "score": 85,
+   "score": 100,
    "why": [
     "name:1%",
     "context-search",
+    "local-search",
     "keyword:parking"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -1216,6 +1238,24 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
+   "company": "Charlotte startup scene",
+   "companies": [
+    "Charlotte startup scene"
+   ],
+   "title": "Global Entrepreneurship Week returns to Charlotte for sixth year with 21 local events",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOOUQybEZfNVp4MERUZF81d3lpT3dlVDQxbzRkdGU2M3UxODZyeTJ5STE3N2RHelphNldiemFnanZlMEhKdi13VEZiQ1dkT1hiM3AxSWYycGtTc1Uzc0lBV0drQzJCWmRvWWFvbkFZOHpVNTlsWFplc3ZyWTdxN0RPNy1zeThNMkJ4RzBLTERVM0RDYlN6alFNZ1dSVmt4V0o4c05yZXptRWJldUxaekE",
+   "source": "The Business Journals",
+   "source_url": "https://www.bizjournals.com",
+   "published": "2026-11-16T08:00:00.000Z",
+   "score": 70,
+   "why": [
+    "scene",
+    "place:charlotte",
+    "topic:entrepreneurship"
+   ],
+   "first_seen": "2026-12-13T18:48:45.507Z"
+  },
+  {
    "company": "Finzly",
    "companies": [
     "Finzly"
@@ -1450,9 +1490,9 @@
    "source": "PEI Private Equity",
    "source_url": "https://www.privateequityinternational.com",
    "published": "2026-11-03T16:15:48.000Z",
-   "score": 93,
+   "score": 91,
    "why": [
-    "name:71%",
+    "name:67%",
     "keyword:invests",
     "headline-subject"
    ],
@@ -1492,7 +1532,6 @@
     "name:100%",
     "domain-search",
     "context-search",
-    "local-search",
     "keyword:iqueue+healthcare",
     "brand-spelling",
     "headline-subject"
@@ -1868,7 +1907,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:71%",
+    "name:67%",
     "context-search",
     "local-search",
     "keyword:investment from"
@@ -1905,7 +1944,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:71%",
+    "name:67%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -1924,7 +1963,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:71%",
+    "name:67%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -2587,9 +2626,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T23:20:05.000Z",
-   "score": 93,
+   "score": 91,
    "why": [
-    "name:71%",
+    "name:67%",
     "keyword:series b+led by"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2606,7 +2645,7 @@
    "published": "2026-09-25T23:11:59.000Z",
    "score": 100,
    "why": [
-    "name:71%",
+    "name:67%",
     "context-search",
     "keyword:series b+investment from"
    ],
@@ -2641,7 +2680,7 @@
    "published": "2026-09-25T23:03:58.000Z",
    "score": 100,
    "why": [
-    "name:71%",
+    "name:67%",
     "context-search",
     "local-search",
     "keyword:series a+investment from"
@@ -2658,9 +2697,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T22:53:57.000Z",
-   "score": 93,
+   "score": 91,
    "why": [
-    "name:71%",
+    "name:67%",
     "keyword:series a+led by"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -2675,9 +2714,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T22:45:53.000Z",
-   "score": 93,
+   "score": 91,
    "why": [
-    "name:71%",
+    "name:67%",
     "keyword:investment from+equity"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2694,7 +2733,7 @@
    "published": "2026-09-25T22:33:47.000Z",
    "score": 100,
    "why": [
-    "name:71%",
+    "name:67%",
     "context-search",
     "local-search",
     "keyword:growth equity+vertical saas",
@@ -2979,7 +3018,6 @@
    "why": [
     "name:100%",
     "context-search",
-    "local-search",
     "keyword:davidson college",
     "headline-subject"
    ],
@@ -3655,10 +3693,9 @@
    "source": "PRWeb",
    "source_url": "https://www.prweb.com",
    "published": "2026-08-12T07:00:00.000Z",
-   "score": 100,
+   "score": 85,
    "why": [
     "name:48%",
-    "context-search",
     "keyword:construction",
     "headline-subject"
    ],
@@ -3986,6 +4023,24 @@
     "headline-subject"
    ],
    "first_seen": "2026-12-13T13:12:12.390Z"
+  },
+  {
+   "company": "Frenos",
+   "companies": [
+    "Frenos"
+   ],
+   "title": "Frenos Raises $1.52 Million Seed Extension To Advance AI-Powered OT Penetration Testing",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPakxPV19aMGlHTVlkSkd5QVRhWm5OTXY0S2VfeFNzNzFxLUE3ZW5OLUptTWFDblpJY2xuVnIxTm9rejcyWXFLSEpsaDFxaVdIU0FzcDBmQy13QXAwMy01YWNuUlJaZkNoQ3gzSjFlb2g5eUIwdFRlSmZJa2NEdHFmdzM0YklEaG9UMDhFMHZSUkt6V19iSUFvMXRiRG51eEpTLVZpTk1rNVBwQdIBrwFBVV95cUxOeWlmYWZmZlhlbFotWGg1THpRVExyYUFmbGlVN2gtWWpFRVFDRHJPTlN2bUJIMjg5ejNFN1BINlZmcVdOTllOdW5zSE9YTEkyTEpvbmNpcng3YlZXcDR1TDNhTFpiYnhPRF8xVTNoUTN4QU4wM1F5d0pZME03WlpOVkdLNDE0VEZKa1IyVEVFd3VkRTc0OHJCY3lEWVBfTzBRRm9iWUl2NzJWVTN3WVJj",
+   "source": "Pulse 2.0",
+   "source_url": "https://pulse2.com",
+   "published": "2026-07-28T07:00:00.000Z",
+   "score": 80,
+   "why": [
+    "name:100%",
+    "about:penetration testing",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-13T18:48:45.507Z"
   },
   {
    "company": "Passport",
@@ -4854,7 +4909,7 @@
    "score": 100,
    "why": [
     "name:100%",
-    "domain-search",
+    "context-search",
     "keyword:scheduling",
     "headline-subject"
    ],
@@ -5588,7 +5643,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
     "local-search",
     "keyword:drone",
     "headline-subject"
@@ -5966,7 +6020,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "domain-search",
     "keyword:banking",
     "headline-subject"
    ],
@@ -6415,9 +6468,9 @@
    "source": "PR Newswire",
    "source_url": "https://www.prnewswire.com",
    "published": "2026-01-29T08:00:00.000Z",
-   "score": 58,
+   "score": 56,
    "why": [
-    "name:71%",
+    "name:67%",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
