@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T05:06:47.284Z",
+ "generated": "2026-12-13T05:19:05.103Z",
  "source": "SEC EDGAR Form D and Reg CF data sets",
  "quarters": [
   "2026q3",
@@ -524,6 +524,75 @@
       "Moxie CLT, Inc."
      ],
      "url": "https://www.sec.gov/Archives/edgar/data/2149977/000214997726000002/0002149977-26-000002-index.htm"
+    }
+   ]
+  },
+  {
+   "cik": "1985790",
+   "name": "Petfolk Inc.",
+   "alsoKnownAs": [
+    "One Vet Inc."
+   ],
+   "city": "CHARLOTTE",
+   "state": "NC",
+   "entityType": "Corporation",
+   "yearOfInc": "2019",
+   "industry": "Other Technology",
+   "firstFiled": "2023-07-24",
+   "lastFiled": "2026-08-13",
+   "matureAtFirstFiling": false,
+   "inDirectory": true,
+   "filings": [
+    {
+     "accession": "0001985790-26-000002",
+     "filed": "2026-08-13",
+     "form": "D",
+     "offered": 39999999,
+     "sold": 39999999,
+     "investors": 6,
+     "firstSale": "2026-05-07",
+     "exemptions": "06b",
+     "incSpan": "overFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "previousNames": [
+      "One Vet Inc."
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/1985790/000198579026000002/0001985790-26-000002-index.htm"
+    },
+    {
+     "accession": "0001985790-24-000001",
+     "filed": "2024-12-05",
+     "form": "D",
+     "offered": 36000000,
+     "sold": 36000000,
+     "investors": 10,
+     "firstSale": "2024-10-04",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "previousNames": [
+      "One Vet Inc."
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/1985790/000198579024000001/0001985790-24-000001-index.htm"
+    },
+    {
+     "accession": "0001985790-23-000001",
+     "filed": "2023-07-24",
+     "form": "D",
+     "offered": 40000000,
+     "sold": 35000000,
+     "investors": 15,
+     "firstSale": "2023-07-17",
+     "exemptions": "06b",
+     "incSpan": "withinFiveYears",
+     "sic": "",
+     "businessCombination": false,
+     "previousNames": [
+      "One Vet Inc"
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/1985790/000198579023000001/0001985790-23-000001-index.htm"
     }
    ]
   },
@@ -3880,58 +3949,6 @@
      "sic": "",
      "businessCombination": false,
      "url": "https://www.sec.gov/Archives/edgar/data/1970230/000197023023000001/0001970230-23-000001-index.htm"
-    }
-   ]
-  },
-  {
-   "cik": "1985790",
-   "name": "Petfolk Inc.",
-   "alsoKnownAs": [
-    "One Vet Inc."
-   ],
-   "city": "CHARLOTTE",
-   "state": "NC",
-   "entityType": "Corporation",
-   "yearOfInc": "2019",
-   "industry": "Other Technology",
-   "firstFiled": "2023-07-24",
-   "lastFiled": "2024-12-05",
-   "matureAtFirstFiling": false,
-   "inDirectory": true,
-   "filings": [
-    {
-     "accession": "0001985790-24-000001",
-     "filed": "2024-12-05",
-     "form": "D",
-     "offered": 36000000,
-     "sold": 36000000,
-     "investors": 10,
-     "firstSale": "2024-10-04",
-     "exemptions": "06b",
-     "incSpan": "withinFiveYears",
-     "sic": "",
-     "businessCombination": false,
-     "previousNames": [
-      "One Vet Inc."
-     ],
-     "url": "https://www.sec.gov/Archives/edgar/data/1985790/000198579024000001/0001985790-24-000001-index.htm"
-    },
-    {
-     "accession": "0001985790-23-000001",
-     "filed": "2023-07-24",
-     "form": "D",
-     "offered": 40000000,
-     "sold": 35000000,
-     "investors": 15,
-     "firstSale": "2023-07-17",
-     "exemptions": "06b",
-     "incSpan": "withinFiveYears",
-     "sic": "",
-     "businessCombination": false,
-     "previousNames": [
-      "One Vet Inc"
-     ],
-     "url": "https://www.sec.gov/Archives/edgar/data/1985790/000198579023000001/0001985790-23-000001-index.htm"
     }
    ]
   },
@@ -13846,7 +13863,7 @@
    "firstFiled": "2018-09-19",
    "lastFiled": "2018-09-19",
    "matureAtFirstFiling": false,
-   "inDirectory": false,
+   "inDirectory": true,
    "filings": [
     {
      "accession": "0001753461-18-000001",
