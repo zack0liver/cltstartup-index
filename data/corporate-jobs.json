@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T03:45:39.474Z",
+ "generated": "2026-12-13T02:20:18.082Z",
  "employers": [
   {
    "company": "Intuit / Credit Karma",
@@ -8,7 +8,7 @@
    "sources": [
     "radancy: 55 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-12T03:45:39.474Z",
+   "last_ok": "2026-12-13T02:20:18.082Z",
    "complete": true
   },
   {
@@ -18,7 +18,7 @@
    "sources": [
     "greenhouse: 193 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-12T03:45:39.474Z",
+   "last_ok": "2026-12-13T02:20:18.082Z",
    "complete": true
   },
   {
@@ -29,7 +29,7 @@
     "greenhouse: 22 listed, 1 request(s)",
     "smartrecruiters: 9 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-12T03:45:39.474Z",
+   "last_ok": "2026-12-13T02:20:18.082Z",
    "complete": true
   },
   {
@@ -39,7 +39,7 @@
    "sources": [
     "phenomsearch: 166 listed, 2 request(s)"
    ],
-   "last_ok": "2026-12-12T03:45:39.474Z",
+   "last_ok": "2026-12-13T02:20:18.082Z",
    "complete": true
   },
   {
@@ -47,9 +47,9 @@
    "status": "ok",
    "open": 25,
    "sources": [
-    "mcloud: 331 listed, 4 request(s)"
+    "mcloud: 327 listed, 4 request(s)"
    ],
-   "last_ok": "2026-12-12T03:45:39.474Z",
+   "last_ok": "2026-12-13T02:20:18.082Z",
    "complete": true
   },
   {
@@ -57,9 +57,9 @@
    "status": "ok",
    "open": 25,
    "sources": [
-    "phenomsearch: 87 listed, 1 request(s)"
+    "phenomsearch: 86 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-12T03:45:39.474Z",
+   "last_ok": "2026-12-13T02:20:18.082Z",
    "complete": true
   },
   {
@@ -69,7 +69,7 @@
    "sources": [
     "preloadstate: 11 listed, 2 request(s)"
    ],
-   "last_ok": "2026-12-12T03:45:39.474Z",
+   "last_ok": "2026-12-13T02:20:18.082Z",
    "complete": true
   },
   {
@@ -79,7 +79,7 @@
    "sources": [
     "radancy: 35 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-12T03:45:39.474Z",
+   "last_ok": "2026-12-13T02:20:18.082Z",
    "complete": true
   },
   {
@@ -89,7 +89,7 @@
    "sources": [
     "phenomsearch: 12 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-12T03:45:39.474Z",
+   "last_ok": "2026-12-13T02:20:18.082Z",
    "complete": true
   },
   {
@@ -99,7 +99,7 @@
    "sources": [
     "jibe: 2 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-12T03:45:39.474Z",
+   "last_ok": "2026-12-13T02:20:18.082Z",
    "complete": true
   },
   {
@@ -109,7 +109,7 @@
    "sources": [
     "successfactors: 7 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-12T03:45:39.474Z",
+   "last_ok": "2026-12-13T02:20:18.082Z",
    "complete": true
   },
   {
@@ -124,6 +124,28 @@
   }
  ],
  "jobs": [
+  {
+   "key": "Truist:R0121895",
+   "company": "Truist",
+   "title": "Senior Software Engineer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Senior-Software-Engineer_R0121895",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Software Engineering",
+   "posted": "2026-11-16T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Vanguard:23852171",
+   "company": "Vanguard",
+   "title": "Technical Product Manager, Specialist",
+   "url": "https://www.vanguardjobs.com/job/23852171/technical-product-manager-specialist-malvern-pa/",
+   "location": "Charlotte, NC",
+   "role": "Product",
+   "posted": "2026-09-09T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T03:20:54.439Z"
+  },
   {
    "key": "Brighthouse Financial:1457946600",
    "company": "Brighthouse Financial",
@@ -167,39 +189,6 @@
    "posted": "2026-12-11T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-12-12T03:45:39.474Z"
-  },
-  {
-   "key": "Truist:R0118447",
-   "company": "Truist",
-   "title": "Observability Lead-Sr. Infrastructure Engineer",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Observability-Lead-Sr-Infrastructure-Engineer_R0118447",
-   "location": "Charlotte, North Carolina, USA",
-   "role": "Software Engineering",
-   "posted": "2026-11-18T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-08T02:38:00.778Z"
-  },
-  {
-   "key": "Vanguard:23742989",
-   "company": "Vanguard",
-   "title": "College to Corporate IT Internship - Risk & Security - Analyst (NC)",
-   "url": "https://www.vanguardjobs.com/job/23742989/college-to-corporate-it-internship-risk-security-analyst-nc-charlotte-nc/",
-   "location": "Charlotte, NC",
-   "role": "Security",
-   "posted": "2026-09-11T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-11-30T13:56:07.457Z"
-  },
-  {
-   "key": "Vanguard:23726830",
-   "company": "Vanguard",
-   "title": "Technology Leadership Program - Application Development (NC)",
-   "url": "https://www.vanguardjobs.com/job/23726830/technology-leadership-program-application-development-nc-charlotte-nc/",
-   "location": "Charlotte, NC",
-   "role": "Software Engineering",
-   "posted": "2026-09-10T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-11-30T13:56:07.457Z"
   },
   {
    "key": "Citi:/job/charlotte/data-science-lead-omni-channel-customer-service/287/104434844672",
@@ -274,17 +263,6 @@
    "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Software-Engineer--On-site-_R0122462",
    "location": "Charlotte, North Carolina, USA",
    "role": "Software Engineering",
-   "posted": "2026-12-10T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-11T03:51:59.961Z"
-  },
-  {
-   "key": "Truist:R0121492",
-   "company": "Truist",
-   "title": "Technical Product Management Consultant",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Technical-Product-Management-Consultant_R0121492",
-   "location": "Charlotte, North Carolina, USA",
-   "role": "Product",
    "posted": "2026-12-10T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-12-11T03:51:59.961Z"
@@ -561,6 +539,17 @@
    "location": "Charlotte, North Carolina, USA",
    "role": "Software Engineering",
    "posted": "2026-12-04T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0118447",
+   "company": "Truist",
+   "title": "Observability Lead-Sr. Infrastructure Engineer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Observability-Lead-Sr-Infrastructure-Engineer_R0118447",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Software Engineering",
+   "posted": "2026-11-18T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-12-08T02:38:00.778Z"
   },
@@ -928,13 +917,13 @@
    "first_seen": "2026-11-30T13:56:07.457Z"
   },
   {
-   "key": "Vanguard:24244791",
+   "key": "Vanguard:23742989",
    "company": "Vanguard",
-   "title": "Cloud Support Engineer (AWS/Azure)",
-   "url": "https://www.vanguardjobs.com/job/24244791/cloud-support-engineer-aws-azure-charlotte-nc/",
+   "title": "College to Corporate IT Internship - Risk & Security - Analyst (NC)",
+   "url": "https://www.vanguardjobs.com/job/23742989/college-to-corporate-it-internship-risk-security-analyst-nc-charlotte-nc/",
    "location": "Charlotte, NC",
-   "role": "Customer Success",
-   "posted": "2026-11-23T00:00:00.000Z",
+   "role": "Security",
+   "posted": "2026-09-11T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-11-30T13:56:07.457Z"
   },
@@ -1056,6 +1045,17 @@
    "location": "Charlotte, NC",
    "role": "Software Engineering",
    "posted": "2026-09-23T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:23726830",
+   "company": "Vanguard",
+   "title": "Technology Leadership Program - Application Development (NC)",
+   "url": "https://www.vanguardjobs.com/job/23726830/technology-leadership-program-application-development-nc-charlotte-nc/",
+   "location": "Charlotte, NC",
+   "role": "Software Engineering",
+   "posted": "2026-09-10T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-11-30T13:56:07.457Z"
   },
@@ -1664,18 +1664,6 @@
    "first_seen": "2026-12-08T03:20:54.439Z"
   },
   {
-   "key": "Vanguard:23852171",
-   "company": "Vanguard",
-   "title": "Technical Product Manager, Specialist",
-   "url": "https://www.vanguardjobs.com/job/23852171/technical-product-manager-specialist-malvern-pa/",
-   "location": "Charlotte, NC",
-   "role": "Product",
-   "posted": "2026-09-09T00:00:00.000Z",
-   "remote": false,
-   "hidden": "cap",
-   "first_seen": "2026-12-08T03:20:54.439Z"
-  },
-  {
    "key": "Vanguard:23742987",
    "company": "Vanguard",
    "title": "Technology Leadership Program - Risk & Security (Analyst) (NC)",
@@ -1722,18 +1710,6 @@
    "remote": false,
    "hidden": "cap",
    "first_seen": "2026-12-08T03:20:54.439Z"
-  },
-  {
-   "key": "Truist:R0121895",
-   "company": "Truist",
-   "title": "Senior Software Engineer",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Senior-Software-Engineer_R0121895",
-   "location": "Charlotte, North Carolina, USA",
-   "role": "Software Engineering",
-   "posted": "2026-11-16T00:00:00.000Z",
-   "remote": false,
-   "hidden": "cap",
-   "first_seen": "2026-12-08T02:38:00.778Z"
   },
   {
    "key": "LendingTree:84913263",
