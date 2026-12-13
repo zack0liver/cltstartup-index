@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T02:19:58.062Z",
+ "generated": "2026-12-13T04:55:17.407Z",
  "algorithm": "jobs-1",
  "companies": [
   {
@@ -88,7 +88,7 @@
   },
   {
    "company": "CLT Startup House",
-   "ecosystem": false,
+   "ecosystem": true,
    "status": "board",
    "open": 1,
    "discovery": {
@@ -550,6 +550,21 @@
     "link_only": "",
     "others": []
    }
+  },
+  {
+   "company": "Left Main REI",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "version": 3,
+    "checked": "2026-12-13T04:55:34.009Z",
+    "source": null,
+    "careers_url": "https://leftmainrei.co/careers/",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://leftmainrei.co/careers/"
   },
   {
    "company": "Linxy",
