@@ -110,6 +110,9 @@
             <a href="index.html" class="text-xl font-black tracking-tight whitespace-nowrap">
                 <span class="text-white">CLT</span><span style="color: var(--accent);">Startups</span>
             </a>
+            <button onclick="CommunitySubmit.open('funding')" style="background: var(--accent); color: var(--dark);" class="sm:order-last sm:ml-6 px-4 sm:px-5 py-2 rounded-full text-sm font-black whitespace-nowrap hover:opacity-90 transition-all active:scale-95">
+                + Submit
+            </button>
             <div class="w-full sm:w-auto order-last sm:order-none sm:ml-auto flex items-center justify-between sm:justify-end gap-2 sm:gap-6 pt-3 sm:pt-0 border-t sm:border-t-0" style="border-color: rgba(255,255,255,0.08);">
                 <a href="index.html" class="flex items-center gap-1.5 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);">Directory</a>
                 <a href="pulse.html" class="flex items-center gap-1.5 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);"><span class="pulse-dot" style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0;"></span>Pulse</a>
@@ -199,6 +202,7 @@
 
     <div id="tip" hidden></div>
     <script src="assets/filters.js"></script>
+    <script src="assets/submit.js"></script>
     <script>
         // The feed is built by scripts/funding/fetch.js (.github/workflows/funding.yml).
         const FUNDING_JSON_URL = 'data/funding.json';
@@ -243,6 +247,7 @@
                 companies = (feed.companies || []).filter(c => !c.localBusiness)
                     .map(c => Object.assign({}, c, { filings: c.filings.filter(f => !f.localBusiness) }));
                 companies.forEach(c => { c._rounds = roundsOf(c); });
+                if (window.CommunitySubmit) CommunitySubmit.setCompanies(companies.map(c => c.displayName || c.name));
                 latestFiled = companies.reduce((m, c) => c.lastFiled > m ? c.lastFiled : m, '');
                 dataThrough = feed.dataSetsThrough || latestFiled;     // complete through here (the latest quarterly data set)
                 recentThrough = feed.recentThrough || '';             // newer filings, known companies only
