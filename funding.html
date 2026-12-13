@@ -170,7 +170,7 @@
                 <b>offered</b>. Community rounds (Form C) show the goal, the most the company may raise and the deadline; the amount raised
                 appears only when the company files a progress update, so many show none. Neither form names investors, and some startups
                 never file one, so this is not every raise.
-                Funds, property deals, public companies and holding companies are left out.
+                Funds, property deals, public companies, holding companies and community rounds by local small businesses (breweries, restaurants, gyms) are left out.
                 <span id="updated"></span>
             </p>
         </div>
@@ -238,7 +238,10 @@
         window.onload = async () => {
             try {
                 const feed = await fetch(FUNDING_JSON_URL + '?t=' + Date.now()).then(r => { if (!r.ok) throw new Error('feed ' + r.status); return r.json(); });
-                companies = feed.companies || [];
+                // Community rounds by local small businesses and property deals stay in the
+                // feed (flagged localBusiness) but are not shown here.
+                companies = (feed.companies || []).filter(c => !c.localBusiness)
+                    .map(c => Object.assign({}, c, { filings: c.filings.filter(f => !f.localBusiness) }));
                 companies.forEach(c => { c._rounds = roundsOf(c); });
                 latestFiled = companies.reduce((m, c) => c.lastFiled > m ? c.lastFiled : m, '');
                 dataThrough = feed.dataSetsThrough || latestFiled;     // complete through here (the latest quarterly data set)

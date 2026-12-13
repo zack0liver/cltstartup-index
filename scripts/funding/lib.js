@@ -106,6 +106,17 @@ function isVehicle(f, config) {
   return new RegExp(config.vehicleNamePattern, 'i').test(f.name);
 }
 
+// A community round by a local small business (a brewery, a restaurant, a gym) or a
+// property deal: real money raised here, but not a startup. Kept in the feed, flagged
+// localBusiness, and hidden on the page. Portals that list only such deals are enough.
+function isLocalBusiness(f, config) {
+  const lb = config.localBusiness;
+  if (!lb || !f.crowdfunding) return false;
+  if ((lb.portals || []).includes(f.platform)) return true;
+  if (lb.securityPattern && new RegExp(lb.securityPattern, 'i').test(f.security || '')) return true;
+  return !!lb.namePattern && new RegExp(lb.namePattern, 'i').test([f.name, (f.website || '').replace(/[^a-z0-9]+/gi, ' ')].join(' '));
+}
+
 const normCity = s => (s || '').toLowerCase().replace(/\./g, '').replace(/^(mt|mount)\b/, 'mount').replace(/\s+/g, ' ').trim();
 function inRegion(f, config) {
   const cities = (config.region[f.state] || []).map(normCity);
@@ -255,11 +266,12 @@ function toFeed(filings, config, ctx) {
     if (!names.displayName && dba.length) names.displayName = dba[0];
     const aka = uniq([...(names.alsoKnownAs || []), ...dba, ...previous]).filter(n => !sameName(n, names.displayName || latest.name) && !sameName(n, latest.name));
     if (aka.length) names.alsoKnownAs = aka; else delete names.alsoKnownAs;
+    const directoryCo = inDirectory(cik, latest.name, config, ctx, dba.concat(previous)) || !!(ctx.directoryCiks && ctx.directoryCiks.has(String(cik)));
     const c = {
       cik, name: latest.name, ...names, city: here.city, state: here.state, entityType: latest.entityType, yearOfInc: latest.yearOfInc || first.yearOfInc,
       industry: withIndustry.industry, firstFiled: first.filed, lastFiled: latest.filed,
       matureAtFirstFiling: first.incSpan === 'overFiveYears',   // over five years old at its first Form D here
-      inDirectory: inDirectory(cik, latest.name, config, ctx, dba.concat(previous)) || !!(ctx.directoryCiks && ctx.directoryCiks.has(String(cik))),
+      inDirectory: directoryCo,
       filings: fs_.map(f => ({
         accession: f.accession, filed: f.filed, form: f.form, offered: f.offered, sold: f.sold, investors: f.investors,
         firstSale: f.firstSale, exemptions: f.exemptions, incSpan: f.incSpan, sic: f.sic, businessCombination: f.businessCombination,
@@ -267,10 +279,12 @@ function toFeed(filings, config, ctx) {
         ...(f.dba && f.dba.length ? { dba: f.dba } : {}),
         ...(f.previousNames && f.previousNames.length ? { previousNames: f.previousNames } : {}),
         ...(f.crowdfunding ? { crowdfunding: true, maxOffered: f.maxOffered, deadline: f.deadline, platform: f.platform, security: f.security,
-          fileNumber: f.fileNumber, city: f.city, state: f.state, ...(f.progress ? { progress: f.progress } : {}), ...(f.website ? { website: f.website } : {}) } : {}),
+          fileNumber: f.fileNumber, city: f.city, state: f.state, ...(f.progress ? { progress: f.progress } : {}), ...(f.website ? { website: f.website } : {}),
+          ...(!directoryCo && isLocalBusiness(f, config) ? { localBusiness: true } : {}) } : {}),
         url: 'https://www.sec.gov/Archives/edgar/data/' + cik + '/' + f.accession.replace(/-/g, '') + '/' + f.accession + '-index.htm'
       }))
     };
+    if (c.filings.every(f => f.localBusiness)) c.localBusiness = true;     // nothing left to show on the page
     const why = exclusionReason(cik, c.name, c.entityType, fs_, config, ctx);
     if (why) excluded.push(Object.assign({ excludedBecause: why }, c)); else companies.push(c);
   }
@@ -391,4 +405,4 @@ function formDXmlTables(xml, filed, accession) {
   };
 }
 
-module.exports = { parseRaised, buildCrowdfunding, dbaName, parseCompanyIdx, formDXmlTables, normName, exclusionReason, inRegion, readZip, parseTSV, parseDate, parseAmount, buildFilings, isVehicle, toFeed, filingsFromFeed, mergeFilings, parseDataSetLinks };
+module.exports = { isLocalBusiness, parseRaised, buildCrowdfunding, dbaName, parseCompanyIdx, formDXmlTables, normName, exclusionReason, inRegion, readZip, parseTSV, parseDate, parseAmount, buildFilings, isVehicle, toFeed, filingsFromFeed, mergeFilings, parseDataSetLinks };

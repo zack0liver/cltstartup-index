@@ -16,6 +16,11 @@ have no amount. Annual reports (C-AR) and terminations are not read. A Form C co
 address is here, or when the company is already placed here by a Form D or is in the directory
 (crowdfunding issuers often list a Delaware agent's address). The vehicle filter applies to
 Form C too. On the page, a C opens a community round and its C/A and C-U filings join it.
+Community rounds by local small businesses and property deals (small-business portals such as
+Honeycomb and Mainvest, revenue-share or profit-participation securities, and brewery /
+restaurant / gym style names: `localBusiness` in `config.json`) stay in the feed with
+`localBusiness: true` on the filing, and on the company when nothing else is left; the page
+hides them. Directory companies are never flagged.
 
     SEC_CONTACT="you@example.com" node scripts/funding/fetch.js [--dry-run] [--cache-dir d]
     SEC_CONTACT="you@example.com" node scripts/funding/fetch.js --from 2008q1   # backfill

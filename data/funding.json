@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T22:35:37.024Z",
+ "generated": "2026-12-13T02:26:43.744Z",
  "source": "SEC EDGAR Form D and Reg CF data sets",
  "quarters": [
   "2026q3",
@@ -996,9 +996,11 @@
      "city": "Charlotte",
      "state": "NC",
      "website": "https://redbudgroup.com",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/2134912/000213491226000001/0002134912-26-000001-index.htm"
     }
-   ]
+   ],
+   "localBusiness": true
   },
   {
    "cik": "2135299",
@@ -1567,6 +1569,7 @@
      "city": "ROCK HILL",
      "state": "SC",
      "website": "www.dgbeard.com",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/2104264/000182198226000012/0001821982-26-000012-index.htm"
     },
     {
@@ -1590,6 +1593,7 @@
      "city": "ROCK HILL",
      "state": "SC",
      "website": "www.dgbeard.com",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/2104264/000182198226000009/0001821982-26-000009-index.htm"
     },
     {
@@ -1613,9 +1617,11 @@
      "city": "ROCK HILL",
      "state": "SC",
      "website": "www.dgbeard.com",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/2104264/000182198226000005/0001821982-26-000005-index.htm"
     }
-   ]
+   ],
+   "localBusiness": true
   },
   {
    "cik": "2128907",
@@ -2158,6 +2164,7 @@
      "state": "NC",
      "progress": "Offering closed unsuccessfully",
      "website": "www.bobbbeeosbbq.com",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/2092170/000209217025000003/0002092170-25-000003-index.htm"
     },
     {
@@ -2181,6 +2188,7 @@
      "city": "CHARLOTTE",
      "state": "NC",
      "website": "www.bobbbeeosbbq.com",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/2092170/000209217025000002/0002092170-25-000002-index.htm"
     },
     {
@@ -2204,9 +2212,11 @@
      "city": "CHARLOTTE",
      "state": "NC",
      "website": "www.bobbbeeosbbq.com",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/2092170/000209217025000001/0002092170-25-000001-index.htm"
     }
-   ]
+   ],
+   "localBusiness": true
   },
   {
    "cik": "2088833",
@@ -3294,6 +3304,7 @@
      "state": "NC",
      "progress": "Total Amount Raised: $30,878.00",
      "website": "PopstarzPopcorn.com",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/2065740/000206360425000153/0002063604-25-000153-index.htm"
     },
     {
@@ -3317,9 +3328,11 @@
      "city": "CONCORD",
      "state": "NC",
      "website": "PopstarzPopcorn.com",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/2065740/000206360425000024/0002063604-25-000024-index.htm"
     }
-   ]
+   ],
+   "localBusiness": true
   },
   {
    "cik": "2001527",
@@ -3585,9 +3598,11 @@
      "city": "CHARLOTTE",
      "state": "NC",
      "website": "https://mangoillustrated.com",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/2069666/000206360425000063/0002063604-25-000063-index.htm"
     }
-   ]
+   ],
+   "localBusiness": true
   },
   {
    "cik": "1814915",
@@ -4545,6 +4560,7 @@
      "city": "MOORESVILLE",
      "state": "NC",
      "website": "www.meadowsitaliano.com",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1851326/000185132624000004/0001851326-24-000004-index.htm"
     },
     {
@@ -4568,6 +4584,7 @@
      "city": "MOORESVILLE",
      "state": "NC",
      "website": "www.meadowsitaliano.com",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1851326/000185132624000003/0001851326-24-000003-index.htm"
     },
     {
@@ -4591,6 +4608,7 @@
      "city": "MOORESVILLE",
      "state": "NC",
      "website": "www.meadowsitaliano.com",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1851326/000185132624000001/0001851326-24-000001-index.htm"
     },
     {
@@ -4614,9 +4632,11 @@
      "city": "MOORESVILLE",
      "state": "NC",
      "website": "https://www.meadowsitaliano.com/",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1851326/000174605921000121/0001746059-21-000121-index.htm"
     }
-   ]
+   ],
+   "localBusiness": true
   },
   {
    "cik": "2026785",
@@ -5156,9 +5176,11 @@
      "city": "DAVIDSON",
      "state": "NC",
      "website": "davidsonwinecompany.com",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/2011586/000174605924000095/0001746059-24-000095-index.htm"
     }
-   ]
+   ],
+   "localBusiness": true
   },
   {
    "cik": "1769400",
@@ -5476,9 +5498,11 @@
      "city": "CHARLOTTE",
      "state": "NC",
      "website": "https://cherryo2go.com/",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/2008915/000201032024000004/0002010320-24-000004-index.htm"
     }
-   ]
+   ],
+   "localBusiness": true
   },
   {
    "cik": "2011957",
@@ -7060,6 +7084,7 @@
      "city": "CHARLOTTE",
      "state": "NC",
      "website": "www.qccapitalgroup.com",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1963562/000196356223000001/0001963562-23-000001-index.htm"
     },
     {
@@ -7083,9 +7108,11 @@
      "city": "CHARLOTTE",
      "state": "NC",
      "website": "www.qccapitalgroup.com",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1963562/000195796823000003/0001957968-23-000003-index.htm"
     }
-   ]
+   ],
+   "localBusiness": true
   },
   {
    "cik": "1969513",
@@ -7347,6 +7374,7 @@
      "state": "NC",
      "progress": "Total raised $26,600",
      "website": "mythic-massage.com",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1949056/000195648022000002/0001956480-22-000002-index.htm"
     },
     {
@@ -7370,9 +7398,11 @@
      "city": "CHARLOTTE",
      "state": "NC",
      "website": "mythic-massage.com",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1949056/000194905622000001/0001949056-22-000001-index.htm"
     }
-   ]
+   ],
+   "localBusiness": true
   },
   {
    "cik": "1957192",
@@ -9266,9 +9296,11 @@
      "city": "CHARLOTTE",
      "state": "NC",
      "website": "https://www.puregrindfit.com/",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1877781/000174605921000406/0001746059-21-000406-index.htm"
     }
-   ]
+   ],
+   "localBusiness": true
   },
   {
    "cik": "1681666",
@@ -9484,6 +9516,7 @@
      "state": "NC",
      "progress": "At the close of the offering, the issuer closed on $80,200. The funds are currently being processed. The actual amount may be lower.",
      "website": "https://facebook.com/Firehawk-Brewpub",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1859183/000174605921000315/0001746059-21-000315-index.htm"
     },
     {
@@ -9507,9 +9540,11 @@
      "city": "MOUNT HOLLY",
      "state": "NC",
      "website": "https://facebook.com/Firehawk-Brewpub",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1859183/000174605921000179/0001746059-21-000179-index.htm"
     }
-   ]
+   ],
+   "localBusiness": true
   },
   {
    "cik": "1597791",
@@ -11173,6 +11208,7 @@
      "state": "NC",
      "progress": "At the close of the offering, the issuer closed on $150,000. The funds are currently being processed. The actual amount may be lower.",
      "website": "http://www.ghostfacebrewing.com",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1812698/000174605920000250/0001746059-20-000250-index.htm"
     },
     {
@@ -11196,9 +11232,11 @@
      "city": "MOORESVILLE",
      "state": "NC",
      "website": "http://www.ghostfacebrewing.com",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1812698/000174605920000149/0001746059-20-000149-index.htm"
     }
-   ]
+   ],
+   "localBusiness": true
   },
   {
    "cik": "1819388",
@@ -11416,6 +11454,7 @@
      "city": "Charlotte",
      "state": "NC",
      "website": "http://www.adventusfilms.net",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1785478/000167025420000375/0001670254-20-000375-index.htm"
     },
     {
@@ -11439,9 +11478,11 @@
      "city": "Charlotte",
      "state": "NC",
      "website": "http://www.adventusfilms.net",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1785478/000167025419000460/0001670254-19-000460-index.htm"
     }
-   ]
+   ],
+   "localBusiness": true
   },
   {
    "cik": "1810113",
@@ -11477,9 +11518,11 @@
      "city": "DAVIDSON",
      "state": "NC",
      "website": "www.drinkcheechandchong.com",
+     "localBusiness": true,
      "url": "https://www.sec.gov/Archives/edgar/data/1810113/000178043920000022/0001780439-20-000022-index.htm"
     }
-   ]
+   ],
+   "localBusiness": true
   },
   {
    "cik": "1811450",

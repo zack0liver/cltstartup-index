@@ -382,3 +382,18 @@ test('Reg CF rounds join a company placed here by its Form D, even from a Delawa
   const again = lib.toFeed(lib.filingsFromFeed({ companies }), config, {});
   assert.deepEqual(again.companies[0].filings, c.filings);
 });
+
+test('community rounds by local businesses and property deals stay in the feed, flagged', () => {
+  const cf = (name, platform, security, extra) => Object.assign({ crowdfunding: true, accession: name, cik: name, name, city: 'Charlotte', state: 'NC',
+    filed: '2024-01-01', form: 'C', offered: 10000, sold: null, exemptions: 'Reg CF', platform, security, website: '' }, extra);
+  const { companies } = lib.toFeed([
+    cf('Ghostface Brewing LLC', 'MainVest, Inc.', 'Debt'),
+    cf('Corner Tavern LLC', 'Wefunder Portal LLC', 'SAFE'),
+    cf('Film Co LLC', 'Wefunder Portal LLC', 'Revenue Participation Agreement'),
+    cf('Gymble Inc', 'Wefunder Portal LLC', 'SAFE'),
+    cf('Directory Brewing Inc', 'MainVest, Inc.', 'Debt')
+  ], config, { directory: new Set([lib.normName('Directory Brewing')]) });
+  const flagged = Object.fromEntries(companies.map(c => [c.name, !!c.localBusiness]));
+  assert.deepEqual(flagged, { 'Ghostface Brewing LLC': true, 'Corner Tavern LLC': true, 'Film Co LLC': true, 'Gymble Inc': false, 'Directory Brewing Inc': false });
+  assert.equal(companies.find(c => c.name === 'Corner Tavern LLC').filings[0].localBusiness, true);
+});
