@@ -1,6 +1,6 @@
 # CLT Startup Index — Enhancements
 
-## Funding page (ENH-032)
+## Funding page (ENH-032 to ENH-036)
 
 ## ENH-032: Build the funding feed automatically every week
 
@@ -20,6 +20,82 @@ bot commits "Update Funding feed".
 week; new Charlotte-area companies when each quarter's SEC data set comes out; Sheet changes
 (approvals, CIKs) reach the funding page with no PR. The weekly directory check (`report.js`)
 already runs without the secret.
+
+---
+
+## ENH-033: SBIR/STTR grants as a funding event
+
+Federal Small Business Innovation Research and Technology Transfer awards are the most common
+non-dilutive money for Charlotte tech and health startups, and they never appear in Form D data
+(e.g. Amissa's NIH SBIR).
+
+- **Sources:** the SBIR.gov awards API (all agencies; filter by state NC/SC and the Charlotte-area
+  town list in `scripts/funding/config.json`), with NIH RePORTER and the NSF award search as
+  fallbacks or for detail. All free and public. Check each API's uptime first: SBIR.gov's has had
+  outages, so keep the last good copy when a run fails.
+- **Matching:** by company name (`normName`) and city; directory companies first. Record the
+  awardee's UEI so later awards match exactly, and allow a `sbir_name` override in the Sheet
+  for companies that file under a legal name.
+- **Feed:** filings of a new type (`form: "SBIR"` / `"STTR"`, `grant: true`) with agency, phase
+  (I / II), amount, award date, title and link, merged into each company in `data/funding.json`.
+- **Page:** a "Grant" tag in its own color, counted apart from equity raised (keep "raised"
+  totals equity-only), and on the history chart as a distinct marker.
+- **Effort:** medium. New fetcher plus lib functions and tests; the page change is small.
+
+---
+
+## ENH-034: Funding news from the Pulse feed
+
+Pulse already reads news about every directory company daily. Articles announcing a round
+("raises $12M Series A led by …") can fill in what Form D lacks: the round name, lead investor
+and announcement date. They also catch rounds whose Form D was filed late, under another name, or
+not at all.
+
+- **Detect:** in `scripts/pulse/lib.js`, flag articles whose title matches a funding pattern
+  (raises / closes / secures / lands + an amount, or seed / pre-seed / Series X). Extract the
+  amount, round name and "led by" investor where the title or summary states them.
+- **Join:** attach each funding article to the company's matching Form D round when the dates
+  are within about 60 days and the amounts agree; otherwise show it as a news-only round,
+  marked "reported".
+- **Page:** show the round name and lead investor on the round, with the source link. SEC
+  figures stay the reference when the two disagree.
+- **Review:** list new funding articles in the weekly directory check (`report.js`) so wrong
+  matches are caught before they settle in; allow hiding one by URL in config.
+- **Effort:** medium. Parsing is the hard part; start with titles only.
+
+---
+
+## ENH-035: Reg A+ offerings (Form 1-A)
+
+Regulation A+ lets companies raise up to $75M from the public, a step above Reg CF. It's rare
+for Charlotte startups, but completes the public-offering picture next to community rounds.
+
+- **Source:** the SEC's Regulation A data sets (quarterly, same pattern as the Form D and Reg CF
+  sets already read by `scripts/funding/fetch.js`), filtered to the Charlotte-area list.
+- **Feed:** `form: "1-A"` filings with offering size, qualification date and status (qualified /
+  withdrawn / abandoned); amount sold where a Form 1-K or 1-Z reports it.
+- **Page:** a "Reg A+ offering" tag next to "Community round"; the same local-business and
+  property filters apply.
+- **Effort:** small to medium. Reuses the data-set download and zip reading.
+
+---
+
+## ENH-036: NC IDEA grants and other local awards
+
+NC IDEA SEED (up to $50K) and MICRO grants go to early North Carolina startups, several of them in
+Charlotte each cycle. NC Biotech Center loans and grants are similar for life sciences. No data
+service exists; the awards come out in press releases a few times a year.
+
+- **Simplest version:** a "Grants" tab in the directory Sheet (company, program, amount, date,
+  link) filled in by hand when a cycle is announced, read by the funding build like the
+  directory.
+- **Later:** a scraper for the NC IDEA and NC Biotech news pages that proposes new rows in the
+  weekly directory check, for approval, instead of writing them directly.
+- **Page:** the same "Grant" tag as ENH-033, with the program name.
+- **Effort:** small for the Sheet tab; medium with the scraper.
+
+**Suggested order:** ENH-033 and ENH-036 together (both add the "Grant" event type), then ENH-034,
+then ENH-035 next time the SEC code is open.
 
 ---
 
