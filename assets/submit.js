@@ -16,7 +16,7 @@
 
     // The deployed relay's /exec address (Deploy → Manage deployments in the Apps Script editor).
     // While empty, the + Submit buttons are hidden (and a form opened by hand says submissions aren't open yet).
-    const SUBMIT_URL = '';
+    const SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbzzkST57vPqTD2QbVfE-e81Ta8DLpjY87nd6MCc3Y1xcdUz3BJG96Oj6GTfwBeE2IQDgg/exec';
 
     let companies = [];
 
