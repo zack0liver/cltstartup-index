@@ -1,4 +1,4 @@
-// Run with:  node --test scripts/pulse/
+// Run with:  node --test scripts/pulse/test.js
 // Fixtures are real: fixtures/directory.csv is a slice of the live directory and
 // fixtures/noise.json holds headlines the old fetcher stored for the wrong company
 // (most were marked `exclude` by hand in the Pulse sheet).
