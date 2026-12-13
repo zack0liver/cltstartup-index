@@ -1,8 +1,48 @@
 {
- "generated": "2026-12-13T02:02:48.175Z",
+ "generated": "2026-12-13T13:12:12.390Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "articles": [
+  {
+   "company": "Path",
+   "companies": [
+    "Path"
+   ],
+   "title": "Path of Exile 2 Hidden Room location (Estate of the High Templar)",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZzFhdUduaUdKRUxaV3NKMjVQWHlaaGl3bTgyZndSOXRmVnJTZ0kzWkpTeGM4ZXM1MFlKenNWam90YXdBUWlMbUExS0JneWZtRmluZVplU3JqQnA3MVJaek9nMFBoeWNLMXViRkRzcHktOVcxd2prS0RKNEJXQ3NHdFlqZHQxem0xOEtnV253",
+   "source": "Sportskeeda",
+   "source_url": "https://www.sportskeeda.com",
+   "published": "2026-12-13T12:50:00.000Z",
+   "score": 59,
+   "why": [
+    "name:1%",
+    "context-search",
+    "about:estate",
+    "headline-subject",
+    "needs-proof"
+   ],
+   "first_seen": "2026-12-13T13:12:12.390Z"
+  },
+  {
+   "company": "Path",
+   "companies": [
+    "Path"
+   ],
+   "title": "Path of Exile 2 Exhibit of Wealth: How to open Ornate Display in the Estate",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxObnlMejRyZzJlS2NfMjJ6X3E3UE4tZlo0bXd2aVliZDEtZU96YVJzcVlMYVhJMG80Sm9jYzRtZnJIdVZEM0dRemtVMmQ5eW5NemtVVjZ1Wm9JVTE3cGVpZnRkdmkyYV9tTTBzLXFidllsaGV1ZzlVUWsyRmZVb0h2YnpNak5vR2N6NVl4b25SelVjVFZWN3pIWFU2QQ",
+   "source": "Sportskeeda",
+   "source_url": "https://www.sportskeeda.com",
+   "published": "2026-12-13T11:35:00.000Z",
+   "score": 59,
+   "why": [
+    "name:1%",
+    "context-search",
+    "about:estate",
+    "headline-subject",
+    "needs-proof"
+   ],
+   "first_seen": "2026-12-13T13:12:12.390Z"
+  },
   {
    "company": "Phoozy",
    "companies": [
@@ -63,6 +103,25 @@
    "first_seen": "2026-12-13T02:02:48.175Z"
   },
   {
+   "company": "Path",
+   "companies": [
+    "Path"
+   ],
+   "title": "The pleasures of ‘Living Well’ at The Mint",
+   "url": "https://www.thecharlotteledger.com/p/the-pleasures-of-living-well-at-the-mint",
+   "source": "The Charlotte Ledger",
+   "source_url": "https://www.thecharlotteledger.com",
+   "published": "2026-12-11T11:30:00.000Z",
+   "score": 59,
+   "why": [
+    "newsletter",
+    "name:1%",
+    "mentions:1",
+    "needs-proof"
+   ],
+   "first_seen": "2026-12-13T13:12:12.390Z"
+  },
+  {
    "company": "Tradier",
    "companies": [
     "Tradier"
@@ -113,7 +172,7 @@
    "published": "2026-12-10T17:45:37.000Z",
    "score": 59,
    "why": [
-    "name:3%",
+    "name:1%",
     "context-search",
     "about:wanted",
     "headline-subject",
@@ -409,6 +468,22 @@
    "first_seen": "2026-12-04T19:10:50.216Z"
   },
   {
+   "company": "FastBreak.ai",
+   "companies": [
+    "FastBreak.ai"
+   ],
+   "title": "A Charlotte startup is calling the plays in global sports",
+   "url": "https://www.thecharlotteledger.com/p/a-charlotte-startup-is-calling-the-plays-in-global-sports-be6e",
+   "source": "The Charlotte Ledger",
+   "source_url": "https://www.thecharlotteledger.com",
+   "published": "2026-12-04T00:00:00.000Z",
+   "score": 100,
+   "why": [
+    "added-by-hand"
+   ],
+   "first_seen": "2026-12-13T13:12:12.390Z"
+  },
+  {
    "company": "AvidXchange",
    "companies": [
     "AvidXchange"
@@ -523,6 +598,24 @@
     "needs-proof"
    ],
    "first_seen": "2026-12-03T12:40:55.954Z"
+  },
+  {
+   "company": "Infinant",
+   "companies": [
+    "Infinant"
+   ],
+   "title": "Celtic Bank Picks Infinant’s Interlace to Scale Embedded Finance",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQMjA2aDBqX3ZicDctWDBZUk50ZFUteHlNTVhLOE13TVBLa3lHYzZkVDI2N0JJWWVNSkFhSkdPVlBJZGMtZHpRZ3JYc2l2c0V3UnNKX1N0c2NnX1JNVDVfSEEyTlhxNXZJMGpwNUVQZXQ0ZmpGa0owa2JYMTJBVE5XRTBEbVdjemFFLWhTTDIzbDFxNEcyZnFBdV9PMA",
+   "source": "JournalArta",
+   "source_url": "https://journalarta.com",
+   "published": "2026-12-02T12:50:33.000Z",
+   "score": 100,
+   "why": [
+    "name:74%",
+    "keyword:embedded finance+interlace+banks",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-13T13:12:12.390Z"
   },
   {
    "company": "Path",
@@ -825,14 +918,33 @@
    "source": "Uprise RI",
    "source_url": "https://upriseri.com",
    "published": "2026-11-20T08:00:00.000Z",
-   "score": 100,
+   "score": 85,
    "why": [
     "name:1%",
     "context-search",
-    "local-search",
     "keyword:parking"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "Infinant",
+   "companies": [
+    "Infinant"
+   ],
+   "title": "Celtic Bank Taps Infinant’s Interlace Platform to Scale Embedded Finance Operations",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNYl9wZGJ0VVdEWU9WSUJpbGhKU0VHalp5cVk0M21KOTFuSkt3RkxIS09CUkd0R1daaGhDUGxHZWRERlRIQUgxbS11azdFQjNERXFtX1V0TnZvMUNMdnlMVk1fdlhxNloxTTJDRjFXVE41ZjFIZXNHTGJNV2drSFRVZnhDWmMwdWpzMTZvU0dJRkZiR0Z2VzBaTlAzYm1XYTV6SkE",
+   "source": "FF News",
+   "source_url": "https://ffnews.com",
+   "published": "2026-11-20T08:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:74%",
+    "custom-search",
+    "context-search",
+    "keyword:embedded finance+interlace+banks",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-13T13:12:12.390Z"
   },
   {
    "company": "AvidXchange",
@@ -858,20 +970,60 @@
     "ekos"
    ],
    "title": "Ekos Launches Co-Packer Portal, Giving Contract Brewers and Beverage Producers a Live Client View of Every Run",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNcWdjVzZjX1RJeW16Wk9tWDc5ckJkR0ttMVJMSVEyVEs2UHl1SUVSMmZDbzRrM2RtQWJYZUVLa1J3VUladjdaTUNqV21RS2VJQk9acDdtUUVtUmU1SWdwZ1BwWmE4RlE4ZUFUb0YzS3ZHTVRveEx4RXJSdDdiZVlhaUdGRjl5NFdoaEp0MV9LeHVtZXQ0WGdkNllGMWZZYVBwSXhpTzVQekVKY0wwZXg0cDZVTktMcGF2akdwTjhNdkVscERvOTNvQzdRenFKRFJ0WjNHXzBtTklqWHVXOG9STkhB",
-   "source": "Brewbound",
-   "source_url": "https://www.brewbound.com",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPR2MyUlkwY2oySHNJTkUySEVOdnd6Nmt0ckpQUDB0SExIdXlVbHBaNVozNi1DVzF5dmhEZ1FnTFotcFg4NU1iclNBNzRMSjRvczJCaTFmUW03d3Q0UkF5TlcyVXRfY0ZNdFRoM1pKRmo4R0NHNllYTDBqNlJRQVZFNmt3ZnFkUDFHaEhKcHZoMlgwTl9MVTlsUEVyYzFSbS16ZzZHSlNKNVQtNEl3QUNLZFppMU14aW9GVzF2ZHdhdko1R3JzU082OVkxUVk5YTBZbmwtVjN4S0NkWnlpZkE",
+   "source": "BevNET.com",
+   "source_url": "https://www.bevnet.com",
    "published": "2026-11-19T08:00:00.000Z",
    "score": 100,
    "why": [
     "name:10%",
     "domain-search",
-    "context-search",
     "local-search",
     "keyword:co-packer+brewery+beverage",
     "headline-subject"
    ],
-   "first_seen": "2026-12-04T19:10:50.216Z"
+   "first_seen": "2026-12-13T13:12:12.390Z"
+  },
+  {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "AvidXchange Research Identifies Seven Trends That Will Shape Finance in 2027",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPUTczQmQ2TjVPZlZTTDJCRGtwN2Uzd2JvN1JFb1JwSkQtSzFBU3JQNElDYjlQM3RtR25oNGU1RjFNVXlsUWRzd1lzaU1uTXFzWVFPVGxJVG13NmFyMmktR3FGd21PWUJUR2d3QUNyM0hWNGh0QXNwd1BONnozaHI4UUF2cUxPNHNIUGVnN1JEc3R0azJPa29nYnZjTnYwYlBHdG9IOVFCZlVfSkhSRnlhZ1B5Z09tMTRtTXhIT2V3NDQ4RXk2TkJMNHpHMWN1clBBYUtpTl9LeUU5QnJXZ1Q0cnFR",
+   "source": "GlobeNewswire",
+   "source_url": "https://www.globenewswire.com",
+   "published": "2026-11-19T08:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
+    "brand-spelling",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-12-13T13:12:12.390Z"
+  },
+  {
+   "company": "Infinant",
+   "companies": [
+    "Infinant"
+   ],
+   "title": "Celtic Bank Selects Infinant to Scale Its Embedded Finance Programs",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQWnZ0dUNWd3dZMkhFWXlqeEotd04xcXB6RThWZXJvU3NUNFpsM3JJako3S3ZIR3Y3T3BLYmcwbTAtVjRGT05uTVRHMHNPcThhLWZQQ2lGd1FxWEFtaTdDSnltMFBYTE95Tzc4OTdvTHFyNGhQdjNsb3UxVkJucmQ1RUNzUXBnVUFFWlFkTWVGZ1ZHaWF1REp3dm1Ta3NmemV5bFNRTzIxVngxYmRqTHNNMTJFVDFBNklTLXlmOUpZdS1obk1QV09WY0ZmQjZ4bUg3WTljLVBKQkE2OWJIeklvMUIzZU5Rblk",
+   "source": "The Joplin Globe",
+   "source_url": "https://www.joplinglobe.com",
+   "published": "2026-11-19T08:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:74%",
+    "custom-search",
+    "context-search",
+    "local-search",
+    "keyword:embedded finance+banks"
+   ],
+   "first_seen": "2026-12-13T13:12:12.390Z"
   },
   {
    "company": "AvidXchange",
@@ -890,27 +1042,6 @@
     "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
-  },
-  {
-   "company": "AvidXchange",
-   "companies": [
-    "AvidXchange"
-   ],
-   "title": "AvidXchange Research Identifies Seven Trends That Will Shape Finance in 2027",
-   "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOMzZiTWo5SUpaamNTX2VJbVZ5ZnZRTWlTMC16SEE4Zk9PczhkV3IwTDlrNmZOOVMzeFpVUEc5SXZheVBkRnd5OURqcDNKWGRsNFdqbWFyNXdnMnY5WHNaVXNjbk1VVldsRk91ZXdYVHlJRW5LR05qdWQ4Wk1mQVdoN241M1lUSnpzdGRhNmhuZTAtUlZ0N2Y5am9VVU00d2pCUnVBQTdiRGdlVUtmU25FMkpwNkx6NVByNWcwaFZ0WnE0aVlRUFp5dFEzRUZoVG1VaDZBbmZjOW5Ia3E4Z1d3NTJOdW9xUU1wSU9JeGE0MmhrdEVpdXBiRlFLOFd2NEdKRkM4TU9VdzUyUQ",
-   "source": "WBOC TV",
-   "source_url": "https://www.wboc.com",
-   "published": "2026-11-19T08:00:00.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
-    "brand-spelling",
-    "maybe-other-name"
-   ],
-   "first_seen": "2026-12-13T02:02:48.175Z"
   },
   {
    "company": "NC IDEA",
@@ -1352,18 +1483,21 @@
     "LeanTaaS"
    ],
    "title": "LeanTaaS Brings Ambient Intelligence to iQueue, Connecting the Care Environment with Healthcare Operations",
-   "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNUlB0RGFQZmJsSnhxRUkwMFVqS016U01CX2l5Wm1tX0JBUi16S3h1Y1l4T0N2R0RfZkJaeDY5YW5GZENOcFhYb0FiT3czTkdKUDRDUFdUOEhvN3BSU2hZMWtpemN3OFptd3JCbUpfQkU3WUUzeXZyVUhHTVNUOGRlR2xFYnlSQlNObF82Slh6TlZ4amJMeEcybEFRX01jY3lBblRYR2kxejRCaEo0TVN5alpPWWEySTlEMnY2WXhLOS1VM1VXYi01LTNPN0VINGlyUlV6TDA2X0FrbW5ETEpQQzZjT3dxLW5VMmJISEFENUkzUnc",
-   "source": "PR Newswire",
-   "source_url": "https://www.prnewswire.com",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5xV2F6QWtYbE81N0lNWmxpanJHcmI2XzNXeElCcXdqRmI1QVlBYnJmOUtTcTVNYkRWNnExcjc0cjIxRUtTVjgwQ1lsVnVEMmpNZ0IxRGZMbV8",
+   "source": "Webull",
+   "source_url": "https://www.webull.com",
    "published": "2026-11-03T08:00:00.000Z",
    "score": 100,
    "why": [
     "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
     "keyword:iqueue+healthcare",
     "brand-spelling",
     "headline-subject"
    ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
+   "first_seen": "2026-12-13T13:12:12.390Z"
   },
   {
    "company": "LeanTaaS",
@@ -1649,6 +1783,25 @@
    "first_seen": "2026-12-05T18:48:08.855Z"
   },
   {
+   "company": "Frenos",
+   "companies": [
+    "Frenos"
+   ],
+   "title": "Frenos warns advances in AI attack planning could increase cybersecurity risks for critical infrastructure, ICS systems",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQZ0VZVG96MU9scHJVYUlsWEM1ZENmNWs1YnQxRHgwTzFsMExpOTFXSndma05RMGZwNjVoVTA5eEprUUZ3clFueXZ1cTBnSTBXaTA5S01adjlLR2NvVGFZcHJEbXUxY1ZsZ012bHptdWxkUGxRNjhjOWpRUERyMGZKTHRNRDJRXzNVOUdmWEthU2VnNkFwY0hnN25iQ0kzandRMEVBWUY3MHAyV3VuX1dhUDhLY3RWOE05VjVYbnUzV2JJOEE1cV9RUC00bzV0TmNvWXlGNU9QVURRWnRkM1F2MlNmVVdYbk5qRFE",
+   "source": "Industrial Cyber",
+   "source_url": "https://industrialcyber.co",
+   "published": "2026-10-26T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "context-search",
+    "keyword:critical infrastructure+cybersecurity+attack",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-13T13:12:12.390Z"
+  },
+  {
    "company": "Frontier Growth",
    "companies": [
     "Frontier Growth"
@@ -1675,9 +1828,9 @@
    "source": "South Florida Reporter",
    "source_url": "https://southfloridareporter.com",
    "published": "2026-10-24T07:00:00.000Z",
-   "score": 90,
+   "score": 92,
    "why": [
-    "name:57%",
+    "name:63%",
     "context-search",
     "about:rental",
     "headline-subject"
@@ -1696,7 +1849,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:57%",
+    "name:63%",
     "context-search",
     "keyword:short-term rental+short term+term rental",
     "headline-subject"
@@ -1721,6 +1874,24 @@
     "keyword:investment from"
    ],
    "first_seen": "2026-12-07T23:51:34.389Z"
+  },
+  {
+   "company": "Frenos",
+   "companies": [
+    "Frenos"
+   ],
+   "title": "Critical Infrastructure Has About Two Years Before AI Can Reliably Plan Attacks on Operational Technology, Frenos Research Finds",
+   "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPenA3Q1g1WlIzNjFQTlB1cXR1Mlp2dG1PdDVvQ3ZiZHcyZUxnSWtwVWltX1FJNk9JTXRJM2h0T0VLa3NYTlpDZENnTkI2Ny0tOXlCSjI0VFRwMUc0M2duTkpsc3JUTmp6d3MzbHZBM21ScFUxcDdWb1NTQnJIaWFJYWR4ZUhQQ2tzWmlQMmttb0xVa0ZiV0N2dVhEcm9UWkNlVVNQMTBoOEpCM0ZVWUFqZDNnM2N6STNnU25TOXNOTlRCTWsyWXFNY3ZqMmhRd0ZWbzI1TV9EV0YybXRqODlIR1pEeVpIZFVnMW44Nlc4eHRqUGJKMU80ODNiaXYtQXdEbXpKaTc3cWdhZGdyeVNocUJB",
+   "source": "Business Wire",
+   "source_url": "https://www.businesswire.com",
+   "published": "2026-10-21T07:00:00.000Z",
+   "score": 88,
+   "why": [
+    "name:100%",
+    "keyword:critical infrastructure+attack",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-12-13T13:12:12.390Z"
   },
   {
    "company": "Frontier Growth",
@@ -2359,11 +2530,9 @@
    "source": "The Columbus Dispatch",
    "source_url": "https://www.dispatch.com",
    "published": "2026-09-28T07:00:00.000Z",
-   "score": 100,
+   "score": 95,
    "why": [
     "name:100%",
-    "domain-search",
-    "local-search",
     "keyword:health plans"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2526,6 +2695,7 @@
    "score": 100,
    "why": [
     "name:71%",
+    "context-search",
     "local-search",
     "keyword:growth equity+vertical saas",
     "charlotte-in-title",
@@ -2763,19 +2933,17 @@
     "Subsalt"
    ],
    "title": "Subsalt Launches Secure Runtime for Broader Health Data Analysis Following Datavant Privacy Evaluation",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNcXM2b254QzdJcVNUUldqZFgzaFRJcFZCYUlBS0d2MmU0N3ZPN01xWVUwRm81ZDV6NWQ2TWtoVkZVWFhZaC05aldXcWV2aFVXQ1l6WUktOWYybXhXMDhydjNjTUlXUzFmZVlLcVFzTXo1TEp0a1p5RGdWTTJDQlBZam82OFNrTmxDNGFKU3ZTZW9VRjNva1duUUNIT3NGZ2s5d1E",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com",
+   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNTGpaZTN2ZHRhLTRsOWFnS3hjd19DcXlTb0xfNzJ2ZER3R21WRW03V0NkcnlYa1R2SWdsNnV6SVlUZzZMZHdSZlQ0Rmg4RnZ2N3RkYk9DeWhmZFNnd1RDeTlhS2hHUUVxUHRWa3hKR0hWaUlNbTRQY29UVDl4MDRoZDRBYUtpdWJndHljSVEzLW5fRVVFYXBKdW1MNGlXbUQzN3IwMGRFcjBBMGQyTm5CVi1ITzRNSXlBcDV3aklVbUtudV9senJCLXcxQ2JJVUR3YTgxOThid1h0TjZzZHJISnBwbU9kNFR2LTRndllOcw",
+   "source": "PR Newswire",
+   "source_url": "https://www.prnewswire.com",
    "published": "2026-09-14T07:00:00.000Z",
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
-    "local-search",
     "keyword:privacy+secure",
     "headline-subject"
    ],
-   "first_seen": "2026-12-11T03:34:15.154Z"
+   "first_seen": "2026-12-13T13:12:12.390Z"
   },
   {
    "company": "Topbins",
@@ -3058,7 +3226,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "local-search",
     "keyword:bankos",
     "headline-subject"
    ],
@@ -3358,9 +3525,9 @@
    "source": "Inquirer.net",
    "source_url": "https://newsinfo.inquirer.net",
    "published": "2026-08-23T07:00:00.000Z",
-   "score": 59,
+   "score": 58,
    "why": [
-    "name:3%",
+    "name:1%",
     "context-search",
     "headline-subject"
    ],
@@ -3471,7 +3638,7 @@
    "published": "2026-08-17T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:3%",
+    "name:1%",
     "context-search",
     "about:brands",
     "needs-proof"
@@ -3650,6 +3817,24 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
+   "company": "Frenos",
+   "companies": [
+    "Frenos"
+   ],
+   "title": "Frenos raises $1.52M seed extension to expand AI-native OT security platform and simulated penetration testing",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQcEdyNUkxeEl5V2tHc004Ri1Uck10VEprby1kTEZ2Y2EtZlBvWTY3YlVpeElrZ2xKd1FvWFA4eWw4WUtvZnhIS2ZPLWlteGRFczlVcjI1dklsV0xhT01HQmk3VWNfZ3B1VTVvNUVPSk12TEhlQ3A0REw4T1JNRjNUM1d5U0ctUGNsTlNURWJTTkRPbFNrVjF2aDh1TFlSVklMZEZmM0hDS09VbzlzVjdIZzNENXExM25Ra2pmZmVXelJXUld3dTg4dnJEQngwR3VCRGJFVEZQRk9idw",
+   "source": "Industrial Cyber",
+   "source_url": "https://industrialcyber.co",
+   "published": "2026-08-03T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "keyword:ot security+simulated penetration+penetration testing",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-13T13:12:12.390Z"
+  },
+  {
    "company": "Petfolk",
    "companies": [
     "Petfolk"
@@ -3725,6 +3910,82 @@
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
+  },
+  {
+   "company": "Frenos",
+   "companies": [
+    "Frenos"
+   ],
+   "title": "Frenos raises USD $1.52 million to boost OT security",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQUGxoNE43SVhyQlZ2U1pzRTlfN19TVTBTWHdlU3JDZWZYdEtTWWZrZHZYTVJ0UktkeTZMbGxlR1Uwc0g0eTV2eVVzUi1hOS1KYk1jdHZmVWxNZ01nTEZYYnJReGFnWnRXdzhsY3ZRN3l2eDJOeGNPVlFReU5SSl8teE5FMmtWNlY3SmItSkZn",
+   "source": "SecurityBrief New Zealand",
+   "source_url": "https://securitybrief.co.nz",
+   "published": "2026-07-29T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "keyword:ot security",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-13T13:12:12.390Z"
+  },
+  {
+   "company": "Frenos",
+   "companies": [
+    "Frenos"
+   ],
+   "title": "Frenos Closes on $1.5M to Build OT Security’s AI-Powered Simulated Pentesting Platform",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOQXktNVhHSzBQQ0x0QjE5RUw2LURkN1hWYzlhODFxNnBhODBoVGFKODcwc0c4UW9iTS0zUlh6ZXNrSzg1SlcyRjZEMVFlamVkWV9hTzZYMVZvT0dHcGxCZktPWEdQUjQ4Skc1aXlSMExsMXBMZkZVNUZyOFdDOU1zZzh6blFsZ0dJV0hYQWRGNkQweHYtZVNMWDlicjZMWV9HYUFCVWZDZE5uV1ZMTUYtQmU5TTU0WUlWWnV1dmtZZEQ",
+   "source": "citybiz",
+   "source_url": "https://www.citybiz.co",
+   "published": "2026-07-29T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "keyword:ot security+simulated",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-13T13:12:12.390Z"
+  },
+  {
+   "company": "Frenos",
+   "companies": [
+    "Frenos"
+   ],
+   "title": "Frenos Closes $1.52 Million to Advance OT Security's First AI-Powered Simulated Penetration Testing Platform",
+   "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQLWNXcG9ZYmJrNE82cEt4TFMtcUVtMUdvcVlBdG4wT3B4TUFUaUxBelotMW1jX2dGdUhacnlVOGZaRUl4akhDbFRMaGFkLXUydlpvUWQ0VEpVczhWVVhEWnpSVWRVNjVxSWMyU3ozclJqNE5rVWhBVTlhbk96cG5tOVhSMWxzRmU0M1h4OXEyU3F2VFZ5eUtQMk1HcFZ5LXBxM3ZjVVFxVlNBRFBHaFVFcTRQZV85dEFnT2QyNFhjWGxGcWl0YlJELUdNSjNFN2xfRDhaZUtUZlREbkxWREx5V3lLbDdYTEN2WWJxT3d2cFZ6cHFvalZuSE5n",
+   "source": "Business Wire",
+   "source_url": "https://www.businesswire.com",
+   "published": "2026-07-28T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
+    "keyword:ot security+simulated penetration+penetration testing",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-13T13:12:12.390Z"
+  },
+  {
+   "company": "Frenos",
+   "companies": [
+    "Frenos"
+   ],
+   "title": "OT Security Startup Frenos Raises $1.52 Million",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOUms4clh6MDUzdDJ0UVpWX1k1NFFBYTR4N0NXNERfUUtza0pMVjdJV0VfNzczRE5nVWd5S0c1aWhCb2FRRDhCWGRqdktrMWFmQ1kyZGtWZTg2Smp0MjBFQ0diWm9hTDRUeDZhSEhRVzd2WG9LYzlJMlFwMDJrTjZDU19B0gGHAUFVX3lxTE5nZXFIR0Q4ZGJHcnJUS0N1SlZ3Y1AzOUlUNU1QX1VkOElJaFJudmFWT1p4aGhpMEpmOWRWbTRKcThsb2RvdDBUUWFNNm1TRXk4ZDJmM25nVFJ5UFM1am5OZUkzN1J3aGhxV1Z5YlRrZklvb0lNSDlhZS1ZRHFtbnVXcDhQSm0tOA",
+   "source": "SecurityWeek",
+   "source_url": "https://www.securityweek.com",
+   "published": "2026-07-28T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "context-search",
+    "keyword:ot security",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-13T13:12:12.390Z"
   },
   {
    "company": "Passport",
@@ -4145,6 +4406,23 @@
    "first_seen": "2026-11-30T03:34:00.706Z"
   },
   {
+   "company": "Frenos",
+   "companies": [
+    "Frenos"
+   ],
+   "title": "Claroty and Frenos team up to advance AI-driven OT security validation for industrial organizations",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOVjNvalUxbE5SOGdSRTlxZmZKdnoxdkpta0tKbkVBcUp6UDNPVDRfcW81SUcwSDRwR1hXVE5Ra2lzY0liRXFLWkVXbmxUZ1JhSTczTE8wRzNoTEtsV3RySlF0VTRQZkNVcXFwa3djY0ctcjFMd3pXdlFMb0UydVZ0SC16VXMxNlJQQS1qNmdJQ0EzcnJPN0NpamR1UC1XYTUtUEN1VzJHR1VFakRPS1RrUFl3SjAxZS1ISHZwdF9DWHVqaTZtT2c5N1NTbWk",
+   "source": "Industrial Cyber",
+   "source_url": "https://industrialcyber.co",
+   "published": "2026-07-10T07:00:00.000Z",
+   "score": 95,
+   "why": [
+    "name:100%",
+    "keyword:ot security"
+   ],
+   "first_seen": "2026-12-13T13:12:12.390Z"
+  },
+  {
    "company": "The Pearl",
    "companies": [
     "The Pearl"
@@ -4174,9 +4452,9 @@
    "source": "247Sports",
    "source_url": "https://247sports.com",
    "published": "2026-07-09T07:00:00.000Z",
-   "score": 59,
+   "score": 58,
    "why": [
-    "name:3%",
+    "name:1%",
     "local-search",
     "charlotte-in-title",
     "maybe-other-name"
@@ -4367,6 +4645,7 @@
    "score": 59,
    "why": [
     "name:100%",
+    "local-search",
     "local-publisher",
     "headline-subject",
     "not-charlotte"
@@ -4405,6 +4684,7 @@
    "why": [
     "name:100%",
     "context-search",
+    "local-search",
     "keyword:franchise",
     "headline-subject"
    ],
@@ -4574,10 +4854,29 @@
    "score": 100,
    "why": [
     "name:100%",
+    "domain-search",
     "keyword:scheduling",
     "headline-subject"
    ],
    "first_seen": "2026-12-02T08:02:46.301Z"
+  },
+  {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "Payments and Fintech Leader Wade Fairey Joins AvidXchange as Chief Operating Officer",
+   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPbG95aUlicS1BQS1iS01DWDVWLXJBN2tUWExzMkdyQkNoVjhRWktmZUhxaGJlQ0VtQ0h5cUtwa0x6dlhWcEFHY3hOa1V5Nmd0TFEtSEpSUTdmMi1FUVBFblgwN2JiUFNXcU56ZXRWM0hUdldXaFpfejRZYzNNYXZXb01KVXEyaHk5QkJuTkZ6cWpIV2JpeGZDdEM3RzM2bU1ueV9La0ZwdS1Kb2V0ZWdMUVkweElySFppREVLRUJFSnpOclE1cXVUcVJuelFPcnJhbVNXd0dXU1RpenExQ0VQU2g1NmFTRVJpYW9FVjRjTW8yZw",
+   "source": "GlobeNewswire",
+   "source_url": "https://www.globenewswire.com",
+   "published": "2026-06-04T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "keyword:payments+fintech",
+    "brand-spelling"
+   ],
+   "first_seen": "2026-12-13T13:12:12.390Z"
   },
   {
    "company": "Craftwork",
@@ -4600,24 +4899,6 @@
     "local-publisher"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
-  },
-  {
-   "company": "AvidXchange",
-   "companies": [
-    "AvidXchange"
-   ],
-   "title": "Payments and Fintech Leader Wade Fairey Joins AvidXchange as Chief Operating Officer",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOeFlkS2JiSlA2djJIUEtHb2I4Y2JBVE9CZGstVVdPaGNmdGZlTW05V3Izc1BCdzdWX1hiTFRkUXZJdXpZUkR3RmdSaXh5U015MlkzVmdrQzQxcEVBOVFlbUtEZnQ3Uk5hLURabWxqbFdCZnBObWw5VkVUSVQ1SHgtcFo3Ri1RQXpwUU13ZGwxcFRyRkVSQkhUdHJvWnd2TXNBaDV3UFhncw",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com",
-   "published": "2026-06-04T07:00:00.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "keyword:payments+fintech",
-    "brand-spelling"
-   ],
-   "first_seen": "2026-12-13T02:02:48.175Z"
   },
   {
    "company": "AvidXchange",
@@ -4914,12 +5195,30 @@
    "published": "2026-05-07T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:3%",
+    "name:1%",
     "context-search",
     "about:consumer",
     "needs-proof"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
+  },
+  {
+   "company": "Frenos",
+   "companies": [
+    "Frenos"
+   ],
+   "title": "Frenos unveils Mythos Readiness Assessment to test critical infrastructure defenses against autonomous adversarial threats",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNMko5eVZRU2l1TUx1czd2LTdrQnRHalNZT0wwdjNhZlhtVFBYU3FrOS1NMVdoTTMwcURhNm1wS2tYLW9oM0dRTHhrWWk5T3Npc1g0TEVRSk4tdmFWeDlHUDdQLWpMYUJKbDZJdkhkU1Fyc0F0dGwwZFJtZGxmMWQxNjFEbU1SR3l3SjE5Z19WVzd5blFSRTJPQl9JVmpQUm9vZGVlZzdMZk9lUXV4eFB1ZmI1TWEzcXFUVlF0blFkX3RwOVE5UzJIdl9tVmp2TjJ0X3FJNGdidFFpa1p1dlM4ZWRuNkZMTUFnbS1j",
+   "source": "Industrial Cyber",
+   "source_url": "https://industrialcyber.co",
+   "published": "2026-05-06T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "keyword:critical infrastructure",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-13T13:12:12.390Z"
   },
   {
    "company": "Finzly",
@@ -4985,9 +5284,9 @@
    "source": "Ragtrader.com.au",
    "source_url": "https://www.ragtrader.com.au",
    "published": "2026-04-30T07:00:00.000Z",
-   "score": 59,
+   "score": 58,
    "why": [
-    "name:3%",
+    "name:1%",
     "context-search",
     "headline-subject"
    ],
@@ -5306,9 +5605,10 @@
    "source": "Brewbound",
    "source_url": "https://www.brewbound.com",
    "published": "2026-04-01T07:00:00.000Z",
-   "score": 72,
+   "score": 97,
    "why": [
     "name:10%",
+    "context-search",
     "keyword:paysmart",
     "headline-subject"
    ],
@@ -5666,6 +5966,7 @@
    "score": 100,
    "why": [
     "name:100%",
+    "domain-search",
     "keyword:banking",
     "headline-subject"
    ],
@@ -5959,13 +6260,35 @@
    "source": "www.thecharlotteledger.com",
    "source_url": "https://www.thecharlotteledger.com",
    "published": "2026-02-18T08:02:38.000Z",
-   "score": 88,
+   "score": 98,
    "why": [
     "name:100%",
+    "local-publisher",
     "brand-spelling",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "Infinant",
+   "companies": [
+    "Infinant"
+   ],
+   "title": "Infinant Partners with Omnia to Facilitate Seamless Stablecoin Payment Capabilities",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNZ2cxRjNtdnp0NG9lalp0aUZZWHZmangzdWhnemZZSDF6UTE3NE5VTTlJTDZmZ181M2xmNUZHOUFMRmtDOExRNm0tMEFQckhoRldnSTR3YmlxSEZQanJJZ1hjNGxnTjJrWWJoRTVqWlk4bElxNWlhYzNpRldTVDk3dGNZUlVLRGl6Yk16dFFldFRaVjBKTGdla0RBX3Z2R09xc0hQaXc0WVhfVElQWEtwd0l1MTc2bmtiLXdJOUt6QVRsaUdDNDRsTW5pVTZHZkF4aVRWSmpCajlVUEl2SndNR1BQWVk",
+   "source": "Newswire",
+   "source_url": "https://www.newswire.com",
+   "published": "2026-02-18T08:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:74%",
+    "domain-search",
+    "custom-search",
+    "context-search",
+    "local-search",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-13T13:12:12.390Z"
   },
   {
    "company": "The Pearl",
