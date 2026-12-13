@@ -99,7 +99,11 @@ async function main() {
     let text = await fetchText(feed.url, 2);
     if (!/<rss\b|<feed\b/i.test(text.slice(0, 2000))) {
       const found = lib.discoverFeedUrl(text, feed.url);
-      if (!found) throw new Error('no RSS feed at ' + feed.url);
+      if (!found) {
+        // Name any feed-looking links on the page, so the right address can be put in config.
+        const hints = Array.from(new Set((text.match(/https?:\/\/[^"'\s<>]*(rss|feed)[^"'\s<>]*/gi) || []))).slice(0, 5);
+        throw new Error('no RSS feed linked from ' + feed.url + (hints.length ? ' (feed-like links on the page: ' + hints.join(' ') + ')' : ''));
+      }
       text = await fetchText(found, 2);
     }
     if (cacheFile) { fs.mkdirSync(opt['cache-dir'], { recursive: true }); fs.writeFileSync(cacheFile, text); }
@@ -139,6 +143,7 @@ async function main() {
       const xml = await readFeed(feed);
       const items = lib.parseFeed(xml, feed);
       fs_.items = items.length;
+      if (opt.feedsOnly) items.forEach(it => console.log('    ' + it.published.slice(0, 10) + '  ' + it.title + '  (' + it.text.length + ' characters of text)'));
       lib.scoreFeedItems(items, profiles, distinct, config, now).forEach(a => {
         scored.push(a);
         fs_.matched.push(a);
@@ -148,6 +153,8 @@ async function main() {
       console.error('  feed failed (' + e.message + '): ' + feed.name);
     }
     feedStats.push(fs_);
+    fs_.matched.slice().sort((a, b) => b.score - a.score).forEach(a =>
+      console.log('    ' + (a.score >= config.showScore ? 'SHOWN ' : 'below ') + a.score + '  ' + a.company + '  ·  ' + a.title + '  (' + a.why.join(', ') + ')'));
     console.log(feed.name.padEnd(28) + ' stories ' + String(fs_.items).padStart(3) + '  naming a company ' +
       String(fs_.matched.filter(a => a.score >= config.showScore).length).padStart(3) + (fs_.error ? '  FAILED' : ''));
   }
