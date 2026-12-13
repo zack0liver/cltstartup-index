@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T04:55:17.407Z",
+ "generated": "2026-12-13T06:09:05.001Z",
  "algorithm": "jobs-1",
  "companies": [
   {
@@ -121,6 +121,14 @@
    "open": 1,
    "ats": "breezy",
    "board_url": "https://2ulaundry.breezy.hr"
+  },
+  {
+   "company": "Lucid Bots",
+   "ecosystem": false,
+   "status": "board",
+   "open": 1,
+   "ats": "ashby",
+   "board_url": "https://jobs.ashbyhq.com/lucid-bots"
   },
   {
    "company": "PairPEO",
@@ -446,12 +454,57 @@
    }
   },
   {
+   "company": "Foro",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "version": 3,
+    "checked": "2026-12-13T06:09:31.842Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": [],
+    "note": "website did not load"
+   }
+  },
+  {
+   "company": "Fortified Insight",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "version": 3,
+    "checked": "2026-12-13T06:09:33.970Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": [],
+    "note": "website did not load"
+   }
+  },
+  {
    "company": "Franzy",
    "ecosystem": false,
    "status": "board",
    "open": 0,
    "ats": "breezy",
    "board_url": "https://franzy.breezy.hr"
+  },
+  {
+   "company": "Frenos",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "version": 3,
+    "checked": "2026-12-13T06:09:22.182Z",
+    "source": null,
+    "careers_url": "https://frenos.io/careers",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://frenos.io/careers"
   },
   {
    "company": "Frontier Growth",
@@ -508,6 +561,35 @@
    "status": "none",
    "open": 0,
    "note": "skipped in config"
+  },
+  {
+   "company": "Infinant",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "version": 3,
+    "checked": "2026-12-13T06:09:27.352Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
+  },
+  {
+   "company": "InfraSight Software",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "version": 3,
+    "checked": "2026-12-13T06:09:36.215Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": [],
+    "note": "website did not load"
+   }
   },
   {
    "company": "Innovate Charlotte",
@@ -595,12 +677,38 @@
    }
   },
   {
-   "company": "Lucid Bots",
+   "company": "Lucem Health",
    "ecosystem": false,
-   "status": "board-missing",
+   "status": "board",
    "open": 0,
-   "ats": "greenhouse",
-   "board_url": "https://job-boards.greenhouse.io/lucidbots"
+   "discovery": {
+    "version": 3,
+    "checked": "2026-12-13T06:09:11.534Z",
+    "source": {
+     "ats": "site",
+     "url": "https://lucemhealth.com/careers/"
+    },
+    "careers_url": "https://lucemhealth.com/careers/",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://lucemhealth.com/careers/",
+   "ats": "site",
+   "board_url": "https://lucemhealth.com/careers/"
+  },
+  {
+   "company": "Momtech (mōmi)",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "version": 3,
+    "checked": "2026-12-13T06:09:40.881Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": []
+   }
   },
   {
    "company": "Msg2ai",
@@ -1021,6 +1129,21 @@
    }
   },
   {
+   "company": "Vectari",
+   "ecosystem": false,
+   "status": "none",
+   "open": 0,
+   "discovery": {
+    "version": 3,
+    "checked": "2026-12-13T06:09:36.215Z",
+    "source": null,
+    "careers_url": "",
+    "link_only": "",
+    "others": [],
+    "note": "no website in the directory"
+   }
+  },
+  {
    "company": "VRV Athletics",
    "ecosystem": false,
    "status": "careers-page",
@@ -1042,6 +1165,21 @@
     "others": []
    },
    "careers_url": "https://wayhaven.com/company/careers"
+  },
+  {
+   "company": "Wellzesta",
+   "ecosystem": false,
+   "status": "careers-page",
+   "open": 0,
+   "discovery": {
+    "version": 3,
+    "checked": "2026-12-13T06:09:38.399Z",
+    "source": null,
+    "careers_url": "https://www.wellzesta.com/careers",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://www.wellzesta.com/careers"
   },
   {
    "company": "WheelPrice",
@@ -1074,6 +1212,19 @@
   }
  ],
  "jobs": [
+  {
+   "key": "ashby:50f897ac-a263-42f0-9319-3fac86956618",
+   "company": "Lucid Bots",
+   "title": "Accounting Manager",
+   "url": "https://jobs.ashbyhq.com/Lucid-Bots/50f897ac-a263-42f0-9319-3fac86956618",
+   "location": "Charlotte, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Finance & People",
+   "type": "Full-time",
+   "posted": "2026-12-09T19:14:06.133Z",
+   "first_seen": "2026-12-13T06:09:05.001Z"
+  },
   {
    "key": "greenhouse:5267184007",
    "company": "AvidXchange",
@@ -1974,6 +2125,20 @@
  ],
  "hidden": [
   {
+   "key": "site:Engagement Manager",
+   "company": "Lucem Health",
+   "title": "Engagement Manager",
+   "url": "https://lucemhealth.com/jobs/engagement-manager/",
+   "location": "Minneapolis-St. Paul MN / Madison WI / Surrounding Areas",
+   "charlotte": false,
+   "remote": false,
+   "team": "Other",
+   "type": "Full-time",
+   "posted": "2026-03-27T21:20:54.000Z",
+   "hidden": "aged",
+   "first_seen": "2026-12-13T06:09:05.001Z"
+  },
+  {
    "key": "greenhouse:5059324007",
    "company": "AvidXchange",
    "title": "Business Development Representative",
@@ -2243,6 +2408,7 @@
    "Siftwell Analytics": 1
   },
   "2026-12-13": {
+   "Lucid Bots": 1,
    "AvidXchange": 20,
    "Monetary": 16,
    "Subsalt": 1,
