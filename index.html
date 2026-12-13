@@ -87,6 +87,33 @@
 
         main { min-height: 80vh; }
 
+        /* Market map: startups by sector (rows) and funding stage (columns), desktop only */
+        .mm-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 14px; border-bottom: 3px solid var(--dark); }
+        .mm-grid { display: grid; grid-template-columns: 150px repeat(5, minmax(0, 1fr)); margin-top: 14px; }
+        .mm-grid.mm-eco { grid-template-columns: 150px repeat(4, minmax(0, 1fr)); }
+        .mm-colhead { padding: 8px 10px 10px; text-align: left; font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; color: var(--dark); border-radius: 8px; }
+        button.mm-colhead:hover { background: rgba(10,15,30,0.05); }
+        .mm-colhead .n { color: #9ca3af; margin-left: 4px; }
+        .mm-colhead small { display: block; text-transform: none; letter-spacing: 0; font-weight: 600; color: #9ca3af; font-size: 11px; margin-top: 2px; }
+        .mm-arrow { grid-column: 2 / -1; height: 5px; margin: 0 10px 8px; background: linear-gradient(90deg, #d8f7ec, var(--accent)); border-radius: 9px; }
+        .mm-lab { display: flex; flex-direction: column; justify-content: flex-start; text-align: left; padding: 12px 12px; border-left: 6px solid var(--c); background: var(--surface); margin: 4px 0; border-radius: 4px 0 0 4px; }
+        button.mm-lab:hover b { text-decoration: underline; text-underline-offset: 3px; }
+        .mm-lab b { display: block; font-size: 14px; font-weight: 900; line-height: 1.15; color: var(--dark); }
+        .mm-lab span { font-size: 12px; color: var(--muted); font-weight: 600; }
+        .mm-cell { background: var(--surface); margin: 4px 0; padding: 8px; display: flex; flex-wrap: wrap; gap: 5px; align-content: flex-start; border-left: 1px dashed var(--border); }
+        .mm-grid:not(.mm-eco) .mm-cell.mm-last { background: #f1efe8; }
+        .mm-cell .mm-sub { width: 100%; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+        .mm-tile { display: flex; align-items: center; gap: 6px; border: 1.5px solid #ece9e0; border-radius: 8px; padding: 3px 8px 3px 3px; background: #fff; height: 32px; max-width: 100%;
+                   transition: border-color 0.15s, box-shadow 0.15s, opacity 0.2s, transform 0.15s; }
+        .mm-tile:hover, .mm-tile:focus-visible { border-color: var(--dark); box-shadow: 0 6px 16px -6px rgba(10,15,30,0.25); transform: translateY(-1px); outline: none; }
+        .mm-tile.dim { opacity: 0.18; }
+        .mm-tile.hit { border-color: var(--dark); }
+        .mm-logo { width: 24px; height: 24px; border-radius: 6px; border: 1px solid #eeebe3; background: #fff; display: grid; place-items: center; overflow: hidden; flex-shrink: 0; }
+        .mm-logo img { max-width: 20px; max-height: 20px; object-fit: contain; }
+        .mm-mono { width: 24px; height: 24px; border-radius: 6px; color: #fff; font-weight: 900; font-size: 12px; display: grid; place-items: center; flex-shrink: 0; }
+        .mm-name { font-weight: 800; font-size: 12px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--dark); }
+        .mm-hint { font-size: 12px; font-weight: 600; color: var(--muted); }
+
         /* Sidebar */
         .map-sidebar {
             position: sticky;
@@ -271,6 +298,7 @@
             <div class="flex flex-col gap-3 w-full">
                 <div class="flex items-center justify-between gap-3 flex-wrap">
                     <div id="typeToggle"></div>
+                    <div id="viewToggle" class="hidden lg:block"></div>
                 </div>
                 <div class="relative w-full">
                     <input type="text" id="searchInput"
@@ -290,7 +318,9 @@
 
     <!-- Main Content -->
     <div class="max-w-7xl mx-auto px-6 py-8 w-full flex-grow">
-        <div class="flex gap-8">
+        <!-- Market map (desktop starting view): click a logo for its card, a sector or stage for the list -->
+        <section id="mapView" class="hidden" aria-label="Market map"></section>
+        <div id="listView" class="flex gap-8">
 
             <!-- Sidebar -->
             <aside class="map-sidebar w-64 flex-shrink-0">
@@ -403,6 +433,122 @@
         let searchQuery = '';
         let locationClusters = {};
         let typeToggle = null;
+        let viewToggle = null;
+        let currentView = 'map';      // 'map' | 'list'; phones always get the list
+        let currentSector = 'all';    // set from the map: a sector row
+        let currentStage = 'all';     // set from the map: a stage column
+
+        // ── Market map ──────────────────────────────────────────────────────────
+        // The Sheet's categories, grouped into a few sectors (first match wins; edit freely).
+        const SECTORS = [
+            { name: 'FinTech', test: /fintech/i, color: '#257de0' },
+            { name: 'Health', test: /health/i, color: '#e0457b' },
+            { name: 'B2B Software & AI', test: /salestech|martech|hrtech|data|cyber|govtech|edtech/i, color: '#7c5cff' },
+            { name: 'Property & Home', test: /home services|real estate|construction/i, color: '#f59e0b' },
+            { name: 'Commerce & Consumer', test: /ecommerce|consumer|food|pet|automotive/i, color: '#00b894' },
+            { name: 'Sports, Media & Experiences', test: /sports|entertainment|experience|media/i, color: '#ef6c2f' },
+            { name: 'Industrial & Climate', test: /industrial|clean|logistics|energy|manufactur/i, color: '#4b5563' },
+            { name: 'Other', test: /./, color: '#9ca3af' }
+        ];
+        const sectorOf = r => SECTORS.find(s => s.test.test(r.category || 'Other'));
+        // Stage from the free-text last-funding column; a blank counts as Early.
+        const STAGES = [
+            { name: 'Early', note: 'Pre-seed, grants, bootstrapped' },
+            { name: 'Seed', note: '' },
+            { name: 'Series A', note: '' },
+            { name: 'Series B+', note: 'Growth and PE' },
+            { name: 'Exited', note: 'Acquired' }
+        ];
+        function stageOf(r) {
+            const s = (r.lastfunding || '').toLowerCase();
+            if (/closed/.test(s)) return null;                 // shut down: list only
+            if (/acquired/.test(s)) return 'Exited';
+            if (/series [b-z]|pe growth|growth equity|ipo/.test(s)) return 'Series B+';
+            if (/series a/.test(s)) return 'Series A';
+            if (/^seed/.test(s)) return 'Seed';
+            return 'Early';
+        }
+        // Ecosystem organizations have no stage; they are grouped by what they do instead.
+        const ECO_GROUPS = [
+            { name: 'Investors', test: /fund|capital|ventures|growth|angel/i },
+            { name: 'Accelerators & studios', test: /accelerator|labs|gbeta|partners|idea/i },
+            { name: 'Hubs & universities', test: /pearl|universit|center|hub@|house|campus/i },
+            { name: 'Community, events & media', test: /./ }
+        ];
+        const ecoGroupOf = r => ECO_GROUPS.find(g => g.test.test(r.title)).name;
+        const isDesktop = () => window.matchMedia('(min-width: 1024px)').matches;
+        const effectiveView = () => isDesktop() ? currentView : 'list';
+        const logoUrl = r => (r.logo && r.logo.trim()) ? r.logo : (r.link ? 'https://logo.clearbit.com/' + r.link.replace(/^https?:\/\//, '').split('/')[0] : '');
+        const matchesQuery = r => !searchQuery || r.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                  (r.description || '').toLowerCase().includes(searchQuery.toLowerCase());
+
+        function mapTile(r, color) {
+            const esc = PulseFilters.escHtml, i = resources.indexOf(r);
+            const mono = `<span class="mm-mono" style="background:${color}">${esc((r.title.match(/[A-Za-z0-9]/) || ['?'])[0].toUpperCase())}</span>`;
+            const src = logoUrl(r);
+            const mark = src ? `<span class="mm-logo"><img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer"
+                    onerror="this.parentNode.outerHTML=this.parentNode.dataset.mono" ></span>` : mono;
+            return `<button type="button" class="mm-tile${searchQuery ? (matchesQuery(r) ? ' hit' : ' dim') : ''}" data-i="${i}" title="${esc(r.title)}"
+                        onclick="openCompanyModal(${i})">${mark.replace('class="mm-logo"', `class="mm-logo" data-mono="${esc(mono)}"`)}<span class="mm-name">${esc(r.title)}</span></button>`;
+        }
+
+        function renderMap() {
+            const el = document.getElementById('mapView'), esc = PulseFilters.escHtml;
+            const eco = currentType === 'ecosystem';
+            const hits = searchQuery ? population.filter(matchesQuery).length : 0;
+            const searchNote = searchQuery
+                ? `<span class="mm-hint">${hits} match${hits === 1 ? '' : 'es'} for “${esc(searchQuery)}” ·
+                   <button class="font-extrabold underline underline-offset-2" style="color: var(--dark);" onclick="setView('list')">Show in list</button></span>`
+                : `<span class="mm-hint">Click a logo for details${eco ? '' : ', or a sector or stage to see those companies as a list'}.</span>`;
+            const head = (title, sub) => `<div class="mm-head"><div>
+                    <h2 class="font-black tracking-tight leading-none" style="font-size: 28px; color: var(--dark);">${title}</h2>
+                    <p class="text-sm font-semibold mt-1.5" style="color: var(--muted);">${sub}</p></div>${searchNote}</div>`;
+
+            if (eco) {
+                const groups = ECO_GROUPS.map(g => ({ g, items: population.filter(r => ecoGroupOf(r) === g.name).sort((a, b) => a.title.localeCompare(b.title)) }));
+                el.innerHTML = head('Charlotte startup ecosystem', `${population.length} investors, programs and hubs backing Charlotte founders`) +
+                    `<div class="mm-grid mm-eco"><div class="mm-lab" style="--c: var(--dark);"><b>Ecosystem</b><span>${population.length} organizations</span></div>` +
+                    groups.map(x => `<div class="mm-cell"><div class="mm-sub">${esc(x.g.name)} · ${x.items.length}</div>${x.items.map(r => mapTile(r, '#0a0f1e')).join('')}</div>`).join('') + '</div>';
+                return;
+            }
+            const placed = population.map(r => ({ r, sector: sectorOf(r), stage: stageOf(r) })).filter(x => x.stage);
+            const count = (sec, st) => placed.filter(x => (!sec || x.sector.name === sec) && (!st || x.stage === st)).length;
+            const rows = SECTORS.filter(sec => count(sec.name)).map(sec => {
+                return `<button type="button" class="mm-lab" style="--c:${sec.color}" onclick="openMapFilter('${esc(sec.name)}', 'all')" title="See ${esc(sec.name)} as a list">
+                        <b>${esc(sec.name)}</b><span>${count(sec.name)} companies</span></button>` +
+                    STAGES.map((st, j) => `<div class="mm-cell${j === STAGES.length - 1 ? ' mm-last' : ''}">${placed
+                        .filter(x => x.sector === sec && x.stage === st.name).sort((a, b) => a.r.title.localeCompare(b.r.title))
+                        .map(x => mapTile(x.r, sec.color)).join('')}</div>`).join('');
+            }).join('');
+            el.innerHTML = head('Charlotte startup landscape', `${placed.length} startups by sector and funding stage`) +
+                `<div class="mm-grid"><div></div>${STAGES.map(st => `<button type="button" class="mm-colhead" onclick="openMapFilter('all', '${st.name}')" title="See ${st.name} companies as a list">
+                    ${st.name}<span class="n">${count(null, st.name)}</span><small>${st.note || '&nbsp;'}</small></button>`).join('')}
+                <div class="mm-arrow"></div>${rows}</div>
+                <p class="text-xs font-medium mt-4" style="color: var(--muted);">Stage is the latest round each company reported; a blank stage counts as Early.</p>`;
+        }
+
+        // From the map into the list, filtered to a sector and/or stage.
+        function openMapFilter(sector, stage) {
+            closeModal();
+            currentSector = sector; currentStage = stage;
+            setView('list');
+        }
+        function setView(v) {
+            currentView = v;
+            if (viewToggle) viewToggle.set(v);
+            render();
+            window.scrollTo({ top: document.getElementById('explore').offsetTop, behavior: 'smooth' });
+        }
+        function openCompanyModal(i) {
+            const r = resources[i]; if (!r) return;
+            const modal = document.getElementById('uiModal');
+            const eco = PulseFilters.isEcosystem(r.category), sec = sectorOf(r), esc = PulseFilters.escHtml;
+            document.getElementById('modalContent').innerHTML = `<div class="pt-6">${cardHTML(r)}</div>` + (eco ? '' :
+                `<button onclick="openMapFilter('${esc(sec.name)}', 'all')" class="mt-5 text-sm font-extrabold hover:opacity-70" style="color: var(--dark);">See all ${esc(sec.name)} companies →</button>`);
+            document.body.style.overflow = 'hidden';
+            modal.classList.remove('hidden');
+            applyLogoColors();
+        }
 
         function inActivePopulation(r) {
             return currentType === 'ecosystem'
@@ -415,6 +561,8 @@
             population = resources.filter(inActivePopulation);
             currentFilter = 'all';
             currentLocationFilter = 'all';
+            currentSector = 'all';
+            currentStage = 'all';
 
             const popCats = new Set();
             population.forEach(r => { if (r.category) popCats.add(r.category); });
@@ -494,6 +642,14 @@
                         window.scrollTo({ top: document.getElementById('explore').offsetTop, behavior: 'smooth' });
                     }
                 });
+
+                viewToggle = PulseFilters.buildToggle('viewToggle', {
+                    active: currentView,
+                    options: [{ value: 'map', label: 'Map' }, { value: 'list', label: 'List' }],
+                    onChange: v => { if (v === 'map') { currentSector = 'all'; currentStage = 'all'; } setView(v); }
+                });
+                let wasDesktop = isDesktop();
+                window.addEventListener('resize', () => { if (isDesktop() !== wasDesktop) { wasDesktop = isDesktop(); render(); } });
 
                 refreshType();
             } catch (e) {
@@ -621,15 +777,23 @@
 
         function render() {
             document.getElementById('loadingState').classList.add('hidden');
+            const onMap = effectiveView() === 'map';
+            document.getElementById('mapView').classList.toggle('hidden', !onMap);
+            document.getElementById('listView').classList.toggle('hidden', onMap);
+            document.getElementById('filterContainer').classList.toggle('hidden', onMap);
+            if (onMap) { renderMap(); return; }
             const grid = document.getElementById('directoryGrid');
             const emptyState = document.getElementById('emptyState');
 
             const banner = document.getElementById('activeFilterBanner');
             const hasLocationFilter = currentLocationFilter !== 'all';
             const hasCategoryFilter = currentFilter !== 'all';
-            if (hasLocationFilter || hasCategoryFilter) {
+            const hasMapFilter = currentSector !== 'all' || currentStage !== 'all';
+            if (hasLocationFilter || hasCategoryFilter || hasMapFilter) {
                 banner.classList.remove('hidden');
                 const parts = [];
+                if (currentSector !== 'all') parts.push(currentSector);
+                if (currentStage !== 'all') parts.push(currentStage);
                 if (hasCategoryFilter) parts.push(currentFilter);
                 if (hasLocationFilter) parts.push(currentLocationFilter);
                 document.getElementById('activeFilterLabel').textContent = 'Filtering: ' + parts.join(' · ');
@@ -638,7 +802,9 @@
             }
 
             const filtered = population.filter(r => {
-                const matchesFilter = (currentFilter === 'all' || r.category === currentFilter);
+                const matchesFilter = (currentFilter === 'all' || r.category === currentFilter) &&
+                                      (currentSector === 'all' || sectorOf(r).name === currentSector) &&
+                                      (currentStage === 'all' || stageOf(r) === currentStage);
                 const matchesLocation = (currentLocationFilter === 'all' || categorizeLocation(r.location) === currentLocationFilter);
                 const matchesSearch = r.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                                       r.description.toLowerCase().includes(searchQuery.toLowerCase());
@@ -654,7 +820,13 @@
             emptyState.classList.add('hidden');
             grid.classList.remove('hidden');
 
-            grid.innerHTML = filtered.map(r => {
+            grid.innerHTML = filtered.map(cardHTML).join('');
+
+            applyLogoColors();
+        }
+
+        // One directory card (the grid, and the map's pop-up).
+        function cardHTML(r) {
                 const domainStr = r.link ? r.link.replace(/^https?:\/\//, '').split('/')[0] : '';
                 const finalLogoUrl = (r.logo && r.logo.trim()) ? r.logo : `https://logo.clearbit.com/${domainStr}`;
                 const catColor = getCatColor(r.category);
@@ -716,9 +888,6 @@
                     </div>
                 </div>
                 `;
-            }).join('');
-
-            applyLogoColors();
         }
 
         function getDominantColor(img) {
@@ -928,6 +1097,9 @@
         }
 
         document.getElementById('searchInput').oninput = (e) => { searchQuery = e.target.value; render(); };
+        // On the map, Enter takes the search to the list; Esc closes a pop-up card.
+        document.getElementById('searchInput').onkeydown = (e) => { if (e.key === 'Enter' && searchQuery && effectiveView() === 'map') setView('list'); };
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.getElementById('uiModal').classList.contains('hidden')) closeModal(); });
         window.onload = fetchData;
     </script>
 </body>
