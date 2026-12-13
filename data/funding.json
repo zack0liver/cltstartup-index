@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T02:26:43.744Z",
+ "generated": "2026-12-13T04:49:54.773Z",
  "source": "SEC EDGAR Form D and Reg CF data sets",
  "quarters": [
   "2026q3",
@@ -332,7 +332,7 @@
    "firstFiled": "2023-02-27",
    "lastFiled": "2026-09-28",
    "matureAtFirstFiling": false,
-   "inDirectory": false,
+   "inDirectory": true,
    "filings": [
     {
      "accession": "0001967300-26-000001",

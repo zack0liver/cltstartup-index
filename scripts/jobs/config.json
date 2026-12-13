@@ -29,6 +29,7 @@
     "Subsalt": { "careers": "https://subsalt.ai/about", "_why": "openings at the bottom of the About page; the directory's getsubsalt.com no longer loads (2026-11-30)" },
     "PairPEO": { "jobPage": "https://careers.pairpeo.com/", "_why": "one-role careers site, not linked from pairpeo.com (2026-11-30)" },
     "Franzy": { "ats": "breezy", "slug": "franzy", "_why": "board titled 'Openings at Franzy', links to franzy.com; no roles open on 2026-11-30" },
+    "Left Main REI": { "careers": "https://leftmainrei.co/careers/", "_why": "careers page given by the owner (2026-12-13)" },
     "VRV Athletics": { "link": "https://www.vrvathletics.com/jobs", "_why": "part-time, equity-only roles drawn in by the browser from a script, so linked, not read (2026-11-30)" },
     "Finzly": { "link": "https://finzly.com/careers/#openroles", "_why": "roles on its own pages; the site drops automated requests, so it is linked, not read (2026-11-30)" },
 
