@@ -66,10 +66,17 @@
     "Private Equity Fund",
     "Venture Capital Fund"
   ],
-  "vehicleNamePattern": "\\b(fund|funds|investors?|investment|properties|property|realty|apartments?|townhomes?|duplexes|villas?|TIC|DST|GP|JV|holdco|royalty|rental|capital partners|EB-5|portfolio|funding|hotel|motel|opportunity)\\b|\\b(I|II|III|IV|V)\\b,? (LP|LLC|L\\.P\\.)$",
+  "vehicleNamePattern": "\\b(fund|funds|investors?|investments?|real estate|properties|property|realty|apartments?|townhomes?|duplexes|villas?|TIC|DST|GP|JV|holdco|royalty|rental|capital partners|EB-5|portfolio|funding|hotel|motel|opportunity)\\b|\\b(I|II|III|IV|V)\\b,? (LP|LLC|L\\.P\\.)$",
+  "localBusiness": {
+    "_note": "Community rounds by local small businesses and property deals stay in the feed but are flagged localBusiness and hidden on the page (directory companies are never flagged).",
+    "portals": ["Honeycomb Portal LLC", "MainVest, Inc.", "Vicinity LLC", "Invown Funding Portal LLC", "Fundopolis Portal LLC"],
+    "securityPattern": "revenue|profit participation",
+    "namePattern": "\\b(brew\\w*|winery|wine|bbq|grill|restaurant|cafe|coffee|taproom|tavern|pub|bar|massage|fitness|gym|salon|spa|barber|bakery|catering|managers|realty|homes)\\b"
+  },
   "dataSetsPage": "https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets",
   "holdingCompanyPattern": "\\b(parent|topco|midco|holdco|bidco|intermediate|acquisitions?|investco|buyer|merger ?sub)\\b|\\bholding (company|corp|corporation|co)\\b|\\bholdings? (I|II|III|IV|V|\\d)\\b",
   "tickersUrl": "https://www.sec.gov/files/company_tickers.json",
+  "cfDataSetsPage": "https://www.sec.gov/data-research/sec-markets-data/crowdfunding-offerings-data-sets",
   "exclude": [
     {
       "cik": "1117900",

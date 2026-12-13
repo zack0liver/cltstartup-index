@@ -44,7 +44,9 @@ function parseTSV(text) {
 }
 
 const MONTHS = { JAN: 0, FEB: 1, MAR: 2, APR: 3, MAY: 4, JUN: 5, JUL: 6, AUG: 7, SEP: 8, OCT: 9, NOV: 10, DEC: 11 };
-function parseDate(s) { // "30-SEP-2026" or "2015-06-30 17:23:44" (older data sets) -> "2026-09-30"
+function parseDate(s) { // "30-SEP-2026", "2015-06-30 17:23:44" (older data sets) or "20240530" (Reg CF) -> "2026-09-30"
+  const compact = /^(\d{4})(\d{2})(\d{2})$/.exec(s || '');
+  if (compact) return compact[1] + '-' + compact[2] + '-' + compact[3];
   const iso = /^(\d{4})-(\d{2})-(\d{2})(\b|T)/.exec(s || '');
   if (iso) return iso[1] + '-' + iso[2] + '-' + iso[3];
   const m = /^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/.exec(s || '');
@@ -104,6 +106,17 @@ function isVehicle(f, config) {
   return new RegExp(config.vehicleNamePattern, 'i').test(f.name);
 }
 
+// A community round by a local small business (a brewery, a restaurant, a gym) or a
+// property deal: real money raised here, but not a startup. Kept in the feed, flagged
+// localBusiness, and hidden on the page. Portals that list only such deals are enough.
+function isLocalBusiness(f, config) {
+  const lb = config.localBusiness;
+  if (!lb || !f.crowdfunding) return false;
+  if ((lb.portals || []).includes(f.platform)) return true;
+  if (lb.securityPattern && new RegExp(lb.securityPattern, 'i').test(f.security || '')) return true;
+  return !!lb.namePattern && new RegExp(lb.namePattern, 'i').test([f.name, (f.website || '').replace(/[^a-z0-9]+/gi, ' ')].join(' '));
+}
+
 const normCity = s => (s || '').toLowerCase().replace(/\./g, '').replace(/^(mt|mount)\b/, 'mount').replace(/\s+/g, ' ').trim();
 function inRegion(f, config) {
   const cities = (config.region[f.state] || []).map(normCity);
@@ -124,7 +137,9 @@ function filingsFromFeed(feed) {
         incSpan: f.incSpan || '', sic: f.sic || '', businessCombination: !!f.businessCombination, locatedBy: f.locatedBy || '',
         filed: f.filed, form: f.form, amendment: f.form === 'D/A', firstSale: f.firstSale,
         offered: f.offered, sold: f.sold, investors: f.investors, exemptions: f.exemptions,
-        dba: f.dba || [], previousNames: f.previousNames || []
+        dba: f.dba || [], previousNames: f.previousNames || [],
+        ...(f.crowdfunding ? { crowdfunding: true, city: f.city || c.city, state: f.state || c.state, maxOffered: f.maxOffered, deadline: f.deadline,
+          platform: f.platform, security: f.security, progress: f.progress || '', fileNumber: f.fileNumber, website: f.website || '' } : {})
       });
     }
   }
@@ -219,8 +234,17 @@ function toFeed(filings, config, ctx) {
   ctx = ctx || {};
   const byCik = {};
   let vehicles = 0;
+  // Form C addresses are often a Delaware registered agent (Linxy files from Lewes, DE), so a
+  // community round also counts when the company has a Charlotte-area Form D or is in the directory.
+  const placed = new Set(filings.filter(f => !f.crowdfunding && inRegion(f, config)).map(f => f.cik));
   for (const f of filings) {
     if (!f.filed) continue;
+    if (f.crowdfunding && !inRegion(f, config) && !placed.has(f.cik) && !knownCik(f.cik, config, ctx) &&
+        !inDirectory(f.cik, f.name, config, ctx)) continue;
+    if (f.crowdfunding) {
+      if (!knownCik(f.cik, config, ctx) && !inDirectory(f.cik, f.name, config, ctx) && isVehicle(f, config)) { vehicles++; continue; }
+      (byCik[f.cik] = byCik[f.cik] || []).push(f); continue;
+    }
     // A company the directory names by CIK keeps every filing, wherever it filed from
     // (some later filings use an out-of-town address); one it names by name skips the
     // vehicle filter (Form D's industry list puts Tradier under banking, Rent Ready under real estate).
@@ -233,6 +257,8 @@ function toFeed(filings, config, ctx) {
   for (const cik of Object.keys(byCik)) {
     const fs_ = byCik[cik].sort((a, b) => b.filed.localeCompare(a.filed) || b.accession.localeCompare(a.accession));
     const latest = fs_[0], first = fs_[fs_.length - 1];
+    const here = fs_.find(f => inRegion(f, config)) || latest;           // where to say the company is
+    const withIndustry = fs_.find(f => f.industry) || latest;            // Form C has no industry
     const uniq = list => list.filter((n, i) => n && list.findIndex(x => sameName(x, n)) === i);
     const dba = uniq(fs_.flatMap(f => f.dba || [])), previous = uniq(fs_.flatMap(f => f.previousNames || []));
     // The brand a company trades under (its latest d/b/a) is the name people know; config aliases win.
@@ -240,20 +266,25 @@ function toFeed(filings, config, ctx) {
     if (!names.displayName && dba.length) names.displayName = dba[0];
     const aka = uniq([...(names.alsoKnownAs || []), ...dba, ...previous]).filter(n => !sameName(n, names.displayName || latest.name) && !sameName(n, latest.name));
     if (aka.length) names.alsoKnownAs = aka; else delete names.alsoKnownAs;
+    const directoryCo = inDirectory(cik, latest.name, config, ctx, dba.concat(previous)) || !!(ctx.directoryCiks && ctx.directoryCiks.has(String(cik)));
     const c = {
-      cik, name: latest.name, ...names, city: latest.city, state: latest.state, entityType: latest.entityType, yearOfInc: latest.yearOfInc,
-      industry: latest.industry, firstFiled: first.filed, lastFiled: latest.filed,
+      cik, name: latest.name, ...names, city: here.city, state: here.state, entityType: latest.entityType, yearOfInc: latest.yearOfInc || first.yearOfInc,
+      industry: withIndustry.industry, firstFiled: first.filed, lastFiled: latest.filed,
       matureAtFirstFiling: first.incSpan === 'overFiveYears',   // over five years old at its first Form D here
-      inDirectory: inDirectory(cik, latest.name, config, ctx, dba.concat(previous)) || !!(ctx.directoryCiks && ctx.directoryCiks.has(String(cik))),
+      inDirectory: directoryCo,
       filings: fs_.map(f => ({
         accession: f.accession, filed: f.filed, form: f.form, offered: f.offered, sold: f.sold, investors: f.investors,
         firstSale: f.firstSale, exemptions: f.exemptions, incSpan: f.incSpan, sic: f.sic, businessCombination: f.businessCombination,
         ...(f.locatedBy ? { locatedBy: f.locatedBy } : {}),
         ...(f.dba && f.dba.length ? { dba: f.dba } : {}),
         ...(f.previousNames && f.previousNames.length ? { previousNames: f.previousNames } : {}),
+        ...(f.crowdfunding ? { crowdfunding: true, maxOffered: f.maxOffered, deadline: f.deadline, platform: f.platform, security: f.security,
+          fileNumber: f.fileNumber, city: f.city, state: f.state, ...(f.progress ? { progress: f.progress } : {}), ...(f.website ? { website: f.website } : {}),
+          ...(!directoryCo && isLocalBusiness(f, config) ? { localBusiness: true } : {}) } : {}),
         url: 'https://www.sec.gov/Archives/edgar/data/' + cik + '/' + f.accession.replace(/-/g, '') + '/' + f.accession + '-index.htm'
       }))
     };
+    if (c.filings.every(f => f.localBusiness)) c.localBusiness = true;     // nothing left to show on the page
     const why = exclusionReason(cik, c.name, c.entityType, fs_, config, ctx);
     if (why) excluded.push(Object.assign({ excludedBecause: why }, c)); else companies.push(c);
   }
@@ -263,9 +294,11 @@ function toFeed(filings, config, ctx) {
 
 // The SEC's zip names are irregular (2013q4_d_0.zip, 2026q3_d.zip, two folders),
 // so read them off the data sets page. Newest first: [{y, q, key:'2026q3', url}]
-function parseDataSetLinks(html, origin) {
+// kind 'd': Form D data sets; 'cf': Reg CF (crowdfunding offerings) data sets.
+function parseDataSetLinks(html, origin, kind) {
   const seen = {}, out = [];
-  const re = /href="([^"]*\/form-d-data-sets\/(\d{4})q([1-4])_d[^"\/]*\.zip)"/gi;
+  const re = kind === 'cf' ? /href="([^"]*\/crowdfunding-offerings-data-sets\/(\d{4})q([1-4])_cf[^"\/]*\.zip)"/gi
+                           : /href="([^"]*\/form-d-data-sets\/(\d{4})q([1-4])_d[^"\/]*\.zip)"/gi;
   let m;
   while ((m = re.exec(html))) {
     const key = m[2] + 'q' + m[3];
@@ -276,6 +309,53 @@ function parseDataSetLinks(html, origin) {
   return out.sort((a, b) => b.y - a.y || b.q - a.q);
 }
 
+
+
+// ---- Reg CF community rounds (Form C) ---------------------------------------
+// A crowdfunding round files Form C (C/A amends it, C-U reports progress) on its own
+// "020-" file number. Form C gives the target, maximum, deadline and the portal; the
+// amount raised only appears in a progress update's free text, e.g. "Total raised
+// $36,250" or "received investment commitments of $132,496".
+const CF_FORMS = ['C', 'C/A', 'C-U'];
+function parseRaised(text) {
+  const amounts = [];
+  const re = /\$\s?([\d,]+(?:\.\d+)?)\s*(million|m\b|k\b)?/gi;
+  let m, lastEnd = 0;
+  while ((m = re.exec(text || ''))) {
+    // the words since the previous amount: "target was $250,000 and a total of $261,000"
+    const before = text.slice(Math.max(lastEnd, m.index - 40), m.index).toLowerCase();
+    lastEnd = m.index + m[0].length;
+    if (/target|goal|minimum|maximum|max\b|min\b|up to|limit/.test(before)) continue;   // the ask, not the result
+    let n = parseFloat(m[1].replace(/,/g, ''));
+    const unit = (m[2] || '').toLowerCase();
+    if (unit === 'million' || unit === 'm') n *= 1e6; else if (unit === 'k') n *= 1e3;
+    if (n > 0) amounts.push(n);
+  }
+  return amounts.length ? Math.max(...amounts) : null;
+}
+function buildCrowdfunding(tables, config) {
+  const iss = {}, dis = {};
+  tables.FORM_C_ISSUER_INFORMATION.forEach(r => { iss[r.ACCESSION_NUMBER] = r; });
+  (tables.FORM_C_DISCLOSURE || []).forEach(r => { dis[r.ACCESSION_NUMBER] = r; });
+  const out = [];
+  for (const s of tables.FORM_C_SUBMISSION) {
+    if (!CF_FORMS.includes(s.SUBMISSION_TYPE)) continue;
+    const a = s.ACCESSION_NUMBER, r = iss[a], d = dis[a] || {};
+    if (!r || !s.CIK) continue;
+    const progress = (r.PROGRESSUPDATE || '').replace(/\s+/g, ' ').trim();
+    out.push({
+      crowdfunding: true, accession: a, cik: s.CIK.replace(/^0+/, ''), name: r.NAMEOFISSUER, city: r.CITY, state: r.STATEORCOUNTRY,
+      entityType: r.LEGALSTATUSFORM || '', yearOfInc: (r.DATEINCORPORATION || '').slice(0, 4), incSpan: '', sic: '', businessCombination: false,
+      industry: '', fundType: '', is40Act: false, locatedBy: '', dba: [], previousNames: [],
+      filed: parseDate(s.FILING_DATE), form: s.SUBMISSION_TYPE, amendment: s.SUBMISSION_TYPE !== 'C', firstSale: '',
+      offered: parseAmount(d.OFFERINGAMOUNT), maxOffered: parseAmount(d.MAXIMUMOFFERINGAMOUNT), deadline: parseDate(d.DEADLINEDATE),
+      sold: s.SUBMISSION_TYPE === 'C-U' ? parseRaised(progress) : null, investors: null, exemptions: 'Reg CF',
+      platform: r.COMPANYNAME || '', security: d.SECURITYOFFEREDOTHERDESC || d.SECURITYOFFEREDTYPE || '',
+      progress: progress.slice(0, 280), fileNumber: s.FILE_NUMBER || '', website: r.ISSUERWEBSITE || ''
+    });
+  }
+  return out;
+}
 
 // ---- newer than the quarterly data sets ------------------------------------
 // EDGAR's daily company index (Archives/edgar/daily-index/<year>/QTR<n>/company.<yyyymmdd>.idx)
@@ -325,4 +405,4 @@ function formDXmlTables(xml, filed, accession) {
   };
 }
 
-module.exports = { dbaName, parseCompanyIdx, formDXmlTables, normName, exclusionReason, inRegion, readZip, parseTSV, parseDate, parseAmount, buildFilings, isVehicle, toFeed, filingsFromFeed, mergeFilings, parseDataSetLinks };
+module.exports = { isLocalBusiness, parseRaised, buildCrowdfunding, dbaName, parseCompanyIdx, formDXmlTables, normName, exclusionReason, inRegion, readZip, parseTSV, parseDate, parseAmount, buildFilings, isVehicle, toFeed, filingsFromFeed, mergeFilings, parseDataSetLinks };

@@ -71,6 +71,7 @@
         .tag-new  { background: rgba(0,229,160,0.12); color: #059669; border: 1px solid rgba(0,229,160,0.25); }
         .tag-dir  { background: rgba(10,15,30,0.05); color: var(--muted); border: 1px solid var(--border); }
         .tag-miss { background: rgba(245,158,11,0.09); color: #b45309; border: 1px solid rgba(245,158,11,0.2); }
+        .tag-cf   { background: rgba(37,125,224,0.08); color: #1d64b4; border: 1px solid rgba(37,125,224,0.22); }
         .history-row { display: grid; grid-template-columns: 92px 1fr 130px; gap: 12px; align-items: center; font-size: 13px; }
         .history-bar { height: 8px; background: var(--dark); border-radius: 99px; min-width: 3px; }
         /* Charts — two validated series hues (dataviz validator: light, #fff surface).
@@ -127,12 +128,13 @@
             </h1>
             <p class="text-base sm:text-lg font-medium max-w-xl mb-6" style="color: rgba(255,255,255,0.55);">
                 Who in Charlotte is raising money, and how much. When a startup sells shares privately, it files a short
-                notice with the SEC called a Form D. We collect those notices, including the raises that never make the news.
+                notice with the SEC called a Form D. Community rounds, where anyone can invest through a crowdfunding site, file a Form C.
+                We collect both, including the raises that never make the news.
             </p>
             <p id="heroSummary" class="text-base sm:text-lg font-semibold max-w-xl" style="color: rgba(255,255,255,0.7);">&nbsp;</p>
             <p id="heroNote" class="text-xs font-medium max-w-xl mt-4" style="color: rgba(255,255,255,0.4);">
                 Beta: companies are matched to filings automatically, so a raise may be missing or attached to the wrong name.
-                Form D shows amounts, not investors, and not every company files one.
+                Filings show amounts, not investors, and not every company files one.
             </p>
         </div>
     </section>
@@ -165,8 +167,10 @@
             <div id="feed" class="space-y-4 hidden"></div>
             <p id="footnote" class="hidden text-xs font-medium leading-relaxed mt-10" style="color: var(--muted);">
                 Amounts are per round: what each company reported on its latest Form D or amendment for that offering: <b>sold</b> so far of the total
-                <b>offered</b>. Form D does not name investors, and some startups never file one, so this is not every raise.
-                Funds, property deals, public companies and holding companies are left out.
+                <b>offered</b>. Community rounds (Form C) show the goal, the most the company may raise and the deadline; the amount raised
+                appears only when the company files a progress update, so many show none. Neither form names investors, and some startups
+                never file one, so this is not every raise.
+                Funds, property deals, public companies, holding companies and community rounds by local small businesses (breweries, restaurants, gyms) are left out.
                 <span id="updated"></span>
             </p>
         </div>
@@ -234,7 +238,10 @@
         window.onload = async () => {
             try {
                 const feed = await fetch(FUNDING_JSON_URL + '?t=' + Date.now()).then(r => { if (!r.ok) throw new Error('feed ' + r.status); return r.json(); });
-                companies = feed.companies || [];
+                // Community rounds by local small businesses and property deals stay in the
+                // feed (flagged localBusiness) but are not shown here.
+                companies = (feed.companies || []).filter(c => !c.localBusiness)
+                    .map(c => Object.assign({}, c, { filings: c.filings.filter(f => !f.localBusiness) }));
                 companies.forEach(c => { c._rounds = roundsOf(c); });
                 latestFiled = companies.reduce((m, c) => c.lastFiled > m ? c.lastFiled : m, '');
                 dataThrough = feed.dataSetsThrough || latestFiled;     // complete through here (the latest quarterly data set)
@@ -259,10 +266,33 @@
         // A Form D amendment (D/A) restates the same offering's running total, so
         // filings are grouped into rounds: each D opens one, later D/As update it.
         // A round counts once, at the most it reported sold.
+        // Community rounds (Reg CF) are kept apart: a Form C opens one, and its
+        // amendments (C/A) and progress updates (C-U) join it. Only a C-U reports
+        // money raised, so a community round without one has no amount.
+        const PORTALS = { 'OpenDeal Portal LLC': 'Republic', 'SI SECURITIES, LLC': 'SeedInvest', 'DEALMAKER SECURITIES LLC': 'DealMaker' };
+        function portalName(p) {
+            if (!p) return '';
+            if (PORTALS[p]) return PORTALS[p];
+            let n = p.replace(/[,.]?\s*\b(LLC|L\.L\.C\.|Inc\.?|Corp\.?|Portal|Funding|Crowd|Securities|Capital|Marketplace)\b\.?/gi, '').trim() || p;
+            return n === n.toUpperCase() && n.length > 4 ? titleCase(n) : n;
+        }
         function roundsOf(c) {
             const rounds = [];
+            let cf = null;
             c.filings.slice().reverse().forEach(f => {           // oldest first
-                const cur = rounds[rounds.length - 1];
+                if (f.crowdfunding) {
+                    if (f.form === 'C' || !cf) {
+                        cf = { community: true, opened: f.filed, last: f.filed, sold: null, offered: f.offered, maxOffered: f.maxOffered, deadline: f.deadline,
+                               platform: portalName(f.platform), security: f.security, investors: null, url: f.url, filings: [f] };
+                        rounds.push(cf);
+                    } else {
+                        cf.filings.unshift(f); cf.last = f.filed; cf.url = f.url;
+                        if (f.form === 'C/A') { cf.offered = f.offered ?? cf.offered; cf.maxOffered = f.maxOffered ?? cf.maxOffered; cf.deadline = f.deadline || cf.deadline; }
+                        if (f.sold != null && f.sold > (cf.sold || 0)) cf.sold = f.sold;
+                    }
+                    return;
+                }
+                const cur = rounds.filter(r => !r.community).pop();
                 if (f.form === 'D/A' && cur) {
                     cur.filings.unshift(f); cur.last = f.filed;
                     if ((f.sold || 0) >= (cur.sold || 0)) { cur.sold = f.sold; cur.offered = f.offered; cur.investors = f.investors; cur.url = f.url; }
@@ -270,7 +300,7 @@
                     rounds.push({ opened: f.filed, last: f.filed, sold: f.sold, offered: f.offered, investors: f.investors, url: f.url, filings: [f] });
                 }
             });
-            return rounds.reverse();                              // newest first
+            return rounds.reverse().sort((a, b) => b.last.localeCompare(a.last));   // latest activity first
         }
         // Companies: every round. Recent raises: rounds with a filing in the last 12 months.
         function inView(c) {
@@ -318,10 +348,12 @@
 
         function card(c, lead) {
             const rounds = c._rounds, latest = lead;
-            const sold = latest.sold, offered = latest.offered;
+            const sold = latest.sold, offered = latest.community ? (latest.maxOffered || latest.offered) : latest.offered;
             const pct = sold != null && offered ? Math.min(100, Math.round(100 * sold / offered)) : (offered == null && sold ? 100 : 0);
-            const headline = sold ? money(sold) : (offered ? money(offered) : 'Undisclosed');
-            const sub = sold && offered && offered > sold ? `raised of ${money(offered)} round`
+            const upTo = latest.community && !sold && offered;
+            const headline = sold ? money(sold) : latest.community ? (offered ? money(offered) : '—') : (offered ? money(offered) : 'Undisclosed');
+            const sub = latest.community ? communityLine(latest)
+                      : sold && offered && offered > sold ? `raised of ${money(offered)} round`
                       : sold && offered ? 'round fully raised'
                       : sold ? 'raised · open-ended round'
                       : offered ? 'round opened · nothing sold yet' : '';
@@ -329,6 +361,7 @@
             const aka = (c.alsoKnownAs || []).filter(n => n.toLowerCase() !== nameOf(c).toLowerCase());
             const legal = c.displayName && c.displayName !== c.name ? c.name : '';
             const tags = [
+                latest.community ? '<span class="tag tag-cf">Community round</span>' : '',
                 first ? '<span class="tag tag-new">First filing</span>' : '',
                 c.inDirectory ? '<span class="tag tag-dir">In directory</span>' : '<span class="tag tag-miss">Not in directory</span>'
             ].join('');
@@ -344,22 +377,22 @@
                         <a class="history-row hover:opacity-70" href="${esc(r.url)}" target="_blank" rel="noopener" title="${r.filings.length} filing${r.filings.length === 1 ? '' : 's'}">
                             <span style="color: var(--muted);" class="font-semibold">${esc(fmtDate(r.opened))}</span>
                             <span><div class="history-bar" style="width: ${Math.max(1, Math.round(100 * (r.sold || 0) / maxSold))}%;"></div></span>
-                            <span class="text-right font-black">${esc(money(r.sold))}${r.filings.length > 1 ? ' <span style="color: var(--muted); font-weight: 600;">+' + (r.filings.length - 1) + ' amend.</span>' : ''}</span>
+                            <span class="text-right font-black">${esc(r.community && r.sold == null ? 'Community' : money(r.sold))}${r.community ? ' <span style="color: var(--muted); font-weight: 600;">' + esc(r.platform) + '</span>' : r.filings.length > 1 ? ' <span style="color: var(--muted); font-weight: 600;">+' + (r.filings.length - 1) + ' amend.</span>' : ''}</span>
                         </a>`).join('')}
                     </div>
                 </details>` : '';
             return `
             <article class="raise-card">
+                <div class="flex items-center gap-2 flex-wrap mb-1.5">${tags}</div>
                 <div class="flex items-start justify-between gap-4">
                     <div class="min-w-0">
-                        <div class="flex items-center gap-2 flex-wrap mb-1">${tags}</div>
                         <h3 class="text-lg font-black tracking-tight leading-tight" style="color: var(--dark);">${esc(nameOf(c))}</h3>
                         <p class="text-[13px] font-medium mt-0.5" style="color: var(--muted);">
                             ${esc(titleCase(c.city))} · ${esc(sectorOf(c))}${aka.length ? ' · formerly ' + esc(aka.join(', ')) : ''}${legal ? ' · files as ' + esc(legal) : ''}
                         </p>
                     </div>
                     <div class="text-right shrink-0">
-                        <div class="amount" style="color: var(--dark);">${esc(headline)}</div>
+                        <div class="amount" style="color: var(--dark);">${upTo ? '<span class="text-sm font-bold" style="color: var(--muted); letter-spacing: 0;">up to </span>' : ''}${esc(headline)}</div>
                         <div class="text-[11px] font-bold uppercase tracking-wider mt-1" style="color: var(--muted);">${esc(fmtDate(latest.opened))}</div>
                     </div>
                 </div>
@@ -372,6 +405,15 @@
                 </div>
                 ${history}
             </article>`;
+        }
+
+        // One line for a community round: how much, through which site, and when it closes.
+        function communityLine(r) {
+            const today = new Date().toISOString().slice(0, 10);
+            const via = r.platform ? ' via ' + r.platform : '';
+            if (r.sold) return 'raised' + via + (r.maxOffered ? ' · up to ' + money(r.maxOffered) + ' allowed' : '');
+            return 'community round' + via + (r.offered ? ' · goal ' + money(r.offered) : '') +
+                (r.deadline ? (r.deadline < today ? ' · closed ' : ' · closes ') + fmtDate(r.deadline) : '') + ' · amount raised not reported';
         }
 
         // ── Shared tooltip: tip data is structured, rendered with textContent ──────
@@ -406,27 +448,40 @@
 
         // ── Alternative A: company card with its funding history as a timeline ─────
         function historyChart(c) {
-            const rs = c._rounds.slice().reverse();                       // oldest first
+            const rs = c._rounds.slice().sort((a, b) => a.opened.localeCompare(b.opened));   // oldest first
             const t = d => new Date(d + 'T12:00:00Z').getTime();
             const y1 = +latestFiled.slice(0, 4), y0 = Math.min(+rs[0].opened.slice(0, 4), y1 - 2);   // ends now; short histories pad backward
             const start = Date.UTC(y0, 0, 1), end = Date.UTC(y1, 11, 31);
             const max = Math.max(...rs.map(r => r.sold || 0), 1);
             const biggest = rs.reduce((m, r) => (r.sold || 0) > (m.sold || 0) ? r : m, rs[0]), latest = rs[rs.length - 1];
+            let prev = -1e9, shift = 0;
             const bars = rs.map(r => {
-                const left = 100 * (t(r.opened) - start) / (end - start);
+                const at = 100 * (t(r.opened) - start) / (end - start);
+                shift = at - prev < 2.5 ? shift + 14 : 0; prev = at;             // same-week rounds sit side by side
+                const left = `calc(${at}% + ${shift}px)`;
                 const h = Math.max(3, 100 * (r.sold || 0) / max);
                 const label = (r === biggest || r === latest) && r.sold ? `<span class="absolute left-1/2 -translate-x-1/2 text-[11px] font-black whitespace-nowrap" style="bottom: calc(${h}% + 4px); color: var(--dark);">${esc(money(r.sold))}</span>` : '';
-                const tip = { v: money(r.sold) + ' sold', l: fmtDate(r.opened), rows: [], h: (r.offered ? 'of ' + money(r.offered) + ' offered · ' : '') + (r.investors ? r.investors + (r.investors === 1 ? ' investor · ' : ' investors · ') : '') + (r.filings.length > 1 ? (r.filings.length - 1) + ' amendment(s) · ' : '') + 'click for the SEC filing' };
-                return `<a class="mark absolute bottom-0 -translate-x-1/2 flex justify-center" style="left: ${left}%; width: 24px; height: 100%;" href="${esc(r.url)}" target="_blank" rel="noopener" data-tip="${tipAttr(tip)}" aria-label="${esc(money(r.sold) + ' on ' + fmtDate(r.opened))}">
-                    <span class="absolute bottom-0" style="width: 12px; height: ${h}%; background: var(--series-2); border-radius: 4px 4px 0 0;"></span>${label}</a>`;
+                const tip = r.community
+                    ? { v: r.sold ? money(r.sold) + ' raised' : 'Community round', l: fmtDate(r.opened) + (r.platform ? ' · ' + r.platform : ''), rows: [],
+                        h: (r.offered ? 'goal ' + money(r.offered) + ' · ' : '') + (r.maxOffered ? 'up to ' + money(r.maxOffered) + ' · ' : '') + (r.sold ? '' : 'amount raised not reported · ') + 'click for the SEC filing' }
+                    : { v: money(r.sold) + ' sold', l: fmtDate(r.opened), rows: [], h: (r.offered ? 'of ' + money(r.offered) + ' offered · ' : '') + (r.investors ? r.investors + (r.investors === 1 ? ' investor · ' : ' investors · ') : '') + (r.filings.length > 1 ? (r.filings.length - 1) + ' amendment(s) · ' : '') + 'click for the SEC filing' };
+                // Community rounds use the second hue; one with no reported amount is a hollow marker.
+                const mark = r.community && !r.sold
+                    ? `<span class="absolute bottom-0" style="width: 12px; height: 12px; border: 2.5px solid var(--series-1); border-radius: 99px; background: var(--surface);"></span>`
+                    : `<span class="absolute bottom-0" style="width: 12px; height: ${h}%; background: ${r.community ? 'var(--series-1)' : 'var(--series-2)'}; border-radius: 4px 4px 0 0;"></span>`;
+                return `<a class="mark absolute bottom-0 -translate-x-1/2 flex justify-center" style="left: ${left}; width: 24px; height: 100%;" href="${esc(r.url)}" target="_blank" rel="noopener" data-tip="${tipAttr(tip)}" aria-label="${esc((r.community ? 'Community round, ' + (r.sold ? money(r.sold) : 'amount not reported') : money(r.sold)) + ' on ' + fmtDate(r.opened))}">
+                    ${mark}${label}</a>`;
             }).join('');
+            const legend = rs.some(r => r.community) ? `<div class="flex gap-4 mx-3 mt-1 text-[11px] font-semibold" style="color: var(--muted);">
+                <span class="flex items-center gap-1.5"><span style="width: 9px; height: 9px; border-radius: 2px; background: var(--series-2);"></span>Form D</span>
+                <span class="flex items-center gap-1.5"><span style="width: 9px; height: 9px; border-radius: 2px; background: var(--series-1);"></span>Community round</span></div>` : '';
             const ticks = [];
             const step = y1 - y0 > 10 ? 4 : y1 - y0 > 5 ? 2 : 1;
             for (let y = y0; y <= y1; y += step) ticks.push(`<span class="absolute -translate-x-1/2 text-[11px] font-semibold" style="left: ${100 * (Date.UTC(y, 0, 1) - start) / (end - start)}%; color: var(--axis);">${y}</span>`);
             return `<div class="viz mt-4">
                 <div class="relative mx-3" style="height: ${rs.length === 1 ? 40 : 84}px; margin-top: 18px;">${bars}</div>
                 <div class="mx-3" style="border-top: 1.5px solid var(--border);"></div>
-                <div class="relative mx-3 h-5 mt-1">${ticks.join('')}</div>
+                <div class="relative mx-3 h-5 mt-1">${ticks.join('')}</div>${legend}
             </div>`;
         }
         function companyCard(c) {
@@ -434,25 +489,28 @@
             const aka = (c.alsoKnownAs || []).filter(n => n.toLowerCase() !== nameOf(c).toLowerCase());
             const filesAs = c.displayName && c.displayName !== c.name ? ' · files as ' + esc(c.name) : '';
             const tags = [
+                rs.some(r => r.community) ? '<span class="tag tag-cf">Community round</span>' : '',
                 rs.length === 1 ? '<span class="tag tag-new">First filing</span>' : '',
                 c.inDirectory ? '<span class="tag tag-dir">In directory</span>' : '<span class="tag tag-miss">Not in directory</span>'
             ].join('');
             return `
             <article class="raise-card">
+                <div class="flex items-center gap-2 flex-wrap mb-1.5">${tags}</div>
                 <div class="flex items-start justify-between gap-4">
                     <div class="min-w-0">
-                        <div class="flex items-center gap-2 flex-wrap mb-1">${tags}</div>
                         <h3 class="text-lg font-black tracking-tight leading-tight" style="color: var(--dark);">${esc(nameOf(c))}</h3>
                         <p class="text-[13px] font-medium mt-0.5" style="color: var(--muted);">${esc(titleCase(c.city))} · ${esc(sectorOf(c))}${filesAs}${aka.length ? ' · formerly ' + esc(aka.join(', ')) : ''}</p>
                     </div>
                     <div class="text-right shrink-0">
                         <div class="amount" style="color: var(--dark);">${esc(money(total))}</div>
-                        <div class="text-[11px] font-bold uppercase tracking-wider mt-1" style="color: var(--muted);">${rs.length} offering${rs.length === 1 ? '' : 's'} since ${esc(rs[rs.length - 1].opened.slice(0, 4))}</div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider mt-1" style="color: var(--muted);">${rs.length} offering${rs.length === 1 ? '' : 's'} since ${esc(c.firstFiled.slice(0, 4))}</div>
                     </div>
                 </div>
                 ${historyChart(c)}
                 <div class="flex items-center justify-between mt-2 text-xs font-semibold gap-3" style="color: var(--muted);">
-                    <span>Latest: <b style="color: var(--dark);">${esc(money(latest.sold))}</b>${latest.offered && latest.offered > (latest.sold || 0) ? ' of ' + esc(money(latest.offered)) : ''} · ${esc(fmtDate(latest.opened))}${latest.investors ? ' · ' + latest.investors + (latest.investors === 1 ? ' investor' : ' investors') : ''}</span>
+                    <span>Latest: ${latest.community
+                        ? (latest.sold ? '<b style="color: var(--dark);">' + esc(money(latest.sold)) + '</b> ' : '') + esc(communityLine(latest)) + ' · ' + esc(fmtDate(latest.opened))
+                        : `<b style="color: var(--dark);">${esc(money(latest.sold))}</b>${latest.offered && latest.offered > (latest.sold || 0) ? ' of ' + esc(money(latest.offered)) : ''} · ${esc(fmtDate(latest.opened))}${latest.investors ? ' · ' + latest.investors + (latest.investors === 1 ? ' investor' : ' investors') : ''}`}</span>
                     <a href="${esc(latest.url)}" target="_blank" rel="noopener" class="font-extrabold hover:opacity-70 shrink-0" style="color: var(--dark);">SEC filing ↗</a>
                 </div>
             </article>`;
