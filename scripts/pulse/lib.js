@@ -584,12 +584,24 @@ function scoreCompany(profile, results, config, now, others) {
 
 const WIRE_HOSTS = ['prnewswire.com', 'businesswire.com', 'globenewswire.com', 'einpresswire.com', 'accesswire.com'];
 
-// Which copy of a syndicated story to keep: local outlet, then the original wire, then the earliest.
+// Which copy of a syndicated story to keep: local outlet, then the original wire, then a
+// full headline over a cut-off one ("…"), then the higher score, then the earliest.
 function preferCopy(a, b) {
   const rank = x => (x.localPublisher ? 2 : 0) + (WIRE_HOSTS.indexOf(hostOf(x.sourceUrl)) !== -1 ? 1 : 0);
   if (rank(a) !== rank(b)) return rank(a) > rank(b) ? a : b;
+  const cut = x => /(\.\.\.|…)\s*$/.test(x.title || '');
+  if (cut(a) !== cut(b)) return cut(a) ? b : a;
   if (a.score !== b.score) return a.score > b.score ? a : b;
   return a.published <= b.published ? a : b;
+}
+
+// The same outlet's headline edited after publishing ("…info session on business startup
+// grants" / "…info session on Spring 2027 s..."): same site, within a day, mostly the same words.
+function editedHeadline(a, b) {
+  const ha = hostOf(a.sourceUrl !== undefined ? a.sourceUrl : a.source_url), hb = hostOf(b.sourceUrl !== undefined ? b.sourceUrl : b.source_url);
+  if (!ha || ha !== hb) return false;
+  if (Math.abs(new Date(a.published) - new Date(b.published)) > 86400000) return false;
+  return titleSimilarity(String(a.title).replace(/(\.\.\.|…)\s*$/, ''), String(b.title).replace(/(\.\.\.|…)\s*$/, '')) >= 0.5;
 }
 
 // One card per story: fold the same URL scored for several companies into one
@@ -617,7 +629,7 @@ function mergeArticles(scored, config, opts) {
         const k = kept[i];
         const days = Math.abs(new Date(a.published) - new Date(k.published)) / 86400000;
         if (days > 14) continue;
-        if (normalizeTitle(k.title) === norm || titleSimilarity(a.title, k.title) >= threshold) {
+        if (normalizeTitle(k.title) === norm || titleSimilarity(a.title, k.title) >= threshold || editedHeadline(a, k)) {
           const win = preferCopy(k, a);
           const companies = k.companies.slice();
           a.companies.forEach(c => { if (companies.indexOf(c) === -1) companies.push(c); });
@@ -674,7 +686,7 @@ function mergeWithPrevious(fresh, previous, activeCompanies, config, now) {
   const freshTitles = fresh.map(a => normalizeTitle(a.title));
   (previous || []).forEach(p => {
     if (out.has(p.url) || !active.has(p.company)) return;
-    if (freshTitles.indexOf(normalizeTitle(p.title)) !== -1) return;
+    if (freshTitles.indexOf(normalizeTitle(p.title)) !== -1 || fresh.some(f => editedHeadline(f, p))) return;
     out.set(p.url, p);
   });
   return Array.from(out.values())
@@ -940,5 +952,5 @@ module.exports = {
   tokenize, stem, sameStem, contextTerms, nameForms, buildProfiles, buildQueries,
   isTitleCase, analyzeName, titleTermHits, localityInTitle, isJunk,
   hasProof, distinctiveness, scoreCandidate, scoreCompany,
-  mergeArticles, renameCompanies, applyOverrides, mergeWithPrevious, toOutput
+  mergeArticles, editedHeadline, renameCompanies, applyOverrides, mergeWithPrevious, toOutput
 };

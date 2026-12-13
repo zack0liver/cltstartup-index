@@ -1,0 +1,4 @@
+{
+ "_help": "Written by scripts/pulse/fetch.js: every story featured at the top of Pulse, by view, from when to when (to: null = featured now). It decides company rotation and the page's 'Featured this month'. To pin or block a story, use data/pulse-overrides.json feature / noFeature instead of editing this file.",
+ "history": []
+}

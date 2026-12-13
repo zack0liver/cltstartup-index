@@ -4,7 +4,8 @@
 // Reads the company directory, searches Google News several ways
 // per company, runs a few broad searches for the Charlotte startup
 // scene (config.scene), reads local newsletters' own feeds (config.localFeeds),
-// scores the results (lib.js) and writes data/pulse.json.
+// scores the results (lib.js), picks the featured stories (featured.js) and
+// writes data/pulse.json and the featured log, data/pulse-featured.json.
 //
 //   node scripts/pulse/fetch.js                 normal run
 //   node scripts/pulse/fetch.js --dry-run       score and report, write nothing
@@ -13,6 +14,7 @@
 //   node scripts/pulse/fetch.js --cache-dir d   reuse saved search results (development)
 //   node scripts/pulse/fetch.js --report f.md   also write the run report to a file
 //   node scripts/pulse/fetch.js --out f.json    write the feed somewhere else
+//   node scripts/pulse/fetch.js --featured-out f.json   keep the featured log somewhere else
 //   node scripts/pulse/fetch.js --feeds-only    read only the local newsletters, write nothing (a preview)
 // ============================================================
 'use strict';
@@ -20,12 +22,17 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const lib = require('./lib.js');
+const featured = require('./featured.js');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 let OUT_FILE = path.join(ROOT, 'data', 'pulse.json');
 const OVERRIDES_FILE = path.join(ROOT, 'data', 'pulse-overrides.json');
 // Stories sent in with the Submit form and approved by hand (scripts/submissions/).
 const SUBMISSIONS_FILE = path.join(ROOT, 'data', 'submissions.json');
+// Which stories were featured, and when: decides company rotation and "Featured this month".
+let FEATURED_FILE = path.join(ROOT, 'data', 'pulse-featured.json');
+const FEATURED_HELP = 'Written by scripts/pulse/fetch.js: every story featured at the top of Pulse, by view, from when to when (to: null = featured now). ' +
+  'It decides company rotation and the page\'s \'Featured this month\'. To pin or block a story, use data/pulse-overrides.json feature / noFeature instead of editing this file.';
 const ALGORITHM = 'evidence-1';
 
 function args() {
@@ -61,6 +68,7 @@ async function fetchText(url, tries) {
 async function main() {
   const opt = args();
   if (opt.out) OUT_FILE = path.resolve(opt.out);
+  if (opt['featured-out']) FEATURED_FILE = path.resolve(opt['featured-out']);
   const config = readJson(path.join(__dirname, 'config.json'), null);
   if (!config) throw new Error('scripts/pulse/config.json is missing or invalid');
   const overrides = readJson(OVERRIDES_FILE, {});
@@ -195,7 +203,27 @@ async function main() {
   // results, and a company's searches can fail), until they age out.
   const merged = lib.mergeWithPrevious(fresh, previous, allNames.concat(sceneName ? [sceneName] : []), config, now).map(lib.toOutput);
 
-  const report = buildReport(stats, merged, config, { requests, failed, incomplete: Array.from(incomplete), feeds: feedStats, scene: sceneFound });
+  // Featured stories and badges, from the stories the page shows.
+  const shownStories = merged.filter(a => a.score >= config.showScore);
+  const ecosystemNames = allProfiles.filter(p => p.isEcosystem).map(p => p.name).concat(sceneName ? [sceneName] : []);
+  const featuredLog = readJson(FEATURED_FILE, {});
+  const feat = featured.selectFeatured(shownStories, {
+    ecosystem: ecosystemNames, sceneName: sceneName, history: featuredLog.history || [], overrides: overrides
+  }, config, now);
+  const badges = featured.badges(shownStories, config, now);
+  merged.forEach(a => { if (badges.has(a.url)) a.badge = badges.get(a.url); });
+  const recentSince = new Date(now - 62 * 86400000).toISOString();
+  const featuredOut = {
+    startups: feat.picks.startups.map(a => a.url),
+    ecosystem: feat.picks.ecosystem.map(a => a.url),
+    // Recent features, for "Featured this month" (the page picks this month's).
+    recent: feat.history.filter(h => !h.to || h.to >= recentSince)
+  };
+  ['startups', 'ecosystem'].forEach(v => {
+    console.log('Featured in ' + v + ': ' + (feat.picks[v].map(a => a.title + ' (' + feat.scores.get(a.url).score + ')').join(' | ') || 'none'));
+  });
+
+  const report = buildReport(stats, merged, config, { requests, failed, incomplete: Array.from(incomplete), feeds: feedStats, scene: sceneFound, featured: feat });
   if (sceneFound.length) {
     console.log('\n' + (sceneName || 'Scene') + ':');
     const logged = new Set();
@@ -212,8 +240,8 @@ async function main() {
 
   if (opt.dryRun) { console.log('Dry run — nothing written.'); return; }
 
-  const before = previousFile ? JSON.stringify(previousFile.articles) : '';
-  if (previousFile && previousFile.algorithm === ALGORITHM && JSON.stringify(merged) === before) {
+  const before = previousFile ? JSON.stringify([previousFile.articles, previousFile.featured]) : '';
+  if (previousFile && previousFile.algorithm === ALGORITHM && JSON.stringify([merged, featuredOut]) === before) {
     console.log('No change to the feed — file left as is.');
     return;
   }
@@ -223,9 +251,14 @@ async function main() {
     algorithm: ALGORITHM,
     show_score: config.showScore,
     scene: sceneName || undefined,
+    featured: featuredOut,
     articles: merged
   }, null, 1) + '\n');
   console.log('Wrote ' + path.relative(ROOT, OUT_FILE));
+  if (JSON.stringify(feat.history) !== JSON.stringify(featuredLog.history || [])) {
+    fs.writeFileSync(FEATURED_FILE, JSON.stringify({ _help: FEATURED_HELP, history: feat.history }, null, 1) + '\n');
+    console.log('Wrote ' + path.relative(ROOT, FEATURED_FILE));
+  }
 }
 
 function buildReport(stats, merged, config, run) {
@@ -260,6 +293,24 @@ function buildReport(stats, merged, config, run) {
       if (seen.has(a.title)) return;
       seen.add(a.title);
       L.push('- ' + a.published.slice(0, 10) + ' · ' + a.title + ' _(' + a.source + '; ' + a.why.slice(1).join(', ') + ')_');
+    });
+  }
+  if (run.featured) {
+    L.push('', '### Featured', '');
+    ['startups', 'ecosystem'].forEach(v => {
+      const picks = run.featured.picks[v];
+      L.push('- **' + (v === 'startups' ? 'Startups' : 'Ecosystem') + '**: ' + (picks.length ? picks.map(a => {
+        const f = run.featured.scores.get(a.url);
+        return a.title + ' _(' + a.source + '; ' + (f ? f.score + ': ' + f.why.join(', ') : 'pinned') + ')_';
+      }).join(' · ') : 'nothing scored high enough'));
+    });
+    const next = merged.filter(a => a.score >= config.showScore && run.featured.scores.get(a.url))
+      .filter(a => ['startups', 'ecosystem'].every(v => run.featured.picks[v].indexOf(a) === -1))
+      .sort((a, b) => run.featured.scores.get(b.url).score - run.featured.scores.get(a.url).score).slice(0, 8);
+    if (next.length) L.push('', 'Next in line:', '');
+    next.forEach(a => {
+      const f = run.featured.scores.get(a.url);
+      L.push('- ' + f.score + ' · **' + a.company + '** · ' + a.title + ' _(' + a.source + '; ' + f.why.join(', ') + ')_');
     });
   }
   const near = [];
