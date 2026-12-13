@@ -2,7 +2,8 @@
 // ============================================================
 // CLTStartups — Pulse feed runner.
 // Reads the company directory, searches Google News several ways
-// per company, scores the results (lib.js) and writes data/pulse.json.
+// per company, reads local newsletters' own feeds (config.localFeeds),
+// scores the results (lib.js) and writes data/pulse.json.
 //
 //   node scripts/pulse/fetch.js                 normal run
 //   node scripts/pulse/fetch.js --dry-run       score and report, write nothing
@@ -88,6 +89,21 @@ async function main() {
     }
   }
 
+  // A feed's address, or a home page that names its feed (<link rel="alternate">).
+  async function readFeed(feed) {
+    const cacheFile = opt['cache-dir'] && path.join(opt['cache-dir'], 'feed-' + crypto.createHash('sha1').update(feed.url).digest('hex') + '.xml');
+    if (cacheFile && fs.existsSync(cacheFile)) return fs.readFileSync(cacheFile, 'utf8');
+    await sleep(config.requestDelayMs);
+    let text = await fetchText(feed.url, 2);
+    if (!/<rss\b|<feed\b/i.test(text.slice(0, 2000))) {
+      const found = lib.discoverFeedUrl(text, feed.url);
+      if (!found) throw new Error('no RSS feed at ' + feed.url);
+      text = await fetchText(found, 2);
+    }
+    if (cacheFile) { fs.mkdirSync(opt['cache-dir'], { recursive: true }); fs.writeFileSync(cacheFile, text); }
+    return text;
+  }
+
   const scored = [], stats = [], incomplete = new Set();
   for (const profile of profiles) {
     const results = [];
@@ -110,6 +126,29 @@ async function main() {
       'named ' + String(r.scored.length).padStart(3) + '  shown ' + String(shown.length).padStart(3));
   }
 
+  // Local newsletters, read from their own feeds (see lib.js, "Local newsletter feeds").
+  const distinct = {};
+  stats.forEach(s => { distinct[s.name] = s.distinctiveness; });
+  const feedStats = [];
+  for (const feed of (config.localFeeds || [])) {
+    const fs_ = { name: feed.name, items: 0, matched: [], error: '' };
+    try {
+      const xml = await readFeed(feed);
+      const items = lib.parseFeed(xml, feed);
+      fs_.items = items.length;
+      lib.scoreFeedItems(items, profiles, distinct, config, now).forEach(a => {
+        scored.push(a);
+        fs_.matched.push(a);
+      });
+    } catch (e) {
+      fs_.error = e.message;
+      console.error('  feed failed (' + e.message + '): ' + feed.name);
+    }
+    feedStats.push(fs_);
+    console.log(feed.name.padEnd(28) + ' stories ' + String(fs_.items).padStart(3) + '  naming a company ' +
+      String(fs_.matched.filter(a => a.score >= config.showScore).length).padStart(3) + (fs_.error ? '  FAILED' : ''));
+  }
+
   if (requests && failed / requests > config.maxFailedRequestShare) {
     throw new Error(failed + ' of ' + requests + ' searches failed — Google may be throttling. Feed left unchanged.');
   }
@@ -123,7 +162,7 @@ async function main() {
   // results, and a company's searches can fail), until they age out.
   const merged = lib.mergeWithPrevious(fresh, previous, allNames, config, now).map(lib.toOutput);
 
-  const report = buildReport(stats, merged, config, { requests, failed, incomplete: Array.from(incomplete) });
+  const report = buildReport(stats, merged, config, { requests, failed, incomplete: Array.from(incomplete), feeds: feedStats });
   if (opt.report) fs.writeFileSync(opt.report, report);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
 
@@ -161,6 +200,18 @@ function buildReport(stats, merged, config, run) {
   stats.slice().sort((a, b) => b.named - a.named).forEach(s => {
     L.push('| ' + s.name + ' | ' + Math.round(s.distinctiveness * 100) + '% | ' + s.named + ' | ' + s.shown + ' |');
   });
+  if (run.feeds && run.feeds.length) {
+    L.push('', '### Local newsletters', '');
+    run.feeds.forEach(f => {
+      if (f.error) { L.push('- **' + f.name + '**: could not be read (' + f.error + ')'); return; }
+      const shown = f.matched.filter(a => a.score >= config.showScore);
+      L.push('- **' + f.name + '**: ' + f.items + ' stories in the feed, ' + shown.length + ' shown for a company' +
+        (f.matched.length > shown.length ? ', ' + (f.matched.length - shown.length) + ' below the display score' : ''));
+      f.matched.slice().sort((a, b) => b.score - a.score).slice(0, 15).forEach(a => {
+        L.push('  - ' + a.score + ' · **' + a.company + '** · ' + a.title + ' _(' + a.why.join(', ') + ')_');
+      });
+    });
+  }
   const near = [];
   stats.forEach(s => s.near.forEach(a => near.push(a)));
   if (near.length) {

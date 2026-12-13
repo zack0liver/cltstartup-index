@@ -697,7 +697,133 @@ function toOutput(a) {
   };
 }
 
+// ── Local newsletter feeds ───────────────────────────────────
+// Google News hands back headlines only, and Pulse requires the headline to name
+// the company. Local newsletters (The Charlotte Ledger, The Charlotte Optimist)
+// write feature headlines that don't ("A Charlotte startup is calling the plays…"),
+// so their own RSS feeds are read too, with the full story text, and companies are
+// found in that text. config.localFeeds lists them.
+
+function htmlToText(html) {
+  return decodeEntities(String(html || '')
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<\/(p|div|li|h[1-6]|blockquote|tr)>|<br\s*\/?>/gi, '\n')
+    .replace(/<[^>]+>/g, ' '))
+    .replace(/[ \t ]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
+}
+
+// An RSS 2.0 feed (Substack, Beehiiv, WordPress) with the story body.
+function parseFeed(xml, feed) {
+  const items = [];
+  const re = /<item>([\s\S]*?)<\/item>/g;
+  const site = 'https://' + (feed.site || hostOf(feed.url));
+  let m;
+  while ((m = re.exec(String(xml || '')))) {
+    const block = m[1];
+    const raw = name => {
+      const t = new RegExp('<' + name + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + name + '>').exec(block);
+      return t ? t[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1') : '';
+    };
+    const title = decodeEntities(raw('title')).replace(/\s+/g, ' ').trim();
+    const link = decodeEntities(raw('link') || raw('guid')).trim();
+    const published = new Date(decodeEntities(raw('pubDate')).trim());
+    if (!title || !/^https?:\/\//.test(link) || isNaN(published.getTime())) continue;
+    const html = raw('content:encoded') || decodeEntities(raw('description'));
+    items.push({
+      title: title, url: canonicalUrl(link), source: feed.name, sourceUrl: site,
+      published: published.toISOString(), html: html, text: htmlToText(html)
+    });
+  }
+  return items;
+}
+
+// A site's home page names its feed in <link rel="alternate" type="application/rss+xml">.
+function discoverFeedUrl(html, baseUrl) {
+  const tags = String(html || '').match(/<link\b[^>]*>/gi) || [];
+  for (const t of tags) {
+    if (!/rel=["']?alternate/i.test(t) || !/type=["']?application\/(rss|atom)\+xml/i.test(t)) continue;
+    const h = /href=["']([^"']+)["']/i.exec(t);
+    if (h) { try { return new URL(decodeEntities(h[1]), baseUrl).toString(); } catch (e) { /* bad href */ } }
+  }
+  return '';
+}
+
+function splitSentences(text) {
+  return String(text || '').split(/\n+|(?<=[.!?]["”’)]?)\s+(?=[A-Z"“‘(])/).map(s => s.trim()).filter(Boolean);
+}
+
+// Where and how a newsletter story names a company. A mention counts only when the
+// name is used as a name: not lowercase ("a path forward"), not half of another
+// name ("Rebel Wilson"). Hand-picked keywords count as proof only in a sentence
+// that names the company, or the one after it.
+function findInStory(item, profile, config) {
+  const sentences = splitSentences(item.text);
+  const lede = (config.localFeedLedeChars || 600);
+  let pos = 0, mentions = 0, inLede = false;
+  const near = new Set();
+  sentences.forEach((s, i) => {
+    const n = analyzeName(s, profile);
+    if (n && !n.commonNoun && !n.partOfOtherName) {
+      mentions += (s.match(new RegExp(n.form.split(/\s+/).map(escapeRegex).join('[\\s-]+'), 'gi')) || [1]).length;
+      if (pos < lede) inLede = true;
+      near.add(i); near.add(i + 1);
+    }
+    pos += s.length + 1;
+  });
+  const inTitle = (() => { const n = analyzeName(item.title, profile); return !!(n && !n.commonNoun && !n.partOfOtherName); })();
+  const keywords = [];
+  near.forEach(i => {
+    if (!sentences[i]) return;
+    titleTermHits(sentences[i], profile).forEach(h => {
+      if (profile.ownerTerms.indexOf(h) !== -1 && keywords.indexOf(h) === -1) keywords.push(h);
+    });
+  });
+  const domainLink = !!profile.domain && new RegExp('href=["\']?https?://(www\\.)?' + escapeRegex(profile.domain), 'i').test(item.html || '');
+  return { mentions, inTitle, inLede, keywords, domainLink };
+}
+
+// Score one newsletter story for one company. d: how distinctive the name is
+// (from this run's Google searches; 1 for names marked unique).
+function scoreStory(item, profile, d, config) {
+  const w = config.weights;
+  const f = findInStory(item, profile, config);
+  if (!f.mentions && !f.inTitle) return null;
+  const why = ['newsletter', 'name:' + Math.round(d * 100) + '%'];
+  let score = w.base + Math.round(w.distinctiveName * d) + w.localPublisher + w.localQuery;
+  if (f.inTitle) { score += w.nameIsSubject; why.push('in-headline'); }
+  score += Math.min(10 + 5 * Math.max(0, f.mentions - 1), 25);
+  why.push('mentions:' + f.mentions);
+  if (f.domainLink) { score += w.domainQuery; why.push('links-to-site'); }
+  if (f.keywords.length) { score += w.keywordFirst; why.push('keyword:' + f.keywords.slice(0, 3).join('+')); }
+  const proof = f.inTitle || f.domainLink || f.keywords.length > 0 || profile.nameKind === 'unique' ||
+    (profile.forms.some(x => /[a-z0-9.][A-Z]|\d|\./.test(x)) && d >= config.ambiguousBelow);
+  score = Math.max(0, Math.min(100, score));
+  // A roundup that names a company once, deep in the text, is not a story about it.
+  if (!f.inTitle && !f.inLede && f.mentions < 2 && score >= config.showScore) { score = config.showScore - 1; why.push('passing-mention'); }
+  if (d < config.ambiguousBelow && !proof && score >= config.showScore) { score = config.showScore - 1; why.push('needs-proof'); }
+  return { score, why };
+}
+
+// Every directory company each newsletter story names. distinct: name → d.
+function scoreFeedItems(items, profiles, distinct, config, now) {
+  const cutoff = new Date((now || Date.now()) - config.windowDays * 86400000).toISOString();
+  const out = [];
+  items.filter(it => it.published >= cutoff).forEach(it => {
+    profiles.forEach(p => {
+      if (isJunk(it, p, config)) return;
+      const d = p.nameKind === 'unique' ? 1 : p.nameKind === 'shared' ? Math.min(distinct[p.name] != null ? distinct[p.name] : 0.35, 0.1)
+        : (distinct[p.name] != null ? distinct[p.name] : 0.35);
+      const s = scoreStory(it, p, d, config);
+      if (!s) return;
+      out.push({ company: p.name, score: s.score, why: s.why, localPublisher: true,
+        title: it.title, url: it.url, source: it.source, sourceUrl: it.sourceUrl, published: it.published });
+    });
+  });
+  return out;
+}
+
 module.exports = {
+  htmlToText, parseFeed, discoverFeedUrl, splitSentences, findInStory, scoreStory, scoreFeedItems,
   escapeRegex, decodeEntities, normalizeTitle, titleSimilarity, hostOf, canonicalUrl,
   parseCSV, parseRSS, cleanTitle,
   tokenize, stem, sameStem, contextTerms, nameForms, buildProfiles, buildQueries,
