@@ -91,7 +91,10 @@ works before anyone tunes it. The sheet's `domain` / `link` always matter.
 Also in the repo:
 
 - `data/pulse-overrides.json` — `excludeUrls` / `excludeTitles` to remove a
-  specific story for good.
+  specific story for good; `add` to always show a story the search misses
+  (company as named in the directory, url, title, published date). A
+  hand-added story scores 100, so it shows until it is older than the
+  365-day window.
 - The rest of `config.json` — weights, the display score, Charlotte outlets,
   junk sources and headline patterns.
 

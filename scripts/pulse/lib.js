@@ -822,7 +822,33 @@ function scoreFeedItems(items, profiles, distinct, config, now) {
   return out;
 }
 
+// Stories added by hand (data/pulse-overrides.json "add"): always shown, filed under the
+// company named, kept until they age out like any other story. Each needs company, url,
+// title and published (YYYY-MM-DD); source is taken from localFeeds or the link's site.
+function manualArticles(overrides, config, companies) {
+  const known = new Set(companies || []);
+  const out = [];
+  ((overrides && overrides.add) || []).forEach(a => {
+    if (!a || !a.company || !a.url || !a.title || !a.published || isNaN(Date.parse(a.published))) return;
+    const host = hostOf(a.url);
+    const feed = (config.localFeeds || []).find(f => hostOf(f.site || f.url) === host);
+    const story = {
+      score: 100, why: ['added-by-hand'],
+      localPublisher: (config.localPublishers || []).some(d => host === d || host.endsWith('.' + d)),
+      title: a.title, url: canonicalUrl(a.url), source: a.source || (feed ? feed.name : host),
+      sourceUrl: (/^(https?:\/\/[^/?#]+)/i.exec(a.url) || [])[1] || '',
+      published: new Date(a.published).toISOString()
+    };
+    // One entry per company; mergeArticles folds them into one card tagged with each.
+    Array.from(new Set([a.company].concat(a.companies || []))).forEach(c => {
+      if (!companies || known.has(c)) out.push(Object.assign({ company: c }, story));
+    });
+  });
+  return out;
+}
+
 module.exports = {
+  manualArticles,
   htmlToText, parseFeed, discoverFeedUrl, splitSentences, findInStory, scoreStory, scoreFeedItems,
   escapeRegex, decodeEntities, normalizeTitle, titleSimilarity, hostOf, canonicalUrl,
   parseCSV, parseRSS, cleanTitle,

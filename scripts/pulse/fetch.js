@@ -163,6 +163,7 @@ async function main() {
     throw new Error(failed + ' of ' + requests + ' searches failed — Google may be throttling. Feed left unchanged.');
   }
 
+  lib.manualArticles(overrides, config, allNames).forEach(a => scored.push(a));
   const fresh = lib.applyOverrides(lib.mergeArticles(scored, config), overrides);
   const previousFile = readJson(OUT_FILE, null);
   // A change of algorithm re-judges everything; otherwise keep stories Google no longer returns.

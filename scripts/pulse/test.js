@@ -328,3 +328,23 @@ test('newsletter stories: a feature counts even when its headline does not name 
   // Newsletter stories carry the outlet as a local publisher, so they win over syndicated copies.
   assert.ok(found.every(a => a.localPublisher === true));
 });
+
+test('stories added by hand are always shown, under each company named', () => {
+  const overrides = { add: [
+    { company: 'FastBreak.ai', companies: ['Lucid Bots'], url: 'https://www.thecharlotteledger.com/p/feature-be6e?utm_source=x', title: 'A Charlotte startup is calling the plays', published: '2026-11-20' },
+    { company: 'Not In Directory', url: 'https://a.com/x', title: 'X', published: '2026-11-20' },
+    { company: 'Finzly', url: 'https://a.com/no-date', title: 'No date' }
+  ] };
+  const added = lib.manualArticles(overrides, config, profiles.map(p => p.name));
+  assert.deepEqual(added.map(a => a.company), ['FastBreak.ai', 'Lucid Bots']);
+  assert.equal(added[0].source, 'The Charlotte Ledger');
+  assert.equal(added[0].sourceUrl, 'https://www.thecharlotteledger.com');
+  assert.equal(added[0].url, 'https://www.thecharlotteledger.com/p/feature-be6e');
+  assert.equal(added[0].score, 100);
+  const merged = lib.mergeArticles(added, config);
+  assert.equal(merged.length, 1);
+  assert.deepEqual(merged[0].companies, ['FastBreak.ai', 'Lucid Bots']);
+  // A hand-added story survives the merge with stored stories and the window.
+  const out = lib.mergeWithPrevious(merged, [], ['FastBreak.ai', 'Lucid Bots'], config, NOW);
+  assert.equal(out.length, 1);
+});
