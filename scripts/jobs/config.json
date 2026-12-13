@@ -17,7 +17,7 @@
     "Field Materials": { "ats": "ashby", "slug": "fieldmaterials" },
     "Laundry2U/Laundrolabs": { "ats": "breezy", "slug": "2ulaundry" },
     "LeanTaaS": { "ats": "lever", "slug": "leantaas" },
-    "Lucid Bots": { "ats": "greenhouse", "slug": "lucidbots" },
+    "Lucid Bots": { "ats": "ashby", "slug": "lucid-bots", "_why": "moved from Greenhouse to Ashby (Greenhouse board gone, 2026-12-13)" },
     "Old Well Labs": { "ats": "ashby", "slug": "old-well-labs" },
     "Passport": { "ats": "adp", "slug": "d23cef2c-fce4-4674-b862-6dab50ccc850", "_why": "ADP board linked from passportinc.com/company/careers" },
     "Pet Screening": { "ats": "rippling", "slug": "pet-screening-job-board" },
@@ -30,6 +30,7 @@
     "PairPEO": { "jobPage": "https://careers.pairpeo.com/", "_why": "one-role careers site, not linked from pairpeo.com (2026-11-30)" },
     "Franzy": { "ats": "breezy", "slug": "franzy", "_why": "board titled 'Openings at Franzy', links to franzy.com; no roles open on 2026-11-30" },
     "Left Main REI": { "careers": "https://leftmainrei.co/careers/", "_why": "careers page given by the owner (2026-12-13)" },
+    "Wellzesta": { "careers": "https://www.wellzesta.com/careers", "_why": "careers page found by search (2026-12-13)" },
     "VRV Athletics": { "link": "https://www.vrvathletics.com/jobs", "_why": "part-time, equity-only roles drawn in by the browser from a script, so linked, not read (2026-11-30)" },
     "Finzly": { "link": "https://finzly.com/careers/#openroles", "_why": "roles on its own pages; the site drops automated requests, so it is linked, not read (2026-11-30)" },
 
