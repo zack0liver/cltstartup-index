@@ -152,5 +152,16 @@
         "Anduin"
       ]
     }
-  ]
+  ],
+  "report": {
+    "_why": "Weekly directory check in the funding job summary (report.js): recent Charlotte-area corporations not in the directory, and Sheet rows left Pending",
+    "recentDays": 365,
+    "pendingDays": 30,
+    "skipIndustries": "restaurant|retail|lodging|agricultur|real estate|banking|insurance|utilit|construction|oil|coal|mining|travel|airline",
+    "ignore": {
+      "1769400": "Automation Intellect: may have closed; left out (2026-12-13)",
+      "1975017": "Centaur Bio: now Adaptin Bio, based in Charleston SC",
+      "2001527": "n3xt inc: blockchain bank chartered in Wyoming; N3XT Sports is Pending in the Sheet (2026-12-13)"
+    }
+  }
 }

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T04:49:54.773Z",
+ "generated": "2026-12-13T05:06:47.284Z",
  "source": "SEC EDGAR Form D and Reg CF data sets",
  "quarters": [
   "2026q3",
@@ -873,7 +873,7 @@
    "firstFiled": "2018-02-28",
    "lastFiled": "2026-06-05",
    "matureAtFirstFiling": false,
-   "inDirectory": false,
+   "inDirectory": true,
    "filings": [
     {
      "accession": "0001730363-26-000001",
@@ -1198,7 +1198,7 @@
    "firstFiled": "2018-03-01",
    "lastFiled": "2026-04-23",
    "matureAtFirstFiling": false,
-   "inDirectory": false,
+   "inDirectory": true,
    "filings": [
     {
      "accession": "0001731695-26-000002",
@@ -1852,7 +1852,7 @@
    "firstFiled": "2023-05-11",
    "lastFiled": "2026-03-30",
    "matureAtFirstFiling": false,
-   "inDirectory": false,
+   "inDirectory": true,
    "filings": [
     {
      "accession": "0001971026-26-000001",
@@ -3085,7 +3085,7 @@
    "firstFiled": "2023-03-21",
    "lastFiled": "2025-07-16",
    "matureAtFirstFiling": false,
-   "inDirectory": false,
+   "inDirectory": true,
    "filings": [
     {
      "accession": "0001970342-25-000003",
@@ -3619,7 +3619,7 @@
    "firstFiled": "2023-01-17",
    "lastFiled": "2025-05-16",
    "matureAtFirstFiling": false,
-   "inDirectory": false,
+   "inDirectory": true,
    "filings": [
     {
      "accession": "0001814915-25-000003",
@@ -3767,7 +3767,7 @@
    "firstFiled": "2025-01-30",
    "lastFiled": "2025-01-30",
    "matureAtFirstFiling": false,
-   "inDirectory": false,
+   "inDirectory": true,
    "filings": [
     {
      "accession": "0002053942-25-000001",
@@ -3851,7 +3851,7 @@
    "firstFiled": "2023-03-23",
    "lastFiled": "2024-12-23",
    "matureAtFirstFiling": false,
-   "inDirectory": false,
+   "inDirectory": true,
    "filings": [
     {
      "accession": "0001970230-24-000001",
@@ -4407,7 +4407,7 @@
    "firstFiled": "2023-09-25",
    "lastFiled": "2024-08-05",
    "matureAtFirstFiling": false,
-   "inDirectory": false,
+   "inDirectory": true,
    "filings": [
     {
      "accession": "0001994474-24-000001",
@@ -4450,7 +4450,7 @@
    "firstFiled": "2024-07-29",
    "lastFiled": "2024-07-29",
    "matureAtFirstFiling": true,
-   "inDirectory": false,
+   "inDirectory": true,
    "filings": [
     {
      "accession": "0002029551-24-000001",
@@ -5278,7 +5278,7 @@
    "firstFiled": "2024-04-04",
    "lastFiled": "2024-04-04",
    "matureAtFirstFiling": false,
-   "inDirectory": false,
+   "inDirectory": true,
    "filings": [
     {
      "accession": "0002018354-24-000001",
