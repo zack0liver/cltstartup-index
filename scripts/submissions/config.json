@@ -1,0 +1,5 @@
+{
+  "_help": "repo: the PRIVATE repository whose issues are the submissions inbox (the relay files them there; only issues labelled approved are published). labels: the names used in that inbox.",
+  "repo": "zack0liver/cltstartup-submissions",
+  "labels": { "approved": "approved", "published": "published", "needsFix": "needs-fix" }
+}

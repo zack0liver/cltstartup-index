@@ -24,6 +24,8 @@ const lib = require('./lib.js');
 const ROOT = path.resolve(__dirname, '..', '..');
 let OUT_FILE = path.join(ROOT, 'data', 'pulse.json');
 const OVERRIDES_FILE = path.join(ROOT, 'data', 'pulse-overrides.json');
+// Stories sent in with the Submit form and approved by hand (scripts/submissions/).
+const SUBMISSIONS_FILE = path.join(ROOT, 'data', 'submissions.json');
 const ALGORITHM = 'evidence-1';
 
 function args() {
@@ -180,6 +182,9 @@ async function main() {
   }
 
   lib.manualArticles(overrides, config, allNames).forEach(a => scored.push(a));
+  const community = lib.submittedStories(readJson(SUBMISSIONS_FILE, {}), allNames);
+  lib.manualArticles({ add: community }, config, allNames).forEach(a => scored.push(Object.assign(a, { why: ['community'] })));
+  if (community.length) console.log(community.length + ' approved community stor' + (community.length === 1 ? 'y' : 'ies') + ' from data/submissions.json');
   const startupNames = allProfiles.filter(p => !p.isEcosystem).map(p => p.name);
   const fresh = lib.settleScene(lib.applyOverrides(lib.mergeArticles(scored, config), overrides), sceneName, startupNames);
   const previousFile = readJson(OUT_FILE, null);

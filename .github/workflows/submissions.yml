@@ -1,0 +1,69 @@
+name: Community submissions
+
+# Publishes community submissions that have been approved by hand. Entries from the
+# Submit forms wait as issues in a PRIVATE inbox repository (scripts/submissions/
+# config.json); only issues labelled "approved" are read. Each is checked again,
+# written to data/submissions.json and committed; then its issue is closed with a
+# note. Entries that fail the checks are sent back with the reason. Approved stories
+# start a Pulse build. Without the SUBMISSIONS_TOKEN secret, only the tests run.
+
+on:
+  schedule:
+    - cron: '23 * * * *'          # hourly, off the hour
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/submissions/**'
+      - '.github/workflows/submissions.yml'
+
+permissions:
+  contents: write
+  actions: write                  # to start the Pulse build after new stories
+
+concurrency:
+  group: submissions
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUBMISSIONS_TOKEN: ${{ secrets.SUBMISSIONS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: Unit tests
+        run: node --test scripts/submissions/test.js
+
+      - name: Read approved submissions
+        id: collect
+        if: github.event_name != 'pull_request' && env.SUBMISSIONS_TOKEN != ''
+        run: node scripts/submissions/collect.js --result "$RUNNER_TEMP/submissions-result.json"
+
+      - name: Commit them if anything changed
+        if: steps.collect.outcome == 'success'
+        run: |
+          if [ -n "$(git status --porcelain data/submissions.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/submissions.json
+            git commit -m "Publish approved community submissions"
+            git pull --rebase
+            git push
+          fi
+          echo "GITHUB_SHA_PUSHED=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Close the published issues (and send back the failed ones)
+        if: steps.collect.outcome == 'success'
+        run: node scripts/submissions/collect.js --close --result "$RUNNER_TEMP/submissions-result.json"
+
+      - name: Start a Pulse build for new stories
+        if: steps.collect.outcome == 'success' && steps.collect.outputs.stories != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pulse.yml --ref main

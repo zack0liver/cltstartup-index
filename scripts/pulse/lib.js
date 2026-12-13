@@ -921,8 +921,19 @@ function manualArticles(overrides, config, companies) {
   return out;
 }
 
+// Approved community stories (data/submissions.json "stories") in the shape of hand-added
+// ones. The company is matched to the directory ignoring case; a story whose company is
+// blank or not in the directory is filed under the Charlotte startup scene.
+function submittedStories(subs, companies) {
+  const byLower = new Map((companies || []).map(c => [c.toLowerCase(), c]));
+  return ((subs && subs.stories) || []).filter(s => s && s.url && s.title && s.date).map(s => {
+    const name = byLower.get(String(s.company || '').trim().toLowerCase());
+    return Object.assign({ url: s.url, title: s.title, published: s.date }, name ? { company: name } : {});
+  });
+}
+
 module.exports = {
-  manualArticles, sceneMatch, sceneQueries, scoreScene, settleScene,
+  manualArticles, submittedStories, sceneMatch, sceneQueries, scoreScene, settleScene,
   htmlToText, parseFeed, discoverFeedUrl, splitSentences, findInStory, scoreStory, scoreFeedItems,
   escapeRegex, decodeEntities, normalizeTitle, titleSimilarity, hostOf, canonicalUrl,
   parseCSV, parseRSS, cleanTitle,

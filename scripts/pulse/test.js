@@ -405,3 +405,18 @@ test('a story added by hand with no company is filed under the scene', () => {
   assert.equal(added[0].company, config.scene.name);
   assert.equal(added[0].url, 'https://www.bizjournals.com/charlotte/news/2026/12/08/venture-135-startups-raise-funding-capital.html');
 });
+
+test('approved community stories: matched to the directory, or filed under the scene', () => {
+  const names = profiles.map(p => p.name);
+  const stories = lib.submittedStories({ stories: [
+    { id: 1, type: 'story', company: 'fastbreak.AI', url: 'https://a.com/1', title: 'One', date: '2026-11-20' },
+    { id: 2, type: 'story', company: 'Not In Directory', url: 'https://a.com/2', title: 'Two', date: '2026-11-21' },
+    { id: 3, type: 'story', url: 'https://a.com/3', title: 'Three', date: '2026-11-22' },
+    { id: 4, type: 'story', url: 'https://a.com/4', title: 'No date' }
+  ] }, names);
+  assert.equal(stories.length, 3);
+  const added = lib.manualArticles({ add: stories }, config, names);
+  assert.deepEqual(added.map(a => a.company), ['FastBreak.ai', config.scene.name, config.scene.name]);
+  assert.ok(added.every(a => a.score >= config.showScore));
+  assert.deepEqual(lib.submittedStories({}, names), []);
+});

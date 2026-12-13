@@ -6,14 +6,15 @@
 //   CommunitySubmit.setCompanies(['FastBreak.ai', …])                    // optional: suggestions for the company box
 //
 // Same look as the directory's "Submit a Startup" modal (index.html). Entries
-// are posted to a Google Apps Script web app (scripts/submissions/apps-script.gs)
-// that writes them to the Submissions tab of the directory Sheet as PENDING;
-// nothing appears on the site until someone sets the row to APPROVED.
+// are posted to a small relay (scripts/submissions/apps-script.gs) that files
+// each one as an issue in a PRIVATE inbox repository and emails the owner.
+// Nothing appears on the site until the owner labels the issue "approved";
+// see scripts/submissions/README.md.
 // ============================================================
 (function () {
     'use strict';
 
-    // The deployed web app's /exec address (Deploy → Manage deployments in the Apps Script editor).
+    // The deployed relay's /exec address (Deploy → Manage deployments in the Apps Script editor).
     // While empty, the forms open but say submissions aren't open yet.
     const SUBMIT_URL = '';
 

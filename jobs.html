@@ -290,6 +290,9 @@
         // corporate tech by scripts/jobs/fetch-corporate.js (see CORPORATE-JOBS-PLAN.md).
         const JOBS_JSON_URL = 'data/jobs.json';
         const CORPORATE_JSON_URL = 'data/corporate-jobs.json';
+        // Jobs sent in with the Submit form and approved by hand (scripts/submissions/), shown for 60 days.
+        const SUBMISSIONS_JSON_URL = 'data/submissions.json';
+        const COMMUNITY_JOB_DAYS = 60;
         const VIEWS = {
             startups: {
                 sub: 'Open roles at Charlotte startups, read daily from their own job boards.',
@@ -323,16 +326,18 @@
 
         async function load() {
             try {
-                const [r, rc] = await Promise.all([
+                const [r, rc, rs] = await Promise.all([
                     fetch(JOBS_JSON_URL + '?t=' + Date.now()),
-                    fetch(CORPORATE_JSON_URL + '?t=' + Date.now()).catch(() => null)
+                    fetch(CORPORATE_JSON_URL + '?t=' + Date.now()).catch(() => null),
+                    fetch(SUBMISSIONS_JSON_URL + '?t=' + Date.now()).catch(() => null)
                 ]);
                 if (!r.ok) throw new Error('feed ' + r.status);
                 const feed = await r.json();
                 companies = feed.companies || [];
                 if (window.CommunitySubmit) CommunitySubmit.setCompanies(companies.map(c => c.company));
                 feedStart = Object.keys(feed.history || {}).sort()[0] || '';
-                startupJobs = prepare(feed.jobs || [], feedStart);
+                const subs = rs && rs.ok ? await rs.json().catch(() => ({})) : {};
+                startupJobs = prepare((feed.jobs || []).concat(communityJobs(subs.jobs || [], feed.jobs || [])), feedStart);
                 // The corporate feed is optional: the page works without it.
                 const corp = rc && rc.ok ? await rc.json().catch(() => ({})) : {};
                 corporateStart = (corp.jobs || []).map(j => (j.first_seen || '').slice(0, 10)).filter(Boolean).sort()[0] || '';
@@ -384,6 +389,21 @@
                 });
                 renderJobs();
             } catch (e) { /* lettered tiles stay */ }
+        }
+
+        // Approved community jobs in the feed's shape; dropped after COMMUNITY_JOB_DAYS, or when
+        // the company's own board (already in the feed) lists the same link.
+        function communityJobs(list, feedJobs) {
+            const seen = new Set(feedJobs.map(j => (j.url || '').replace(/\/$/, '')));
+            const cutoff = Date.now() - COMMUNITY_JOB_DAYS * 86400000;
+            return list
+                .filter(j => j.company && j.title && /^https?:\/\//.test(j.url || '') && Date.parse(j.approved) > cutoff && !seen.has(j.url.replace(/\/$/, '')))
+                .map(j => ({
+                    key: 'community:' + j.id, company: j.company, title: j.title, url: j.url,
+                    location: j.workplace === 'Remote' ? 'Remote' : (j.workplace === 'Hybrid' ? 'Hybrid · Charlotte area' : 'Charlotte area'),
+                    charlotte: j.workplace !== 'Remote', remote: j.workplace === 'Remote',
+                    team: 'Other', type: j.jobtype || '', first_seen: j.approved, community: true
+                }));
         }
 
         function prepare(jobs, start) {
@@ -510,7 +530,8 @@
             ].join('');
             const chips = [
                 group ? `<span class="jc-chip" style="--c: ${getCatColor(group)};">${escHtml(group)}</span>` : '',
-                j.remote && !/remote/i.test(j.location || '') ? '<span class="jc-chip" style="--c: #0ea5e9;">Remote</span>' : ''
+                j.remote && !/remote/i.test(j.location || '') ? '<span class="jc-chip" style="--c: #0ea5e9;">Remote</span>' : '',
+                j.community ? '<span class="jc-chip" style="--c: #10b981;" title="Sent in with the Submit form and approved by hand">Community post</span>' : ''
             ].join('');
             return `
             <article class="job-card">

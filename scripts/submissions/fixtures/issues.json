@@ -1,0 +1,12 @@
+[
+ { "number": 3, "created_at": "2026-12-12T15:00:00Z",
+   "body": "**Story** submitted on the site.\n\n- **url**: https://www.bizjournals.com/charlotte/news/2026/12/08/venture-135.html\n\nCheck the link.\n\n```json\n{\"type\":\"story\",\"url\":\"https://www.bizjournals.com/charlotte/news/2026/12/08/venture-135.html\",\"title\":\"Charlotte fintech conference sells out again as 35 startups pitch investors from other markets\",\"date\":\"2026-12-08\"}\n```" },
+ { "number": 4, "created_at": "2026-12-12T16:00:00Z",
+   "body": "```json\n{\"type\":\"job\",\"company\":\"Lucid Bots\",\"title\":\"Field Service Technician\",\"url\":\"https://example.com/jobs/1\",\"workplace\":\"On-site\",\"jobtype\":\"Full-time\",\"extra\":\"dropped\"}\n```" },
+ { "number": 5, "created_at": "2026-12-12T17:00:00Z",
+   "body": "```json\n{\"type\":\"funding\",\"company\":\"FastBreak.ai\",\"round\":\"Series B\",\"amount\":\"$40M\",\"date\":\"2026-11-20\",\"url\":\"https://example.com/news\",\"investors\":\"Example Ventures\"}\n```" },
+ { "number": 6, "created_at": "2026-12-12T18:00:00Z",
+   "body": "```json\n{\"type\":\"funding\",\"company\":\"Someco\",\"round\":\"Series Z\",\"date\":\"2026-11-20\",\"url\":\"https://example.com/x\"}\n```" },
+ { "number": 7, "created_at": "2026-12-12T19:00:00Z",
+   "body": "```json\n{\"type\":\"story\",\"url\":\"javascript:alert(1)\",\"title\":\"x\",\"date\":\"2026-12-01\"}\n```" }
+]

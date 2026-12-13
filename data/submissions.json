@@ -1,0 +1,6 @@
+{
+ "_help": "Community submissions approved by hand; written by scripts/submissions/collect.js. To change an entry, fix it in the inbox issue and approve it again; to take one down, delete it here. Each entry: id (the inbox issue number), type, its fields, submitted and approved dates.",
+ "stories": [],
+ "jobs": [],
+ "rounds": []
+}
