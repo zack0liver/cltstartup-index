@@ -571,3 +571,28 @@ test('featured: a pin features an old story for 30 days from the day it is first
   assert.equal(pick([old, fresh], { overrides: overrides, history: since(20) }).picks.ecosystem[0].url, old.url);
   assert.ok(pick([old, fresh], { overrides: overrides, history: since(31) }).picks.ecosystem.every(a => a.url !== old.url), 'the pin has run its course');
 });
+
+test('archive: keeps every story with its scores, adds featured stints, forgets nothing', () => {
+  const archive = require('./archive.js');
+  const a = story('Charlotte startup SetSale lands $2M to overhaul HVAC sales with AI', ['SetSale']);
+  const b = story('SetSale raises $2M for AI HVAC sales tools', ['SetSale'], { source: 'GrepBeat', host: 'https://grepbeat.com', days: 2 });
+  const low = Object.assign(story('Path of Exile 2 hidden room', ['Path']), { score: 58 });
+  const ctx = { showScore: config.showScore, ecosystem: ECO, fresh: new Set([a.url, b.url, low.url]),
+    history: [{ view: 'startups', url: a.url, from: '2026-12-12T00:00:00.000Z', to: null }] };
+  const one = archive.updateArchive(null, [a, b, low], ctx, config, FNOW);
+  const sa = one.stories[a.url];
+  assert.equal(sa.pulse_score, 100);
+  assert.equal(sa.feature_kind, 'milestone');
+  assert.deepEqual(sa.coverage, ['GrepBeat']);
+  assert.deepEqual(sa.views, ['startups']);
+  assert.equal(sa.featured.length, 1);
+  assert.equal(one.stories[low.url].shown, false);
+  // Next build: the story left the feed and the log; the archive keeps both.
+  const later = FNOW + 40 * 86400000;
+  const two = archive.updateArchive(one, [b], { showScore: config.showScore, ecosystem: ECO, fresh: new Set(), history: [] }, config, later);
+  assert.ok(two.stories[a.url], 'kept after leaving the feed');
+  assert.equal(two.stories[a.url].featured.length, 1);
+  assert.equal(two.stories[a.url].last_in_feed, one.updated);
+  assert.equal(two.stories[b.url].last_seen, one.stories[b.url].last_seen, 'not returned by this build');
+  assert.ok(two.stories[b.url].feature_peak >= one.stories[b.url].feature_peak);
+});

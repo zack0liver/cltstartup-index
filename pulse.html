@@ -104,17 +104,19 @@
         .earlier-link { color: var(--dark); font-weight: 700; font-size: 14px; line-height: 1.35; }
         .earlier-link:hover { opacity: 0.6; }
 
-        /* Badges on standout stories: why it stands out, in a word. */
-        .story-badge {
-            display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
-            font-size: 10px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
-            border-radius: 100px; padding: 2px 9px; white-space: nowrap;
+        /* Standout stories (a high feature score; scripts/pulse/featured.js): a warm card,
+           a stronger outline and a faint star. The star's tooltip says why. */
+        .news-card.is-hot {
+            position: relative;
+            background: #fffaf0;
+            border: 2px solid rgba(245, 158, 11, 0.38);
         }
-        .story-badge.buzzing   { background: rgba(239, 68, 68, 0.1);  color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.22); }
-        .story-badge.profile   { background: rgba(14, 165, 233, 0.1);  color: #0369a1; border: 1px solid rgba(14, 165, 233, 0.24); }
-        .story-badge.big-move  { background: rgba(99, 102, 241, 0.1);  color: #4f46e5; border: 1px solid rgba(99, 102, 241, 0.22); }
-        .story-badge.standout  { background: rgba(249, 115, 22, 0.1);  color: #c2410c; border: 1px solid rgba(249, 115, 22, 0.22); }
-        .news-card.is-hot { border-color: rgba(10, 15, 30, 0.22); }
+        .news-card.is-hot:hover { border-color: rgba(245, 158, 11, 0.65); }
+        .news-card.is-hot > div:first-of-type { padding-right: 20px; }
+        .hot-star {
+            position: absolute; top: 14px; right: 18px;
+            color: var(--warn); opacity: 0.55; font-size: 15px; line-height: 1;
+        }
 
         /* Startups under-construction notice.
            Deliberately styled as an official service notice — a solid card in
@@ -579,16 +581,17 @@
         }
 
         // ── Featured ─────────────────────────────────────────────────────────────
-        // Why a story stands out, in a word (scripts/pulse/featured.js sets article.badge).
-        const BADGES = {
-            'buzzing':   { label: 'Buzzing',   icon: '🔥', title: 'Several outlets covered this' },
-            'profile':   { label: 'Profile',   icon: '📰', title: 'A profile or feature story about the company' },
-            'big-move':  { label: 'Big move',  icon: '🚀', title: 'A raise, acquisition, expansion or hiring push' },
-            'standout':  { label: 'Standout',  icon: '🔥', title: 'One of the stronger stories in the feed' }
+        // Standout stories wear a faint star; its tooltip says why (scripts/pulse/featured.js sets article.badge).
+        const STANDOUT_WHY = {
+            'buzzing':   'Standout: several outlets covered this',
+            'profile':   'Standout: a profile of the company',
+            'spotlight': 'Standout: a profile of the company',
+            'big-move':  'Standout: a raise, acquisition or expansion',
+            'standout':  'Standout: one of the stronger stories in the feed'
         };
-        function badgeHtml(key) {
-            const b = BADGES[key === 'spotlight' ? 'profile' : key];   // 'spotlight': the first build's name for it
-            return b ? `<span class="story-badge ${key}" title="${b.title}">${b.icon} ${b.label}</span>` : '';
+        function hotStar(key) {
+            const why = STANDOUT_WHY[key];
+            return why ? `<span class="hot-star" title="${why}" aria-label="${why}">★</span>` : '';
         }
 
         // The current view's featured stories (in the order picked) and this month's earlier ones.
@@ -664,7 +667,8 @@
                 : '';
 
             return `
-            <div class="news-card${article.badge ? ' is-hot' : ''}">
+            <div class="news-card${STANDOUT_WHY[article.badge] ? ' is-hot' : ''}">
+                ${hotStar(article.badge)}
                 <div class="flex items-center gap-2 mb-3 flex-wrap">
                     <div class="flex items-center gap-1.5 min-w-0">
                         ${faviconImg}
@@ -673,7 +677,6 @@
                     <span style="color: var(--border); flex-shrink: 0;">·</span>
                     ${pills ? pills + '<span style="color: var(--border); flex-shrink: 0;">·</span>' : ''}
                     <span class="text-xs font-medium flex-shrink-0" style="color: var(--muted);">${relativeDate(article.published)}</span>
-                    ${badgeHtml(article.badge)}
                 </div>
                 <a href="${escHtml(article.url)}" target="_blank" rel="noopener noreferrer"
                    class="font-black text-base leading-snug hover:opacity-60 transition-opacity block"

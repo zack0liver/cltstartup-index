@@ -54,9 +54,28 @@ jobs:
         continue-on-error: true
         run: node scripts/pulse/fetch.js --feeds-only
 
+      # The private archive of every story and its scores (scripts/pulse/archive.js) lives in
+      # the private submissions repo. Skipped, with a warning, if the token can't reach it.
+      - name: Read the private archive
+        if: github.event_name != 'pull_request' && !inputs.feeds_only
+        env:
+          SUBMISSIONS_TOKEN: ${{ secrets.SUBMISSIONS_TOKEN }}
+        run: node scripts/pulse/archive-sync.js pull "$RUNNER_TEMP/pulse-archive.json"
+
       - name: Build the feed
         if: github.event_name != 'pull_request' && !inputs.feeds_only
-        run: node scripts/pulse/fetch.js
+        run: |
+          if [ -f "$RUNNER_TEMP/pulse-archive.json.ok" ]; then
+            node scripts/pulse/fetch.js --archive "$RUNNER_TEMP/pulse-archive.json"
+          else
+            node scripts/pulse/fetch.js
+          fi
+
+      - name: Save the private archive
+        if: github.event_name != 'pull_request' && !inputs.feeds_only
+        env:
+          SUBMISSIONS_TOKEN: ${{ secrets.SUBMISSIONS_TOKEN }}
+        run: node scripts/pulse/archive-sync.js push "$RUNNER_TEMP/pulse-archive.json"
 
       - name: Commit the feed if it changed
         if: github.event_name != 'pull_request' && !inputs.feeds_only

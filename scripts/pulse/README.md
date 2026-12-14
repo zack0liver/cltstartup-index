@@ -127,11 +127,20 @@ fourth and is near zero after, so a story is featured for at most about a month.
 - **Rotation.** Each earlier feature of a company in the past year costs its next story 10 points,
   one that ended in the last 45 days costs 40 more, and three in a year is the limit. With about
   two features a month, most companies get a turn and a busy one two or three a year.
-- **Badges.** Standout stories in the feed (a feature score of 60 or more, at any age) get a
-  label saying why: 🔥 Buzzing (three or more outlets covered it), 📰 Profile, 🚀 Big move (a
-  milestone), 🔥 Standout (anything else). Only the best copy of the same news wears one, and a
-  company gets one badge a week at most. The 0–100 score stored with each story is a different
+- **Standout stories.** Stories in the feed with a feature score of 60 or more, at any age, get a
+  warm card with a stronger outline and a faint star; the star's tooltip says why (several outlets
+  covered it, a profile, a raise or acquisition, or simply a strong story). Only the best copy of
+  the same news is marked, and a company at most once a week. The 0–100 score stored with each story is a different
   one: how sure Pulse is that the story is about the company, which is why most stories show 100.
+
+**The private archive.** Each build also updates an archive of every story Pulse has stored,
+kept even after the story leaves the feed: its Pulse score and reasons, its feature score, kind
+and reasons, its highest feature score, the other outlets that ran the same news, its badge, every
+time it was featured, and when it was first and last seen. It lives in the private repo named
+in `config.json` `archive` (not this public one), as `pulse/archive.json`;
+`archive-sync.js` reads and writes it with the `SUBMISSIONS_TOKEN` secret, which needs
+**Contents: Read and write** on that repo. Without that, the build skips the archive with a
+warning and the public feed is unaffected. Fields are listed at the top of `archive.js`.
 
 **To feature a story yourself**, put its link, or part of its headline, in `feature` in
 `data/pulse-overrides.json`: it is featured whatever its score or age, for 30 days from the day it
