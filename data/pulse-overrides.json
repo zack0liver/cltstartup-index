@@ -1,8 +1,10 @@
 {
-  "_help": "Hand corrections applied every time the feed is built. excludeUrls: exact story links to drop. excludeTitles: a headline, or a distinctive part of one, to drop wherever it appears. add: stories to always show, each {company (as in the directory; leave it out for a story about the Charlotte startup scene in general), url, title, published (YYYY-MM-DD)}; optional source and companies (other directory companies it is about). See scripts/pulse/README.md, 'Adding a story by hand'. feature: story links to feature at the top of Pulse, whatever their score (for up to 45 days after they ran; the story must be in the feed — add it with `add` first if it isn't). noFeature: story links, or part of a headline, never to feature. See scripts/pulse/README.md, 'Featured stories'.",
+  "_help": "Hand corrections applied every time the feed is built. excludeUrls: exact story links to drop. excludeTitles: a headline, or a distinctive part of one, to drop wherever it appears. add: stories to always show, each {company (as in the directory; leave it out for a story about the Charlotte startup scene in general), url, title, published (YYYY-MM-DD)}; optional source and companies (other directory companies it is about). See scripts/pulse/README.md, 'Adding a story by hand'. feature: story links, or part of a headline, to feature at the top of Pulse whatever their score, for 30 days from the day each is first featured (the story must be in the feed; add it with `add` first if it isn't). noFeature: story links, or part of a headline, never to feature. See scripts/pulse/README.md, 'Featured stories'.",
   "excludeUrls": [],
   "excludeTitles": [],
-  "feature": [],
+  "feature": [
+    "https://grepbeat.com/2026/09/29/innovate-charlotte-launchclt-join-forces-to-strengthen-charlotte-ecosystem/"
+  ],
   "noFeature": [],
   "add": [
     {
@@ -10,6 +12,16 @@
       "url": "https://www.thecharlotteledger.com/p/a-charlotte-startup-is-calling-the-plays-in-global-sports-be6e",
       "title": "A Charlotte startup is calling the plays in global sports",
       "published": "2026-12-04"
+    },
+    {
+      "company": "Innovate Charlotte",
+      "companies": [
+        "LaunchCLT"
+      ],
+      "url": "https://grepbeat.com/2026/09/29/innovate-charlotte-launchclt-join-forces-to-strengthen-charlotte-ecosystem/",
+      "title": "Innovate Charlotte, LaunchCLT Join Forces To Strengthen Charlotte Ecosystem",
+      "published": "2026-09-29",
+      "source": "GrepBeat"
     }
   ]
 }

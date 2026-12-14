@@ -15,6 +15,8 @@
 //   node scripts/pulse/fetch.js --report f.md   also write the run report to a file
 //   node scripts/pulse/fetch.js --out f.json    write the feed somewhere else
 //   node scripts/pulse/fetch.js --featured-out f.json   keep the featured log somewhere else
+//   node scripts/pulse/fetch.js --archive f.json   also update the private archive in this file
+//                                               (archive-sync.js moves it to and from the private repo)
 //   node scripts/pulse/fetch.js --feeds-only    read only the local newsletters, write nothing (a preview)
 // ============================================================
 'use strict';
@@ -23,6 +25,7 @@ const path = require('path');
 const crypto = require('crypto');
 const lib = require('./lib.js');
 const featured = require('./featured.js');
+const archive = require('./archive.js');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 let OUT_FILE = path.join(ROOT, 'data', 'pulse.json');
@@ -239,6 +242,18 @@ async function main() {
     requests + ' searches, ' + failed + ' failed).');
 
   if (opt.dryRun) { console.log('Dry run — nothing written.'); return; }
+
+  // The private archive: every story ever stored, with its scores (archive.js).
+  if (opt.archive) {
+    const before = readJson(opt.archive, null);
+    const updated = archive.updateArchive(before, merged, {
+      showScore: config.showScore, ecosystem: ecosystemNames, history: feat.history,
+      fresh: new Set(fresh.map(a => a.url))
+    }, config, now);
+    fs.writeFileSync(opt.archive, JSON.stringify(updated) + '\n');
+    console.log('Archive: ' + Object.keys(updated.stories).length + ' stories (' +
+      (Object.keys(updated.stories).length - Object.keys((before && before.stories) || {}).length) + ' new).');
+  }
 
   const before = previousFile ? JSON.stringify([previousFile.articles, previousFile.featured]) : '';
   if (previousFile && previousFile.algorithm === ALGORITHM && JSON.stringify([merged, featuredOut]) === before) {

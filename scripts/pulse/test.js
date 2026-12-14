@@ -488,9 +488,13 @@ test('feature score: other outlets covering the same news add buzz', () => {
   const badges = featured.badges([a, b, c], config, FNOW);
   assert.equal(badges.size, 1);
   assert.equal(badges.get(a.url), 'buzzing');
+  // The same company's news in different words, two days apart: still one badge.
+  const d = story('LeanTaaS Acquires LookDeep Health to Expand iQueue Platform', ['LeanTaaS'], { days: 3 });
+  const e = story('LeanTaaS expands iQueue into ambient intelligence with LookDeep acquisition', ['LeanTaaS'], { days: 1 });
+  assert.equal(featured.badges([d, e], config, FNOW).size, 1);
 });
 
-test('featured: two startups from different companies, one ecosystem story, none reused', () => {
+test('featured: two startups from different companies, an ecosystem story, none reused', () => {
   const fb1 = story('A Charlotte startup is calling the plays in global sports', ['FastBreak.ai'], { why: ['added-by-hand'] });
   const fb2 = story('How FastBreak.ai is building the operating system for youth sports', ['FastBreak.ai']);
   const ss = story('Charlotte startup SetSale lands $2M to overhaul HVAC sales with AI', ['SetSale']);
@@ -555,4 +559,40 @@ test('featured: pins and blocks from the overrides file', () => {
   const quiet = story('Joyntly adds a manager training module', ['Joyntly'], { source: 'Blog', host: 'https://blog.example' });
   const r = pick([ss, quiet], { overrides: { feature: [quiet.url], noFeature: ['SetSale lands'] } });
   assert.deepEqual(r.picks.startups.map(a => a.url), [quiet.url]);
+});
+
+test('featured: a pin features an old story for 30 days from the day it is first featured', () => {
+  const old = story('Innovate Charlotte, LaunchCLT Join Forces To Strengthen Charlotte Ecosystem', ['NC IDEA'], { days: 76, source: 'GrepBeat', host: 'https://grepbeat.com' });
+  const fresh = story('Charlotte fintech conference sells out again as 35 startups pitch investors', [config.scene.name]);
+  const overrides = { feature: ['Join Forces To Strengthen Charlotte'] };
+  const first = pick([old, fresh], { overrides: overrides });
+  assert.deepEqual(first.picks.ecosystem.map(a => a.url), [old.url, fresh.url]);
+  const since = days => [{ view: 'ecosystem', url: old.url, title: old.title, companies: old.companies, from: new Date(FNOW - days * 86400000).toISOString(), to: null }];
+  assert.equal(pick([old, fresh], { overrides: overrides, history: since(20) }).picks.ecosystem[0].url, old.url);
+  assert.ok(pick([old, fresh], { overrides: overrides, history: since(31) }).picks.ecosystem.every(a => a.url !== old.url), 'the pin has run its course');
+});
+
+test('archive: keeps every story with its scores, adds featured stints, forgets nothing', () => {
+  const archive = require('./archive.js');
+  const a = story('Charlotte startup SetSale lands $2M to overhaul HVAC sales with AI', ['SetSale']);
+  const b = story('SetSale raises $2M for AI HVAC sales tools', ['SetSale'], { source: 'GrepBeat', host: 'https://grepbeat.com', days: 2 });
+  const low = Object.assign(story('Path of Exile 2 hidden room', ['Path']), { score: 58 });
+  const ctx = { showScore: config.showScore, ecosystem: ECO, fresh: new Set([a.url, b.url, low.url]),
+    history: [{ view: 'startups', url: a.url, from: '2026-12-12T00:00:00.000Z', to: null }] };
+  const one = archive.updateArchive(null, [a, b, low], ctx, config, FNOW);
+  const sa = one.stories[a.url];
+  assert.equal(sa.pulse_score, 100);
+  assert.equal(sa.feature_kind, 'milestone');
+  assert.deepEqual(sa.coverage, ['GrepBeat']);
+  assert.deepEqual(sa.views, ['startups']);
+  assert.equal(sa.featured.length, 1);
+  assert.equal(one.stories[low.url].shown, false);
+  // Next build: the story left the feed and the log; the archive keeps both.
+  const later = FNOW + 40 * 86400000;
+  const two = archive.updateArchive(one, [b], { showScore: config.showScore, ecosystem: ECO, fresh: new Set(), history: [] }, config, later);
+  assert.ok(two.stories[a.url], 'kept after leaving the feed');
+  assert.equal(two.stories[a.url].featured.length, 1);
+  assert.equal(two.stories[a.url].last_in_feed, one.updated);
+  assert.equal(two.stories[b.url].last_seen, one.stories[b.url].last_seen, 'not returned by this build');
+  assert.ok(two.stories[b.url].feature_peak >= one.stories[b.url].feature_peak);
 });

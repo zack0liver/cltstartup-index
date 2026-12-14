@@ -101,7 +101,7 @@ To remove a story, put its link in `excludeUrls`.
 
 ## Featured stories
 
-The top of each Pulse view shows its featured stories: **two in Startups, one in Ecosystem**,
+The top of each Pulse view shows its featured stories, **two in each of Startups and Ecosystem**,
 under "Featured this month", with any stories that were featured earlier in the month listed
 below them. `scripts/pulse/featured.js` picks them each time the feed is built, from the stories
 on the page, with its own score (0–100). Pulse's score only says whether a story is about the company;
@@ -127,13 +127,25 @@ fourth and is near zero after, so a story is featured for at most about a month.
 - **Rotation.** Each earlier feature of a company in the past year costs its next story 10 points,
   one that ended in the last 45 days costs 40 more, and three in a year is the limit. With about
   two features a month, most companies get a turn and a busy one two or three a year.
-- **Badges.** Standout stories in the feed get a label saying why: 🔥 Buzzing (three or more
-  outlets covered it), ⭐ Spotlight (a profile), 🚀 Big move (a milestone), 🔥 Standout (anything
-  else that scored 70 or more). Only the best copy of the same news wears one.
+- **Standout stories.** Stories in the feed with a feature score of 60 or more, at any age, get a
+  warm card with a stronger outline and a faint star; the star's tooltip says why (several outlets
+  covered it, a profile, a raise or acquisition, or simply a strong story). Only the best copy of
+  the same news is marked, and a company at most once a week. The 0–100 score stored with each story is a different
+  one: how sure Pulse is that the story is about the company, which is why most stories show 100.
 
-**To feature a story yourself**, put its link in `feature` in `data/pulse-overrides.json`: it is
-featured whatever its score, for up to 45 days after it ran (it must be in the feed; add it with
-`add` first if it isn't). **To keep one out**, put its link, or part of its headline, in `noFeature`.
+**The private archive.** Each build also updates an archive of every story Pulse has stored,
+kept even after the story leaves the feed: its Pulse score and reasons, its feature score, kind
+and reasons, its highest feature score, the other outlets that ran the same news, its badge, every
+time it was featured, and when it was first and last seen. It lives in the private repo named
+in `config.json` `archive` (not this public one), as `pulse/archive.json`;
+`archive-sync.js` reads and writes it with the `SUBMISSIONS_TOKEN` secret, which needs
+**Contents: Read and write** on that repo. Without that, the build skips the archive with a
+warning and the public feed is unaffected. Fields are listed at the top of `archive.js`.
+
+**To feature a story yourself**, put its link, or part of its headline, in `feature` in
+`data/pulse-overrides.json`: it is featured whatever its score or age, for 30 days from the day it
+first is (it must be in the feed; add it with `add` first if it isn't). Remove it from the list to
+end it sooner. **To keep one out**, put its link, or part of its headline, in `noFeature`.
 
 The log of what was featured and when is `data/pulse-featured.json`, written by the build; it
 drives the rotation and "Featured this month". Every number above is in `config.json` under

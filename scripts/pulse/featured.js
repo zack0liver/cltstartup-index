@@ -94,20 +94,26 @@ function badgeFor(f, config) {
   const cfg = config.featured;
   if (!f || f.quality < cfg.hot) return '';
   if (f.buzz >= cfg.buzzOutlets) return 'buzzing';
-  if (f.kind === 'profile') return 'spotlight';
+  if (f.kind === 'profile') return 'profile';
   if (f.kind === 'milestone') return 'big-move';
   return 'standout';
 }
 
 // Badges for a list of stories: Map url → badge. Only the best-scoring copy of the
-// same news wears one, so a raise covered by five outlets is marked once.
+// same news wears one, so a raise covered by five outlets is marked once; likewise one
+// per company within badgeDays.
 function badges(articles, config, now) {
   const scored = articles.map(a => ({ a, f: featureScore(a, articles, config, now) }))
     .filter(x => badgeFor(x.f, config))
     .sort((x, y) => y.f.quality - x.f.quality || (x.a.published < y.a.published ? -1 : 1));
   const out = new Map(), kept = [];
+  const scene = config.scene && config.scene.name;
+  // Same company within a few days counts as the same news here, even in different words
+  // ("LeanTaaS Acquires LookDeep…" / "LeanTaaS expands iQueue… with LookDeep acquisition").
+  const close = (k, a) => Math.abs(Date.parse(k.published) - Date.parse(a.published)) <= config.featured.badgeDays * DAY &&
+    k.companies.some(c => c !== scene && a.companies.indexOf(c) !== -1);
   scored.forEach(x => {
-    if (kept.some(k => sameNews(k, x.a, config.featured))) return;
+    if (kept.some(k => sameNews(k, x.a, config.featured) || close(k, x.a))) return;
     kept.push(x.a);
     out.set(x.a.url, badgeFor(x.f, config));
   });
@@ -141,10 +147,17 @@ function selectFeatured(articles, ctx, config, now) {
   const scene = ctx.sceneName || '';
   const history = (ctx.history || []).filter(h => now - Date.parse(h.to || h.from) <= (cfg.rotation.yearDays + 35) * DAY);
   const overrides = ctx.overrides || {};
-  const pins = new Set((overrides.feature || []).map(lib.canonicalUrl));
-  const blocked = (overrides.noFeature || []).map(s => String(s || '').trim()).filter(Boolean);
-  const isBlocked = a => blocked.some(b => lib.canonicalUrl(b) === lib.canonicalUrl(a.url) ||
-    (!/^https?:/i.test(b) && lib.normalizeTitle(a.title).indexOf(lib.normalizeTitle(b)) !== -1));
+  // A link, or part of a headline, matches a story.
+  const matcher = list => {
+    const items = (list || []).map(s => String(s || '').trim()).filter(Boolean);
+    return a => items.some(b => lib.canonicalUrl(b) === lib.canonicalUrl(a.url) ||
+      (!/^https?:/i.test(b) && lib.normalizeTitle(a.title).indexOf(lib.normalizeTitle(b)) !== -1));
+  };
+  const isPinned = matcher(overrides.feature), isBlocked = matcher(overrides.noFeature);
+  // A pin lasts pinDays from the day the story was first featured, however old the story.
+  const firstFeatured = new Map();
+  history.forEach(h => { if (!firstFeatured.has(h.url) || h.from < firstFeatured.get(h.url)) firstFeatured.set(h.url, h.from); });
+  const pinLive = a => !firstFeatured.has(a.url) || now - Date.parse(firstFeatured.get(a.url)) <= cfg.pinDays * DAY;
   const current = new Set(history.filter(h => !h.to).map(h => h.view + ' ' + h.url));
 
   const scores = new Map();
@@ -162,8 +175,7 @@ function selectFeatured(articles, ctx, config, now) {
     const cands = [];
     articles.forEach(a => {
       if (used.has(a.url) || !views[view](a) || isBlocked(a)) return;
-      const days = (now - Date.parse(a.published)) / DAY;
-      const pinned = pins.has(lib.canonicalUrl(a.url)) && days <= cfg.pinDays;
+      const pinned = isPinned(a) && pinLive(a);
       const f = scores.get(a.url);
       if (!f && !pinned) return;
       const isCurrent = current.has(view + ' ' + a.url);
