@@ -1,0 +1,32 @@
+/* Shared nav bits for every page. */
+
+/* "Beta" tag after a nav link (Funding, Reports). Inline after the word
+   from 640px up; on phones it rides above the word's top-right corner, so
+   it takes no room in the one-row link bar. */
+.nav-beta {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 6px;
+  margin-top: -2px;
+  border: 1px solid rgba(0, 229, 160, 0.5);
+  color: var(--accent, #00e5a0);
+  border-radius: 100px;
+  padding: 1px 6px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+@media (max-width: 639px) {
+  .nav-beta {
+    position: absolute;
+    top: -9px;
+    right: -12px;
+    margin: 0;
+    padding: 0 4px;
+    font-size: 7px;
+    letter-spacing: 0.06em;
+    background: var(--dark, #0a0f1e);
+  }
+}

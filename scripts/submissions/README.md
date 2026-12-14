@@ -35,8 +35,9 @@ To take an entry down after it's published, delete it from `data/submissions.jso
 
 ## Report requests (Reports page)
 
-`reports.html` has a "Request the report" form. It posts to the same relay with `type: "report"`
-(name, work email, company, role, plan: December report / Monthly / Quarterly, note). The relay
+`reports.html` has a "Request the quarterly report" form (free during beta). It posts to the same
+relay with `type: "report"`: name, work email, company, `role` (the job title, required on the page),
+`plan: "Quarterly"` and `note` (which insights they're most excited about). The relay
 files it as an issue labelled `report` (not `pending`) and emails you. Answer by email, then close
 the issue. Report requests are private: never add the `approved` label (if you do, the publishing
 job refuses the unknown type and nothing is published). The form stays closed until the deployed

@@ -38,6 +38,7 @@ var TYPES = {
   job:     { label: 'job',     name: 'Job',           fields: ['company', 'title', 'url', 'workplace', 'jobtype'], required: ['company', 'title', 'url'] },
   funding: { label: 'funding', name: 'Funding round', fields: ['company', 'round', 'amount', 'date', 'url', 'investors'], required: ['company', 'round', 'date', 'url'] },
   // Private: a request for the hiring report (reports.html). Answered by email, never published.
+  // reports.html sends the job title as `role` and plan "Quarterly"; `note` answers "which insights are you most excited about?".
   report:  { label: 'report',  name: 'Report request', fields: ['name', 'email', 'company', 'role', 'plan', 'note'], required: ['name', 'email', 'company', 'plan'], private: true }
 };
 var PLANS = ['December report', 'Monthly', 'Quarterly'];
