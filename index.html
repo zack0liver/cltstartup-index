@@ -73,6 +73,23 @@
             border-color: var(--dark) !important;
         }
 
+        /* Sector dropdown (phones and tablets) */
+        .group-select {
+            appearance: none; -webkit-appearance: none;
+            max-width: 52vw;
+            padding: 8px 34px 8px 16px;
+            border-radius: 999px;
+            border: 1.5px solid var(--border);
+            background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 20 20' fill='%230a0f1e'%3E%3Cpath d='M5.3 7.3a1 1 0 011.4 0L10 10.6l3.3-3.3a1 1 0 111.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 010-1.4z'/%3E%3C/svg%3E") no-repeat right 14px center;
+            color: var(--dark);
+            font-size: 13px; font-weight: 800;
+            text-overflow: ellipsis;
+            outline: none;
+        }
+        .group-select:focus { border-color: var(--dark); }
+        .group-select.on { background-color: var(--dark); color: white; border-color: var(--dark);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 20 20' fill='white'%3E%3Cpath d='M5.3 7.3a1 1 0 011.4 0L10 10.6l3.3-3.3a1 1 0 111.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 010-1.4z'/%3E%3C/svg%3E"); }
+
         /* Utilities */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -118,12 +135,12 @@
         /* Sidebar */
         .map-sidebar {
             position: sticky;
-            top: 110px;
+            top: 190px;                     /* clears the sticky search header (~170px tall) */
             height: fit-content;
-            max-height: calc(100vh - 140px);
+            max-height: calc(100vh - 210px);
         }
         .map-sidebar > div {
-            max-height: calc(100vh - 180px);
+            max-height: calc(100vh - 210px);
             overflow-y: auto;
             scrollbar-width: thin;
             scrollbar-color: var(--border) transparent;
@@ -174,7 +191,6 @@
         .pin-hub { background: white; border: 2px solid var(--accent); }
 
         @media (max-width: 1280px) { .map-sidebar { display: none; } }
-        @media (min-width: 1280px) { #locationChipsMobile { display: none; } }
 
         /* Hero decorative grid */
         .hero-grid {
@@ -301,6 +317,11 @@
                 <div class="flex items-center justify-between gap-3 flex-wrap">
                     <div id="typeToggle"></div>
                     <div id="viewToggle" class="hidden lg:block"></div>
+                    <!-- Phones and tablets: one dropdown instead of a row of pills to scroll sideways -->
+                    <label class="lg:hidden relative">
+                        <span class="sr-only">Filter by sector</span>
+                        <select id="groupSelect" onchange="setFilter(this.value)" class="group-select"></select>
+                    </label>
                 </div>
                 <div class="relative w-full">
                     <input type="text" id="searchInput"
@@ -313,7 +334,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
                 </div>
-                <div id="filterContainer" class="flex gap-2 overflow-x-auto no-scrollbar w-full pb-1"></div>
+                <div id="filterRow"><div id="filterContainer" class="hidden lg:flex flex-wrap gap-2 w-full"></div></div>
             </div>
         </div>
     </header>
@@ -339,7 +360,9 @@
 
             <!-- Grid -->
             <main class="flex-1 min-w-0">
-                <div id="locationChipsMobile" class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3"></div>
+                <p class="lg:hidden text-xs font-semibold mb-3" style="color: var(--muted); opacity: 0.7;">
+                    Open on a laptop to see the full market map 🗺️
+                </p>
                 <div id="activeFilterBanner" class="hidden mb-4 px-4 py-2.5 rounded-xl flex items-center justify-between"
                      style="background: rgba(0, 229, 160, 0.08); border: 1px solid rgba(0, 229, 160, 0.2);">
                     <div class="flex items-center gap-2">
@@ -429,7 +452,6 @@
         let resources = [];        // every APPROVED record
         let population = [];        // resources scoped to the active toggle (startups | ecosystem)
         let uniqueCategories = [];  // full category list — used by the submit modal
-        let currentFilter = 'all';
         let currentLocationFilter = 'all';
         let currentType = 'startups';
         let searchQuery = '';
@@ -437,20 +459,21 @@
         let typeToggle = null;
         let viewToggle = null;
         let currentView = 'map';      // 'map' | 'list'; phones always get the list
-        let currentSector = 'all';    // set from the map: a sector row
+        let currentSector = 'all';    // the sector (startups) or group (ecosystem) filter; the map's sector rows set it too
+        let shuffleRank = new Map();   // record → random rank, drawn once per visit so no company always leads
         let currentStage = 'all';     // set from the map: a stage column
 
         // ── Market map ──────────────────────────────────────────────────────────
         // The Sheet's categories, grouped into a few sectors (first match wins; edit freely).
         const SECTORS = [
-            { name: 'FinTech', test: /fintech/i, color: '#257de0' },
-            { name: 'Health', test: /health/i, color: '#e0457b' },
-            { name: 'B2B Software & AI', test: /salestech|martech|hrtech|data|cyber|govtech|edtech/i, color: '#7c5cff' },
-            { name: 'Property & Home', test: /home services|real estate|construction/i, color: '#f59e0b' },
-            { name: 'Commerce & Consumer', test: /ecommerce|consumer|food|pet|automotive/i, color: '#00b894' },
-            { name: 'Sports, Media & Experiences', test: /sports|entertainment|experience|media/i, color: '#ef6c2f' },
-            { name: 'Industrial & Climate', test: /industrial|clean|logistics|energy|manufactur/i, color: '#4b5563' },
-            { name: 'Other', test: /./, color: '#9ca3af' }
+            { name: 'FinTech', short: 'FinTech', test: /fintech/i, color: '#257de0' },
+            { name: 'Health', short: 'Health', test: /health/i, color: '#e0457b' },
+            { name: 'B2B Software & AI', short: 'B2B & AI', test: /salestech|martech|hrtech|data|cyber|govtech|edtech/i, color: '#7c5cff' },
+            { name: 'Property & Home', short: 'Property & Home', test: /home services|real estate|construction/i, color: '#f59e0b' },
+            { name: 'Commerce & Consumer', short: 'Consumer', test: /ecommerce|consumer|food|pet|automotive/i, color: '#00b894' },
+            { name: 'Sports, Media & Experiences', short: 'Sports & Media', test: /sports|entertainment|experience|media/i, color: '#ef6c2f' },
+            { name: 'Industrial & Climate', short: 'Industrial & Climate', test: /industrial|clean|logistics|energy|manufactur/i, color: '#4b5563' },
+            { name: 'Other', short: 'Other', test: /./, color: '#9ca3af' }
         ];
         const sectorOf = r => SECTORS.find(s => s.test.test(r.category || 'Other'));
         // Stage from the free-text last-funding column; a blank counts as Early.
@@ -480,6 +503,9 @@
         // The Sheet's ecosystem_type column decides; a row without one is placed by its name.
         const ecoGroupOf = r => (ECO_GROUPS.find(g => g.name.toLowerCase() === (r.ecosystem_type || '').trim().toLowerCase()) ||
                                  ECO_GROUPS.find(g => g.test.test(r.title))).name;
+        // What the filter sorts by: a sector for startups, a group for ecosystem organizations.
+        const groupOf = r => currentType === 'ecosystem' ? ecoGroupOf(r) : sectorOf(r).name;
+        const groupLabel = name => (SECTORS.find(x => x.name === name) || {}).short || name;
         const isDesktop = () => window.matchMedia('(min-width: 1024px)').matches;
         const effectiveView = () => isDesktop() ? currentView : 'list';
         // Logos saved in the repo (scripts/logos, data/logos.json) first; else the Sheet's link.
@@ -566,7 +592,6 @@
         // Rebuild everything scoped to the active Startups/Ecosystem population.
         function refreshType() {
             population = resources.filter(inActivePopulation);
-            currentFilter = 'all';
             currentLocationFilter = 'all';
             currentSector = 'all';
             currentStage = 'all';
@@ -638,6 +663,7 @@
                 (jobs.jobs || []).forEach(j => { const k = (j.company || '').toLowerCase(); hiring[k] = (hiring[k] || 0) + 1; });
                 const csvData = await response.text();
                 resources = parseCSV(csvData);
+                shuffleRank = new Map(resources.map(r => [r, Math.random()]));
 
                 const cats = new Set();
                 resources.forEach(r => { if (r.category) cats.add(r.category); });
@@ -726,37 +752,34 @@
             }).join('');
 
             container.innerHTML = allBtn + clusters;
-
-            const mobileContainer = document.getElementById('locationChipsMobile');
-            if (mobileContainer) {
-                const mobileAllChip = `<button onclick="setLocationFilter('all')" class="category-pill loc-chip px-4 py-1.5 rounded-full border transition-all uppercase ${isAllActive ? 'active' : ''}" style="border-color: ${isAllActive ? 'var(--dark)' : 'var(--border)'}; background: ${isAllActive ? 'var(--dark)' : 'white'}; color: ${isAllActive ? 'white' : 'var(--dark)'}; flex-shrink: 0;">All</button>`;
-                const mobileChips = sorted.map(([name, data]) => {
-                    const total = data.hq + data.hub;
-                    const isActive = currentLocationFilter === name;
-                    return `<button onclick="setLocationFilter('${name}')" class="category-pill loc-chip px-4 py-1.5 rounded-full border transition-all uppercase ${isActive ? 'active' : ''}" style="border-color: ${isActive ? 'var(--dark)' : 'var(--border)'}; background: ${isActive ? 'var(--dark)' : 'white'}; color: ${isActive ? 'white' : 'var(--dark)'}; flex-shrink: 0;">${name} (${total})</button>`;
-                }).join('');
-                mobileContainer.innerHTML = mobileAllChip + mobileChips;
-            }
         }
 
+        // One filter for both widths: pills on desktop, a dropdown below 1024px (no sideways scrolling).
         function setupFilters() {
+            const eco = currentType === 'ecosystem';
             const counts = {};
-            population.forEach(r => { if (r.category) counts[r.category] = (counts[r.category] || 0) + 1; });
-            let cats = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
-            const otherIndex = cats.findIndex(c => c.toLowerCase() === 'other');
-            if (otherIndex > -1) { const other = cats.splice(otherIndex, 1)[0]; cats.push(other); }
-            cats = ['all', ...cats];
+            population.forEach(r => { const g = groupOf(r); counts[g] = (counts[g] || 0) + 1; });
+            const names = eco
+                ? ECO_GROUPS.map(g => g.name).filter(n => counts[n])
+                : Object.keys(counts).sort((a, b) => (a === 'Other') - (b === 'Other') || counts[b] - counts[a]);
+            const esc = PulseFilters.escHtml;
+            const pill = (value, label) => `<button type="button" data-group="${esc(value)}" onclick="setFilter(this.dataset.group)"
+                        class="category-pill px-4 py-1.5 rounded-full border uppercase"
+                        style="border-color: var(--border); background: white; color: var(--dark);">${esc(label)}</button>`;
+            document.getElementById('filterContainer').innerHTML =
+                pill('all', 'All') + names.map(n => pill(n, groupLabel(n))).join('');
+            document.getElementById('groupSelect').innerHTML =
+                `<option value="all">${eco ? 'All organizations' : 'All sectors'}</option>` +
+                names.map(n => `<option value="${esc(n)}">${esc(groupLabel(n))} (${counts[n]})</option>`).join('');
+            syncFilterUI();
+        }
 
-            const container = document.getElementById('filterContainer');
-            // With one category the pills are just "All / <that one>" — redundant, so hide them.
-            container.style.display = cats.length <= 2 ? 'none' : '';
-            container.innerHTML = cats.map(c => `
-                <button onclick="setFilter('${c}')"
-                        class="category-pill px-4 py-1.5 rounded-full border transition-all uppercase ${c === 'all' ? 'active' : ''}"
-                        style="border-color: var(--border); background: white; color: ${c === 'all' ? 'white' : 'var(--dark)'};">
-                    ${c === 'all' ? 'All' : c}
-                </button>
-            `).join('');
+        function syncFilterUI() {
+            document.querySelectorAll('#filterContainer .category-pill').forEach(el => el.classList.toggle('active', el.dataset.group === currentSector));
+            const sel = document.getElementById('groupSelect');
+            sel.value = currentSector;
+            if (sel.value !== currentSector) sel.value = 'all';
+            sel.classList.toggle('on', sel.value !== 'all');
         }
 
         function clearAllFilters() {
@@ -770,16 +793,8 @@
             window.scrollTo({ top: document.getElementById('explore').offsetTop, behavior: 'smooth' });
         }
 
-        function setFilter(cat) {
-            currentFilter = cat;
-            document.querySelectorAll('.category-pill:not(.loc-chip)').forEach(el => {
-                const label = el.innerText.trim().toLowerCase();
-                const isActive = label === cat.toLowerCase() || (cat === 'all' && label === 'all');
-                el.classList.toggle('active', isActive);
-                el.style.background = isActive ? 'var(--dark)' : 'white';
-                el.style.color = isActive ? 'white' : 'var(--dark)';
-                el.style.borderColor = isActive ? 'var(--dark)' : 'var(--border)';
-            });
+        function setFilter(group) {
+            currentSector = group;
             render();
             window.scrollTo({ top: document.getElementById('explore').offsetTop, behavior: 'smooth' });
         }
@@ -789,21 +804,20 @@
             const onMap = effectiveView() === 'map';
             document.getElementById('mapView').classList.toggle('hidden', !onMap);
             document.getElementById('listView').classList.toggle('hidden', onMap);
-            document.getElementById('filterContainer').classList.toggle('hidden', onMap);
+            document.getElementById('filterRow').classList.toggle('hidden', onMap);
+            syncFilterUI();
             if (onMap) { renderMap(); return; }
             const grid = document.getElementById('directoryGrid');
             const emptyState = document.getElementById('emptyState');
 
             const banner = document.getElementById('activeFilterBanner');
             const hasLocationFilter = currentLocationFilter !== 'all';
-            const hasCategoryFilter = currentFilter !== 'all';
             const hasMapFilter = currentSector !== 'all' || currentStage !== 'all';
-            if (hasLocationFilter || hasCategoryFilter || hasMapFilter) {
+            if (hasLocationFilter || hasMapFilter) {
                 banner.classList.remove('hidden');
                 const parts = [];
                 if (currentSector !== 'all') parts.push(currentSector);
                 if (currentStage !== 'all') parts.push(currentStage);
-                if (hasCategoryFilter) parts.push(currentFilter);
                 if (hasLocationFilter) parts.push(currentLocationFilter);
                 document.getElementById('activeFilterLabel').textContent = 'Filtering: ' + parts.join(' · ');
             } else {
@@ -811,8 +825,7 @@
             }
 
             const filtered = population.filter(r => {
-                const matchesFilter = (currentFilter === 'all' || r.category === currentFilter) &&
-                                      (currentSector === 'all' || sectorOf(r).name === currentSector) &&
+                const matchesFilter = (currentSector === 'all' || groupOf(r) === currentSector) &&
                                       (currentStage === 'all' || stageOf(r) === currentStage);
                 const matchesLocation = (currentLocationFilter === 'all' || categorizeLocation(r.location) === currentLocationFilter);
                 const matchesSearch = r.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -828,6 +841,9 @@
 
             emptyState.classList.add('hidden');
             grid.classList.remove('hidden');
+
+            // Shuffled once per visit; records still missing a description go last.
+            filtered.sort((a, b) => (!a.description) - (!b.description) || shuffleRank.get(a) - shuffleRank.get(b));
 
             grid.innerHTML = filtered.map(cardHTML).join('');
 
