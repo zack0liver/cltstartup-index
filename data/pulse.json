@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T01:57:26.693Z",
+ "generated": "2026-12-14T04:25:15.506Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "scene": "Charlotte startup scene",
@@ -9,6 +9,7 @@
    "https://news.google.com/rss/articles/CBMiowFBVV95cUxNSDRPdUhXQVpwUzJ3aXN6T0x1SmMxMHN3Mkc5elJLWk5uNkJHOW9scS1sTXNLSC0yTDd4X05tSG9xY25IZDdac3NOZ3ZtLXFKeEU2dVdpMnE1V1Q3LXh2U3oxVHlGM1JsaGpzWnduQUVZMFR4am5XUkFfWlczLXBuYktZNmZYSDl0RFFzZTRoNVNnRFBPVFBVZUdiUTJCVGxBSEVv"
   ],
   "ecosystem": [
+   "https://grepbeat.com/2026/09/29/innovate-charlotte-launchclt-join-forces-to-strengthen-charlotte-ecosystem",
    "https://news.google.com/rss/articles/CBMiowFBVV95cUxQUWF2RHM5VzZqOWF3dEg2eHhiQUxBeFcwcUc3SXVTN1FmcDhLLUFLbVQ4MnlRcFNad2RzTzNXZUVwV2xXVDVVSkx3cmtEMmhjY3piQXRFbHpiY3JjSFZqVXpyYjJlZ2RMSlNEV1JTVWdxM1h5Q1o1NGlUZEtWc191bW9zMW9hV21faVVzbmR2Rzg5dFV5dzJNTS16cEd6Wk9sMWs0"
   ],
   "recent": [
@@ -52,6 +53,21 @@
     ],
     "kind": "profile",
     "from": "2026-12-14T00:22:57.500Z",
+    "to": null
+   },
+   {
+    "view": "ecosystem",
+    "url": "https://grepbeat.com/2026/09/29/innovate-charlotte-launchclt-join-forces-to-strengthen-charlotte-ecosystem",
+    "title": "Innovate Charlotte, LaunchCLT Join Forces To Strengthen Charlotte Ecosystem",
+    "source": "GrepBeat",
+    "source_url": "https://grepbeat.com",
+    "published": "2026-09-29T00:00:00.000Z",
+    "companies": [
+     "Innovate Charlotte",
+     "LaunchCLT"
+    ],
+    "kind": "news",
+    "from": "2026-12-14T04:25:15.506Z",
     "to": null
    }
   ]
@@ -194,26 +210,6 @@
    "first_seen": "2026-12-13T13:12:12.390Z"
   },
   {
-   "company": "REBEL",
-   "companies": [
-    "REBEL"
-   ],
-   "title": "Rebel group wanted me to merge party: RLM chief Upendra Kushwaha",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNU05vc3JXMGp0TjlyckM1akZXMFVkTGxjcDVOTWxsSV96R19UaXZERTlaUVFLeGhac25nY0lHS3V6NjBsRlZpd3JkZDRmSWh1UEZnLUhGMXVXTEx6bjJYMHVXVU9TY1h5d1hvTDBBWnpJRC1PYTl6YXplZC1vdlRqV1B3QWZXYnNLNnhnNllQeGQzaUV3R003MzNjVFE0WWlOcEN5X3BoY3JPVmpXcjRHMklqd0s2M29zamN5R2lEMGvSAc4BQVVfeXFMUFJyZUxQaDlfS3pSd2xIdHJRTHRJUzFkY0JTaWhiaWJIZWl1WFV4Mi1wNGY4eG5jT1NlSUg1ZF9fV3lKdnhzWmNWaFRIWkRiQVJPcjlYTXFtRF9FNkFwY044XzYzNG9jdVh2SlU1WXpXbXhRbWxZTDM0SnlGUzFpdXIyOFQ1SHdLZkh0VGpfUnhuenNtSlVfb3J6ejhzQTVJUXJQY2ZjMzI5Unl5YkZZclZwWEk0dndwMlVTVGtLWks3Qm9CcjJtU3BteElONFE",
-   "source": "The New Indian Express",
-   "source_url": "https://www.newindianexpress.com",
-   "published": "2026-12-11T04:05:35.000Z",
-   "score": 59,
-   "why": [
-    "name:1%",
-    "context-search",
-    "about:wanted",
-    "headline-subject",
-    "needs-proof"
-   ],
-   "first_seen": "2026-12-14T00:22:57.500Z"
-  },
-  {
    "company": "Tradier",
    "companies": [
     "Tradier"
@@ -250,6 +246,26 @@
     "maybe-other-name"
    ],
    "first_seen": "2026-12-11T03:34:15.154Z"
+  },
+  {
+   "company": "REBEL",
+   "companies": [
+    "REBEL"
+   ],
+   "title": "Rebel group wanted me to merge party: RLM chief Upendra Kushwaha",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNNVFHSWFuanZ6Sy0zcHhac1F4OURJTjh1RWZpZE4zRWVqSEJhZ0ZBUE00MHNqYzBuNDFHbE5NXzAtMVZ0b3J1N1ZfUGtIQlc0OWRaQTI0eE5KVW5MSFBCaEV2T0dXOXVjYU9xaHU1ZFB6OE56WnBXUzFkVXgzTEdNWHBIZlFaZDlLMEg2UjBOOVZTU3BCZ0swMTVETVJjNm_SAaQBQVVfeXFMUEx0LWltYVRPWjMxdGNHbXZhSWNuT3k4WTlSTHdyLWhkQm81cXRTU24yc3p6UjN5ZnlzY2hGcmgzQnFyWTlaNXZJcW52UUx1M0o4WjZQdXVndmZ0cUp5S3hWemNlMUFoRWlzUTVtSktERjlkR1k5LW9DdmhFckFhMnQ1TGxqanRIZWx2VlIxM3k0Z1dpZUdSUC1kUzhVSjZxOGQ3UTQ",
+   "source": "ThePrint",
+   "source_url": "https://theprint.in",
+   "published": "2026-12-10T17:45:37.000Z",
+   "score": 59,
+   "why": [
+    "name:1%",
+    "context-search",
+    "about:wanted",
+    "headline-subject",
+    "needs-proof"
+   ],
+   "first_seen": "2026-12-14T04:25:15.506Z"
   },
   {
    "company": "Finzly",
@@ -335,10 +351,9 @@
    "source": "Wisevoter",
    "source_url": "https://wisevoter.com",
    "published": "2026-12-08T01:37:00.000Z",
-   "score": 100,
+   "score": 85,
    "why": [
     "name:100%",
-    "domain-search",
     "context-search"
    ],
    "first_seen": "2026-12-08T21:57:29.979Z"
@@ -551,7 +566,7 @@
     "added-by-hand"
    ],
    "first_seen": "2026-12-13T13:12:12.390Z",
-   "badge": "spotlight"
+   "badge": "profile"
   },
   {
    "company": "AvidXchange",
@@ -940,7 +955,7 @@
     "keyword:sports"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z",
-   "badge": "spotlight"
+   "badge": "profile"
   },
   {
    "company": "NC IDEA",
@@ -1207,7 +1222,6 @@
    "why": [
     "name:100%",
     "context-search",
-    "local-search",
     "about:ecosystem",
     "local-publisher",
     "headline-subject",
@@ -1542,9 +1556,9 @@
    "source": "PEI Private Equity",
    "source_url": "https://www.privateequityinternational.com",
    "published": "2026-11-03T16:15:48.000Z",
-   "score": 92,
+   "score": 93,
    "why": [
-    "name:69%",
+    "name:71%",
     "keyword:invests",
     "headline-subject"
    ],
@@ -1583,7 +1597,6 @@
    "why": [
     "name:100%",
     "domain-search",
-    "context-search",
     "local-search",
     "keyword:iqueue+healthcare",
     "brand-spelling",
@@ -1649,7 +1662,8 @@
     "keyword:hospital",
     "brand-spelling"
    ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
+   "first_seen": "2026-11-30T03:13:14.373Z",
+   "badge": "buzzing"
   },
   {
    "company": "LeanTaaS",
@@ -1959,12 +1973,13 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:69%",
+    "name:71%",
     "context-search",
     "local-search",
     "keyword:investment from"
    ],
-   "first_seen": "2026-12-07T23:51:34.389Z"
+   "first_seen": "2026-12-07T23:51:34.389Z",
+   "badge": "buzzing"
   },
   {
    "company": "Frenos",
@@ -1976,7 +1991,7 @@
    "source": "Business Wire",
    "source_url": "https://www.businesswire.com",
    "published": "2026-10-21T07:00:00.000Z",
-   "score": 88,
+   "score": 100,
    "why": [
     "name:100%",
     "keyword:critical infrastructure+attack",
@@ -1996,7 +2011,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:69%",
+    "name:71%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -2015,7 +2030,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:69%",
+    "name:71%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -2107,7 +2122,7 @@
    "published": "2026-10-14T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:7%",
+    "name:6%",
     "domain-search",
     "context-search",
     "local-search",
@@ -2147,7 +2162,7 @@
    "published": "2026-10-13T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:7%",
+    "name:6%",
     "context-search",
     "keyword:public finance+treasury",
     "brand-spelling",
@@ -2204,7 +2219,7 @@
    "published": "2026-10-12T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:7%",
+    "name:6%",
     "domain-search",
     "context-search",
     "local-search",
@@ -2553,27 +2568,6 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
-   "company": "Innovate Charlotte",
-   "companies": [
-    "Innovate Charlotte",
-    "LaunchCLT"
-   ],
-   "title": "Innovate Charlotte, LaunchCLT Join Forces To Strengthen Charlotte Ecosystem",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNYmtudjVRYko4MXZXcGZwOVplaDFYTzQ4YWRpeVYyUmZ3VHhxM2lGT0ZrT1d6MW50d2tzeTVxWkxCV2p5T0RyUEphZEluTmRUbnl5RDVtazF0X1piMXAyT010WTA1N1h6YTZxem5JTkVTb21pa3R6bVZ1SVlCVzlMOHlLY1VvMDJZQ3NJU0xHLXVoWlVGTDVwU05LOEEtN21hZ0VvUW40RjJUX00",
-   "source": "GrepBeat",
-   "source_url": "https://grepbeat.com",
-   "published": "2026-09-29T07:00:00.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "context-search",
-    "keyword:ecosystem",
-    "local-publisher",
-    "headline-subject"
-   ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
-  },
-  {
    "company": "Skiptown",
    "companies": [
     "Skiptown"
@@ -2590,6 +2584,24 @@
     "headline-subject"
    ],
    "first_seen": "2026-12-07T23:51:34.389Z"
+  },
+  {
+   "company": "Innovate Charlotte",
+   "companies": [
+    "Innovate Charlotte",
+    "LaunchCLT"
+   ],
+   "title": "Innovate Charlotte, LaunchCLT Join Forces To Strengthen Charlotte Ecosystem",
+   "url": "https://grepbeat.com/2026/09/29/innovate-charlotte-launchclt-join-forces-to-strengthen-charlotte-ecosystem",
+   "source": "GrepBeat",
+   "source_url": "https://grepbeat.com",
+   "published": "2026-09-29T00:00:00.000Z",
+   "score": 100,
+   "why": [
+    "added-by-hand"
+   ],
+   "first_seen": "2026-12-14T04:25:15.506Z",
+   "badge": "standout"
   },
   {
    "company": "Passport",
@@ -2678,9 +2690,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T23:20:05.000Z",
-   "score": 92,
+   "score": 93,
    "why": [
-    "name:69%",
+    "name:71%",
     "keyword:series b+led by"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2697,7 +2709,7 @@
    "published": "2026-09-25T23:11:59.000Z",
    "score": 100,
    "why": [
-    "name:69%",
+    "name:71%",
     "context-search",
     "keyword:series b+investment from"
    ],
@@ -2713,9 +2725,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T23:03:59.000Z",
-   "score": 92,
+   "score": 93,
    "why": [
-    "name:69%",
+    "name:71%",
     "keyword:series a+led by"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -2732,7 +2744,7 @@
    "published": "2026-09-25T23:03:58.000Z",
    "score": 100,
    "why": [
-    "name:69%",
+    "name:71%",
     "context-search",
     "local-search",
     "keyword:series a+investment from"
@@ -2749,9 +2761,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T22:53:57.000Z",
-   "score": 92,
+   "score": 93,
    "why": [
-    "name:69%",
+    "name:71%",
     "keyword:series a+led by"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -2766,9 +2778,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T22:45:53.000Z",
-   "score": 92,
+   "score": 93,
    "why": [
-    "name:69%",
+    "name:71%",
     "keyword:investment from+equity"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2785,7 +2797,7 @@
    "published": "2026-09-25T22:33:47.000Z",
    "score": 100,
    "why": [
-    "name:69%",
+    "name:71%",
     "context-search",
     "local-search",
     "keyword:growth equity+vertical saas",
@@ -2806,7 +2818,8 @@
    "published": "2026-09-22T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:63%",
+    "name:57%",
+    "domain-search",
     "keyword:short-term rental+rental investors+short term",
     "headline-subject"
    ],
@@ -2980,7 +2993,8 @@
     "context-search",
     "keyword:baby gear+good buy gear"
    ],
-   "first_seen": "2026-11-30T03:45:46.262Z"
+   "first_seen": "2026-11-30T03:45:46.262Z",
+   "badge": "buzzing"
   },
   {
    "company": "Skiptown",
@@ -3025,19 +3039,17 @@
     "Subsalt"
    ],
    "title": "Subsalt Launches Secure Runtime for Broader Health Data Analysis Following Datavant Privacy Evaluation",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNcXM2b254QzdJcVNUUldqZFgzaFRJcFZCYUlBS0d2MmU0N3ZPN01xWVUwRm81ZDV6NWQ2TWtoVkZVWFhZaC05aldXcWV2aFVXQ1l6WUktOWYybXhXMDhydjNjTUlXUzFmZVlLcVFzTXo1TEp0a1p5RGdWTTJDQlBZam82OFNrTmxDNGFKU3ZTZW9VRjNva1duUUNIT3NGZ2s5d1E",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com",
+   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNTGpaZTN2ZHRhLTRsOWFnS3hjd19DcXlTb0xfNzJ2ZER3R21WRW03V0NkcnlYa1R2SWdsNnV6SVlUZzZMZHdSZlQ0Rmg4RnZ2N3RkYk9DeWhmZFNnd1RDeTlhS2hHUUVxUHRWa3hKR0hWaUlNbTRQY29UVDl4MDRoZDRBYUtpdWJndHljSVEzLW5fRVVFYXBKdW1MNGlXbUQzN3IwMGRFcjBBMGQyTm5CVi1ITzRNSXlBcDV3aklVbUtudV9senJCLXcxQ2JJVUR3YTgxOThid1h0TjZzZHJISnBwbU9kNFR2LTRndllOcw",
+   "source": "PR Newswire",
+   "source_url": "https://www.prnewswire.com",
    "published": "2026-09-14T07:00:00.000Z",
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
-    "local-search",
     "keyword:privacy+secure",
     "headline-subject"
    ],
-   "first_seen": "2026-12-14T01:57:26.693Z"
+   "first_seen": "2026-12-14T04:25:15.506Z"
   },
   {
    "company": "Topbins",
@@ -3231,7 +3243,8 @@
     "keyword:scheduling+leagues",
     "headline-subject"
    ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
+   "first_seen": "2026-11-30T03:13:14.373Z",
+   "badge": "profile"
   },
   {
    "company": "Finzly",
@@ -3397,7 +3410,8 @@
     "brand-spelling",
     "headline-subject"
    ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
+   "first_seen": "2026-11-30T03:13:14.373Z",
+   "badge": "buzzing"
   },
   {
    "company": "LeanTaaS",
@@ -3562,7 +3576,7 @@
    "published": "2026-08-28T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:7%",
+    "name:6%",
     "context-search",
     "headline-subject",
     "needs-proof"
@@ -4060,7 +4074,8 @@
     "keyword:ot security",
     "headline-subject"
    ],
-   "first_seen": "2026-12-13T13:12:12.390Z"
+   "first_seen": "2026-12-13T13:12:12.390Z",
+   "badge": "buzzing"
   },
   {
    "company": "Frenos",
@@ -4099,7 +4114,7 @@
     "local-publisher"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z",
-   "badge": "spotlight"
+   "badge": "profile"
   },
   {
    "company": "LaunchCLT",
@@ -4243,9 +4258,9 @@
    "source": "GrepBeat",
    "source_url": "https://grepbeat.com",
    "published": "2026-07-21T07:00:00.000Z",
-   "score": 82,
+   "score": 81,
    "why": [
-    "name:19%",
+    "name:18%",
     "about:menopause care",
     "charlotte-in-title",
     "local-publisher"
@@ -4414,7 +4429,7 @@
    "published": "2026-07-13T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:7%",
+    "name:6%",
     "context-search",
     "headline-subject",
     "needs-proof"
@@ -4481,7 +4496,7 @@
     "charlotte-in-title"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z",
-   "badge": "spotlight"
+   "badge": "profile"
   },
   {
    "company": "NC IDEA",
@@ -4719,7 +4734,7 @@
    "published": "2026-06-25T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:7%",
+    "name:6%",
     "context-search",
     "local-search",
     "keyword:public finance+treasury",
@@ -4741,6 +4756,7 @@
    "score": 59,
    "why": [
     "name:100%",
+    "local-search",
     "local-publisher",
     "headline-subject",
     "not-charlotte"
@@ -4951,6 +4967,7 @@
    "why": [
     "name:100%",
     "domain-search",
+    "context-search",
     "keyword:scheduling",
     "headline-subject"
    ],
@@ -4995,7 +5012,7 @@
     "local-publisher"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z",
-   "badge": "spotlight"
+   "badge": "profile"
   },
   {
    "company": "AvidXchange",
@@ -5243,8 +5260,7 @@
     "context-search",
     "keyword:wake forest+forest university"
    ],
-   "first_seen": "2026-11-30T03:13:14.373Z",
-   "badge": "big-move"
+   "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
    "company": "Whip Around",
@@ -5372,7 +5388,7 @@
     "charlotte-in-title"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z",
-   "badge": "spotlight"
+   "badge": "profile"
   },
   {
    "company": "REBEL",
@@ -5449,7 +5465,8 @@
     "context-search",
     "keyword:drone"
    ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
+   "first_seen": "2026-11-30T03:13:14.373Z",
+   "badge": "profile"
   },
   {
    "company": "Fixxr",
@@ -5688,6 +5705,7 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "keyword:drone",
     "headline-subject"
    ],
@@ -5853,7 +5871,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
     "keyword:hvac",
     "charlotte-in-title",
     "brand-spelling",
@@ -6297,7 +6314,8 @@
     "keyword:franchise",
     "headline-subject"
    ],
-   "first_seen": "2026-11-30T03:45:46.262Z"
+   "first_seen": "2026-11-30T03:45:46.262Z",
+   "badge": "profile"
   },
   {
    "company": "LeanTaaS",
@@ -6516,9 +6534,9 @@
    "source": "PR Newswire",
    "source_url": "https://www.prnewswire.com",
    "published": "2026-01-29T08:00:00.000Z",
-   "score": 57,
+   "score": 58,
    "why": [
-    "name:69%",
+    "name:71%",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
