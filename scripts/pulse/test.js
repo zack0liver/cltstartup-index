@@ -420,3 +420,139 @@ test('approved community stories: matched to the directory, or filed under the s
   assert.ok(added.every(a => a.score >= config.showScore));
   assert.deepEqual(lib.submittedStories({}, names), []);
 });
+
+test('the same outlet editing its headline is one story, kept with the full headline', () => {
+  const a = Object.assign(art('NC IDEA to hold free Charlotte info session on business startup grants', 'QCity Metro', 'https://qcitymetro.com', 8),
+    { company: 'NC IDEA', score: 100, why: [] });
+  const b = Object.assign(art('NC IDEA to hold free Charlotte info session on Spring 2027 s...', 'QCity Metro', 'https://qcitymetro.com', 8),
+    { company: 'NC IDEA', score: 100, why: [] });
+  const c = Object.assign(art('NC IDEA to hold free Charlotte info session on business startup grants', 'Other', 'https://other.com', 8),
+    { company: 'NC IDEA', score: 100, why: [] });
+  assert.ok(lib.editedHeadline(a, b));
+  assert.ok(!lib.editedHeadline(b, Object.assign({}, c, { title: 'NC IDEA opens its Spring 2027 grant cycle' })));
+  const merged = lib.mergeArticles([b, a], config);
+  assert.equal(merged.length, 1);
+  assert.equal(merged[0].title, a.title);
+});
+
+// ── Featured stories (featured.js) ──
+const featured = require('./featured.js');
+const FNOW = Date.parse('2026-12-13T12:00:00Z');
+let fseq = 0;
+function story(title, companies, opts) {
+  opts = opts || {};
+  return {
+    company: companies[0], companies: companies, title: title, url: 'https://example.com/s/' + (++fseq),
+    source: opts.source || 'The Business Journals', source_url: opts.host || 'https://www.bizjournals.com',
+    published: new Date(FNOW - (opts.days == null ? 3 : opts.days) * 86400000).toISOString(),
+    score: 100, why: opts.why || ['name:100%']
+  };
+}
+const ECO = ['NC IDEA', 'The Pearl', config.scene.name];
+const pick = (articles, ctx) => featured.selectFeatured(articles, Object.assign({ ecosystem: ECO, sceneName: config.scene.name, history: [] }, ctx || {}), config, FNOW);
+
+test('feature score: profiles and local outlets lead; press releases, wires and bad news trail', () => {
+  const profile = story('A Charlotte startup is calling the plays in global sports', ['FastBreak.ai'],
+    { source: 'The Charlotte Ledger', host: 'https://www.thecharlotteledger.com', why: ['added-by-hand'] });
+  const raise = story('Charlotte startup SetSale lands $2M to overhaul HVAC sales with AI', ['SetSale']);
+  const pr = story('Dualboot Partners Announces AWS Generative AI Competency', ['Dualboot Partners'], { source: 'PR Newswire', host: 'https://www.prnewswire.com' });
+  const all = [profile, raise, pr];
+  const f = a => featured.featureScore(a, all, config, FNOW);
+  assert.ok(f(profile).score > f(raise).score);
+  assert.ok(f(raise).score > f(pr).score);
+  assert.equal(f(profile).kind, 'profile');
+  assert.equal(f(raise).kind, 'milestone');
+  assert.ok(f(pr).score < config.featured.floor);
+  assert.equal(f(story('Tradier Brokerage Inc. Data Breach', ['Tradier'])), null);
+  assert.equal(f(story('Café serving made-to-order breakfast opens at The Pearl', ['The Pearl'])), null);
+  assert.equal(f(story('Tradier Brokerage | Opening Bell 12-11-26', ['Tradier'])), null);
+});
+
+test('feature score: the same for three weeks, fading in week four, near zero after', () => {
+  const at = days => featured.featureScore(story('Charlotte startup SetSale lands $2M', ['SetSale'], { days: days }), [], config, FNOW);
+  assert.equal(at(1).score, at(20).score);
+  assert.ok(at(25).score < at(20).score && at(25).score > at(29).score);
+  assert.ok(at(29).score <= 5);
+  assert.equal(at(29).quality, at(1).quality);
+});
+
+test('feature score: other outlets covering the same news add buzz', () => {
+  const a = story('Lucid Bots raises $20M for window-washing drones', ['Lucid Bots'], { source: 'Business North Carolina', host: 'https://businessnc.com' });
+  const b = story('Lucid Bots raises $20M to keep up with demand for its drones', ['Lucid Bots'], { source: 'TechCrunch', host: 'https://techcrunch.com' });
+  const c = story('Charlotte startup Lucid Bots plots expansion after $20M raise', ['Lucid Bots']);
+  const alone = featured.featureScore(a, [a], config, FNOW);
+  const buzzing = featured.featureScore(a, [a, b, c], config, FNOW);
+  assert.ok(buzzing.score > alone.score);
+  assert.equal(buzzing.buzz, 3);
+  // One badge for the news, on the best copy.
+  const badges = featured.badges([a, b, c], config, FNOW);
+  assert.equal(badges.size, 1);
+  assert.equal(badges.get(a.url), 'buzzing');
+});
+
+test('featured: two startups from different companies, one ecosystem story, none reused', () => {
+  const fb1 = story('A Charlotte startup is calling the plays in global sports', ['FastBreak.ai'], { why: ['added-by-hand'] });
+  const fb2 = story('How FastBreak.ai is building the operating system for youth sports', ['FastBreak.ai']);
+  const ss = story('Charlotte startup SetSale lands $2M to overhaul HVAC sales with AI', ['SetSale']);
+  const scene = story('Charlotte fintech conference sells out again as 35 startups pitch investors', [config.scene.name]);
+  const both = story('How The Pearl is turning Charlotte health startups into investor-ready companies', ['The Pearl', 'Skiptown']);
+  const r = pick([fb1, fb2, ss, scene, both]);
+  assert.equal(r.picks.startups.length, 2);
+  assert.equal(r.picks.startups[0].url, fb1.url);
+  const startupCompanies = r.picks.startups.map(a => a.companies.filter(c => ECO.indexOf(c) === -1)[0]);
+  assert.equal(new Set(startupCompanies).size, 2, 'different companies when possible');
+  assert.equal(r.picks.ecosystem.length, 1);
+  assert.ok(r.picks.startups.every(a => a.url !== r.picks.ecosystem[0].url));
+  // The log opens an entry for each pick.
+  assert.equal(r.history.length, 3);
+  assert.ok(r.history.every(h => h.to === null));
+});
+
+test('featured: the same company twice only when nothing else qualifies', () => {
+  const fb1 = story('A Charlotte startup is calling the plays in global sports', ['FastBreak.ai'], { why: ['added-by-hand'] });
+  const fb2 = story('How FastBreak.ai is building the operating system for youth sports', ['FastBreak.ai'], { days: 10 });
+  const weak = story('Phoozy capsules keep your battery alive', ['Phoozy'], { source: 'Blog', host: 'https://blog.example' });
+  const r = pick([fb1, fb2, weak]);
+  assert.deepEqual(r.picks.startups.map(a => a.url), [fb1.url, fb2.url]);
+  // ...but never two copies of the same news.
+  const copy = story('A Charlotte startup is calling the plays in global sports!', ['FastBreak.ai']);
+  assert.deepEqual(pick([fb1, copy]).picks.startups.map(a => a.url), [fb1.url]);
+});
+
+test('featured: a pick keeps its place unless clearly beaten, and the log closes it when it goes', () => {
+  const held = story('Charlotte startup SetSale lands $2M to overhaul HVAC sales with AI', ['SetSale']);
+  const close = story('Charlotte startup Botsi raises $1.5M', ['Botsi'], { days: 1 });
+  const other = story('Charlotte vet startup Petfolk closes $40M funding round', ['Petfolk'], { days: 2 });
+  const history = [{ view: 'startups', url: held.url, title: held.title, companies: ['SetSale'], from: '2026-12-10T12:00:00.000Z', to: null }];
+  const one = Object.assign({}, config, { featured: Object.assign({}, config.featured, { slots: { startups: 1, ecosystem: 1 } }) });
+  const sel = (arts, h) => featured.selectFeatured(arts, { ecosystem: ECO, sceneName: config.scene.name, history: h }, one, FNOW);
+  assert.equal(sel([held, close], history).picks.startups[0].url, held.url);
+  const profile = story('Inside Petfolk: how a Charlotte startup is rebuilding the vet visit', ['Petfolk'],
+    { source: 'The Charlotte Ledger', host: 'https://www.thecharlotteledger.com', why: ['added-by-hand'] });
+  const r = sel([held, other, profile], history);
+  assert.equal(r.picks.startups[0].url, profile.url);
+  const closed = r.history.find(h => h.url === held.url);
+  assert.ok(closed.to, 'the old pick is closed in the log');
+  assert.ok(r.history.find(h => h.url === profile.url && h.to === null));
+});
+
+test('featured: companies rotate (recently featured waits; three a year is the limit)', () => {
+  const daysAgo = d => new Date(FNOW - d * 86400000).toISOString();
+  const entry = (url, from, to) => ({ view: 'startups', url: url, title: 'x', companies: ['SetSale'], from: daysAgo(from), to: to == null ? null : daysAgo(to) });
+  const ss = story('Charlotte startup SetSale lands $2M to overhaul HVAC sales with AI', ['SetSale']);
+  const pf = story('Charlotte vet startup Petfolk closes $40M funding round', ['Petfolk'], { days: 4 });
+  const one = Object.assign({}, config, { featured: Object.assign({}, config.featured, { slots: { startups: 1, ecosystem: 1 } }) });
+  const sel = h => featured.selectFeatured([ss, pf], { ecosystem: ECO, history: h }, one, FNOW).picks.startups[0];
+  assert.equal(sel([]).url, ss.url, 'equal scores: the newer story');
+  assert.equal(sel([entry('https://e.com/old', 40, 20)]).url, pf.url, 'featured 20 days ago: someone else first');
+  assert.equal(sel([entry('https://e.com/a', 300, 280), entry('https://e.com/b', 200, 180), entry('https://e.com/c', 120, 100)]).url, pf.url);
+  assert.equal(featured.selectFeatured([ss], { ecosystem: ECO, history: [entry('https://e.com/a', 300, 280), entry('https://e.com/b', 200, 180), entry('https://e.com/c', 120, 100)] }, one, FNOW).picks.startups.length, 0, 'three this year: not again');
+  assert.equal(sel([entry('https://e.com/a', 500, 480)]).url, ss.url, 'older than a year: forgotten');
+});
+
+test('featured: pins and blocks from the overrides file', () => {
+  const ss = story('Charlotte startup SetSale lands $2M to overhaul HVAC sales with AI', ['SetSale']);
+  const quiet = story('Joyntly adds a manager training module', ['Joyntly'], { source: 'Blog', host: 'https://blog.example' });
+  const r = pick([ss, quiet], { overrides: { feature: [quiet.url], noFeature: ['SetSale lands'] } });
+  assert.deepEqual(r.picks.startups.map(a => a.url), [quiet.url]);
+});

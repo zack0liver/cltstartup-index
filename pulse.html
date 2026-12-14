@@ -81,6 +81,46 @@
             border-color: rgba(10, 15, 30, 0.25);
         }
 
+        /* Featured stories (scripts/pulse/featured.js picks them when the feed is built). */
+        .feature-label {
+            font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dark);
+        }
+        .feature-month {
+            font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+            color: var(--muted); border: 1px solid var(--border); border-radius: 100px; padding: 2px 10px;
+        }
+        .feature-card {
+            position: relative; overflow: hidden;
+            background: var(--dark);
+            border-radius: 20px;
+            padding: 22px 24px 20px;
+            display: flex; flex-direction: column; gap: 14px;
+            box-shadow: 0 16px 40px -16px rgba(10, 15, 30, 0.45);
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s;
+        }
+        .feature-card::before {
+            content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--accent);
+        }
+        .feature-card:hover { transform: translateY(-2px); box-shadow: 0 20px 44px -14px rgba(10, 15, 30, 0.55); }
+        .feature-card .feature-title { color: #fff; font-weight: 900; font-size: 1.2rem; line-height: 1.3; }
+        .feature-card .feature-meta { color: rgba(255,255,255,0.55); font-size: 12px; font-weight: 600; }
+        .earlier-link { color: var(--dark); font-weight: 700; font-size: 14px; line-height: 1.35; }
+        .earlier-link:hover { opacity: 0.6; }
+
+        /* Badges on standout stories: why it stands out, in a word. */
+        .story-badge {
+            display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+            font-size: 10px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
+            border-radius: 100px; padding: 2px 9px; white-space: nowrap;
+        }
+        .story-badge.buzzing   { background: rgba(239, 68, 68, 0.1);  color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.22); }
+        .story-badge.spotlight { background: rgba(245, 158, 11, 0.12); color: #b45309; border: 1px solid rgba(245, 158, 11, 0.28); }
+        .story-badge.big-move  { background: rgba(99, 102, 241, 0.1);  color: #4f46e5; border: 1px solid rgba(99, 102, 241, 0.22); }
+        .story-badge.standout  { background: rgba(249, 115, 22, 0.1);  color: #c2410c; border: 1px solid rgba(249, 115, 22, 0.22); }
+        .story-badge.featured  { background: rgba(0, 229, 160, 0.14);  color: #047857; border: 1px solid rgba(0, 229, 160, 0.35); }
+        .feature-card .story-badge { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.16); }
+        .news-card.is-hot { border-color: rgba(10, 15, 30, 0.22); }
+
         /* Startups under-construction notice.
            Deliberately styled as an official service notice — a solid card in
            the same idiom as .news-card — rather than reusing the dashed
@@ -224,6 +264,21 @@
                 </p>
                 <button onclick="goToEcosystem()" class="notice-cta">View Ecosystem Feed →</button>
             </div>
+            <section id="featuredBlock" class="hidden mb-5" aria-label="Featured this month">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="feature-label">🔥 Featured this month</span>
+                    <span id="featuredMonth" class="feature-month"></span>
+                </div>
+                <div id="featuredCards" class="grid gap-4"></div>
+                <div id="featuredEarlier" class="hidden mt-5">
+                    <p class="text-[11px] font-extrabold uppercase tracking-widest mb-2" style="color: var(--muted);">Also featured this month</p>
+                    <ul id="featuredEarlierList" class="space-y-2"></ul>
+                </div>
+                <div class="flex items-center gap-3 mt-8">
+                    <span class="feature-label" style="color: var(--muted);">Latest</span>
+                    <span class="flex-grow" style="height: 1px; background: var(--border);"></span>
+                </div>
+            </section>
             <div id="articleFeed" class="space-y-4 hidden"></div>
         </div>
     </main>
@@ -290,6 +345,7 @@
         let feedGenerated = '';
         let companySearch = '';
         let typeToggle    = null;
+        let featured      = { startups: [], ecosystem: [], recent: [] };   // from the feed; see renderFeatured
 
         // ── Boot ─────────────────────────────────────────────────────────────────
         window.onload = fetchPulse;
@@ -310,6 +366,7 @@
                 if (window.CommunitySubmit) CommunitySubmit.setCompanies(directoryNames);
                 feedGenerated = feed.generated || '';
                 sceneName = feed.scene || '';
+                featured = Object.assign({ startups: [], ecosystem: [], recent: [] }, feed.featured || {});
 
                 // Scoring, exclusions and dedup all happen when the feed is built;
                 // the page only applies the display score and the one-year window.
@@ -502,6 +559,7 @@
             const construction = document.getElementById('constructionState');
 
             if (startupsUnderConstruction()) {
+                renderFeatured(true);
                 feed.classList.add('hidden');
                 empty.classList.add('hidden');
                 construction.classList.remove('hidden');
@@ -509,9 +567,13 @@
             }
             construction.classList.add('hidden');
 
-            const filtered = getVisible();
+            // Unfiltered, the featured stories lead the page and leave the list below.
+            const showFeatured = activeCompany === 'all' && !companySearch.trim();
+            const picks = showFeatured ? renderFeatured() : (renderFeatured(true), []);
+            const pickUrls = new Set(picks.map(a => a.url));
+            const filtered = getVisible().filter(a => !pickUrls.has(a.url));
 
-            if (filtered.length === 0) {
+            if (filtered.length === 0 && !picks.length) {
                 feed.classList.add('hidden');
                 empty.classList.remove('hidden');
                 return;
@@ -520,6 +582,75 @@
             empty.classList.add('hidden');
             feed.classList.remove('hidden');
             feed.innerHTML = filtered.map(renderCard).join('');
+        }
+
+        // ── Featured ─────────────────────────────────────────────────────────────
+        // Why a story stands out, in a word (scripts/pulse/featured.js sets article.badge).
+        const BADGES = {
+            'buzzing':   { label: 'Buzzing',   icon: '🔥', title: 'Several outlets covered this' },
+            'spotlight': { label: 'Spotlight', icon: '⭐', title: 'A profile or feature story' },
+            'big-move':  { label: 'Big move',  icon: '🚀', title: 'A raise, acquisition, expansion or hiring push' },
+            'standout':  { label: 'Standout',  icon: '🔥', title: 'One of the stronger stories in the feed' }
+        };
+        function badgeHtml(key) {
+            const b = BADGES[key];
+            return b ? `<span class="story-badge ${key}" title="${b.title}">${b.icon} ${b.label}</span>` : '';
+        }
+
+        // The current view's featured stories (in the order picked) and this month's earlier ones.
+        // hide=true only clears the block (a filter is on).
+        function renderFeatured(hide) {
+            const block = document.getElementById('featuredBlock');
+            if (hide || startupsUnderConstruction()) { block.classList.add('hidden'); return []; }
+            const byUrl = new Map(allArticles.map(a => [a.url, a]));
+            const picks = (featured[currentType] || []).map(u => byUrl.get(u)).filter(Boolean);
+            const now = new Date();
+            const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+            const pickUrls = new Set(picks.map(a => a.url));
+            const seen = new Set();
+            const earlier = (featured.recent || [])
+                .filter(h => h.view === currentType && h.to && !pickUrls.has(h.url) && new Date(h.to).getTime() >= monthStart)
+                .sort((a, b) => (b.from || '').localeCompare(a.from || ''))
+                .filter(h => !seen.has(h.url) && seen.add(h.url));
+            if (!picks.length && !earlier.length) { block.classList.add('hidden'); return []; }
+
+            document.getElementById('featuredMonth').textContent = now.toLocaleString('en-US', { month: 'long' });
+            const cards = document.getElementById('featuredCards');
+            cards.className = 'grid gap-4' + (picks.length > 1 ? ' sm:grid-cols-2' : '');
+            cards.innerHTML = picks.map(renderFeatureCard).join('');
+            document.getElementById('featuredEarlierList').innerHTML = earlier.map(h => `
+                <li class="flex items-baseline gap-2">
+                    <span style="color: var(--accent); font-weight: 900;">›</span>
+                    <span><a href="${escHtml(h.url)}" target="_blank" rel="noopener noreferrer" class="earlier-link">${escHtml(h.title)}</a>
+                    <span class="text-xs font-semibold" style="color: var(--muted);"> · ${escHtml(h.source || '')} · ${escHtml((h.companies || []).filter(c => c !== sceneName).join(', ') || 'Charlotte startup scene')}</span></span>
+                </li>`).join('');
+            document.getElementById('featuredEarlier').classList.toggle('hidden', !earlier.length);
+            block.classList.remove('hidden');
+            return picks;
+        }
+
+        function renderFeatureCard(article) {
+            const companies = article.companies.slice().sort((a, b) => companyMatchesType(b) - companyMatchesType(a));
+            const pills = companies.map(c => {
+                const color = getCatColor(c);
+                return `<span class="text-[10px] font-black uppercase tracking-wide px-2 py-0.5 rounded-md"
+                          style="background: ${color}2e; color: #fff; border: 1px solid ${color}66;">${escHtml(c)}</span>`;
+            }).join(' ');
+            const favicon = faviconUrl(article.source_url, article.url);
+            return `
+            <a href="${escHtml(article.url)}" target="_blank" rel="noopener noreferrer" class="feature-card">
+                <div class="flex items-center gap-2 flex-wrap">
+                    ${badgeHtml(article.badge) || '<span class="story-badge featured">★ Featured</span>'}
+                    <span class="feature-meta">${relativeDate(article.published)}</span>
+                </div>
+                <span class="feature-title">${escHtml(article.title)}</span>
+                <div class="flex items-center gap-2 flex-wrap mt-auto">
+                    ${favicon ? `<img src="${favicon}" class="w-4 h-4 rounded-sm" onerror="this.style.display='none'" alt="">` : ''}
+                    <span class="feature-meta">${escHtml(article.source || 'News')}</span>
+                    <span class="feature-meta">·</span>
+                    ${pills}
+                </div>
+            </a>`;
         }
 
         function renderCard(article) {
@@ -536,7 +667,7 @@
                 : '';
 
             return `
-            <div class="news-card">
+            <div class="news-card${article.badge ? ' is-hot' : ''}">
                 <div class="flex items-center gap-2 mb-3 flex-wrap">
                     <div class="flex items-center gap-1.5 min-w-0">
                         ${faviconImg}
@@ -546,6 +677,7 @@
                     ${pills}
                     <span style="color: var(--border); flex-shrink: 0;">·</span>
                     <span class="text-xs font-medium flex-shrink-0" style="color: var(--muted);">${relativeDate(article.published)}</span>
+                    ${badgeHtml(article.badge)}
                 </div>
                 <a href="${escHtml(article.url)}" target="_blank" rel="noopener noreferrer"
                    class="font-black text-base leading-snug hover:opacity-60 transition-opacity block"

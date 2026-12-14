@@ -86,7 +86,7 @@ searches found.
 ## Adding a story by hand
 
 For a story the searches miss, add it to `add` in `data/pulse-overrides.json` (edit the file on
-GitHub and commit to `main`; the Pulse build runs on every change and twice a day):
+GitHub and commit to `main`; the Pulse build runs on every change and once a day):
 
 ```json
 { "company": "FastBreak.ai", "url": "https://…", "title": "Headline as published", "published": "2026-12-04" }
@@ -98,6 +98,46 @@ GitHub and commit to `main`; the Pulse build runs on every change and twice a da
 
 A hand-added story scores 100, so it is always shown until it is older than the 365-day window.
 To remove a story, put its link in `excludeUrls`.
+
+## Featured stories
+
+The top of each Pulse view shows its featured stories: **two in Startups, one in Ecosystem**,
+under "Featured this month", with any stories that were featured earlier in the month listed
+below them. `scripts/pulse/featured.js` picks them each time the feed is built, from the stories
+on the page, with its own score (0–100). Pulse's score only says whether a story is about the company;
+this one says whether it is worth putting first.
+
+| Adds | Takes away |
+|---|---|
+| a local outlet (Business Journal, Ledger, Observer, GrepBeat…) or a national one | a press-release wire, or a site that republishes releases |
+| a profile or feature headline ("A Charlotte startup is…", "How…", "Inside…", "Best Places to Work") | press-release language (announces, appoints, award, finalist, webinar, info session…) |
+| a milestone (raises, acquires, expands, hires, opens…) | the company writing about itself on its own site |
+| a person picked it (added by hand, or approved from the Submit form) | |
+| other outlets covering the same news within a few days | |
+
+Bad news (breaches, lawsuits, layoffs…), roundups (Opening Bell, gift guides) and café or
+restaurant openings are never featured. The score holds for three weeks, fades through the
+fourth and is near zero after, so a story is featured for at most about a month.
+
+- **A floor.** A story needs 50 to be featured; if nothing qualifies, the slot stays empty
+  rather than featuring a press release.
+- **Different companies.** The two Startups picks come from different companies unless no other
+  company has a story above the floor, and never two copies of the same news.
+- **Stable.** A featured story keeps its place until it fades or a story beats it by 10 points.
+- **Rotation.** Each earlier feature of a company in the past year costs its next story 10 points,
+  one that ended in the last 45 days costs 40 more, and three in a year is the limit. With about
+  two features a month, most companies get a turn and a busy one two or three a year.
+- **Badges.** Standout stories in the feed get a label saying why: 🔥 Buzzing (three or more
+  outlets covered it), ⭐ Spotlight (a profile), 🚀 Big move (a milestone), 🔥 Standout (anything
+  else that scored 70 or more). Only the best copy of the same news wears one.
+
+**To feature a story yourself**, put its link in `feature` in `data/pulse-overrides.json`: it is
+featured whatever its score, for up to 45 days after it ran (it must be in the feed; add it with
+`add` first if it isn't). **To keep one out**, put its link, or part of its headline, in `noFeature`.
+
+The log of what was featured and when is `data/pulse-featured.json`, written by the build; it
+drives the rotation and "Featured this month". Every number above is in `config.json` under
+`featured`, and each run's summary lists the picks and the next stories in line.
 
 ## Tuning
 
@@ -128,7 +168,9 @@ Also in the repo:
 
 - `data/pulse-overrides.json` — `excludeUrls` / `excludeTitles` to remove a
   specific story for good; `add` to always show a story the search misses
-  (see "Adding a story by hand").
+  (see "Adding a story by hand"); `feature` / `noFeature` to pin or block a
+  featured story (see "Featured stories").
+- `data/pulse-featured.json` — the log of featured stories (written by the build).
 - The rest of `config.json` — weights, the display score, Charlotte outlets,
   junk sources and headline patterns.
 
