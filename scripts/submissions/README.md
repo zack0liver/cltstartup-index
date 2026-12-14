@@ -33,7 +33,17 @@ style as the directory's "Submit a Startup" form:
 
 To take an entry down after it's published, delete it from `data/submissions.json`.
 
-The forms collect no names or email addresses. Guards against junk: a hidden box only bots fill
+## Report requests (Reports page)
+
+`reports.html` has a "Request the report" form. It posts to the same relay with `type: "report"`
+(name, work email, company, role, plan: December report / Monthly / Quarterly, note). The relay
+files it as an issue labelled `report` (not `pending`) and emails you. Answer by email, then close
+the issue. Report requests are private: never add the `approved` label (if you do, the publishing
+job refuses the unknown type and nothing is published). The form stays closed until the deployed
+relay lists `report` in what it accepts (open the `/exec` URL in a browser to check), so no request
+is lost while the relay is out of date.
+
+The Submit forms collect no names or email addresses; only the report request form does, and those stay in the private inbox. Guards against junk: a hidden box only bots fill
 in, checks in the browser, in the relay and again before publishing, and at most 60 entries an
 hour across everyone.
 

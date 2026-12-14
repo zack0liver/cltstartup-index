@@ -7,6 +7,7 @@
     ["story", "0ea5e9", "A story for Pulse"],
     ["job", "8b5cf6", "A job for Careers"],
     ["funding", "f59e0b", "A funding round for Funding"],
+    ["report", "14b8a6", "A hiring report request: answer by email and close; never approve"],
     ["pending", "d1d5db", "Waiting for review"],
     ["approved", "10b981", "Publish this: the hourly job puts it on the site"],
     ["published", "0a0f1e", "On the site"],
