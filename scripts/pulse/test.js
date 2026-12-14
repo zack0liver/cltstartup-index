@@ -488,9 +488,13 @@ test('feature score: other outlets covering the same news add buzz', () => {
   const badges = featured.badges([a, b, c], config, FNOW);
   assert.equal(badges.size, 1);
   assert.equal(badges.get(a.url), 'buzzing');
+  // The same company's news in different words, two days apart: still one badge.
+  const d = story('LeanTaaS Acquires LookDeep Health to Expand iQueue Platform', ['LeanTaaS'], { days: 3 });
+  const e = story('LeanTaaS expands iQueue into ambient intelligence with LookDeep acquisition', ['LeanTaaS'], { days: 1 });
+  assert.equal(featured.badges([d, e], config, FNOW).size, 1);
 });
 
-test('featured: two startups from different companies, one ecosystem story, none reused', () => {
+test('featured: two startups from different companies, an ecosystem story, none reused', () => {
   const fb1 = story('A Charlotte startup is calling the plays in global sports', ['FastBreak.ai'], { why: ['added-by-hand'] });
   const fb2 = story('How FastBreak.ai is building the operating system for youth sports', ['FastBreak.ai']);
   const ss = story('Charlotte startup SetSale lands $2M to overhaul HVAC sales with AI', ['SetSale']);
@@ -555,4 +559,15 @@ test('featured: pins and blocks from the overrides file', () => {
   const quiet = story('Joyntly adds a manager training module', ['Joyntly'], { source: 'Blog', host: 'https://blog.example' });
   const r = pick([ss, quiet], { overrides: { feature: [quiet.url], noFeature: ['SetSale lands'] } });
   assert.deepEqual(r.picks.startups.map(a => a.url), [quiet.url]);
+});
+
+test('featured: a pin features an old story for 30 days from the day it is first featured', () => {
+  const old = story('Innovate Charlotte, LaunchCLT Join Forces To Strengthen Charlotte Ecosystem', ['NC IDEA'], { days: 76, source: 'GrepBeat', host: 'https://grepbeat.com' });
+  const fresh = story('Charlotte fintech conference sells out again as 35 startups pitch investors', [config.scene.name]);
+  const overrides = { feature: ['Join Forces To Strengthen Charlotte'] };
+  const first = pick([old, fresh], { overrides: overrides });
+  assert.deepEqual(first.picks.ecosystem.map(a => a.url), [old.url, fresh.url]);
+  const since = days => [{ view: 'ecosystem', url: old.url, title: old.title, companies: old.companies, from: new Date(FNOW - days * 86400000).toISOString(), to: null }];
+  assert.equal(pick([old, fresh], { overrides: overrides, history: since(20) }).picks.ecosystem[0].url, old.url);
+  assert.ok(pick([old, fresh], { overrides: overrides, history: since(31) }).picks.ecosystem.every(a => a.url !== old.url), 'the pin has run its course');
 });

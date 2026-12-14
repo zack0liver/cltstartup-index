@@ -101,7 +101,7 @@ To remove a story, put its link in `excludeUrls`.
 
 ## Featured stories
 
-The top of each Pulse view shows its featured stories: **two in Startups, one in Ecosystem**,
+The top of each Pulse view shows its featured stories, **two in each of Startups and Ecosystem**,
 under "Featured this month", with any stories that were featured earlier in the month listed
 below them. `scripts/pulse/featured.js` picks them each time the feed is built, from the stories
 on the page, with its own score (0–100). Pulse's score only says whether a story is about the company;
@@ -127,13 +127,16 @@ fourth and is near zero after, so a story is featured for at most about a month.
 - **Rotation.** Each earlier feature of a company in the past year costs its next story 10 points,
   one that ended in the last 45 days costs 40 more, and three in a year is the limit. With about
   two features a month, most companies get a turn and a busy one two or three a year.
-- **Badges.** Standout stories in the feed get a label saying why: 🔥 Buzzing (three or more
-  outlets covered it), ⭐ Spotlight (a profile), 🚀 Big move (a milestone), 🔥 Standout (anything
-  else that scored 70 or more). Only the best copy of the same news wears one.
+- **Badges.** Standout stories in the feed (a feature score of 60 or more, at any age) get a
+  label saying why: 🔥 Buzzing (three or more outlets covered it), 📰 Profile, 🚀 Big move (a
+  milestone), 🔥 Standout (anything else). Only the best copy of the same news wears one, and a
+  company gets one badge a week at most. The 0–100 score stored with each story is a different
+  one: how sure Pulse is that the story is about the company, which is why most stories show 100.
 
-**To feature a story yourself**, put its link in `feature` in `data/pulse-overrides.json`: it is
-featured whatever its score, for up to 45 days after it ran (it must be in the feed; add it with
-`add` first if it isn't). **To keep one out**, put its link, or part of its headline, in `noFeature`.
+**To feature a story yourself**, put its link, or part of its headline, in `feature` in
+`data/pulse-overrides.json`: it is featured whatever its score or age, for 30 days from the day it
+first is (it must be in the feed; add it with `add` first if it isn't). Remove it from the list to
+end it sooner. **To keep one out**, put its link, or part of its headline, in `noFeature`.
 
 The log of what was featured and when is `data/pulse-featured.json`, written by the build; it
 drives the rotation and "Featured this month". Every number above is in `config.json` under

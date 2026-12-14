@@ -85,10 +85,7 @@
         .feature-label {
             font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dark);
         }
-        .feature-month {
-            font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
-            color: var(--muted); border: 1px solid var(--border); border-radius: 100px; padding: 2px 10px;
-        }
+        .feature-star { color: var(--warn); font-size: 14px; }
         .feature-card {
             position: relative; overflow: hidden;
             background: var(--dark);
@@ -114,11 +111,9 @@
             border-radius: 100px; padding: 2px 9px; white-space: nowrap;
         }
         .story-badge.buzzing   { background: rgba(239, 68, 68, 0.1);  color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.22); }
-        .story-badge.spotlight { background: rgba(245, 158, 11, 0.12); color: #b45309; border: 1px solid rgba(245, 158, 11, 0.28); }
+        .story-badge.profile   { background: rgba(14, 165, 233, 0.1);  color: #0369a1; border: 1px solid rgba(14, 165, 233, 0.24); }
         .story-badge.big-move  { background: rgba(99, 102, 241, 0.1);  color: #4f46e5; border: 1px solid rgba(99, 102, 241, 0.22); }
         .story-badge.standout  { background: rgba(249, 115, 22, 0.1);  color: #c2410c; border: 1px solid rgba(249, 115, 22, 0.22); }
-        .story-badge.featured  { background: rgba(0, 229, 160, 0.14);  color: #047857; border: 1px solid rgba(0, 229, 160, 0.35); }
-        .feature-card .story-badge { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.16); }
         .news-card.is-hot { border-color: rgba(10, 15, 30, 0.22); }
 
         /* Startups under-construction notice.
@@ -266,8 +261,7 @@
             </div>
             <section id="featuredBlock" class="hidden mb-5" aria-label="Featured this month">
                 <div class="flex items-center gap-3 mb-4">
-                    <span class="feature-label">🔥 Featured this month</span>
-                    <span id="featuredMonth" class="feature-month"></span>
+                    <span class="feature-label"><span class="feature-star">★</span> Featured this month</span>
                 </div>
                 <div id="featuredCards" class="grid gap-4"></div>
                 <div id="featuredEarlier" class="hidden mt-5">
@@ -588,12 +582,12 @@
         // Why a story stands out, in a word (scripts/pulse/featured.js sets article.badge).
         const BADGES = {
             'buzzing':   { label: 'Buzzing',   icon: '🔥', title: 'Several outlets covered this' },
-            'spotlight': { label: 'Spotlight', icon: '⭐', title: 'A profile or feature story' },
+            'profile':   { label: 'Profile',   icon: '📰', title: 'A profile or feature story about the company' },
             'big-move':  { label: 'Big move',  icon: '🚀', title: 'A raise, acquisition, expansion or hiring push' },
             'standout':  { label: 'Standout',  icon: '🔥', title: 'One of the stronger stories in the feed' }
         };
         function badgeHtml(key) {
-            const b = BADGES[key];
+            const b = BADGES[key === 'spotlight' ? 'profile' : key];   // 'spotlight': the first build's name for it
             return b ? `<span class="story-badge ${key}" title="${b.title}">${b.icon} ${b.label}</span>` : '';
         }
 
@@ -614,7 +608,6 @@
                 .filter(h => !seen.has(h.url) && seen.add(h.url));
             if (!picks.length && !earlier.length) { block.classList.add('hidden'); return []; }
 
-            document.getElementById('featuredMonth').textContent = now.toLocaleString('en-US', { month: 'long' });
             const cards = document.getElementById('featuredCards');
             cards.className = 'grid gap-4' + (picks.length > 1 ? ' sm:grid-cols-2' : '');
             cards.innerHTML = picks.map(renderFeatureCard).join('');
@@ -622,15 +615,22 @@
                 <li class="flex items-baseline gap-2">
                     <span style="color: var(--accent); font-weight: 900;">›</span>
                     <span><a href="${escHtml(h.url)}" target="_blank" rel="noopener noreferrer" class="earlier-link">${escHtml(h.title)}</a>
-                    <span class="text-xs font-semibold" style="color: var(--muted);"> · ${escHtml(h.source || '')} · ${escHtml((h.companies || []).filter(c => c !== sceneName).join(', ') || 'Charlotte startup scene')}</span></span>
+                    <span class="text-xs font-semibold" style="color: var(--muted);"> · ${escHtml([h.source].concat((h.companies || []).filter(c => c !== sceneName)).filter(Boolean).join(' · '))}</span></span>
                 </li>`).join('');
             document.getElementById('featuredEarlier').classList.toggle('hidden', !earlier.length);
             block.classList.remove('hidden');
             return picks;
         }
 
+        // The companies to show as pills, the active toggle's first. A story about the
+        // scene in general, with no organisation named, shows none.
+        function pillCompanies(article) {
+            const list = article.companies.slice().sort((a, b) => companyMatchesType(b) - companyMatchesType(a));
+            return list.length === 1 && list[0] === sceneName ? [] : list;
+        }
+
         function renderFeatureCard(article) {
-            const companies = article.companies.slice().sort((a, b) => companyMatchesType(b) - companyMatchesType(a));
+            const companies = pillCompanies(article);
             const pills = companies.map(c => {
                 const color = getCatColor(c);
                 return `<span class="text-[10px] font-black uppercase tracking-wide px-2 py-0.5 rounded-md"
@@ -639,15 +639,12 @@
             const favicon = faviconUrl(article.source_url, article.url);
             return `
             <a href="${escHtml(article.url)}" target="_blank" rel="noopener noreferrer" class="feature-card">
-                <div class="flex items-center gap-2 flex-wrap">
-                    ${badgeHtml(article.badge) || '<span class="story-badge featured">★ Featured</span>'}
-                    <span class="feature-meta">${relativeDate(article.published)}</span>
-                </div>
                 <span class="feature-title">${escHtml(article.title)}</span>
                 <div class="flex items-center gap-2 flex-wrap mt-auto">
                     ${favicon ? `<img src="${favicon}" class="w-4 h-4 rounded-sm" onerror="this.style.display='none'" alt="">` : ''}
                     <span class="feature-meta">${escHtml(article.source || 'News')}</span>
                     <span class="feature-meta">·</span>
+                    <span class="feature-meta">${relativeDate(article.published)}</span>
                     ${pills}
                 </div>
             </a>`;
@@ -655,7 +652,7 @@
 
         function renderCard(article) {
             // One pill per company the story names; the active toggle's companies first.
-            const companies  = article.companies.slice().sort((a, b) => companyMatchesType(b) - companyMatchesType(a));
+            const companies  = pillCompanies(article);
             const pills      = companies.map(c => {
                 const color = getCatColor(c);
                 return `<span class="text-[10px] font-black uppercase tracking-wide px-2 py-0.5 rounded-md flex-shrink-0"
@@ -674,8 +671,7 @@
                         <span class="text-xs font-semibold truncate" style="color: var(--muted);">${escHtml(article.source || 'News')}</span>
                     </div>
                     <span style="color: var(--border); flex-shrink: 0;">·</span>
-                    ${pills}
-                    <span style="color: var(--border); flex-shrink: 0;">·</span>
+                    ${pills ? pills + '<span style="color: var(--border); flex-shrink: 0;">·</span>' : ''}
                     <span class="text-xs font-medium flex-shrink-0" style="color: var(--muted);">${relativeDate(article.published)}</span>
                     ${badgeHtml(article.badge)}
                 </div>

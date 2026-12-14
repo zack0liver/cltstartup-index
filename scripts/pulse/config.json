@@ -143,17 +143,18 @@
   },
   "_scene_help": "Stories about Charlotte's startups in general, not one directory company. queries: broad Google News searches, run each time over the last `days` days; the Charlotte Ledger and other localFeeds are checked too. A headline counts when it names Charlotte (or one of `places`) AND one of `topics` (regular expressions, whole words), and none of `excludeTitle`. Matching stories are shown at `score` under `name`, in the Ecosystem view. A story also filed under a directory startup stays with that startup only.",
   "featured": {
-    "slots": { "startups": 2, "ecosystem": 1 },
+    "slots": { "startups": 2, "ecosystem": 2 },
     "freshDays": 21,
     "maxDays": 28,
     "lateWeight": 0.4,
     "staleWeight": 0.05,
     "floor": 50,
-    "hot": 70,
+    "hot": 60,
     "keepMargin": 10,
-    "pinDays": 45,
+    "pinDays": 30,
     "buzzDays": 5,
     "buzzOutlets": 3,
+    "badgeDays": 7,
     "rotation": { "yearDays": 365, "maxPerYear": 3, "perEarlier": 10, "recentDays": 45, "recentPenalty": 40 },
     "weights": { "base": 30, "localOutlet": 20, "nationalOutlet": 15, "wire": -30, "republisher": -20, "profile": 30, "milestone": 20, "prLanguage": -25, "pickedByPerson": 15, "buzzPerOutlet": 5, "buzzCap": 15 },
     "localOutlets": ["bizjournals.com", "axios.com", "charlotteagenda.com", "charlottefive.com"],
@@ -169,7 +170,7 @@
       "offTopic": "\\b(restaurants?|caf[eé]s?|coffee|bakery|brewery|food truck|salon|boutique|chefs?|menu)(?![a-z])"
     }
   },
-  "_featured_help": "The featured stories at the top of Pulse (scripts/pulse/featured.js). slots: how many per view. A story's feature score (0–100) favours local and national outlets, profiles and milestones, stories a person picked and news several outlets covered; it docks wires, republished press releases, press-release language and a company writing about itself. Bad news, roundups and off-topic stories (offTopic: cafés, restaurants…) never count. Full weight for freshDays, fading to lateWeight by maxDays, staleWeight after. A story needs `floor` to be featured; `hot` or more earns a badge in the feed. A featured story keeps its place unless another beats it by keepMargin. rotation: each earlier feature of the company in the past year costs perEarlier, one within recentDays costs recentPenalty, and maxPerYear stops it. Pin a story with data/pulse-overrides.json `feature`; keep one out with `noFeature`.",
+  "_featured_help": "The featured stories at the top of Pulse (scripts/pulse/featured.js). slots: how many per view. A story's feature score (0–100) favours local and national outlets, profiles and milestones, stories a person picked and news several outlets covered; it docks wires, republished press releases, press-release language and a company writing about itself. Bad news, roundups and off-topic stories (offTopic: cafés, restaurants…) never count. Full weight for freshDays, fading to lateWeight by maxDays, staleWeight after. A story needs `floor` to be featured; `hot` or more earns a badge in the feed (one per piece of news, and one per company within badgeDays). A featured story keeps its place unless another beats it by keepMargin. rotation: each earlier feature of the company in the past year costs perEarlier, one within recentDays costs recentPenalty, and maxPerYear stops it. Pin a story with data/pulse-overrides.json `feature` (it stays featured for pinDays from the day it first is, however old the story); keep one out with `noFeature`.",
   "_companies_help": "One line per company. name: 'unique' = an invented name, trusted on sight; 'shared' = also a common word or another brand, so every story needs proof; omitted = measured each run. keywords: hand-picked terms that prove a headline is about this company. aliases: other spellings. exclude_keywords: drop headlines containing these. searches: extra Google News queries. domainSearch: false skips the name+domain search. charlotteOnly: true shows only Charlotte-tied stories. These settings replace the sheet's pulse_query / pulse_keywords for the companies listed.",
   "companies": {
     "Aiwyn": {"name": "unique", "keywords": ["accounting", "practice management", "CPA"]},
