@@ -95,7 +95,7 @@
             ].join(''),
             footnote: 'A human reads every link before it goes live. Paywalled is fine; press releases are fine; your cousin\'s blog is a maybe.',
             button: 'Submit Story',
-            thanks: 'Your story is in the review pile. If it checks out, it joins the Pulse feed.'
+            thanks: 'Your story is in the review pile. If it checks out, it joins the News feed.'
         },
         job: {
             title: 'Submit a Job',
@@ -123,7 +123,7 @@
             ].join(''),
             footnote: 'Roles come down after 60 days unless you send them again. Nobody likes a ghost posting.',
             button: 'Submit Job',
-            thanks: 'Your job is in the review pile. Once approved, it shows up on Careers.'
+            thanks: 'Your job is in the review pile. Once approved, it shows up on Jobs.'
         },
         funding: {
             title: 'Report a Funding Round',

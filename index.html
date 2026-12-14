@@ -8,6 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="assets/filters.css" rel="stylesheet">
+    <link href="assets/nav.css" rel="stylesheet">
     <style>
         :root {
             --bg: #f5f2eb;
@@ -230,10 +231,10 @@
                 + Submit
             </button>
             <div class="w-full sm:w-auto order-last sm:order-none sm:ml-auto flex items-center justify-start sm:justify-end gap-6 pt-3 sm:pt-0 border-t sm:border-t-0" style="border-color: rgba(255,255,255,0.08);">
-                <a href="pulse.html" class="flex items-center gap-1.5 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);"><span class="pulse-dot" style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0;"></span>Pulse</a>
-                <a href="jobs.html" class="flex items-center gap-1.5 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);">Careers</a>
-                <a href="funding.html" class="flex items-center gap-0 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);">Funding<span class="max-[374px]:!hidden" style="display: inline-block; vertical-align: middle; margin-left: 6px; margin-top: -2px; border: 1px solid rgba(0,229,160,0.5); color: var(--accent); border-radius: 100px; padding: 1px 6px; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.4;">Beta</span></a>
-                <a href="reports.html" class="flex items-center gap-0 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);">Reports<span class="max-sm:!hidden" style="display: inline-block; vertical-align: middle; margin-left: 6px; margin-top: -2px; border: 1px solid rgba(0,229,160,0.5); color: var(--accent); border-radius: 100px; padding: 1px 6px; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.4;">Beta</span></a>
+                <a href="pulse.html" class="flex items-center gap-1.5 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);"><span class="pulse-dot" style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0;"></span>News</a>
+                <a href="jobs.html" class="flex items-center gap-1.5 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);">Jobs</a>
+                <a href="funding.html" class="relative flex items-center gap-0 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);">Funding<span class="nav-beta">Beta</span></a>
+                <a href="reports.html" class="relative flex items-center gap-0 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);">Reports<span class="nav-beta">Beta</span></a>
             </div>
         </div>
     </nav>
@@ -871,7 +872,7 @@
                             </span>` : ''}
                             ${hiring[r.title.toLowerCase()] ? `
                             <a href="jobs.html?company=${encodeURIComponent(r.title)}" class="hiring-badge"
-                               title="See open roles on the Careers page">
+                               title="See open roles on the Jobs page">
                                 Hiring · ${hiring[r.title.toLowerCase()]} ${hiring[r.title.toLowerCase()] === 1 ? 'role' : 'roles'}
                             </a>` : ''}
                             ${r.lastfunding || hiring[r.title.toLowerCase()] ? `</div>` : ''}

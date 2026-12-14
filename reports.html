@@ -7,6 +7,7 @@
     <meta name="description" content="The Charlotte Tech Hiring Report: who's hiring, what they pay and how long roles stay open. A quarterly report for recruiters, talent teams and hiring managers, free during beta.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="assets/nav.css" rel="stylesheet">
     <style>
         :root {
             --bg: #f5f2eb;
@@ -68,10 +69,10 @@
             </a>
             <div class="w-full sm:w-auto order-last sm:order-none sm:ml-auto flex items-center justify-between sm:justify-end gap-2 sm:gap-6 pt-3 sm:pt-0 border-t sm:border-t-0" style="border-color: rgba(255,255,255,0.08);">
                 <a href="index.html" class="flex items-center gap-1.5 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);">Directory</a>
-                <a href="pulse.html" class="flex items-center gap-1.5 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);"><span class="pulse-dot" style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0;"></span>Pulse</a>
-                <a href="jobs.html" class="flex items-center gap-1.5 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);">Careers</a>
-                <a href="funding.html" class="flex items-center gap-0 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);">Funding<span class="max-[374px]:!hidden" style="display: inline-block; vertical-align: middle; margin-left: 6px; margin-top: -2px; border: 1px solid rgba(0,229,160,0.5); color: var(--accent); border-radius: 100px; padding: 1px 6px; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.4;">Beta</span></a>
-                <a href="reports.html" class="flex items-center gap-0 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap" style="color: var(--accent);" aria-current="page">Reports<span class="max-sm:!hidden" style="display: inline-block; vertical-align: middle; margin-left: 6px; margin-top: -2px; border: 1px solid rgba(0,229,160,0.5); color: var(--accent); border-radius: 100px; padding: 1px 6px; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.4;">Beta</span></a>
+                <a href="pulse.html" class="flex items-center gap-1.5 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);"><span class="pulse-dot" style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0;"></span>News</a>
+                <a href="jobs.html" class="flex items-center gap-1.5 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);">Jobs</a>
+                <a href="funding.html" class="relative flex items-center gap-0 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);">Funding<span class="nav-beta">Beta</span></a>
+                <a href="reports.html" class="relative flex items-center gap-0 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap" style="color: var(--accent);" aria-current="page">Reports<span class="nav-beta">Beta</span></a>
             </div>
         </div>
     </nav>
@@ -211,9 +212,9 @@
                 </div>
                 <div>
                     <h2 class="text-xl font-black text-white mb-2">Hiring at a Charlotte startup?</h2>
-                    <p class="text-sm font-medium mb-5" style="color: rgba(255,255,255,0.4);">Your open roles can show up on Careers.</p>
+                    <p class="text-sm font-medium mb-5" style="color: rgba(255,255,255,0.4);">Your open roles can show up on our Jobs board.</p>
                     <a href="jobs.html" style="background: var(--accent); color: var(--dark);"
-                       class="px-6 py-3 rounded-full font-black text-sm hover:opacity-90 transition-all active:scale-95 inline-block">Browse Careers →</a>
+                       class="px-6 py-3 rounded-full font-black text-sm hover:opacity-90 transition-all active:scale-95 inline-block">Browse jobs →</a>
                 </div>
             </div>
             <div class="mt-16 pt-8 border-t text-center text-xs font-bold uppercase tracking-widest"
