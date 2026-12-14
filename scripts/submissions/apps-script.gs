@@ -6,6 +6,14 @@
 // emails you a link. Nothing reaches the site until you add the "approved"
 // label to the issue; scripts/submissions/collect.js then publishes it.
 //
+// It also receives report requests from reports.html (type "report": a name,
+// work email and company). Those are filed with the "report" label for you to
+// answer by email; they are never published, and must never be approved.
+//
+// After changing this file: in the Apps Script editor, paste the whole file,
+// then Deploy → Manage deployments → Edit (pencil) → Version: New version →
+// Deploy. The /exec URL stays the same.
+//
 // Set up (once):
 //   1. On GitHub: Settings → Developer settings → Fine-grained tokens → Generate.
 //      Repository access: only the inbox repository (REPO below).
@@ -28,8 +36,11 @@ var MAX_PER_HOUR = 60;                            // across everyone: a ceiling 
 var TYPES = {
   story:   { label: 'story',   name: 'Story',         fields: ['url', 'title', 'company', 'date'], required: ['url', 'title', 'date'] },
   job:     { label: 'job',     name: 'Job',           fields: ['company', 'title', 'url', 'workplace', 'jobtype'], required: ['company', 'title', 'url'] },
-  funding: { label: 'funding', name: 'Funding round', fields: ['company', 'round', 'amount', 'date', 'url', 'investors'], required: ['company', 'round', 'date', 'url'] }
+  funding: { label: 'funding', name: 'Funding round', fields: ['company', 'round', 'amount', 'date', 'url', 'investors'], required: ['company', 'round', 'date', 'url'] },
+  // Private: a request for the hiring report (reports.html). Answered by email, never published.
+  report:  { label: 'report',  name: 'Report request', fields: ['name', 'email', 'company', 'role', 'plan', 'note'], required: ['name', 'email', 'company', 'plan'], private: true }
 };
+var PLANS = ['December report', 'Monthly', 'Quarterly'];
 
 function doPost(e) {
   try {
@@ -45,7 +56,9 @@ function doPost(e) {
     for (var j = 0; j < spec.required.length; j++) {
       if (!entry[spec.required[j]]) return reply_({ ok: false, error: spec.required[j] });
     }
-    if (!/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(entry.url)) return reply_({ ok: false, error: 'url' });
+    if (spec.fields.indexOf('url') !== -1 && !/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(entry.url)) return reply_({ ok: false, error: 'url' });
+    if (entry.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(entry.email)) return reply_({ ok: false, error: 'email' });
+    if (data.type === 'report' && PLANS.indexOf(entry.plan) === -1) return reply_({ ok: false, error: 'plan' });
     if (entry.date && !/^\d{4}-\d{2}-\d{2}$/.test(entry.date)) return reply_({ ok: false, error: 'date' });
     if (!underLimit_()) return reply_({ ok: false, error: 'busy' });
 
@@ -69,6 +82,7 @@ function clean_(v) {
 }
 
 function fileIssue_(spec, entry) {
+  if (spec.private) return fileRequest_(spec, entry);
   var headline = entry.type === 'funding' ? entry.company + ': ' + entry.round + (entry.amount ? ' (' + entry.amount + ')' : '')
     : (entry.company && entry.type === 'job' ? entry.company + ': ' : '') + entry.title;
   var lines = ['**' + spec.name + '** submitted on the site.', ''];
@@ -86,13 +100,31 @@ function fileIssue_(spec, entry) {
   return JSON.parse(res.getContentText());
 }
 
+// A report request: who asked and for what. Answer by email, then close the issue. Never approve it.
+function fileRequest_(spec, entry) {
+  var lines = ['**' + spec.name + '** from reports.html.', ''];
+  spec.fields.forEach(function (f) { if (entry[f]) lines.push('- **' + f + '**: ' + entry[f]); });
+  lines.push('', 'Email the report to the address above, then close this issue. ' +
+    'Do not add the approved label: report requests are private and are never published.');
+  var res = UrlFetchApp.fetch('https://api.github.com/repos/' + REPO + '/issues', {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { Authorization: 'Bearer ' + token_(), Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
+    payload: JSON.stringify({ title: '[' + spec.name + '] ' + (entry.company + ' (' + entry.plan + ')').slice(0, 200), body: lines.join('\n'), labels: [spec.label] }),
+    muteHttpExceptions: true
+  });
+  if (res.getResponseCode() !== 201) throw new Error('GitHub said ' + res.getResponseCode() + ': ' + res.getContentText().slice(0, 200));
+  return JSON.parse(res.getContentText());
+}
+
 function notify_(spec, entry, issue) {
   var me = Session.getEffectiveUser().getEmail();
   if (!me) return;
   MailApp.sendEmail(me, 'New ' + spec.name.toLowerCase() + ' for CLTStartups: ' + (entry.company || entry.title || ''),
     'Someone submitted a ' + spec.name.toLowerCase() + ' on the site.\n\n' +
     spec.fields.filter(function (f) { return entry[f]; }).map(function (f) { return f + ': ' + entry[f]; }).join('\n') +
-    '\n\nReview it (add the "approved" label to publish, or close it): ' + issue.html_url + '\n');
+    (spec.private ? '\n\nEmail them the report, then close the issue: ' : '\n\nReview it (add the "approved" label to publish, or close it): ') +
+    issue.html_url + '\n');
 }
 
 function token_() {

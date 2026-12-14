@@ -309,6 +309,7 @@
         open: open,
         close: close,
         setCompanies: list => { companies = Array.from(new Set((list || []).filter(Boolean))).sort((a, b) => a.localeCompare(b)); },
-        forms: FORMS
+        forms: FORMS,
+        url: SUBMIT_URL   // reports.html posts report requests to the same relay
     };
 })();

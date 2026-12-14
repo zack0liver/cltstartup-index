@@ -48,3 +48,9 @@ test('merging by issue number: a re-approved issue replaces its entry', () => {
   assert.equal(data.jobs.length, 1);
   assert.deepEqual(data.rounds, []);
 });
+
+test('report requests are never published, even if approved by mistake', () => {
+  const r = lib.validate({ type: 'report', name: 'Jordan Lee', email: 'jordan@example.com', company: 'Acme', plan: 'Monthly' }, TODAY);
+  assert.equal(r.entry, undefined);
+  assert.match(r.error, /unknown type "report"/);
+});
