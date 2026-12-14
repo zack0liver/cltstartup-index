@@ -165,11 +165,11 @@
             <div class="max-w-6xl mx-auto">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 mb-8" style="border-bottom: 3px solid var(--dark);">
                     <h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-none">Monthly or quarterly</h2>
-                    <p class="text-sm font-medium max-w-md sm:text-right" style="color: #374151;">Tell us which fits in the form below and we'll follow up with the details.</p>
+                    <p class="text-sm font-medium max-w-md sm:text-right" style="color: #374151;">Both are paid subscriptions. Tell us which fits in the form below and we'll send pricing.</p>
                 </div>
                 <div class="grid md:grid-cols-2 gap-5">
                     <div class="rounded-3xl p-7 sm:p-8" style="background: var(--surface); border: 1.5px solid var(--border);">
-                        <p class="lbl mb-2">Monthly</p>
+                        <p class="lbl mb-2">Monthly <span class="inline-block align-middle ml-2 px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-widest" style="background: var(--dark); color: var(--accent);">Paid</span></p>
                         <h3 class="text-2xl font-black tracking-tight mb-1">The hiring brief</h3>
                         <p class="text-sm font-medium mb-5" style="color: var(--muted);">What changed this month at Charlotte startups, in a few pages.</p>
                         <ul class="plan space-y-2.5 text-sm font-medium" style="color: #374151;">
@@ -182,7 +182,7 @@
                     <div class="rounded-3xl p-7 sm:p-8 relative overflow-hidden" style="background: var(--dark); color: #fff;">
                         <div class="hero-grid opacity-60"></div>
                         <div class="relative">
-                            <p class="lbl mb-2" style="color: var(--accent);">Quarterly</p>
+                            <p class="lbl mb-2" style="color: var(--accent);">Quarterly <span class="inline-block align-middle ml-2 px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-widest" style="background: var(--accent); color: var(--dark);">Paid</span></p>
                             <h3 class="text-2xl font-black tracking-tight mb-1">The deep dive</h3>
                             <p class="text-sm font-medium mb-5" style="color: rgba(255,255,255,0.55);">The quarter's trends in one place, deeper as our history grows.</p>
                             <ul class="plan space-y-2.5 text-sm font-medium" style="color: rgba(255,255,255,0.8);">
@@ -204,7 +204,7 @@
                 <div class="bg-white rounded-3xl p-7 sm:p-10 shadow-2xl" style="box-shadow: 0 30px 60px -30px rgba(10,15,30,0.35);">
                     <div id="reqContent">
                         <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Request the report</h2>
-                        <p class="font-medium mt-1 mb-6 text-sm" style="color: var(--muted);">We'll send the December edition and follow up about the monthly or quarterly option you pick.</p>
+                        <p class="font-medium mt-1 mb-6 text-sm" style="color: var(--muted);">We'll send the December edition. Monthly and quarterly are paid subscriptions: pick one and we'll send pricing.</p>
                         <form id="reqForm" class="space-y-4" novalidate>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div class="space-y-1"><label class="lbl" for="rName">Name</label>
@@ -315,7 +315,7 @@
                         </svg>
                     </div>
                     <h2 class="text-3xl font-black">Request sent</h2>
-                    <p class="mt-2 font-medium" style="color: var(--muted);">We'll email the report soon${plan === 'December report' ? '' : ', with details on the ' + plan.toLowerCase() + ' option'}.</p>
+                    <p class="mt-2 font-medium" style="color: var(--muted);">We'll email the report soon${plan === 'December report' ? '' : ', with pricing for the ' + plan.toLowerCase() + ' subscription'}.</p>
                 </div>`;
         }
 
