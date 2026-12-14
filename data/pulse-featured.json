@@ -1,4 +1,47 @@
 {
  "_help": "Written by scripts/pulse/fetch.js: every story featured at the top of Pulse, by view, from when to when (to: null = featured now). It decides company rotation and the page's 'Featured this month'. To pin or block a story, use data/pulse-overrides.json feature / noFeature instead of editing this file.",
- "history": []
+ "history": [
+  {
+   "view": "ecosystem",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQUWF2RHM5VzZqOWF3dEg2eHhiQUxBeFcwcUc3SXVTN1FmcDhLLUFLbVQ4MnlRcFNad2RzTzNXZUVwV2xXVDVVSkx3cmtEMmhjY3piQXRFbHpiY3JjSFZqVXpyYjJlZ2RMSlNEV1JTVWdxM1h5Q1o1NGlUZEtWc191bW9zMW9hV21faVVzbmR2Rzg5dFV5dzJNTS16cEd6Wk9sMWs0",
+   "title": "Charlotte fintech conference sells out again as 35 startups pitch investors from other markets",
+   "source": "The Business Journals",
+   "source_url": "https://www.bizjournals.com",
+   "published": "2026-12-08T19:20:00.000Z",
+   "companies": [
+    "Charlotte startup scene"
+   ],
+   "kind": "news",
+   "from": "2026-12-14T00:22:57.500Z",
+   "to": null
+  },
+  {
+   "view": "startups",
+   "url": "https://www.thecharlotteledger.com/p/a-charlotte-startup-is-calling-the-plays-in-global-sports-be6e",
+   "title": "A Charlotte startup is calling the plays in global sports",
+   "source": "The Charlotte Ledger",
+   "source_url": "https://www.thecharlotteledger.com",
+   "published": "2026-12-04T00:00:00.000Z",
+   "companies": [
+    "FastBreak.ai"
+   ],
+   "kind": "profile",
+   "from": "2026-12-14T00:22:57.500Z",
+   "to": null
+  },
+  {
+   "view": "startups",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNSDRPdUhXQVpwUzJ3aXN6T0x1SmMxMHN3Mkc5elJLWk5uNkJHOW9scS1sTXNLSC0yTDd4X05tSG9xY25IZDdac3NOZ3ZtLXFKeEU2dVdpMnE1V1Q3LXh2U3oxVHlGM1JsaGpzWnduQUVZMFR4am5XUkFfWlczLXBuYktZNmZYSDl0RFFzZTRoNVNnRFBPVFBVZUdiUTJCVGxBSEVv",
+   "title": "Best Places to Work in Sports: Fastbreak AI",
+   "source": "Sports Business Journal",
+   "source_url": "https://www.sportsbusinessjournal.com",
+   "published": "2026-11-23T08:00:00.000Z",
+   "companies": [
+    "FastBreak.ai"
+   ],
+   "kind": "profile",
+   "from": "2026-12-14T00:22:57.500Z",
+   "to": null
+  }
+ ]
 }
