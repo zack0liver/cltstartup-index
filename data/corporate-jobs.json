@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T18:49:04.877Z",
+ "generated": "2026-12-14T00:28:40.430Z",
  "employers": [
   {
    "company": "Intuit / Credit Karma",
@@ -8,7 +8,7 @@
    "sources": [
     "radancy: 55 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-13T18:49:04.877Z",
+   "last_ok": "2026-12-14T00:28:40.430Z",
    "complete": true
   },
   {
@@ -18,7 +18,7 @@
    "sources": [
     "greenhouse: 193 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-13T18:49:04.877Z",
+   "last_ok": "2026-12-14T00:28:40.430Z",
    "complete": true
   },
   {
@@ -29,7 +29,7 @@
     "greenhouse: 22 listed, 1 request(s)",
     "smartrecruiters: 9 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-13T18:49:04.877Z",
+   "last_ok": "2026-12-14T00:28:40.430Z",
    "complete": true
   },
   {
@@ -39,7 +39,7 @@
    "sources": [
     "phenomsearch: 165 listed, 2 request(s)"
    ],
-   "last_ok": "2026-12-13T18:49:04.877Z",
+   "last_ok": "2026-12-14T00:28:40.430Z",
    "complete": true
   },
   {
@@ -47,9 +47,9 @@
    "status": "ok",
    "open": 25,
    "sources": [
-    "mcloud: 328 listed, 4 request(s)"
+    "mcloud: 323 listed, 4 request(s)"
    ],
-   "last_ok": "2026-12-13T18:49:04.877Z",
+   "last_ok": "2026-12-14T00:28:40.430Z",
    "complete": true
   },
   {
@@ -59,7 +59,7 @@
    "sources": [
     "phenomsearch: 86 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-13T18:49:04.877Z",
+   "last_ok": "2026-12-14T00:28:40.430Z",
    "complete": true
   },
   {
@@ -67,9 +67,9 @@
    "status": "ok",
    "open": 5,
    "sources": [
-    "preloadstate: 11 listed, 2 request(s)"
+    "preloadstate: 9 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-13T18:49:04.877Z",
+   "last_ok": "2026-12-14T00:28:40.430Z",
    "complete": true
   },
   {
@@ -79,7 +79,7 @@
    "sources": [
     "radancy: 35 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-13T18:49:04.877Z",
+   "last_ok": "2026-12-14T00:28:40.430Z",
    "complete": true
   },
   {
@@ -89,7 +89,7 @@
    "sources": [
     "phenomsearch: 12 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-13T18:49:04.877Z",
+   "last_ok": "2026-12-14T00:28:40.430Z",
    "complete": true
   },
   {
@@ -99,7 +99,7 @@
    "sources": [
     "jibe: 2 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-13T18:49:04.877Z",
+   "last_ok": "2026-12-14T00:28:40.430Z",
    "complete": true
   },
   {
@@ -109,30 +109,31 @@
    "sources": [
     "successfactors: 7 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-13T18:49:04.877Z",
+   "last_ok": "2026-12-14T00:28:40.430Z",
    "complete": true
   },
   {
    "company": "Microsoft",
-   "status": "error",
-   "open": 6,
+   "status": "ok",
+   "open": 5,
    "sources": [
-    "eightfold: rate-limited (HTTP 429) after 1 request(s)"
+    "eightfold: 10 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-13T04:55:37.143Z"
+   "last_ok": "2026-12-14T00:28:40.430Z",
+   "complete": true
   }
  ],
  "jobs": [
   {
-   "key": "Microsoft:1970393557076487",
+   "key": "Microsoft:1970393557114589",
    "company": "Microsoft",
-   "title": "Digital AI Workforce Specialist",
-   "url": "https://apply.careers.microsoft.com/careers/job/1970393557076487",
+   "title": "Senior Critical Environment Platform Engineer",
+   "url": "https://apply.careers.microsoft.com/careers/job/1970393557114589",
    "location": "United States, North Carolina, Charlotte",
-   "role": "Data & AI",
-   "posted": "2026-12-07T17:28:55.000Z",
+   "role": "Software Engineering",
+   "posted": "2026-12-03T19:41:25.000Z",
    "remote": false,
-   "first_seen": "2026-12-13T04:55:37.143Z"
+   "first_seen": "2026-12-14T00:28:40.430Z"
   },
   {
    "key": "Microsoft:1970393556952700",
@@ -142,17 +143,6 @@
    "location": "United States, North Carolina, Charlotte",
    "role": "Data & AI",
    "posted": "2026-08-06T05:08:14.000Z",
-   "remote": false,
-   "first_seen": "2026-12-13T04:55:37.143Z"
-  },
-  {
-   "key": "Microsoft:1970393556952699",
-   "company": "Microsoft",
-   "title": "Principal Data Scientist Lead",
-   "url": "https://apply.careers.microsoft.com/careers/job/1970393556952699",
-   "location": "United States, North Carolina, Charlotte",
-   "role": "Data & AI",
-   "posted": "2026-08-06T03:35:37.000Z",
    "remote": false,
    "first_seen": "2026-12-13T04:55:37.143Z"
   },

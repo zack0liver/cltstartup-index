@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T06:09:05.001Z",
+ "generated": "2026-12-14T00:28:20.948Z",
  "algorithm": "jobs-1",
  "companies": [
   {
@@ -2408,6 +2408,25 @@
    "Siftwell Analytics": 1
   },
   "2026-12-13": {
+   "Lucid Bots": 1,
+   "AvidXchange": 20,
+   "Monetary": 16,
+   "Subsalt": 1,
+   "Craftwork": 3,
+   "Pet Screening": 3,
+   "LeanTaaS": 4,
+   "PairPEO": 1,
+   "Botsplash": 5,
+   "CLT Startup House": 1,
+   "Tradier": 1,
+   "FastBreak.ai": 1,
+   "Laundry2U/Laundrolabs": 1,
+   "Skiptown": 2,
+   "Aiwyn": 3,
+   "Field Materials": 6,
+   "Siftwell Analytics": 1
+  },
+  "2026-12-14": {
    "Lucid Bots": 1,
    "AvidXchange": 20,
    "Monetary": 16,
