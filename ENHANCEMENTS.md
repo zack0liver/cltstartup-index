@@ -1,5 +1,26 @@
 # CLT Startup Index — Enhancements
 
+## Submissions (ENH-037)
+
+## ENH-037: Private triage page for community submissions
+
+**Status (2026-12-15): underway.** Built and tested offline (fake GitHub inbox and a browser
+mock-up of the page) on branch `claude/triage-app-179730724323659`; not merged, no PR yet.
+
+Reviewing submissions today means opening each issue in the private inbox on GitHub, editing the
+json block by hand and adding the `approved` label. `scripts/submissions/triage.gs` is a second
+Apps Script web app, deployed "Only myself", that does the same from one page: tabs for new
+entries, ones the publishing job sent back, approved ones waiting for the hourly run, and report
+requests; editable fields checked with the same rules as `lib.js`; Approve / Reject / Undo /
+Answered buttons; J / K / A / R / O keys. The GitHub token stays in Script Properties.
+
+**Left to do:**
+- Deploy it (steps at the top of `triage.gs`) and work a few real submissions through it.
+- Watch one approved entry go live after the hourly run, and one rejected entry stay off the site.
+- Then merge the branch. Keep `triage.gs`'s rules in step with `lib.js` whenever either changes.
+
+---
+
 ## Funding page (ENH-032 to ENH-036)
 
 ## ENH-032: Build the funding feed automatically every week
