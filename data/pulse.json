@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T04:25:15.506Z",
+ "generated": "2026-12-15T07:43:25.044Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "scene": "Charlotte startup scene",
@@ -73,6 +73,44 @@
   ]
  },
  "articles": [
+  {
+   "company": "FastBreak.ai",
+   "companies": [
+    "FastBreak.ai"
+   ],
+   "title": "Fastbreak AI Buys Impact Housing in Fourth Fastbreak Travel Acquisition of 2026",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPam50djBCNWtNeHEzUEEwMG1vVFRNbGpBOEZzQVhtUDdQMnRNQjhfLXZkQmFFcUJYWTgwdG5tYi1fN1ExZ2tTWnVhdU5uX2hCSmh5WDJMcy1WTlRYTTNhN05IZzFnV2NpeXdyYVZiSG91YmFHWlJkVkJDNXB1U19pM19WRUMyVHJ2MU8zdk9nWldFNXpoU2lYamdEQQ",
+   "source": "Youth Sports Business Report",
+   "source_url": "https://youthsportsbusinessreport.com",
+   "published": "2026-12-15T01:06:16.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-15T07:43:25.044Z"
+  },
+  {
+   "company": "Passport",
+   "companies": [
+    "Passport"
+   ],
+   "title": "Council Asked to Renew Passport Parking App Contract",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOSUdQMU5oblBOaEJYblk5S2NEeDdkUlNiMmtucDhhX284Uy1qRDRyelQwOFlkQTNVSW5FVDFOZElZLUw3SDg5RGNfRnRVOEJkMDhEczVIYXk0c1dSVk41UHprRTVkSWlsVlVMOHpmM21TejBhTVRlUFBHRldKY2doZUozd3otdGJX",
+   "source": "Pasadena Now",
+   "source_url": "https://pasadenanow.com",
+   "published": "2026-12-14T16:05:23.000Z",
+   "score": 86,
+   "why": [
+    "name:2%",
+    "context-search",
+    "keyword:parking"
+   ],
+   "first_seen": "2026-12-15T07:43:25.044Z"
+  },
   {
    "company": "Path",
    "companies": [
@@ -153,6 +191,26 @@
    "first_seen": "2026-12-13T02:02:48.175Z"
   },
   {
+   "company": "NC IDEA",
+   "companies": [
+    "NC IDEA"
+   ],
+   "title": "NC IDEA ENGAGE grant makes Fayetteville storytelling series free for 10 NC women entrepreneurs",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPMTU0ajFMRzd0bFdUWU9pZnpIZ3lZUkFqUVZjdE81YkVLZ1MzS2xyQ1VDNVBhVWRCOUxtNl85anI3Tm5Ta0JLQ1VWTWhkWVEwbkFpQmFNZUltcUFTbjRwQW1GUEwwMjNyeGxwSXZKU09aZnFuNVBYQnNTc3otOFN4Ry1ycUd1UGJaOUhTZmc0NmJiRkEwbXZHT0sxSG9kUGtwS3BOOGdvNWhJQTFFaFNLbVM4anBpbDFZdTJiNHAtLTM3Zjh3dE9oZC1tS1lXWmhqRWU3NGEzUG9kXzRVbEdXdEtGZ3BEa3ROYlhTVg",
+   "source": "NewsBreak: Local News & Alerts",
+   "source_url": "https://www.newsbreak.com",
+   "published": "2026-12-11T16:36:30.000Z",
+   "score": 59,
+   "why": [
+    "name:100%",
+    "context-search",
+    "keyword:grant+storytelling",
+    "part-of-other-name",
+    "not-charlotte"
+   ],
+   "first_seen": "2026-12-13T02:02:48.175Z"
+  },
+  {
    "company": "Tradier",
    "companies": [
     "Tradier"
@@ -169,26 +227,6 @@
     "headline-subject"
    ],
    "first_seen": "2026-12-12T03:26:25.626Z"
-  },
-  {
-   "company": "NC IDEA",
-   "companies": [
-    "NC IDEA"
-   ],
-   "title": "NC IDEA ENGAGE grant makes Fayetteville storytelling series free for 10 NC women entrepreneurs",
-   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPMTU0ajFMRzd0bFdUWU9pZnpIZ3lZUkFqUVZjdE81YkVLZ1MzS2xyQ1VDNVBhVWRCOUxtNl85anI3Tm5Ta0JLQ1VWTWhkWVEwbkFpQmFNZUltcUFTbjRwQW1GUEwwMjNyeGxwSXZKU09aZnFuNVBYQnNTc3otOFN4Ry1ycUd1UGJaOUhTZmc0NmJiRkEwbXZHT0sxSG9kUGtwS3BOOGdvNWhJQTFFaFNLbVM4anBpbDFZdTJiNHAtLTM3Zjh3dE9oZC1tS1lXWmhqRWU3NGEzUG9kXzRVbEdXdEtGZ3BEa3ROYlhTVg",
-   "source": "NewsBreak: Local News & Alerts",
-   "source_url": "https://www.newsbreak.com",
-   "published": "2026-12-11T12:10:49.000Z",
-   "score": 59,
-   "why": [
-    "name:100%",
-    "context-search",
-    "keyword:grant+storytelling",
-    "part-of-other-name",
-    "not-charlotte"
-   ],
-   "first_seen": "2026-12-13T02:02:48.175Z"
   },
   {
    "company": "Path",
@@ -208,6 +246,26 @@
     "needs-proof"
    ],
    "first_seen": "2026-12-13T13:12:12.390Z"
+  },
+  {
+   "company": "REBEL",
+   "companies": [
+    "REBEL"
+   ],
+   "title": "Rebel group wanted me to merge party: RLM chief Upendra Kushwaha",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNU05vc3JXMGp0TjlyckM1akZXMFVkTGxjcDVOTWxsSV96R19UaXZERTlaUVFLeGhac25nY0lHS3V6NjBsRlZpd3JkZDRmSWh1UEZnLUhGMXVXTEx6bjJYMHVXVU9TY1h5d1hvTDBBWnpJRC1PYTl6YXplZC1vdlRqV1B3QWZXYnNLNnhnNllQeGQzaUV3R003MzNjVFE0WWlOcEN5X3BoY3JPVmpXcjRHMklqd0s2M29zamN5R2lEMGvSAc4BQVVfeXFMUFJyZUxQaDlfS3pSd2xIdHJRTHRJUzFkY0JTaWhiaWJIZWl1WFV4Mi1wNGY4eG5jT1NlSUg1ZF9fV3lKdnhzWmNWaFRIWkRiQVJPcjlYTXFtRF9FNkFwY044XzYzNG9jdVh2SlU1WXpXbXhRbWxZTDM0SnlGUzFpdXIyOFQ1SHdLZkh0VGpfUnhuenNtSlVfb3J6ejhzQTVJUXJQY2ZjMzI5Unl5YkZZclZwWEk0dndwMlVTVGtLWks3Qm9CcjJtU3BteElONFE",
+   "source": "The New Indian Express",
+   "source_url": "https://www.newindianexpress.com",
+   "published": "2026-12-11T04:05:35.000Z",
+   "score": 59,
+   "why": [
+    "name:1%",
+    "context-search",
+    "about:wanted",
+    "headline-subject",
+    "needs-proof"
+   ],
+   "first_seen": "2026-12-15T07:43:25.044Z"
   },
   {
    "company": "Tradier",
@@ -239,33 +297,14 @@
    "source": "The Crypto Times",
    "source_url": "https://www.cryptotimes.io",
    "published": "2026-12-10T20:41:26.000Z",
-   "score": 80,
+   "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "keyword:payments",
     "maybe-other-name"
    ],
    "first_seen": "2026-12-11T03:34:15.154Z"
-  },
-  {
-   "company": "REBEL",
-   "companies": [
-    "REBEL"
-   ],
-   "title": "Rebel group wanted me to merge party: RLM chief Upendra Kushwaha",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNNVFHSWFuanZ6Sy0zcHhac1F4OURJTjh1RWZpZE4zRWVqSEJhZ0ZBUE00MHNqYzBuNDFHbE5NXzAtMVZ0b3J1N1ZfUGtIQlc0OWRaQTI0eE5KVW5MSFBCaEV2T0dXOXVjYU9xaHU1ZFB6OE56WnBXUzFkVXgzTEdNWHBIZlFaZDlLMEg2UjBOOVZTU3BCZ0swMTVETVJjNm_SAaQBQVVfeXFMUEx0LWltYVRPWjMxdGNHbXZhSWNuT3k4WTlSTHdyLWhkQm81cXRTU24yc3p6UjN5ZnlzY2hGcmgzQnFyWTlaNXZJcW52UUx1M0o4WjZQdXVndmZ0cUp5S3hWemNlMUFoRWlzUTVtSktERjlkR1k5LW9DdmhFckFhMnQ1TGxqanRIZWx2VlIxM3k0Z1dpZUdSUC1kUzhVSjZxOGQ3UTQ",
-   "source": "ThePrint",
-   "source_url": "https://theprint.in",
-   "published": "2026-12-10T17:45:37.000Z",
-   "score": 59,
-   "why": [
-    "name:1%",
-    "context-search",
-    "about:wanted",
-    "headline-subject",
-    "needs-proof"
-   ],
-   "first_seen": "2026-12-14T04:25:15.506Z"
   },
   {
    "company": "Finzly",
@@ -647,25 +686,6 @@
    "first_seen": "2026-12-03T12:40:55.954Z"
   },
   {
-   "company": "Skiptown",
-   "companies": [
-    "Skiptown"
-   ],
-   "title": "Skiptown Marks One Year of Franchising with Strong Growth and 12 Franchise Agreements Sold",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQNWd2ZVUyeWxCLVBkcE53a1JsQUpGUU8yYmE0dGxhS3RsY256UEdOd19PNjE1NUZQcy1vc3U0MnhFcVpUbjRmYmNNd2lLVWhnMnE2RVFsRzlia3piQ1B3WHU2NWtiV3BWTTVPZC1wNUxscG1xV2dBUkJ6dV90cEcwSmhEaFlGUUthN1lTNWptSzRnalE3c29oSjRDODBKWjZSRWJPb1p1cWp0QVBWNWZZdUxCTm5xa3R0eXRNZy1fMEwyUzNNTi01VHJZZEc3c3JKMlRzTkJFNWc5d3psbkE",
-   "source": "StreetInsider",
-   "source_url": "https://www.streetinsider.com",
-   "published": "2026-12-02T16:30:42.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "domain-search",
-    "keyword:franchise",
-    "headline-subject"
-   ],
-   "first_seen": "2026-12-03T12:40:55.954Z"
-  },
-  {
    "company": "Path",
    "companies": [
     "Path"
@@ -701,6 +721,25 @@
     "headline-subject"
    ],
    "first_seen": "2026-12-13T13:12:12.390Z"
+  },
+  {
+   "company": "Skiptown",
+   "companies": [
+    "Skiptown"
+   ],
+   "title": "Skiptown Marks One Year of Franchising with Strong Growth and 12 Franchise Agreements Sold",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPNDdCMkhTazFvOUdpb1pBdlk4MHROTWk1Rkt0MEZsZHZpODhGOXg1LVpSOFRqSGdpN3h0eUE5VE80ajVRWGJ4Wkx6d1l6akVNT2hOZ1JFcVA2QVdzRTVKU1FLZVZKclppcWFtQlc2VjhubV81d01XS29STWEwZnd6WlNwWTQzOVoxYlFzQXR6M1VxNFlHbmxZSjFJNDVCNksybkJJTDF2WTdVRWxrSU5RVEdtTFhLR0V5cWRlOVZCRFlDc3hxQ1lPYTZRTXdBWU16ZjhGUGt1VnN5eWtvdlYw",
+   "source": "PR Newswire",
+   "source_url": "https://www.prnewswire.com",
+   "published": "2026-12-02T08:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "local-search",
+    "keyword:franchise",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-15T07:43:25.044Z"
   },
   {
    "company": "Path",
@@ -741,27 +780,6 @@
    "first_seen": "2026-12-02T08:02:46.301Z"
   },
   {
-   "company": "GrepBeat",
-   "companies": [
-    "GrepBeat"
-   ],
-   "title": "Introducing The “GrepBeat Awards”",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE55b204d1lpSTVELU5tREZuZXdCU3ZMdW5yQXdGODU5amxOWU1INmh2U3NpV2NvQW5rb09SZW5ta1VZUmpId1hUV1dCZy1TV01hVUp6dHl3bzJDUUVfdFRiN0NQLVI5bS1TbXk4Y1E3LXZTQQ",
-   "source": "GrepBeat",
-   "source_url": "https://grepbeat.com",
-   "published": "2026-12-01T16:50:52.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "domain-search",
-    "context-search",
-    "own-site",
-    "local-publisher",
-    "brand-spelling"
-   ],
-   "first_seen": "2026-12-02T08:02:46.301Z"
-  },
-  {
    "company": "NC IDEA",
    "companies": [
     "NC IDEA"
@@ -777,6 +795,27 @@
     "context-search",
     "keyword:grant",
     "not-charlotte"
+   ],
+   "first_seen": "2026-12-02T08:02:46.301Z"
+  },
+  {
+   "company": "GrepBeat",
+   "companies": [
+    "GrepBeat"
+   ],
+   "title": "Introducing The “GrepBeat Awards”",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE55b204d1lpSTVELU5tREZuZXdCU3ZMdW5yQXdGODU5amxOWU1INmh2U3NpV2NvQW5rb09SZW5ta1VZUmpId1hUV1dCZy1TV01hVUp6dHl3bzJDUUVfdFRiN0NQLVI5bS1TbXk4Y1E3LXZTQQ",
+   "source": "GrepBeat",
+   "source_url": "https://grepbeat.com",
+   "published": "2026-12-01T08:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "own-site",
+    "local-publisher",
+    "brand-spelling"
    ],
    "first_seen": "2026-12-02T08:02:46.301Z"
   },
@@ -978,24 +1017,6 @@
    "first_seen": "2026-11-30T03:34:00.706Z"
   },
   {
-   "company": "AvidXchange",
-   "companies": [
-    "AvidXchange"
-   ],
-   "title": "AvidXchange Announces Winners of 2026 Change Maker Awards",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNNE02QzJCTnR4NlhLeng5N0lZN1N5NWp2UlBXcGxKYjNVS3pLU2lMOVBLZkQ3dFFjRHd0NmZETUpjNXl1MXBOLVdydWlaWDRVbXFia3BGLXJuUldLZjYzcm84dnZkbmJocDhFR0ROaUliVW9ZdEtTTV8wcU1vTzF4QWRscjVIQ1NvX2FfZnEyZ0V0UzRLWTRPX2ZRV213NGlGTEYyRGdGZ28zakVPdFpHbVlSWWpzOEZrSVVXeFFGZmNIbXBuMFBXNWxic9IB0AFBVV95cUxOaVVnTDItb19BdVZNWmt0NXQ3Z3JubWN4ek55WXFyQzl3bVVZODJ1TEd6VXhuRzNGSjRZQmJKdHljNWxVeHJLaGpRenVCMUVXdlBQcW5qMmtzRjFBYnFyQ3NpNUx1M2RvTU1MME42WmJMd0tUNkpNcWdLcElxeC1TeHRWTWZVa3FuN3gyeTUwOWJxbzI1VmJSZW5WSXRsY08wM0NLUm5BNnN2N0pncFdrVkU5WGVUb1lmWXRVOVdJelFfUTZXNHNFU3ZSNHVweXhf",
-   "source": "The Manila Times",
-   "source_url": "https://www.manilatimes.net",
-   "published": "2026-11-20T15:41:30.000Z",
-   "score": 88,
-   "why": [
-    "name:100%",
-    "brand-spelling",
-    "headline-subject"
-   ],
-   "first_seen": "2026-12-08T21:57:29.979Z"
-  },
-  {
    "company": "Passport",
    "companies": [
     "Passport"
@@ -1007,7 +1028,7 @@
    "published": "2026-11-20T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "local-search",
     "keyword:parking"
@@ -1053,24 +1074,43 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "AvidXchange Announces Winners of 2026 Change Maker Awards",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNNE02QzJCTnR4NlhLeng5N0lZN1N5NWp2UlBXcGxKYjNVS3pLU2lMOVBLZkQ3dFFjRHd0NmZETUpjNXl1MXBOLVdydWlaWDRVbXFia3BGLXJuUldLZjYzcm84dnZkbmJocDhFR0ROaUliVW9ZdEtTTV8wcU1vTzF4QWRscjVIQ1NvX2FfZnEyZ0V0UzRLWTRPX2ZRV213NGlGTEYyRGdGZ28zakVPdFpHbVlSWWpzOEZrSVVXeFFGZmNIbXBuMFBXNWxic9IB0AFBVV95cUxOaVVnTDItb19BdVZNWmt0NXQ3Z3JubWN4ek55WXFyQzl3bVVZODJ1TEd6VXhuRzNGSjRZQmJKdHljNWxVeHJLaGpRenVCMUVXdlBQcW5qMmtzRjFBYnFyQ3NpNUx1M2RvTU1MME42WmJMd0tUNkpNcWdLcElxeC1TeHRWTWZVa3FuN3gyeTUwOWJxbzI1VmJSZW5WSXRsY08wM0NLUm5BNnN2N0pncFdrVkU5WGVUb1lmWXRVOVdJelFfUTZXNHNFU3ZSNHVweXhf",
+   "source": "The Manila Times",
+   "source_url": "https://www.manilatimes.net",
+   "published": "2026-11-20T08:00:00.000Z",
+   "score": 88,
+   "why": [
+    "name:100%",
+    "brand-spelling",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-08T21:57:29.979Z"
+  },
+  {
    "company": "ekos",
    "companies": [
     "ekos"
    ],
    "title": "Ekos Launches Co-Packer Portal, Giving Contract Brewers and Beverage Producers a Live Client View of Every Run",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPR2MyUlkwY2oySHNJTkUySEVOdnd6Nmt0ckpQUDB0SExIdXlVbHBaNVozNi1DVzF5dmhEZ1FnTFotcFg4NU1iclNBNzRMSjRvczJCaTFmUW03d3Q0UkF5TlcyVXRfY0ZNdFRoM1pKRmo4R0NHNllYTDBqNlJRQVZFNmt3ZnFkUDFHaEhKcHZoMlgwTl9MVTlsUEVyYzFSbS16ZzZHSlNKNVQtNEl3QUNLZFppMU14aW9GVzF2ZHdhdko1R3JzU082OVkxUVk5YTBZbmwtVjN4S0NkWnlpZkE",
-   "source": "BevNET.com",
-   "source_url": "https://www.bevnet.com",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNcWdjVzZjX1RJeW16Wk9tWDc5ckJkR0ttMVJMSVEyVEs2UHl1SUVSMmZDbzRrM2RtQWJYZUVLa1J3VUladjdaTUNqV21RS2VJQk9acDdtUUVtUmU1SWdwZ1BwWmE4RlE4ZUFUb0YzS3ZHTVRveEx4RXJSdDdiZVlhaUdGRjl5NFdoaEp0MV9LeHVtZXQ0WGdkNllGMWZZYVBwSXhpTzVQekVKY0wwZXg0cDZVTktMcGF2akdwTjhNdkVscERvOTNvQzdRenFKRFJ0WjNHXzBtTklqWHVXOG9STkhB",
+   "source": "Brewbound",
+   "source_url": "https://www.brewbound.com",
    "published": "2026-11-19T08:00:00.000Z",
    "score": 100,
    "why": [
     "name:10%",
     "domain-search",
+    "context-search",
     "local-search",
     "keyword:co-packer+brewery+beverage",
     "headline-subject"
    ],
-   "first_seen": "2026-12-13T13:12:12.390Z"
+   "first_seen": "2026-12-15T07:43:25.044Z"
   },
   {
    "company": "AvidXchange",
@@ -1556,9 +1596,9 @@
    "source": "PEI Private Equity",
    "source_url": "https://www.privateequityinternational.com",
    "published": "2026-11-03T16:15:48.000Z",
-   "score": 93,
+   "score": 89,
    "why": [
-    "name:71%",
+    "name:60%",
     "keyword:invests",
     "headline-subject"
    ],
@@ -1597,6 +1637,7 @@
    "why": [
     "name:100%",
     "domain-search",
+    "context-search",
     "local-search",
     "keyword:iqueue+healthcare",
     "brand-spelling",
@@ -1934,9 +1975,9 @@
    "source": "South Florida Reporter",
    "source_url": "https://southfloridareporter.com",
    "published": "2026-10-24T07:00:00.000Z",
-   "score": 65,
+   "score": 67,
    "why": [
-    "name:57%",
+    "name:63%",
     "about:rental",
     "headline-subject"
    ],
@@ -1954,8 +1995,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:57%",
-    "context-search",
+    "name:63%",
     "keyword:short-term rental+short term+term rental",
     "headline-subject"
    ],
@@ -1971,11 +2011,9 @@
    "source": "TicketNews",
    "source_url": "https://www.ticketnews.com",
    "published": "2026-10-21T07:00:00.000Z",
-   "score": 100,
+   "score": 81,
    "why": [
-    "name:71%",
-    "context-search",
-    "local-search",
+    "name:60%",
     "keyword:investment from"
    ],
    "first_seen": "2026-12-07T23:51:34.389Z",
@@ -1994,6 +2032,8 @@
    "score": 100,
    "why": [
     "name:100%",
+    "domain-search",
+    "context-search",
     "keyword:critical infrastructure+attack",
     "maybe-other-name"
    ],
@@ -2011,7 +2051,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:71%",
+    "name:60%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -2030,7 +2070,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:71%",
+    "name:60%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -2149,6 +2189,25 @@
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "Finzly",
+   "companies": [
+    "Finzly"
+   ],
+   "title": "FinovateFall 2026 – Finzly",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE43TmwxX1Z1VGVpQ2RxMHB3OVhBcVEwNzVrZDZza2NPYnRJVm55eVU3M21aNVlTUEV5dUNJTGlpd2VhOFptRXNRVVRNNlppUGxkeDdEai1INUtZekFRMWctWlZEbw",
+   "source": "Finovate",
+   "source_url": "https://finovate.com",
+   "published": "2026-10-14T02:27:41.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search"
+   ],
+   "first_seen": "2026-12-15T07:43:25.044Z"
   },
   {
    "company": "Monetary",
@@ -2313,9 +2372,9 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-10-08T07:00:00.000Z",
-   "score": 86,
+   "score": 87,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "charlotte-in-title",
     "headline-subject"
@@ -2351,7 +2410,7 @@
    "source": "Commercial Carrier Journal",
    "source_url": "https://www.ccjdigital.com",
    "published": "2026-10-06T07:00:00.000Z",
-   "score": 88,
+   "score": 87,
    "why": [
     "name:7%",
     "context-search",
@@ -2408,7 +2467,7 @@
    "source": "Truck News",
    "source_url": "https://www.trucknews.com",
    "published": "2026-10-06T07:00:00.000Z",
-   "score": 96,
+   "score": 95,
    "why": [
     "name:7%",
     "context-search",
@@ -2615,7 +2674,7 @@
    "published": "2026-09-28T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:1%",
+    "name:2%",
     "domain-search",
     "context-search",
     "keyword:parking+curb",
@@ -2761,9 +2820,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T22:53:57.000Z",
-   "score": 93,
+   "score": 89,
    "why": [
-    "name:71%",
+    "name:60%",
     "keyword:series a+led by"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -2778,9 +2837,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T22:45:53.000Z",
-   "score": 93,
+   "score": 89,
    "why": [
-    "name:71%",
+    "name:60%",
     "keyword:investment from+equity"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2797,7 +2856,7 @@
    "published": "2026-09-25T22:33:47.000Z",
    "score": 100,
    "why": [
-    "name:71%",
+    "name:60%",
     "context-search",
     "local-search",
     "keyword:growth equity+vertical saas",
@@ -2818,8 +2877,10 @@
    "published": "2026-09-22T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:57%",
+    "name:63%",
     "domain-search",
+    "context-search",
+    "local-search",
     "keyword:short-term rental+rental investors+short term",
     "headline-subject"
    ],
@@ -2963,19 +3024,19 @@
     "Whip Around"
    ],
    "title": "Whip Around Bolsters C-Suite with Fleet Tech and B2B SaaS Veterans to Power Next Phase of Growth in $122 Billion Fleet Tech Market",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNaDU1TlhRbGpWT0VMVXFZNDZGWFpYQUJaSFM3SzBrTnRhQTA3WmcwdEtYam85Q0o1TGZHRzE0bzMxZ0lnMGFiQm01aFVMd0YwNXl2XzlXTl9abFhjT3B0UFkzNExNcHZMbW9DaXJWeEVUbUFQeUpoVXZlUjE2aWxVYlE3R2M1MU56dWVIVWZZaDBLYVU",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE8yUFYtQlo1RmIzb3FrenowLUhmZUdZS05OcUpSUEJuR3lhTnczb29TLXF3aG9tbkdGZEliLTF4WTFDaXdkRHBNYl9wTTYtLTFHbDROMW9UMzc",
+   "source": "Webull",
+   "source_url": "https://www.webull.com",
    "published": "2026-09-15T07:00:00.000Z",
-   "score": 93,
+   "score": 92,
    "why": [
-    "name:8%",
+    "name:7%",
     "context-search",
     "local-search",
     "keyword:fleet",
     "maybe-other-name"
    ],
-   "first_seen": "2026-12-04T19:10:50.216Z"
+   "first_seen": "2026-12-15T07:43:25.044Z"
   },
   {
    "company": "Stork Exchange",
@@ -3039,17 +3100,19 @@
     "Subsalt"
    ],
    "title": "Subsalt Launches Secure Runtime for Broader Health Data Analysis Following Datavant Privacy Evaluation",
-   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNTGpaZTN2ZHRhLTRsOWFnS3hjd19DcXlTb0xfNzJ2ZER3R21WRW03V0NkcnlYa1R2SWdsNnV6SVlUZzZMZHdSZlQ0Rmg4RnZ2N3RkYk9DeWhmZFNnd1RDeTlhS2hHUUVxUHRWa3hKR0hWaUlNbTRQY29UVDl4MDRoZDRBYUtpdWJndHljSVEzLW5fRVVFYXBKdW1MNGlXbUQzN3IwMGRFcjBBMGQyTm5CVi1ITzRNSXlBcDV3aklVbUtudV9senJCLXcxQ2JJVUR3YTgxOThid1h0TjZzZHJISnBwbU9kNFR2LTRndllOcw",
-   "source": "PR Newswire",
-   "source_url": "https://www.prnewswire.com",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNcXM2b254QzdJcVNUUldqZFgzaFRJcFZCYUlBS0d2MmU0N3ZPN01xWVUwRm81ZDV6NWQ2TWtoVkZVWFhZaC05aldXcWV2aFVXQ1l6WUktOWYybXhXMDhydjNjTUlXUzFmZVlLcVFzTXo1TEp0a1p5RGdWTTJDQlBZam82OFNrTmxDNGFKU3ZTZW9VRjNva1duUUNIT3NGZ2s5d1E",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com",
    "published": "2026-09-14T07:00:00.000Z",
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
+    "local-search",
     "keyword:privacy+secure",
     "headline-subject"
    ],
-   "first_seen": "2026-12-14T04:25:15.506Z"
+   "first_seen": "2026-12-15T07:43:25.044Z"
   },
   {
    "company": "Topbins",
@@ -3089,6 +3152,25 @@
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "Botsi",
+   "companies": [
+    "Botsi"
+   ],
+   "title": "Botsi Raises $1.5 Million Pre-Seed To Personalize Paywalls And Subscription Offers With AI",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQVWJxQTJIb2JCdXdrVVd5T0ZnOVZNTDNRVEFucDNrS2luTmNsdUJKRlVXUkJWeXFKNkJuZXpReXNheHZIN19mTUNleFVBTE1ud3hFd3p1LVpqRjdwLUpSVkJuZmU3eHBXZWZKZjR2anVOV1dBb1pXMEdWMENGNWZpRDNYVXVYeFlmZXBkTTRIU2VpcHl4OGlmdzUweHY0eTVSd1F5Y1dOOG5hRllFS1HSAbMBQVVfeXFMTjhfVG4tTGxfVkFDSFVGV0pmeWFHYjlFS2l0Vm9fN0trUzg0TE9sLXdxNHdxcFdqWTV3cVZkYXpzM193MlNSNjRHdXJiaGozbUZvNllCZmVEcGdDV3VkcW1yVDJrWnJ2X1YxVHluT0ZUVWY4QWhYY05QS1J5dTlCWHJSR3FBcUUzSUwzMkNRemxFZThVbTVYcTJsZmI0MmxUNzA3c282eWJzSDFGUXVtWkZkeHM",
+   "source": "Pulse 2.0",
+   "source_url": "https://pulse2.com",
+   "published": "2026-09-11T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "context-search",
+    "keyword:subscription+paywall",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-15T07:43:25.044Z"
   },
   {
    "company": "Botsi",
@@ -3519,7 +3601,7 @@
    "published": "2026-08-31T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "keyword:parking",
     "maybe-other-name",
@@ -3689,6 +3771,8 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
+    "local-search",
     "keyword:payments",
     "headline-subject"
    ],
@@ -3782,9 +3866,10 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-08-11T07:00:00.000Z",
-   "score": 86,
+   "score": 100,
    "why": [
     "name:70%",
+    "context-search",
     "charlotte-in-title",
     "headline-subject"
    ],
@@ -4107,7 +4192,7 @@
    "published": "2026-07-27T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "local-search",
     "charlotte-in-title",
@@ -4141,7 +4226,7 @@
    ],
    "title": "Petfolk continues Greater Houston area expansion with Fulshear location",
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOaml5X3JCMFk5emJ0TEJWenM0dUU3c2czYmg3WXdTc1lSRE5McXNiUXgzWjlYZHd0WXBNXzFuSEVGZ2dfQzVsWDYxaG5rckNwdnRZWHhnN0lwVGdUZjl0cDNXQjU1WDhyaTRlZnRkaUxDb1FWR2pnQngwbk1ULVpRczE4LVFzWi0yMWIwd2JXV1Bqd3pfVEtzV1drQkZTRGNHYi13azA4akNTUE40d0pBLTF2dDlSMGM2QUNPZGVBU3c",
-   "source": "Community Impact",
+   "source": "Community Impact Newspaper",
    "source_url": "https://communityimpact.com",
    "published": "2026-07-24T07:00:00.000Z",
    "score": 100,
@@ -4258,9 +4343,9 @@
    "source": "GrepBeat",
    "source_url": "https://grepbeat.com",
    "published": "2026-07-21T07:00:00.000Z",
-   "score": 81,
+   "score": 82,
    "why": [
-    "name:18%",
+    "name:19%",
     "about:menopause care",
     "charlotte-in-title",
     "local-publisher"
@@ -4354,6 +4439,7 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "keyword:scheduling",
     "headline-subject"
    ],
@@ -4429,7 +4515,7 @@
    "published": "2026-07-13T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:6%",
+    "name:7%",
     "context-search",
     "headline-subject",
     "needs-proof"
@@ -4585,6 +4671,9 @@
    "score": 100,
    "why": [
     "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
     "keyword:drone",
     "headline-subject"
    ],
@@ -4756,7 +4845,6 @@
    "score": 59,
    "why": [
     "name:100%",
-    "local-search",
     "local-publisher",
     "headline-subject",
     "not-charlotte"
@@ -4924,12 +5012,9 @@
    "source": "GlobeNewswire",
    "source_url": "https://www.globenewswire.com",
    "published": "2026-06-09T07:00:00.000Z",
-   "score": 100,
+   "score": 88,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
     "brand-spelling",
     "headline-subject"
    ],
@@ -4974,24 +5059,6 @@
    "first_seen": "2026-12-02T08:02:46.301Z"
   },
   {
-   "company": "AvidXchange",
-   "companies": [
-    "AvidXchange"
-   ],
-   "title": "Payments and Fintech Leader Wade Fairey Joins AvidXchange as Chief Operating Officer",
-   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPbG95aUlicS1BQS1iS01DWDVWLXJBN2tUWExzMkdyQkNoVjhRWktmZUhxaGJlQ0VtQ0h5cUtwa0x6dlhWcEFHY3hOa1V5Nmd0TFEtSEpSUTdmMi1FUVBFblgwN2JiUFNXcU56ZXRWM0hUdldXaFpfejRZYzNNYXZXb01KVXEyaHk5QkJuTkZ6cWpIV2JpeGZDdEM3RzM2bU1ueV9La0ZwdS1Kb2V0ZWdMUVkweElySFppREVLRUJFSnpOclE1cXVUcVJuelFPcnJhbVNXd0dXU1RpenExQ0VQU2g1NmFTRVJpYW9FVjRjTW8yZw",
-   "source": "GlobeNewswire",
-   "source_url": "https://www.globenewswire.com",
-   "published": "2026-06-04T07:00:00.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "keyword:payments+fintech",
-    "brand-spelling"
-   ],
-   "first_seen": "2026-12-14T01:57:26.693Z"
-  },
-  {
    "company": "Craftwork",
    "companies": [
     "Craftwork"
@@ -5013,6 +5080,27 @@
    ],
    "first_seen": "2026-11-30T03:13:14.373Z",
    "badge": "profile"
+  },
+  {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "Payments and Fintech Leader Wade Fairey Joins AvidXchange as Chief Operating Officer",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOeFlkS2JiSlA2djJIUEtHb2I4Y2JBVE9CZGstVVdPaGNmdGZlTW05V3Izc1BCdzdWX1hiTFRkUXZJdXpZUkR3RmdSaXh5U015MlkzVmdrQzQxcEVBOVFlbUtEZnQ3Uk5hLURabWxqbFdCZnBObWw5VkVUSVQ1SHgtcFo3Ri1RQXpwUU13ZGwxcFRyRkVSQkhUdHJvWnd2TXNBaDV3UFhncw",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com",
+   "published": "2026-06-04T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
+    "keyword:payments+fintech",
+    "brand-spelling"
+   ],
+   "first_seen": "2026-12-15T07:43:25.044Z"
   },
   {
    "company": "AvidXchange",
@@ -5254,10 +5342,9 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-05-11T07:00:00.000Z",
-   "score": 96,
+   "score": 72,
    "why": [
-    "name:9%",
-    "context-search",
+    "name:10%",
     "keyword:wake forest+forest university"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -5272,7 +5359,7 @@
    "source": "Work Truck Online",
    "source_url": "https://www.worktruckonline.com",
    "published": "2026-05-11T03:10:35.000Z",
-   "score": 63,
+   "score": 62,
    "why": [
     "name:7%",
     "keyword:fleet"
@@ -5624,9 +5711,9 @@
    "source": "City of Charlotte (.gov)",
    "source_url": "https://www.charlottenc.gov",
    "published": "2026-04-10T07:00:00.000Z",
-   "score": 97,
+   "score": 98,
    "why": [
-    "name:20%",
+    "name:23%",
     "domain-search",
     "context-search",
     "brand-spelling",
@@ -5705,7 +5792,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
     "keyword:drone",
     "headline-subject"
    ],
@@ -5794,11 +5880,10 @@
    "source": "PR Newswire",
    "source_url": "https://www.prnewswire.com",
    "published": "2026-03-30T07:00:00.000Z",
-   "score": 100,
+   "score": 95,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search"
+    "domain-search"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
   },
@@ -5871,6 +5956,8 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
+    "local-search",
     "keyword:hvac",
     "charlotte-in-title",
     "brand-spelling",
@@ -5989,7 +6076,7 @@
    "source": "Australasian Lawyer",
    "source_url": "https://www.thelawyermag.com",
    "published": "2026-03-20T07:00:00.000Z",
-   "score": 88,
+   "score": 87,
    "why": [
     "name:7%",
     "context-search",
@@ -6007,7 +6094,7 @@
    "source": "IT Brief New Zealand",
    "source_url": "https://itbrief.co.nz",
    "published": "2026-03-18T07:00:00.000Z",
-   "score": 88,
+   "score": 87,
    "why": [
     "name:7%",
     "context-search",
@@ -6175,7 +6262,7 @@
    "published": "2026-03-04T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "local-search",
     "keyword:parking tech",
@@ -6661,7 +6748,7 @@
    ],
    "title": "Petfolk opens 3rd Greater Houston location in Sugar Land",
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRXhWZ05BSURyZndMVllGWVdEaGo3OWh3YUg5Y25KMVo2bUtSSS1YaFdrR0ZscnpxYjN2aklpamwyaXhyRXFKZTllc2RJR1ZhTDhsZHo0amRySEkwNTRKUzg4c2RvbENPQUpKUE5YY2NFak9pa2JOVHJJUFdDU0dIck0xWlBrdE1uUVJtckNRODREZ1dKMlZCMlZFSkY3SFpmNVk4Nzg0S1BVLVZ3TlVHYWxGWGNtTy10RjNB",
-   "source": "Community Impact",
+   "source": "Community Impact Newspaper",
    "source_url": "https://communityimpact.com",
    "published": "2026-01-06T08:00:00.000Z",
    "score": 100,
@@ -6800,12 +6887,9 @@
    "source": "PR Newswire",
    "source_url": "https://www.prnewswire.com",
    "published": "2025-12-16T08:00:00.000Z",
-   "score": 100,
+   "score": 68,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
     "headline-subject"
    ],
    "first_seen": "2026-12-05T18:48:08.855Z"
