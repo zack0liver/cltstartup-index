@@ -1,5 +1,26 @@
 # CLT Startup Index — Enhancements
 
+## Site-wide (ENH-040)
+
+## ENH-040: One consistent name and tagline
+
+**Status:** not started
+
+The site uses several names and lines for itself, and they don't match from page to page:
+
+- Names: "CLT Startups" (page titles and the nav logo), "Charlotte Startup Index" (footer),
+  "CLT Startup Index" (this file and the README), and the domain cltstartups.com.
+- Lines: the Directory hero says "The Queen City's startup scene, indexed." with "A community-built
+  directory of startups building in Charlotte — and the surrounding region." The footer says
+  "Built in the Queen City". The News, Jobs and Funding pages have no meta description, and only
+  Reports has one.
+
+**To do:** pick one name and one tagline, then use them in every page's `<title>`, the nav logo,
+the footer, a meta description and Open Graph tags on each page (for link previews), and the README.
+Each page can keep its own subtitle under the shared tagline.
+
+---
+
 ## Funding page (ENH-032 to ENH-036)
 
 ## ENH-032: Build the funding feed automatically every week
