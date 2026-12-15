@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T05:18:40.460Z",
+ "generated": "2026-12-15T08:50:18.254Z",
  "logos": {
   "24hrpr": {
    "file": "assets/logos/24hrpr.png",
@@ -42,7 +42,7 @@
    "source": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeiXCEx1Cup3FJmMT7vJ88PgAGmEusRcIWxEASSWaFif9GiEttIHo5cwTK&s=10"
   },
   "charlotte angel fund": {
-   "file": "assets/logos/charlotte-angel-fund.webp",
+   "file": "assets/logos/charlotte-angel-fund.png",
    "source": "https://slopesoftware.com/wp-content/uploads/2023/07/Charlotte-Dark-1024x1024.png"
   },
   "charlotte fund": {
@@ -127,7 +127,7 @@
   },
   "graphene integrations": {
    "file": "assets/logos/graphene-integrations.png",
-   "source": "https://www.google.com/s2/favicons?domain=grapheneintegrations.com&sz=128"
+   "source": "https://grapheneintegrations.com/sites/default/files/2026-10/gi-logo-v4.png"
   },
   "grepbeat": {
    "file": "assets/logos/grepbeat.png",
