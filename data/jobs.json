@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-14T00:28:20.948Z",
+ "generated": "2026-12-15T07:57:12.433Z",
  "algorithm": "jobs-1",
  "companies": [
   {
    "company": "AvidXchange",
    "ecosystem": false,
    "status": "board",
-   "open": 20,
+   "open": 21,
    "ats": "greenhouse",
    "board_url": "https://job-boards.greenhouse.io/avidxchangeinc"
   },
@@ -33,7 +33,7 @@
    "open": 5,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:02:43.927Z",
+    "checked": "2026-12-15T07:57:33.284Z",
     "source": {
      "ats": "site",
      "url": "https://www.botsplash.com/careers"
@@ -93,7 +93,7 @@
    "open": 1,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:03:55.859Z",
+    "checked": "2026-12-15T07:58:55.421Z",
     "source": {
      "ats": "site",
      "url": "https://cltstartuphouse.com/careers/"
@@ -154,7 +154,7 @@
    "open": 1,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:02:35.068Z",
+    "checked": "2026-12-15T07:57:24.378Z",
     "source": {
      "ats": "site",
      "url": "https://subsalt.ai/about"
@@ -175,7 +175,7 @@
    "open": 1,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:03:03.685Z",
+    "checked": "2026-12-15T07:57:50.964Z",
     "source": {
      "ats": "site",
      "url": "https://tradier.com/company/careers"
@@ -224,7 +224,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:02:41.132Z",
+    "checked": "2026-12-15T07:57:29.893Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -238,7 +238,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:02:56.845Z",
+    "checked": "2026-12-15T07:57:45.282Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -252,7 +252,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:03:46.428Z",
+    "checked": "2026-12-15T07:58:47.183Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -280,7 +280,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:04:40.112Z",
+    "checked": "2026-12-15T07:59:40.001Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -295,7 +295,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:04:33.456Z",
+    "checked": "2026-12-15T07:59:34.128Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -309,7 +309,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:04:43.180Z",
+    "checked": "2026-12-15T07:59:42.595Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -323,7 +323,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:04:23.519Z",
+    "checked": "2026-12-15T07:59:23.611Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -337,7 +337,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:03:18.945Z",
+    "checked": "2026-12-15T07:58:24.043Z",
     "source": null,
     "careers_url": "https://www.civiceye.com/about-us/career/",
     "link_only": "",
@@ -352,7 +352,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:04:19.901Z",
+    "checked": "2026-12-15T07:59:20.896Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -380,7 +380,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:02:24.449Z",
+    "checked": "2026-12-15T07:57:14.258Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -394,7 +394,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:04:26.544Z",
+    "checked": "2026-12-15T07:59:25.912Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -409,7 +409,7 @@
    "local_only": true,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:04:09.558Z",
+    "checked": "2026-12-15T07:59:08.370Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -446,7 +446,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:03:32.946Z",
+    "checked": "2026-12-15T07:58:35.324Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -513,7 +513,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:05:08.528Z",
+    "checked": "2026-12-15T08:00:03.702Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -548,7 +548,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:05:23.089Z",
+    "checked": "2026-12-15T08:00:15.628Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -598,7 +598,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:04:16.189Z",
+    "checked": "2026-12-15T07:59:14.572Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -612,7 +612,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:04:46.556Z",
+    "checked": "2026-12-15T07:59:45.958Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -626,7 +626,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:04:29.695Z",
+    "checked": "2026-12-15T07:59:28.582Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -655,7 +655,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:02:47.935Z",
+    "checked": "2026-12-15T07:57:36.979Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -669,7 +669,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:04:05.122Z",
+    "checked": "2026-12-15T07:59:05.006Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -717,7 +717,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:03:49.341Z",
+    "checked": "2026-12-15T07:58:49.622Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -738,7 +738,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:03:35.651Z",
+    "checked": "2026-12-15T07:58:37.601Z",
     "source": null,
     "careers_url": "https://www.nextglass.co/careers/",
     "link_only": "https://www.paycomonline.net/v4/ats/web.php/jobs?clientkey=CCF6DCD02C77720026944078063BE4A2",
@@ -769,7 +769,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:03:15.717Z",
+    "checked": "2026-12-15T07:58:01.478Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -792,7 +792,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:03:52.247Z",
+    "checked": "2026-12-15T07:58:52.060Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -806,7 +806,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:04:11.786Z",
+    "checked": "2026-12-15T07:59:10.534Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -820,7 +820,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:02:54.230Z",
+    "checked": "2026-12-15T07:57:42.860Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -834,7 +834,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:03:10.238Z",
+    "checked": "2026-12-15T07:57:57.017Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -849,7 +849,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:05:13.473Z",
+    "checked": "2026-12-15T08:00:07.504Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -863,7 +863,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:02:59.989Z",
+    "checked": "2026-12-15T07:57:47.917Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -877,7 +877,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:04:36.933Z",
+    "checked": "2026-12-15T07:59:37.163Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -891,7 +891,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:03:43.840Z",
+    "checked": "2026-12-15T07:58:44.965Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -906,7 +906,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:05:17.429Z",
+    "checked": "2026-12-15T08:00:11.080Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -920,7 +920,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:02:37.553Z",
+    "checked": "2026-12-15T07:57:26.590Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -934,7 +934,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:05:20.037Z",
+    "checked": "2026-12-15T08:00:13.277Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -976,7 +976,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:03:12.433Z",
+    "checked": "2026-12-15T07:57:59.143Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -990,7 +990,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:03:59.211Z",
+    "checked": "2026-12-15T07:58:58.717Z",
     "source": null,
     "careers_url": "https://www.gospidr.com/careers",
     "link_only": "",
@@ -1006,7 +1006,7 @@
    "local_only": true,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:03:23.060Z",
+    "checked": "2026-12-15T07:58:28.045Z",
     "source": null,
     "careers_url": "https://goodbuygear.com/pages/careers",
     "link_only": "https://recruiting.paylocity.com/recruiting/jobs/All/84800a9b-7ffe-46ff-8c2d-48b7adfff621/GoodBuy-Gear-Inc",
@@ -1020,7 +1020,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:02:31.467Z",
+    "checked": "2026-12-15T07:57:21.336Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -1043,7 +1043,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:04:02.066Z",
+    "checked": "2026-12-15T07:59:02.448Z",
     "source": null,
     "careers_url": "https://tadatoday.ai/careers",
     "link_only": "",
@@ -1058,7 +1058,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:04:59.971Z",
+    "checked": "2026-12-15T07:59:56.903Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -1072,7 +1072,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:04:49.878Z",
+    "checked": "2026-12-15T07:59:49.136Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -1093,7 +1093,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:03:06.327Z",
+    "checked": "2026-12-15T07:57:53.425Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -1107,7 +1107,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:05:27.970Z",
+    "checked": "2026-12-15T08:00:20.364Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -1121,7 +1121,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:04:55.343Z",
+    "checked": "2026-12-15T07:59:52.313Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -1158,7 +1158,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-08T00:03:29.208Z",
+    "checked": "2026-12-15T07:58:32.429Z",
     "source": null,
     "careers_url": "https://wayhaven.com/company/careers",
     "link_only": "",
@@ -1212,6 +1212,32 @@
   }
  ],
  "jobs": [
+  {
+   "key": "greenhouse:5308590007",
+   "company": "AvidXchange",
+   "title": "Senior Enterprise Data Analyst, Supplier",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5308590007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "2026-12-15T01:45:00.000Z",
+   "first_seen": "2026-12-15T07:57:12.433Z"
+  },
+  {
+   "key": "rippling:918da39b-3066-42c9-9c33-9dc43c129e8f",
+   "company": "Pet Screening",
+   "title": "Short Term Rental Account Executive",
+   "url": "https://ats.rippling.com/pet-screening-job-board/jobs/918da39b-3066-42c9-9c33-9dc43c129e8f",
+   "location": "Mooresville, NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Sales",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-12-15T07:57:12.433Z"
+  },
   {
    "key": "ashby:50f897ac-a263-42f0-9319-3fac86956618",
    "company": "Lucid Bots",
@@ -1442,19 +1468,6 @@
    "charlotte": true,
    "remote": false,
    "team": "Product & Design",
-   "type": "",
-   "posted": "",
-   "first_seen": "2026-12-04T19:26:57.716Z"
-  },
-  {
-   "key": "rippling:15f1a8d5-c9a0-43fd-8cfd-90583681c84a",
-   "company": "Pet Screening",
-   "title": "Revenue Strategy Analyst",
-   "url": "https://ats.rippling.com/pet-screening-job-board/jobs/15f1a8d5-c9a0-43fd-8cfd-90583681c84a",
-   "location": "Remote (United States)",
-   "charlotte": false,
-   "remote": true,
-   "team": "Marketing",
    "type": "",
    "posted": "",
    "first_seen": "2026-12-04T19:26:57.716Z"
@@ -1937,7 +1950,7 @@
    "remote": false,
    "team": "Sales",
    "type": "Contract",
-   "posted": "2026-11-14T02:35:57.916Z",
+   "posted": "2026-12-15T00:00:00.007Z",
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
@@ -2433,6 +2446,25 @@
    "Subsalt": 1,
    "Craftwork": 3,
    "Pet Screening": 3,
+   "LeanTaaS": 4,
+   "PairPEO": 1,
+   "Botsplash": 5,
+   "CLT Startup House": 1,
+   "Tradier": 1,
+   "FastBreak.ai": 1,
+   "Laundry2U/Laundrolabs": 1,
+   "Skiptown": 2,
+   "Aiwyn": 3,
+   "Field Materials": 6,
+   "Siftwell Analytics": 1
+  },
+  "2026-12-15": {
+   "AvidXchange": 21,
+   "Pet Screening": 3,
+   "Lucid Bots": 1,
+   "Monetary": 16,
+   "Subsalt": 1,
+   "Craftwork": 3,
    "LeanTaaS": 4,
    "PairPEO": 1,
    "Botsplash": 5,
