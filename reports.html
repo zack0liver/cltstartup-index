@@ -35,12 +35,15 @@
         .sheet { position: relative; aspect-ratio: 8.5 / 11; border-radius: 10px; overflow: hidden; background: #fff;
                  box-shadow: 0 18px 40px -18px rgba(10,15,30,0.35); border: 1px solid var(--border); }
         .sheet img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
-        .sheet .lock { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-        .sheet .lock span { background: rgba(10,15,30,0.88); color: #fff; border-radius: 100px; padding: 6px 12px; font-size: 11px; font-weight: 800;
-                            display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-        .sheet .lock svg { color: var(--accent); }
-        .sheet-cap { margin-top: 10px; font-size: 12px; font-weight: 800; line-height: 1.25; }
-        .sheet-cap b { display: inline-block; background: var(--accent); color: var(--dark); font-weight: 900; font-size: 10px; padding: 1px 6px; border-radius: 5px; margin-right: 6px; }
+        .stack-panel { position: relative; overflow: hidden; background: var(--dark); border-radius: 24px; aspect-ratio: 1 / 1; max-height: 520px; width: 100%;
+                       display: flex; align-items: center; justify-content: center; }
+        .stack { position: relative; width: 78%; height: 78%; }
+        .stack .sheet { position: absolute; width: 58%; border-color: rgba(255,255,255,0.12); box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6); }
+        .stack .back { right: 2%; top: 12%; transform: rotate(6deg); opacity: 0.8; }
+        .stack .front { left: 2%; top: 2%; transform: rotate(-4deg); }
+        .lock-pill { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+                     color: #fff; border-radius: 100px; padding: 6px 12px; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+        .lock-pill svg { color: var(--accent); }
 
         /* Plan cards */
         .plan li { position: relative; padding-left: 18px; }
@@ -80,10 +83,6 @@
     <!-- Hero -->
     <section style="background: var(--dark);" class="relative overflow-hidden px-6 py-12 sm:py-20">
         <div class="hero-grid"></div>
-        <div class="hidden xl:block absolute z-0 pointer-events-none" style="right: max(24px, calc((100vw - 80rem) / 2 + 24px)); top: 56px; width: 380px; height: 440px;" aria-hidden="true">
-            <div class="sheet" style="position: absolute; width: 250px; right: 0; top: 34px; transform: rotate(6deg); opacity: 0.8;"><img src="assets/reports/hiring-2026-12-p3.jpg" alt=""></div>
-            <div class="sheet" style="position: absolute; width: 270px; left: 0; top: 0; transform: rotate(-4deg);"><img src="assets/reports/hiring-2026-12-p1.jpg" alt=""></div>
-        </div>
         <div class="max-w-7xl mx-auto relative z-10">
             <h1 class="font-black text-white tracking-tighter leading-none mb-5 flex flex-wrap items-center gap-4" style="font-size: clamp(2.5rem, 6vw, 4.5rem);">
                 Reports <span class="new-tag">Beta</span>
@@ -119,41 +118,34 @@
             <div class="max-w-6xl mx-auto">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 mb-8" style="border-bottom: 3px solid var(--dark);">
                     <div>
-                        <p class="lbl mb-1">Sample: December 2026 edition · 4 pages · PDF</p>
+                        <p class="lbl mb-1">Sample: December 2026 edition · PDF</p>
                         <h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-none">A look inside</h2>
                     </div>
                     <p class="text-sm font-medium max-w-md sm:text-right" style="color: #374151;">Startups and large employers side by side, compared on shares, medians and pay. The full report goes to people who request it.</p>
                 </div>
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-                    <figure>
-                        <div class="sheet"><img src="assets/reports/hiring-2026-12-p1.jpg" alt="Blurred preview of page 1: summary and headline numbers" loading="lazy" draggable="false">
-                            <div class="lock"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>On request</span></div></div>
-                        <figcaption class="sheet-cap"><b>01</b>What to know this month</figcaption>
-                    </figure>
-                    <figure>
-                        <div class="sheet"><img src="assets/reports/hiring-2026-12-p2.jpg" alt="Blurred preview of page 2: who's hiring and who just raised" loading="lazy" draggable="false">
-                            <div class="lock"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>On request</span></div></div>
-                        <figcaption class="sheet-cap"><b>02</b>Who's hiring, and who just raised</figcaption>
-                    </figure>
-                    <figure>
-                        <div class="sheet"><img src="assets/reports/hiring-2026-12-p3.jpg" alt="Blurred preview of page 3: roles, pay and requirements" loading="lazy" draggable="false">
-                            <div class="lock"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>On request</span></div></div>
-                        <figcaption class="sheet-cap"><b>03</b>Roles, pay and requirements</figcaption>
-                    </figure>
-                    <figure>
-                        <div class="sheet"><img src="assets/reports/hiring-2026-12-p4.jpg" alt="Blurred preview of page 4: time on market and what's next" loading="lazy" draggable="false">
-                            <div class="lock"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>On request</span></div></div>
-                        <figcaption class="sheet-cap"><b>04</b>Time on market</figcaption>
-                    </figure>
+                <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+                    <!-- Two blurred pages of the sample edition, fanned out. The blur is baked into the images. -->
+                    <div class="stack-panel" aria-label="Blurred preview of the December 2026 sample edition" role="img">
+                        <div class="hero-grid"></div>
+                        <div class="stack">
+                            <div class="sheet back"><img src="assets/reports/hiring-2026-12-p3.jpg" alt="" loading="lazy" draggable="false"></div>
+                            <div class="sheet front"><img src="assets/reports/hiring-2026-12-p1.jpg" alt="" loading="lazy" draggable="false"></div>
+                        </div>
+                        <span class="lock-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Full report on request</span>
+                    </div>
+                    <div>
+                        <p class="lbl mb-4">What's inside</p>
+                        <ul class="plan flex flex-col gap-4 text-base sm:text-lg font-medium" style="color: #374151;">
+                            <li>Who's hiring at Charlotte startups and at a sample of large employers</li>
+                            <li>Recently funded startups, and how their hiring has changed</li>
+                            <li>Function, seniority and remote mix, startups vs. corporates</li>
+                            <li>Posted pay by level, where enough postings list it</li>
+                            <li>What postings ask for: experience, degrees, visa sponsorship, AI</li>
+                            <li>How long roles take to close, and which keep getting reposted</li>
+                        </ul>
+                        <a href="#request" style="background: var(--accent); color: var(--dark);" class="inline-block mt-8 px-6 py-3 rounded-full font-black text-sm hover:opacity-90 transition-all active:scale-95">Request the quarterly report →</a>
+                    </div>
                 </div>
-                <ul class="plan grid sm:grid-cols-2 gap-x-10 gap-y-3 mt-10 text-sm sm:text-base font-medium" style="color: #374151;">
-                    <li>Who's hiring at Charlotte startups and at a sample of large employers</li>
-                    <li>Recently funded startups, and how their hiring has changed</li>
-                    <li>Function, seniority and remote mix, startups vs. corporates</li>
-                    <li>Posted pay by level, where enough postings list it</li>
-                    <li>What postings ask for: experience, degrees, visa sponsorship, AI</li>
-                    <li>How long roles take to close, and which keep getting reposted</li>
-                </ul>
             </div>
         </section>
 
