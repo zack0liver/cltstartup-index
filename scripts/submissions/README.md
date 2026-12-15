@@ -33,6 +33,17 @@ style as the directory's "Submit a Startup" form:
 
 To take an entry down after it's published, delete it from `data/submissions.json`.
 
+### Triage page (optional, faster than GitHub)
+
+`triage.gs` is a second Apps Script web app, open to you alone ("Who has access: Only myself").
+It lists the inbox in tabs: **To review**, **Needs fix** (with the job's reason), **Approved**
+(waiting for the hourly run, with Undo) and **Report requests** (an "Email them" button, then
+"Answered" closes the issue). Fields can be edited before approving; Approve saves them into the
+issue's json block, checks them with the same rules as `lib.js` and adds `approved`. Reject closes
+the issue as not planned, with an optional private note. Keys: J / K move, A approve, R reject,
+O open the link. Setup steps are at the top of the file; the relay's token works for it. The token
+stays in the script's properties and never reaches the browser.
+
 ## Report requests (Reports page)
 
 `reports.html` has a "Request the quarterly report" form (free during beta). It posts to the same
