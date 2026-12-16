@@ -11,7 +11,7 @@
     'use strict';
 
     // Cloudflare dashboard → Web Analytics → Manage site → the "token" value in the JS snippet.
-    const SITE_TOKEN = '';
+    const SITE_TOKEN = '1f01f98ba26448989a57049064be3e48';
 
     function loadBeacon() {
         if (document.querySelector('script[data-cf-beacon]')) return;   // one beacon per page
