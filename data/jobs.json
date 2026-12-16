@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-16T04:51:39.788Z",
+ "generated": "2026-12-16T20:02:00.674Z",
  "algorithm": "jobs-1",
  "companies": [
   {
    "company": "AvidXchange",
    "ecosystem": false,
    "status": "board",
-   "open": 20,
+   "open": 21,
    "ats": "greenhouse",
    "board_url": "https://job-boards.greenhouse.io/avidxchangeinc"
   },
@@ -71,20 +71,32 @@
    "board_url": "https://www.ycombinator.com/companies/craftwork/jobs"
   },
   {
-   "company": "Pet Screening",
-   "ecosystem": false,
-   "status": "board",
-   "open": 2,
-   "ats": "rippling",
-   "board_url": "https://ats.rippling.com/pet-screening-job-board/jobs"
-  },
-  {
    "company": "Skiptown",
    "ecosystem": false,
    "status": "board",
    "open": 2,
    "ats": "breezy",
    "board_url": "https://skipper.breezy.hr"
+  },
+  {
+   "company": "Tradier",
+   "ecosystem": false,
+   "status": "board",
+   "open": 2,
+   "discovery": {
+    "version": 3,
+    "checked": "2026-12-15T07:57:50.964Z",
+    "source": {
+     "ats": "site",
+     "url": "https://tradier.com/company/careers"
+    },
+    "careers_url": "https://tradier.com/company/careers",
+    "link_only": "",
+    "others": []
+   },
+   "careers_url": "https://tradier.com/company/careers",
+   "ats": "site",
+   "board_url": "https://tradier.com/company/careers"
   },
   {
    "company": "CLT Startup House",
@@ -140,6 +152,14 @@
    "board_url": "https://careers.pairpeo.com/"
   },
   {
+   "company": "Pet Screening",
+   "ecosystem": false,
+   "status": "board",
+   "open": 1,
+   "ats": "rippling",
+   "board_url": "https://ats.rippling.com/pet-screening-job-board/jobs"
+  },
+  {
    "company": "Siftwell Analytics",
    "ecosystem": false,
    "status": "board",
@@ -167,26 +187,6 @@
    "careers_url": "https://subsalt.ai/about",
    "ats": "site",
    "board_url": "https://subsalt.ai/about"
-  },
-  {
-   "company": "Tradier",
-   "ecosystem": false,
-   "status": "board",
-   "open": 1,
-   "discovery": {
-    "version": 3,
-    "checked": "2026-12-15T07:57:50.964Z",
-    "source": {
-     "ats": "site",
-     "url": "https://tradier.com/company/careers"
-    },
-    "careers_url": "https://tradier.com/company/careers",
-    "link_only": "",
-    "others": []
-   },
-   "careers_url": "https://tradier.com/company/careers",
-   "ats": "site",
-   "board_url": "https://tradier.com/company/careers"
   },
   {
    "company": "24HRPR",
@@ -1213,6 +1213,45 @@
  ],
  "jobs": [
   {
+   "key": "greenhouse:5306403007",
+   "company": "AvidXchange",
+   "title": "Product Manager II",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5306403007",
+   "location": "Remote · Virtual",
+   "charlotte": false,
+   "remote": true,
+   "team": "Product & Design",
+   "type": "",
+   "posted": "2026-12-16T15:17:23.000Z",
+   "first_seen": "2026-12-16T20:02:00.674Z"
+  },
+  {
+   "key": "greenhouse:5324510007",
+   "company": "AvidXchange",
+   "title": "Talent Business Partner",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5324510007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Finance & People",
+   "type": "",
+   "posted": "2026-12-16T16:44:09.000Z",
+   "first_seen": "2026-12-16T20:02:00.674Z"
+  },
+  {
+   "key": "site:https://tradier.com/company/careers/security-lead",
+   "company": "Tradier",
+   "title": "Security Lead",
+   "url": "https://tradier.com/company/careers/security-lead",
+   "location": "Remote (US-based)",
+   "charlotte": false,
+   "remote": true,
+   "team": "Engineering",
+   "type": "",
+   "posted": "",
+   "first_seen": "2026-12-16T20:02:00.674Z"
+  },
+  {
    "key": "greenhouse:5321365007",
    "company": "AvidXchange",
    "title": "Director of Business Applications",
@@ -1470,19 +1509,6 @@
    "team": "Sales",
    "type": "",
    "posted": "2026-12-03T15:17:23.000Z",
-   "first_seen": "2026-12-04T19:26:57.716Z"
-  },
-  {
-   "key": "rippling:eebe4f26-e726-43fb-819b-418898ef863e",
-   "company": "Pet Screening",
-   "title": "Copy of Product Designer",
-   "url": "https://ats.rippling.com/pet-screening-job-board/jobs/eebe4f26-e726-43fb-819b-418898ef863e",
-   "location": "Mooresville, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Product & Design",
-   "type": "",
-   "posted": "",
    "first_seen": "2026-12-04T19:26:57.716Z"
   },
   {
@@ -1769,19 +1795,6 @@
    "team": "Sales",
    "type": "",
    "posted": "2026-10-02T01:05:19.000Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
-   "key": "greenhouse:5226500007",
-   "company": "AvidXchange",
-   "title": "Collections Representative I",
-   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5226500007",
-   "location": "Charlotte, North Carolina, United States",
-   "charlotte": true,
-   "remote": false,
-   "team": "Sales",
-   "type": "",
-   "posted": "2026-09-01T19:35:24.000Z",
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
@@ -2426,8 +2439,9 @@
    "Siftwell Analytics": 1
   },
   "2026-12-16": {
-   "AvidXchange": 20,
-   "Pet Screening": 2,
+   "AvidXchange": 21,
+   "Tradier": 2,
+   "Pet Screening": 1,
    "Lucid Bots": 1,
    "Monetary": 14,
    "Subsalt": 1,
@@ -2436,7 +2450,6 @@
    "PairPEO": 1,
    "Botsplash": 5,
    "CLT Startup House": 1,
-   "Tradier": 1,
    "FastBreak.ai": 1,
    "Laundry2U/Laundrolabs": 1,
    "Skiptown": 2,

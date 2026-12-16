@@ -1,6 +1,6 @@
 {
  "_help": "Near misses for the Corporate tech role filter (ENH-009): Charlotte-area titles left out that look technical. reason: no-match (no role type fits: tune ROLES in scripts/jobs/corporate.js), or leadership / it-business / vehicle (out by policy, ENH-024). open: still listed at the last successful read. Forgotten 120 days after last seen.",
- "updated": "2026-12-16T04:51:58.324Z",
+ "updated": "2026-12-16T20:02:19.513Z",
  "titles": [
   {
    "company": "Belk",
@@ -32,7 +32,7 @@
   {
    "company": "Belk",
    "title": "Technical Designer, Hybrid",
-   "url": "https://belk.wd1.myworkdayjobs.com/Careers-Merchandising/job/Charlotte-NC---Corporate-Office---Merchandising/Technical-Designer--Hybrid_JR-107198",
+   "url": "https://belk.wd1.myworkdayjobs.com/Careers-Corporate/job/Charlotte-NC---Corporate-Office---Merchandising/Technical-Designer--Hybrid_JR-107198-1",
    "reason": "no-match",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-16",
@@ -386,8 +386,8 @@
    "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Analyst---Pricing-Analytics_JR-02687179",
    "reason": "no-match",
    "first_seen": "2026-12-04",
-   "last_seen": "2026-12-15",
-   "open": false
+   "last_seen": "2026-12-16",
+   "open": true
   },
   {
    "company": "Lowe's",
@@ -683,8 +683,8 @@
    "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Risk-Finance---Analytics-Lead_JR-02661951",
    "reason": "no-match",
    "first_seen": "2026-12-04",
-   "last_seen": "2026-12-15",
-   "open": false
+   "last_seen": "2026-12-16",
+   "open": true
   },
   {
    "company": "Lowe's",
@@ -797,11 +797,11 @@
   {
    "company": "Lowe's",
    "title": "Sr Analyst-Merchandising Support",
-   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Sr-Analyst-Merchandising-Support_JR-02705121",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Sr-Analyst-Merchandising-Support_JR-02728435-1",
    "reason": "no-match",
    "first_seen": "2026-12-04",
-   "last_seen": "2026-12-08",
-   "open": false
+   "last_seen": "2026-12-16",
+   "open": true
   },
   {
    "company": "Lowe's",
@@ -908,7 +908,7 @@
    "url": "https://apply.careers.microsoft.com/careers/job/1970393557043717",
    "reason": "no-match",
    "first_seen": "2026-12-13",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-16",
    "open": true
   },
   {
@@ -917,7 +917,7 @@
    "url": "https://apply.careers.microsoft.com/careers/job/1970393557130889",
    "reason": "no-match",
    "first_seen": "2026-12-13",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-16",
    "open": true
   },
   {
@@ -926,7 +926,7 @@
    "url": "https://apply.careers.microsoft.com/careers/job/1970393557132177",
    "reason": "no-match",
    "first_seen": "2026-12-15",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-16",
    "open": true
   },
   {
@@ -936,7 +936,7 @@
    "reason": "no-match",
    "first_seen": "2026-12-14",
    "last_seen": "2026-12-15",
-   "open": true
+   "open": false
   },
   {
    "company": "Scout Motors",
@@ -1034,6 +1034,15 @@
    "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5155596007",
    "reason": "vehicle",
    "first_seen": "2026-12-04",
+   "last_seen": "2026-12-16",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
+   "title": "Lead Product Lifecycle Mgmt Specialist",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5327285007",
+   "reason": "no-match",
+   "first_seen": "2026-12-16",
    "last_seen": "2026-12-16",
    "open": true
   },
@@ -1138,6 +1147,15 @@
   },
   {
    "company": "Scout Motors",
+   "title": "Senior Manager, Embedded Platform Engineering",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5327267007",
+   "reason": "no-match",
+   "first_seen": "2026-12-16",
+   "last_seen": "2026-12-16",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
    "title": "Senior Manager, Thermal Systems",
    "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5261097007",
    "reason": "no-match",
@@ -1237,6 +1255,15 @@
   },
   {
    "company": "Scout Motors",
+   "title": "Sr. Manager, Electrical Distribution System",
+   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5320579007",
+   "reason": "no-match",
+   "first_seen": "2026-12-16",
+   "last_seen": "2026-12-16",
+   "open": true
+  },
+  {
+   "company": "Scout Motors",
    "title": "Sr. Specialist – Security & FuSa. Integration",
    "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5155576007",
    "reason": "vehicle",
@@ -1304,8 +1331,8 @@
    "url": "https://careers.tiaa.org/application-packaging-delivery-engineer/job/74946C19B1D76CEA7193A9450AD8073F",
    "reason": "no-match",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-15",
-   "open": false
+   "last_seen": "2026-12-16",
+   "open": true
   },
   {
    "company": "TIAA",
@@ -1412,8 +1439,8 @@
    "url": "https://careers.tiaa.org/technical-lead/job/BEC933629C2C51913AF542D26BD902AC",
    "reason": "no-match",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-15",
-   "open": false
+   "last_seen": "2026-12-16",
+   "open": true
   },
   {
    "company": "TIAA",
