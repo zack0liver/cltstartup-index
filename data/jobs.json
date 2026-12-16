@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-15T07:57:12.433Z",
+ "generated": "2026-12-16T04:51:39.788Z",
  "algorithm": "jobs-1",
  "companies": [
   {
    "company": "AvidXchange",
    "ecosystem": false,
    "status": "board",
-   "open": 21,
+   "open": 20,
    "ats": "greenhouse",
    "board_url": "https://job-boards.greenhouse.io/avidxchangeinc"
   },
@@ -14,7 +14,7 @@
    "company": "Monetary",
    "ecosystem": false,
    "status": "board",
-   "open": 16,
+   "open": 14,
    "ats": "greenhouse",
    "board_url": "https://job-boards.greenhouse.io/monetary"
   },
@@ -74,7 +74,7 @@
    "company": "Pet Screening",
    "ecosystem": false,
    "status": "board",
-   "open": 3,
+   "open": 2,
    "ats": "rippling",
    "board_url": "https://ats.rippling.com/pet-screening-job-board/jobs"
   },
@@ -1213,6 +1213,19 @@
  ],
  "jobs": [
   {
+   "key": "greenhouse:5321365007",
+   "company": "AvidXchange",
+   "title": "Director of Business Applications",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5321365007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Other",
+   "type": "",
+   "posted": "2026-12-15T13:34:58.000Z",
+   "first_seen": "2026-12-16T04:51:39.788Z"
+  },
+  {
    "key": "greenhouse:5308590007",
    "company": "AvidXchange",
    "title": "Senior Enterprise Data Analyst, Supplier",
@@ -1399,7 +1412,7 @@
    "company": "Craftwork",
    "title": "Inbound Sales Representative",
    "url": "https://www.ycombinator.com/companies/craftwork/jobs/4gJLnLo-inbound-sales-representative",
-   "location": "MX / Remote (MX)",
+   "location": "MX / CO / Remote (MX; CO)",
    "charlotte": false,
    "remote": true,
    "team": "Sales",
@@ -1425,7 +1438,7 @@
    "company": "Craftwork",
    "title": "Weekend Sales & Support",
    "url": "https://www.ycombinator.com/companies/craftwork/jobs/jhkxHf3-weekend-sales-support",
-   "location": "MX / Remote (MX)",
+   "location": "MX / CO / Remote (MX; CO)",
    "charlotte": false,
    "remote": true,
    "team": "Sales",
@@ -1509,19 +1522,6 @@
    "team": "Customer",
    "type": "Full-time",
    "posted": "2026-12-02T23:34:02.300Z",
-   "first_seen": "2026-12-03T12:53:06.571Z"
-  },
-  {
-   "key": "rippling:827e9336-11db-4433-a67e-23019b9c89a7",
-   "company": "Pet Screening",
-   "title": "Vice President of Growth Marketing & Adoption",
-   "url": "https://ats.rippling.com/pet-screening-job-board/jobs/827e9336-11db-4433-a67e-23019b9c89a7",
-   "location": "Mooresville, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Marketing",
-   "type": "",
-   "posted": "",
    "first_seen": "2026-12-03T12:53:06.571Z"
   },
   {
@@ -1668,19 +1668,6 @@
    "first_seen": "2026-11-30T05:07:31.071Z"
   },
   {
-   "key": "greenhouse:4758236005",
-   "company": "Monetary",
-   "title": "Executive Assistant",
-   "url": "https://job-boards.greenhouse.io/monetary/jobs/4758236005",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Finance & People",
-   "type": "",
-   "posted": "2026-11-24T14:00:06.000Z",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
    "key": "greenhouse:4747840005",
    "company": "Monetary",
    "title": "Mid-Market Account Manager",
@@ -1730,19 +1717,6 @@
    "team": "Engineering",
    "type": "",
    "posted": "2026-10-26T20:46:29.000Z",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "greenhouse:4747836005",
-   "company": "Monetary",
-   "title": "Software Engineer",
-   "url": "https://job-boards.greenhouse.io/monetary/jobs/4747836005",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Engineering",
-   "type": "",
-   "posted": "2026-10-26T20:47:17.000Z",
    "first_seen": "2026-11-30T05:07:31.071Z"
   },
   {
@@ -1876,19 +1850,6 @@
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
-   "key": "greenhouse:5293361007",
-   "company": "AvidXchange",
-   "title": "Senior Product Marketing Manager (Integrations)",
-   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5293361007",
-   "location": "Remote · Virtual",
-   "charlotte": false,
-   "remote": true,
-   "team": "Marketing",
-   "type": "",
-   "posted": "2026-11-18T16:00:06.000Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
    "key": "greenhouse:5264558007",
    "company": "AvidXchange",
    "title": "Senior Software Engineer",
@@ -1899,19 +1860,6 @@
    "team": "Engineering",
    "type": "",
    "posted": "2026-11-17T15:37:21.000Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
-   "key": "greenhouse:5256900007",
-   "company": "AvidXchange",
-   "title": "Strategic Partnerships Director",
-   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5256900007",
-   "location": "Remote · Charlotte, North Carolina, United States; Virtual",
-   "charlotte": true,
-   "remote": true,
-   "team": "Sales",
-   "type": "",
-   "posted": "2026-10-07T15:13:03.000Z",
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
@@ -2463,6 +2411,25 @@
    "Pet Screening": 3,
    "Lucid Bots": 1,
    "Monetary": 16,
+   "Subsalt": 1,
+   "Craftwork": 3,
+   "LeanTaaS": 4,
+   "PairPEO": 1,
+   "Botsplash": 5,
+   "CLT Startup House": 1,
+   "Tradier": 1,
+   "FastBreak.ai": 1,
+   "Laundry2U/Laundrolabs": 1,
+   "Skiptown": 2,
+   "Aiwyn": 3,
+   "Field Materials": 6,
+   "Siftwell Analytics": 1
+  },
+  "2026-12-16": {
+   "AvidXchange": 20,
+   "Pet Screening": 2,
+   "Lucid Bots": 1,
+   "Monetary": 14,
    "Subsalt": 1,
    "Craftwork": 3,
    "LeanTaaS": 4,
