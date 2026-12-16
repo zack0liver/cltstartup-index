@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T04:46:44.235Z",
+ "generated": "2026-12-16T19:56:30.583Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "scene": "Charlotte startup scene",
@@ -85,7 +85,7 @@
    "published": "2026-12-15T11:03:00.000Z",
    "score": 59,
    "why": [
-    "name:2%",
+    "name:3%",
     "context-search",
     "headline-subject"
    ],
@@ -266,6 +266,26 @@
    "first_seen": "2026-12-13T13:12:12.390Z"
   },
   {
+   "company": "REBEL",
+   "companies": [
+    "REBEL"
+   ],
+   "title": "Rebel group wanted me to merge party: RLM chief Upendra Kushwaha",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNU05vc3JXMGp0TjlyckM1akZXMFVkTGxjcDVOTWxsSV96R19UaXZERTlaUVFLeGhac25nY0lHS3V6NjBsRlZpd3JkZDRmSWh1UEZnLUhGMXVXTEx6bjJYMHVXVU9TY1h5d1hvTDBBWnpJRC1PYTl6YXplZC1vdlRqV1B3QWZXYnNLNnhnNllQeGQzaUV3R003MzNjVFE0WWlOcEN5X3BoY3JPVmpXcjRHMklqd0s2M29zamN5R2lEMGvSAc4BQVVfeXFMUFJyZUxQaDlfS3pSd2xIdHJRTHRJUzFkY0JTaWhiaWJIZWl1WFV4Mi1wNGY4eG5jT1NlSUg1ZF9fV3lKdnhzWmNWaFRIWkRiQVJPcjlYTXFtRF9FNkFwY044XzYzNG9jdVh2SlU1WXpXbXhRbWxZTDM0SnlGUzFpdXIyOFQ1SHdLZkh0VGpfUnhuenNtSlVfb3J6ejhzQTVJUXJQY2ZjMzI5Unl5YkZZclZwWEk0dndwMlVTVGtLWks3Qm9CcjJtU3BteElONFE",
+   "source": "The New Indian Express",
+   "source_url": "https://www.newindianexpress.com",
+   "published": "2026-12-11T04:05:35.000Z",
+   "score": 59,
+   "why": [
+    "name:1%",
+    "context-search",
+    "about:wanted",
+    "headline-subject",
+    "needs-proof"
+   ],
+   "first_seen": "2026-12-16T19:56:30.583Z"
+  },
+  {
    "company": "Tradier",
    "companies": [
     "Tradier"
@@ -302,26 +322,6 @@
     "maybe-other-name"
    ],
    "first_seen": "2026-12-11T03:34:15.154Z"
-  },
-  {
-   "company": "REBEL",
-   "companies": [
-    "REBEL"
-   ],
-   "title": "Rebel group wanted me to merge party: RLM chief Upendra Kushwaha",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNNVFHSWFuanZ6Sy0zcHhac1F4OURJTjh1RWZpZE4zRWVqSEJhZ0ZBUE00MHNqYzBuNDFHbE5NXzAtMVZ0b3J1N1ZfUGtIQlc0OWRaQTI0eE5KVW5MSFBCaEV2T0dXOXVjYU9xaHU1ZFB6OE56WnBXUzFkVXgzTEdNWHBIZlFaZDlLMEg2UjBOOVZTU3BCZ0swMTVETVJjNm_SAaQBQVVfeXFMUEx0LWltYVRPWjMxdGNHbXZhSWNuT3k4WTlSTHdyLWhkQm81cXRTU24yc3p6UjN5ZnlzY2hGcmgzQnFyWTlaNXZJcW52UUx1M0o4WjZQdXVndmZ0cUp5S3hWemNlMUFoRWlzUTVtSktERjlkR1k5LW9DdmhFckFhMnQ1TGxqanRIZWx2VlIxM3k0Z1dpZUdSUC1kUzhVSjZxOGQ3UTQ",
-   "source": "ThePrint",
-   "source_url": "https://theprint.in",
-   "published": "2026-12-10T17:45:37.000Z",
-   "score": 59,
-   "why": [
-    "name:1%",
-    "context-search",
-    "about:wanted",
-    "headline-subject",
-    "needs-proof"
-   ],
-   "first_seen": "2026-12-16T04:46:44.235Z"
   },
   {
    "company": "Finzly",
@@ -717,25 +717,6 @@
    "first_seen": "2026-12-03T12:40:55.954Z"
   },
   {
-   "company": "Path",
-   "companies": [
-    "Path"
-   ],
-   "title": "A Path to Mississauga Part 2: The Families, Homes, Property and Workplaces",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWDVGR2g0Y2x4VWx4MmxweWJZTVdwaGY5c0MxMXp1YVhDNi1hQUc1c3hrRUpPYVNQVWlMa0swbjlRTHFDQUxTZ2FtbWN1UnRCZHQ0dEZ1VVhYQk9uYlFBNHVaVGJzY1MtcGMxQzk5WXJ0bnItSC1aWjJwcG1XYkY3XzYtYWlYUGNWZVFieE9FZ3RHRW1RVU5LdTVoU1Y0Um83NEhJVFhkR1Noall4bG9jaEVyWU9FM2Rsbjc4NQ",
-   "source": "Modern Mississauga Media",
-   "source_url": "https://www.modernmississauga.com",
-   "published": "2026-12-02T15:38:50.000Z",
-   "score": 59,
-   "why": [
-    "name:1%",
-    "context-search",
-    "about:property",
-    "needs-proof"
-   ],
-   "first_seen": "2026-12-03T12:40:55.954Z"
-  },
-  {
    "company": "Infinant",
    "companies": [
     "Infinant"
@@ -768,11 +749,29 @@
     "name:100%",
     "domain-search",
     "context-search",
-    "local-search",
     "keyword:franchise",
     "headline-subject"
    ],
    "first_seen": "2026-12-15T07:43:25.044Z"
+  },
+  {
+   "company": "Path",
+   "companies": [
+    "Path"
+   ],
+   "title": "A Path to Mississauga Part 2: The Families, Homes, Property and Workplaces",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWDVGR2g0Y2x4VWx4MmxweWJZTVdwaGY5c0MxMXp1YVhDNi1hQUc1c3hrRUpPYVNQVWlMa0swbjlRTHFDQUxTZ2FtbWN1UnRCZHQ0dEZ1VVhYQk9uYlFBNHVaVGJzY1MtcGMxQzk5WXJ0bnItSC1aWjJwcG1XYkY3XzYtYWlYUGNWZVFieE9FZ3RHRW1RVU5LdTVoU1Y0Um83NEhJVFhkR1Noall4bG9jaEVyWU9FM2Rsbjc4NQ",
+   "source": "Modern Mississauga Media",
+   "source_url": "https://www.modernmississauga.com",
+   "published": "2026-12-02T08:00:00.000Z",
+   "score": 59,
+   "why": [
+    "name:1%",
+    "context-search",
+    "about:property",
+    "needs-proof"
+   ],
+   "first_seen": "2026-12-03T12:40:55.954Z"
   },
   {
    "company": "Path",
@@ -806,6 +805,7 @@
    "score": 59,
    "why": [
     "name:100%",
+    "context-search",
     "keyword:grant",
     "not-charlotte"
    ],
@@ -915,9 +915,9 @@
     "The Pearl"
    ],
    "title": "Shop local at Small Business Saturday market in the Pearl District",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQa0puMWtpM0UxTm9ZNFN3eExrSFJwbmdHN0tkeEFwVXk5ekRzQVVhZlV5RnVHd05xR1ZhYjcyaHgyRHBFNFJaWnV4cXBKZTRhb0NBOWlXNU55Mk90YUNxQV9ZMVA2OUVRMFJWREJLZUZqWmtXLXNHUVRSVHFoZ3lET0JTdVRIRVFpN0hhS2pPZVJMSmpn",
-   "source": "Yahoo",
-   "source_url": "https://www.yahoo.com",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQSTZYLUwxVXB3WjAtajlJQXZ3SEhoc1FsbkZiVC1LSHZ2bU9WNndlWEJVVWNtUUt6V3ZDdHFvOWhMNVY0TWhNdTk0Y0tlREM2dUtEZmgyTk9BWkdIVUlsRkJNUEFhTjFqYk9qSzFXVmszNzZFN1hINjRBYXZVTjNzWjFUd0dVX3R5Zl9LNXVQYmhGZUFxc2xJeWln0gGfAUFVX3lxTE9GNXhBN1RBRGMxcUU4LUVHWWx1WGZ5VnlTMENYaTV5ZmVMWEpCYjlHZFgycHpFbFZfMHZwVkVDQWNwcFBNTUc5Y1ZtMzlPNWlWbDUwSW42RHNnYklWWXZVdDNnLTU0QjlqRXBmTXdtNzdCNkhua3drREdtVVFMUnNXT1dPMDBtUldtaWxEdnczVm9abFl2STF5NUlGdHdpVQ",
+   "source": "KOIN.com",
+   "source_url": "https://www.koin.com",
    "published": "2026-11-25T08:00:00.000Z",
    "score": 59,
    "why": [
@@ -926,7 +926,7 @@
     "about:district",
     "needs-proof"
    ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
+   "first_seen": "2026-12-16T19:56:30.583Z"
   },
   {
    "company": "AvidXchange",
@@ -1060,7 +1060,7 @@
    "published": "2026-11-20T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "local-search",
     "keyword:parking"
@@ -1176,7 +1176,7 @@
    "published": "2026-11-19T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:68%",
+    "name:63%",
     "custom-search",
     "context-search",
     "local-search",
@@ -1211,11 +1211,10 @@
    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPbGdBb3RYTHpMbEpJSmpMdm1IOEhlOXM5NXNJTjNyMzNvNEU4d0ZIQXl4REZCR25idjR3cUZJNU5uUGZMdmR1V21WcXlDU1NZaHBsRVNhRWpIS2VadzNHVjYtOUdVbFJ5d3l5VDY0c1NqcDRFLV85cmJucGhuRW9zR0ViemtJSTVHVTFBQVZZc1RSOVlNQXhz",
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
-   "published": "2026-11-18T22:07:33.000Z",
+   "published": "2026-11-18T10:42:25.000Z",
    "score": 59,
    "why": [
     "name:100%",
-    "domain-search",
     "context-search",
     "headline-subject",
     "not-charlotte"
@@ -1273,6 +1272,7 @@
    "why": [
     "name:100%",
     "context-search",
+    "local-search",
     "about:ecosystem",
     "local-publisher",
     "headline-subject",
@@ -1442,7 +1442,7 @@
    "published": "2026-11-14T04:11:48.000Z",
    "score": 59,
    "why": [
-    "name:2%",
+    "name:3%",
     "context-search",
     "headline-subject"
    ],
@@ -1609,9 +1609,9 @@
    "source": "Richmond BizSense",
    "source_url": "https://richmondbizsense.com",
    "published": "2026-11-04T08:00:00.000Z",
-   "score": 93,
+   "score": 90,
    "why": [
-    "name:65%",
+    "name:57%",
     "context-search",
     "local-search"
    ],
@@ -1627,9 +1627,9 @@
    "source": "PEI Private Equity",
    "source_url": "https://www.privateequityinternational.com",
    "published": "2026-11-03T16:15:48.000Z",
-   "score": 88,
+   "score": 87,
    "why": [
-    "name:57%",
+    "name:53%",
     "keyword:invests",
     "headline-subject"
    ],
@@ -1896,9 +1896,9 @@
    "source": "Whatnow",
    "source_url": "https://whatnow.com",
    "published": "2026-10-28T07:00:00.000Z",
-   "score": 81,
+   "score": 78,
    "why": [
-    "name:65%",
+    "name:57%",
     "context-search",
     "headline-subject"
    ],
@@ -2041,9 +2041,9 @@
    "source": "TicketNews",
    "source_url": "https://www.ticketnews.com",
    "published": "2026-10-21T07:00:00.000Z",
-   "score": 80,
+   "score": 79,
    "why": [
-    "name:57%",
+    "name:53%",
     "keyword:investment from"
    ],
    "first_seen": "2026-12-07T23:51:34.389Z",
@@ -2082,7 +2082,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:57%",
+    "name:53%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -2101,7 +2101,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:57%",
+    "name:53%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -2405,7 +2405,7 @@
    "published": "2026-10-08T07:00:00.000Z",
    "score": 87,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "charlotte-in-title",
     "headline-subject"
@@ -2441,9 +2441,9 @@
    "source": "Commercial Carrier Journal",
    "source_url": "https://www.ccjdigital.com",
    "published": "2026-10-06T07:00:00.000Z",
-   "score": 88,
+   "score": 87,
    "why": [
-    "name:7%",
+    "name:6%",
     "context-search",
     "keyword:fleet"
    ],
@@ -2498,9 +2498,9 @@
    "source": "Truck News",
    "source_url": "https://www.trucknews.com",
    "published": "2026-10-06T07:00:00.000Z",
-   "score": 96,
+   "score": 95,
    "why": [
-    "name:7%",
+    "name:6%",
     "context-search",
     "keyword:maintenance",
     "headline-subject"
@@ -2705,7 +2705,7 @@
    "published": "2026-09-28T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:1%",
+    "name:2%",
     "domain-search",
     "context-search",
     "keyword:parking+curb",
@@ -2723,9 +2723,12 @@
    "source": "The Columbus Dispatch",
    "source_url": "https://www.dispatch.com",
    "published": "2026-09-28T07:00:00.000Z",
-   "score": 95,
+   "score": 100,
    "why": [
     "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
     "keyword:health plans"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2870,9 +2873,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T22:45:53.000Z",
-   "score": 88,
+   "score": 87,
    "why": [
-    "name:57%",
+    "name:53%",
     "keyword:investment from+equity"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2969,10 +2972,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-18T23:29:31.000Z",
-   "score": 100,
+   "score": 80,
    "why": [
     "name:100%",
-    "domain-search",
     "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -3061,9 +3063,9 @@
    "source": "Webull",
    "source_url": "https://www.webull.com",
    "published": "2026-09-15T07:00:00.000Z",
-   "score": 93,
+   "score": 92,
    "why": [
-    "name:7%",
+    "name:6%",
     "context-search",
     "local-search",
     "keyword:fleet",
@@ -3140,8 +3142,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
-    "local-search",
     "keyword:privacy+secure",
     "headline-subject"
    ],
@@ -3448,9 +3448,10 @@
    "source": "Investment Reports",
    "source_url": "https://www.investmentreports.co",
    "published": "2026-09-03T07:00:00.000Z",
-   "score": 80,
+   "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -3500,10 +3501,9 @@
    "source": "Pulse 2.0",
    "source_url": "https://pulse2.com",
    "published": "2026-09-02T07:00:00.000Z",
-   "score": 100,
+   "score": 88,
    "why": [
     "name:100%",
-    "context-search",
     "brand-spelling",
     "headline-subject"
    ],
@@ -3655,7 +3655,7 @@
    "published": "2026-08-31T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "keyword:parking",
     "maybe-other-name",
@@ -3862,7 +3862,7 @@
    "published": "2026-08-19T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:65%",
+    "name:57%",
     "context-search",
     "local-search",
     "charlotte-in-title",
@@ -3940,7 +3940,7 @@
    "published": "2026-08-11T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:65%",
+    "name:57%",
     "context-search",
     "local-search",
     "charlotte-in-title",
@@ -3961,6 +3961,7 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "keyword:banking+payments+fintech",
     "headline-subject"
    ],
@@ -4266,7 +4267,7 @@
    "published": "2026-07-27T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "local-search",
     "charlotte-in-title",
@@ -4305,7 +4306,7 @@
    "published": "2026-07-24T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:65%",
+    "name:57%",
     "domain-search",
     "context-search",
     "headline-subject"
@@ -4746,9 +4747,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
     "keyword:drone",
     "headline-subject"
    ],
@@ -5685,11 +5683,30 @@
    "published": "2026-04-24T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:2%",
+    "name:3%",
     "context-search",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "The Pearl",
+   "companies": [
+    "The Pearl"
+   ],
+   "title": "Atrium Health says it's close to fulfilling affordable housing commitments at The Pearl",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNOURaYTNmbzN4Qk5lZG1paG5FTkVuSGN3TS1wM044VFlRQzZ5X1lQYzlrb2gwN0s0ZkI2M05fZ05fQUlmUm5Tam5OZlQ3cHEtVzF6Z19PSm1lWVBtZHhYTHRyV2lwdnhtX0ZsOVBSMzBXRW1OOUtnc1VkZjFoRXNMTDRKSUdTSDJUZGVabHZKUHExa3FZclYwTVIzN1QyZ3JOSWtmR2xTdmw3RDhYMXNodXYtWnpRenBuMDVCNmxjUXRvZlZfbDFyZVdEZmRsQQ",
+   "source": "WFAE",
+   "source_url": "https://www.wfae.org",
+   "published": "2026-04-23T07:00:00.000Z",
+   "score": 99,
+   "why": [
+    "name:10%",
+    "context-search",
+    "keyword:atrium health",
+    "local-publisher"
+   ],
+   "first_seen": "2026-12-16T19:56:30.583Z"
   },
   {
    "company": "FastBreak.ai",
@@ -5736,9 +5753,10 @@
    "source": "GrepBeat",
    "source_url": "https://grepbeat.com",
    "published": "2026-04-14T07:00:00.000Z",
-   "score": 70,
+   "score": 90,
    "why": [
     "name:100%",
+    "local-search",
     "local-publisher"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -6154,9 +6172,9 @@
    "source": "Australasian Lawyer",
    "source_url": "https://www.thelawyermag.com",
    "published": "2026-03-20T07:00:00.000Z",
-   "score": 88,
+   "score": 87,
    "why": [
-    "name:7%",
+    "name:6%",
     "context-search",
     "keyword:accel-kkr"
    ],
@@ -6172,9 +6190,9 @@
    "source": "IT Brief New Zealand",
    "source_url": "https://itbrief.co.nz",
    "published": "2026-03-18T07:00:00.000Z",
-   "score": 88,
+   "score": 87,
    "why": [
-    "name:7%",
+    "name:6%",
     "context-search",
     "keyword:accel-kkr"
    ],
@@ -6322,7 +6340,7 @@
    "published": "2026-03-05T08:00:00.000Z",
    "score": 86,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "keyword:parking tech"
    ],
@@ -6340,7 +6358,7 @@
    "published": "2026-03-04T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:1%",
+    "name:2%",
     "context-search",
     "local-search",
     "keyword:parking tech",
@@ -6434,7 +6452,7 @@
    "published": "2026-03-03T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:7%",
+    "name:6%",
     "domain-search",
     "context-search",
     "keyword:accel-kkr",
@@ -6739,6 +6757,7 @@
    "why": [
     "name:100%",
     "context-search",
+    "local-search",
     "keyword:dog+daycare+franchise",
     "charlotte-in-title",
     "headline-subject"
@@ -6851,7 +6870,7 @@
    "published": "2026-01-06T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:65%",
+    "name:57%",
     "domain-search",
     "context-search",
     "headline-subject"
@@ -6974,23 +6993,6 @@
     "maybe-other-name"
    ],
    "first_seen": "2026-12-08T21:57:29.979Z"
-  },
-  {
-   "company": "Aiwyn",
-   "companies": [
-    "Aiwyn"
-   ],
-   "title": "Aiwyn Seeks 100 Firms for Groundbreaking Tax Pilot Following Column Tax Acquisition",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOa0c1UFlNZHMxdGhibXNHdjZLR091S0c5MVFOaUpBTnMtZTdEWTNQQ2dYRXR3TVhraFlTQVJSX09Lc3FhS3RQaWkwUUkwTVdLUEtPQjJYOEtVc0V2UU9ieHgyclQwMXNsRWpUbnhQMEdMMkRGa0lwNHp0T0hRZGljSm1DbVRwbU5xX3lVOHhQbDhLeUNSSFFKYnhxeUt3eTI5cnptOXpoV3hwd1BJek5TNXZEdjlrblltYnEzc3JQOHNUejJFTUV3WUdlLV9GNk5UMFoxNkp3",
-   "source": "PR Newswire",
-   "source_url": "https://www.prnewswire.com",
-   "published": "2025-12-16T08:00:00.000Z",
-   "score": 68,
-   "why": [
-    "name:100%",
-    "headline-subject"
-   ],
-   "first_seen": "2026-12-05T18:48:08.855Z"
   }
  ]
 }
