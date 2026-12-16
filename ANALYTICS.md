@@ -12,7 +12,9 @@ While it is empty, nothing is loaded from Cloudflare.
 2. Copy the `token` value out of the JS snippet it shows (only the value, not the whole snippet).
 3. Paste it into `SITE_TOKEN`, commit to `main`, and wait for GitHub Pages to publish.
 
-The token is not a secret: it is visible in the page source of every site that uses the beacon.
+The token is not a secret: every visitor's browser receives it. It isn't in "View Page Source",
+because the script adds it after the page loads; look in `assets/analytics.js`, or use Inspect and
+search for `data-cf-beacon`.
 A Cloudflare **API** token is a secret and must never go in this repository.
 
 ## How it works
@@ -30,6 +32,15 @@ A new public page needs that line too. The script then adds Cloudflare's beacon:
 - **With `spa: false`.** Each page is a real page load. Cloudflare's default also counts address
   changes within a page, so switching tabs on `jobs.html` (`#corporate`) would add a pageview.
 
+## Leaving out your own visits
+
+Open https://cltstartups.com/?notrack=1 once in each browser and device you use. That browser is no
+longer counted, on any page. `?notrack=0` turns counting back on. Views already counted stay.
+
+The choice is saved in the browser, so it goes when site data is cleared, and private windows don't
+keep it. Safari can also clear it after about a week without a visit; bookmark the `?notrack=1` link
+there. Anyone can use the link; it affects only their own browser.
+
 ## Checking that it works
 
 1. Open https://cltstartups.com with ad blockers off (many block the beacon) and the browser's
@@ -42,6 +53,7 @@ A new public page needs that line too. The script then adds Cloudflare's beacon:
 | Symptom | Likely cause |
 |---|---|
 | No `beacon.min.js` request | `SITE_TOKEN` is empty, Pages hasn't published yet, or an old `analytics.js` is cached |
+| No `beacon.min.js` request in your own browser only | You opted out: open the page with `?notrack=0` |
 | Request blocked | Ad blocker or browser tracking protection |
 | CORS error on `/cdn-cgi/rum` | The page's hostname isn't the one set up in Cloudflare (expected on localhost) |
 
