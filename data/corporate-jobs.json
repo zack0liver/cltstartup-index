@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-16T20:02:19.513Z",
+ "generated": "2026-12-17T16:56:38.619Z",
  "employers": [
   {
    "company": "Intuit / Credit Karma",
    "status": "ok",
    "open": 13,
    "sources": [
-    "radancy: 50 listed, 1 request(s)"
+    "radancy: 48 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-16T20:02:19.513Z",
+   "last_ok": "2026-12-17T16:56:38.619Z",
    "complete": true
   },
   {
@@ -16,9 +16,9 @@
    "status": "ok",
    "open": 24,
    "sources": [
-    "greenhouse: 181 listed, 1 request(s)"
+    "greenhouse: 178 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-16T20:02:19.513Z",
+   "last_ok": "2026-12-17T16:56:38.619Z",
    "complete": true
   },
   {
@@ -29,17 +29,17 @@
     "greenhouse: 25 listed, 1 request(s)",
     "smartrecruiters: 9 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-16T20:02:19.513Z",
+   "last_ok": "2026-12-17T16:56:38.619Z",
    "complete": true
   },
   {
    "company": "Lowe's",
    "status": "ok",
-   "open": 19,
+   "open": 18,
    "sources": [
-    "phenomsearch: 153 listed, 2 request(s)"
+    "phenomsearch: 152 listed, 2 request(s)"
    ],
-   "last_ok": "2026-12-16T20:02:19.513Z",
+   "last_ok": "2026-12-17T16:56:38.619Z",
    "complete": true
   },
   {
@@ -47,9 +47,9 @@
    "status": "ok",
    "open": 25,
    "sources": [
-    "mcloud: 332 listed, 4 request(s)"
+    "mcloud: 330 listed, 4 request(s)"
    ],
-   "last_ok": "2026-12-16T20:02:19.513Z",
+   "last_ok": "2026-12-17T16:56:38.619Z",
    "complete": true
   },
   {
@@ -57,19 +57,19 @@
    "status": "ok",
    "open": 25,
    "sources": [
-    "phenomsearch: 86 listed, 1 request(s)"
+    "phenomsearch: 83 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-16T20:02:19.513Z",
+   "last_ok": "2026-12-17T16:56:38.619Z",
    "complete": true
   },
   {
    "company": "TIAA",
    "status": "ok",
-   "open": 5,
+   "open": 3,
    "sources": [
-    "preloadstate: 9 listed, 1 request(s)"
+    "preloadstate: 7 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-16T20:02:19.513Z",
+   "last_ok": "2026-12-17T16:56:38.619Z",
    "complete": true
   },
   {
@@ -79,7 +79,7 @@
    "sources": [
     "radancy: 29 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-16T20:02:19.513Z",
+   "last_ok": "2026-12-17T16:56:38.619Z",
    "complete": true
   },
   {
@@ -89,41 +89,106 @@
    "sources": [
     "phenomsearch: 13 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-16T20:02:19.513Z",
+   "last_ok": "2026-12-17T16:56:38.619Z",
    "complete": true
   },
   {
    "company": "Novant Health",
-   "status": "ok",
+   "status": "error",
    "open": 0,
    "sources": [
-    "jibe: 5 listed, 1 request(s)"
+    "jibe: fetch failed"
    ],
-   "last_ok": "2026-12-16T20:02:19.513Z",
-   "complete": true
+   "last_ok": "2026-12-16T20:02:19.513Z"
   },
   {
    "company": "Brighthouse Financial",
    "status": "ok",
-   "open": 1,
+   "open": 0,
    "sources": [
-    "successfactors: 7 listed, 1 request(s)"
+    "successfactors: 4 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-16T20:02:19.513Z",
+   "last_ok": "2026-12-17T16:56:38.619Z",
    "complete": true
   },
   {
    "company": "Microsoft",
    "status": "ok",
-   "open": 5,
+   "open": 4,
    "sources": [
     "eightfold: 10 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-16T20:02:19.513Z",
+   "last_ok": "2026-12-17T16:56:38.619Z",
    "complete": true
   }
  ],
  "jobs": [
+  {
+   "key": "Lowe's:JR-02614841",
+   "company": "Lowe's",
+   "title": "Software Engineer - OMS",
+   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Senior-Software-Engineer---OMS_JR-02614841",
+   "location": "Charlotte, North Carolina, United States of America",
+   "role": "Software Engineering",
+   "posted": "2026-12-17T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-17T16:56:38.619Z"
+  },
+  {
+   "key": "Microsoft:1970393557040170",
+   "company": "Microsoft",
+   "title": "Strategic Account Technologist, Financial Services",
+   "url": "https://apply.careers.microsoft.com/careers/job/1970393557040170",
+   "location": "United States, North Carolina, Charlotte",
+   "role": "Solutions & Forward-Deployed",
+   "posted": "2026-10-14T21:17:25.000Z",
+   "remote": false,
+   "first_seen": "2026-12-17T16:56:38.619Z"
+  },
+  {
+   "key": "Microsoft:1970393557070176",
+   "company": "Microsoft",
+   "title": "Technical Support Engineer - UEX",
+   "url": "https://apply.careers.microsoft.com/careers/job/1970393557070176",
+   "location": "United States, North Carolina, Charlotte",
+   "role": "Customer Success",
+   "posted": "2026-12-16T20:51:09.000Z",
+   "remote": false,
+   "first_seen": "2026-12-17T16:56:38.619Z"
+  },
+  {
+   "key": "Truist:R0120900",
+   "company": "Truist",
+   "title": "AI & DATA Senior Manager - Platform Engineering Lead",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/AI---Data-Senior-Manager_R0120900",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Data & AI",
+   "posted": "2026-12-16T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T03:20:54.439Z"
+  },
+  {
+   "key": "Truist:R0122946",
+   "company": "Truist",
+   "title": "Software Engineer III",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Software-Engineer-III_R0122946",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Software Engineering",
+   "posted": "2026-12-16T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-17T16:56:38.619Z"
+  },
+  {
+   "key": "Vanguard:24327554",
+   "company": "Vanguard",
+   "title": "Product Manager, Senior Specialist",
+   "url": "https://www.vanguardjobs.com/job/24327554/product-manager-senior-specialist-malvern-pa/",
+   "location": "Charlotte, NC",
+   "role": "Product",
+   "posted": "2026-12-17T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-17T16:56:38.619Z"
+  },
   {
    "key": "Lowe's:JR-02677991",
    "company": "Lowe's",
@@ -132,17 +197,6 @@
    "location": "Charlotte, North Carolina, United States of America",
    "role": "Software Engineering",
    "posted": "2026-10-15T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-16T20:02:19.513Z"
-  },
-  {
-   "key": "Microsoft:1970393557055318",
-   "company": "Microsoft",
-   "title": "Senior Cloud Solution Architect- Cloud & AI",
-   "url": "https://apply.careers.microsoft.com/careers/job/1970393557055318",
-   "location": "United States, North Carolina, Charlotte",
-   "role": "Solutions & Forward-Deployed",
-   "posted": "2026-12-11T19:48:04.000Z",
    "remote": false,
    "first_seen": "2026-12-16T20:02:19.513Z"
   },
@@ -169,17 +223,6 @@
    "first_seen": "2026-12-16T20:02:19.513Z"
   },
   {
-   "key": "TIAA:F85B78335C509156121EB81A3A52E488",
-   "company": "TIAA",
-   "title": "Lead Network Data & AI Engineer",
-   "url": "https://careers.tiaa.org/lead-network-data-ai-engineer/job/F85B78335C509156121EB81A3A52E488",
-   "location": "Charlotte, NC",
-   "role": "Data & AI",
-   "posted": "2026-12-16T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-16T20:02:19.513Z"
-  },
-  {
    "key": "TIAA:22AE5C5EF773C292FADD73DF2E3221E7",
    "company": "TIAA",
    "title": "Lead Network Security Policy & Risk Engineer",
@@ -187,17 +230,6 @@
    "location": "Charlotte, NC",
    "role": "Security",
    "posted": "2026-12-11T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-16T20:02:19.513Z"
-  },
-  {
-   "key": "TIAA:E4B2F1F84D34863B18EB0FC7E1AFB1CA",
-   "company": "TIAA",
-   "title": "Senior Java Developer",
-   "url": "https://careers.tiaa.org/sl/senior-java-developer/job/E4B2F1F84D34863B18EB0FC7E1AFB1CA",
-   "location": "Charlotte, NC",
-   "role": "Software Engineering",
-   "posted": "2026-11-24T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-12-16T20:02:19.513Z"
   },
@@ -400,28 +432,6 @@
    "first_seen": "2026-12-15T08:00:24.013Z"
   },
   {
-   "key": "Microsoft:1970393556952699",
-   "company": "Microsoft",
-   "title": "Principal Data Scientist Lead",
-   "url": "https://apply.careers.microsoft.com/careers/job/1970393556952699",
-   "location": "United States, North Carolina, Charlotte",
-   "role": "Data & AI",
-   "posted": "2026-08-06T03:35:37.000Z",
-   "remote": false,
-   "first_seen": "2026-12-15T08:00:24.013Z"
-  },
-  {
-   "key": "Microsoft:1970393557132035",
-   "company": "Microsoft",
-   "title": "Senior Digital Cloud Solution Architect",
-   "url": "https://apply.careers.microsoft.com/careers/job/1970393557132035",
-   "location": "United States, North Carolina, Charlotte",
-   "role": "Solutions & Forward-Deployed",
-   "posted": "2026-12-14T17:27:54.000Z",
-   "remote": false,
-   "first_seen": "2026-12-15T08:00:24.013Z"
-  },
-  {
    "key": "Scout Motors:5326108007",
    "company": "Scout Motors",
    "title": "Senior Technical Product Manager, Order Management & Distribution",
@@ -508,17 +518,6 @@
    "posted": "2026-11-04T16:24:30.000Z",
    "remote": false,
    "first_seen": "2026-12-13T04:55:37.143Z"
-  },
-  {
-   "key": "Brighthouse Financial:1457946600",
-   "company": "Brighthouse Financial",
-   "title": "QMO Test Engineer",
-   "url": "https://jobs.brighthousefinancial.com/job/Charlotte-QMO-Test-Engineer-%28Charlotte%2C-NC-%28Hybrid%29-or-Remote%29-NC-28277/1457946600/",
-   "location": "Charlotte, NC, US, 28277",
-   "role": "Software Engineering",
-   "posted": "2026-12-11T00:00:00.000Z",
-   "remote": true,
-   "first_seen": "2026-12-12T03:45:39.474Z"
   },
   {
    "key": "Citi:/job/charlotte/data-science-lead-omni-channel-customer-service/287/104434844672",
@@ -631,17 +630,6 @@
    "first_seen": "2026-12-10T01:07:23.939Z"
   },
   {
-   "key": "Truist:R0122669",
-   "company": "Truist",
-   "title": "Sr. Data Transmission Infrastructure Engineer",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Raleigh-NC/Sr-Data-Transmission-Infrastructure-Engineer_R0122669",
-   "location": "Charlotte, North Carolina, USA",
-   "role": "Software Engineering",
-   "posted": "2026-12-09T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-10T01:07:23.939Z"
-  },
-  {
    "key": "Lowe's:JR-02701289",
    "company": "Lowe's",
    "title": "Lead Product Manager",
@@ -693,17 +681,6 @@
    "location": "Charlotte, North Carolina, USA",
    "role": "Security",
    "posted": "2026-12-09T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-08T03:20:54.439Z"
-  },
-  {
-   "key": "Vanguard:23852171",
-   "company": "Vanguard",
-   "title": "Technical Product Manager, Specialist",
-   "url": "https://www.vanguardjobs.com/job/23852171/technical-product-manager-specialist-malvern-pa/",
-   "location": "Charlotte, NC",
-   "role": "Product",
-   "posted": "2026-09-09T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-12-08T03:20:54.439Z"
   },
@@ -884,17 +861,6 @@
    "first_seen": "2026-12-08T02:38:00.778Z"
   },
   {
-   "key": "Truist:R0121289",
-   "company": "Truist",
-   "title": "Software Engineer--Java and AI Enablement",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Raleigh-NC/Software-Engineer--Java-and-AI-Enablement_R0121289",
-   "location": "Charlotte, North Carolina, USA",
-   "role": "Data & AI",
-   "posted": "2026-11-19T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-08T02:38:00.778Z"
-  },
-  {
    "key": "Truist:R0122225",
    "company": "Truist",
    "title": "Technology Governance Consultant- Information Security Management Assessment Officer",
@@ -925,28 +891,6 @@
    "role": "Data & AI",
    "posted": "2026-10-08T14:15:13-04:00",
    "remote": true,
-   "first_seen": "2026-12-08T02:16:34.392Z"
-  },
-  {
-   "key": "Lowe's:JR-02672870",
-   "company": "Lowe's",
-   "title": "Sales Tools & Technology Intern – Undergrad Internship – Summer 2027",
-   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Sales-Tools---Technology-Intern---Undergrad-Internship---Summer-2027_JR-02672870-1",
-   "location": "Mooresville, North Carolina, United States of America",
-   "role": "Tech Internships",
-   "posted": "2026-10-08T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-08T02:16:34.392Z"
-  },
-  {
-   "key": "Lowe's:JR-02672664",
-   "company": "Lowe's",
-   "title": "Services Technology & Enablement – Undergraduate Internship – Summer 2027",
-   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Services-Technology---Enablement---Undergraduate-Internship---Summer-2027_JR-02672664",
-   "location": "Mooresville, North Carolina, United States of America",
-   "role": "Tech Internships",
-   "posted": "2026-10-08T00:00:00.000Z",
-   "remote": false,
    "first_seen": "2026-12-08T02:16:34.392Z"
   },
   {
@@ -1535,25 +1479,25 @@
  ],
  "hidden": [
   {
-   "key": "Vanguard:23726832",
-   "company": "Vanguard",
-   "title": "Technology Leadership Program – Data Analyst - NC",
-   "url": "https://www.vanguardjobs.com/job/23726832/technology-leadership-program-data-analyst-nc-charlotte-nc/",
-   "location": "Charlotte, NC",
+   "key": "Truist:R0121289",
+   "company": "Truist",
+   "title": "Software Engineer--Java and AI Enablement",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Raleigh-NC/Software-Engineer--Java-and-AI-Enablement_R0121289",
+   "location": "Charlotte, North Carolina, USA",
    "role": "Data & AI",
-   "posted": "2026-08-28T00:00:00.000Z",
+   "posted": "2026-11-19T00:00:00.000Z",
    "remote": false,
    "hidden": "cap",
-   "first_seen": "2026-12-08T03:20:54.439Z"
+   "first_seen": "2026-12-08T02:38:00.778Z"
   },
   {
-   "key": "Vanguard:23726834",
+   "key": "Vanguard:23852171",
    "company": "Vanguard",
-   "title": "Technology Leadership Program –Data Science and AI (Scientist) - NC",
-   "url": "https://www.vanguardjobs.com/job/23726834/technology-leadership-program-data-science-and-ai-scientist-nc-charlotte-nc/",
+   "title": "Technical Product Manager, Specialist",
+   "url": "https://www.vanguardjobs.com/job/23852171/technical-product-manager-specialist-malvern-pa/",
    "location": "Charlotte, NC",
-   "role": "Data & AI",
-   "posted": "2026-08-27T00:00:00.000Z",
+   "role": "Product",
+   "posted": "2026-09-09T00:00:00.000Z",
    "remote": false,
    "hidden": "cap",
    "first_seen": "2026-12-08T03:20:54.439Z"
@@ -1569,18 +1513,6 @@
    "remote": false,
    "hidden": "cap",
    "first_seen": "2026-12-10T01:07:23.939Z"
-  },
-  {
-   "key": "Truist:R0120900",
-   "company": "Truist",
-   "title": "AI & DATA Senior Manager - Platform Engineering Lead",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/AI---Data-Senior-Manager_R0120900",
-   "location": "Charlotte, North Carolina, USA",
-   "role": "Data & AI",
-   "posted": "2026-10-20T00:00:00.000Z",
-   "remote": false,
-   "hidden": "cap",
-   "first_seen": "2026-12-08T03:20:54.439Z"
   },
   {
    "key": "Truist:R0120967",
@@ -1805,6 +1737,30 @@
    "url": "https://www.vanguardjobs.com/job/23726840/technology-leadership-program-risk-security-engineering-nc-charlotte-nc/",
    "location": "Charlotte, NC",
    "role": "Security",
+   "posted": "2026-08-27T00:00:00.000Z",
+   "remote": false,
+   "hidden": "cap",
+   "first_seen": "2026-12-08T03:20:54.439Z"
+  },
+  {
+   "key": "Vanguard:23726832",
+   "company": "Vanguard",
+   "title": "Technology Leadership Program – Data Analyst - NC",
+   "url": "https://www.vanguardjobs.com/job/23726832/technology-leadership-program-data-analyst-nc-charlotte-nc/",
+   "location": "Charlotte, NC",
+   "role": "Data & AI",
+   "posted": "2026-08-28T00:00:00.000Z",
+   "remote": false,
+   "hidden": "cap",
+   "first_seen": "2026-12-08T03:20:54.439Z"
+  },
+  {
+   "key": "Vanguard:23726834",
+   "company": "Vanguard",
+   "title": "Technology Leadership Program –Data Science and AI (Scientist) - NC",
+   "url": "https://www.vanguardjobs.com/job/23726834/technology-leadership-program-data-science-and-ai-scientist-nc-charlotte-nc/",
+   "location": "Charlotte, NC",
+   "role": "Data & AI",
    "posted": "2026-08-27T00:00:00.000Z",
    "remote": false,
    "hidden": "cap",

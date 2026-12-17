@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-16T20:02:00.674Z",
+ "generated": "2026-12-17T16:56:11.352Z",
  "algorithm": "jobs-1",
  "companies": [
   {
    "company": "AvidXchange",
    "ecosystem": false,
    "status": "board",
-   "open": 21,
+   "open": 22,
    "ats": "greenhouse",
    "board_url": "https://job-boards.greenhouse.io/avidxchangeinc"
   },
@@ -50,7 +50,7 @@
    "company": "LeanTaaS",
    "ecosystem": false,
    "status": "board",
-   "open": 4,
+   "open": 5,
    "ats": "lever",
    "board_url": "https://jobs.lever.co/leantaas"
   },
@@ -266,7 +266,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-10T01:07:14.703Z",
+    "checked": "2026-12-17T16:56:29.896Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -432,7 +432,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-10T01:07:20.387Z",
+    "checked": "2026-12-17T16:56:34.619Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -1188,7 +1188,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-10T01:07:17.555Z",
+    "checked": "2026-12-17T16:56:32.355Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -1212,6 +1212,45 @@
   }
  ],
  "jobs": [
+  {
+   "key": "greenhouse:5323842007",
+   "company": "AvidXchange",
+   "title": "Customer Care Representative I",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5323842007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Customer",
+   "type": "",
+   "posted": "2026-12-17T16:23:25.000Z",
+   "first_seen": "2026-12-17T16:56:11.352Z"
+  },
+  {
+   "key": "greenhouse:5323844007",
+   "company": "AvidXchange",
+   "title": "Customer Community Manager I",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5323844007",
+   "location": "Remote · Virtual",
+   "charlotte": false,
+   "remote": true,
+   "team": "Customer",
+   "type": "",
+   "posted": "2026-12-16T20:23:06.000Z",
+   "first_seen": "2026-12-17T16:56:11.352Z"
+  },
+  {
+   "key": "lever:ef00add3-e35b-471c-8ded-afe5ba92a8d0",
+   "company": "LeanTaaS",
+   "title": "Senior Billing Accountant",
+   "url": "https://jobs.lever.co/leantaas/ef00add3-e35b-471c-8ded-afe5ba92a8d0",
+   "location": "Remote",
+   "charlotte": false,
+   "remote": true,
+   "team": "Operations",
+   "type": "Full-time",
+   "posted": "2026-12-15T21:24:26.116Z",
+   "first_seen": "2026-12-17T16:56:11.352Z"
+  },
   {
    "key": "greenhouse:5306403007",
    "company": "AvidXchange",
@@ -1863,19 +1902,6 @@
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
-   "key": "greenhouse:5264558007",
-   "company": "AvidXchange",
-   "title": "Senior Software Engineer",
-   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5264558007",
-   "location": "Remote · Charlotte, North Carolina, United States; Virtual",
-   "charlotte": true,
-   "remote": true,
-   "team": "Engineering",
-   "type": "",
-   "posted": "2026-11-17T15:37:21.000Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
    "key": "greenhouse:5263407007",
    "company": "AvidXchange",
    "title": "Supplier Retention Representative",
@@ -1937,7 +1963,7 @@
    "remote": false,
    "team": "Customer",
    "type": "Part-time",
-   "posted": "2026-12-03T14:55:04.817Z",
+   "posted": "2026-12-16T21:25:13.036Z",
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
@@ -2447,6 +2473,25 @@
    "Subsalt": 1,
    "Craftwork": 3,
    "LeanTaaS": 4,
+   "PairPEO": 1,
+   "Botsplash": 5,
+   "CLT Startup House": 1,
+   "FastBreak.ai": 1,
+   "Laundry2U/Laundrolabs": 1,
+   "Skiptown": 2,
+   "Aiwyn": 3,
+   "Field Materials": 6,
+   "Siftwell Analytics": 1
+  },
+  "2026-12-17": {
+   "AvidXchange": 22,
+   "LeanTaaS": 5,
+   "Tradier": 2,
+   "Pet Screening": 1,
+   "Lucid Bots": 1,
+   "Monetary": 14,
+   "Subsalt": 1,
+   "Craftwork": 3,
    "PairPEO": 1,
    "Botsplash": 5,
    "CLT Startup House": 1,
