@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T19:56:30.583Z",
+ "generated": "2026-12-17T16:39:08.556Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "scene": "Charlotte startup scene",
@@ -74,6 +74,63 @@
  },
  "articles": [
   {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "AvidXchange Announces New Integration with Cox Automotive’s Dealertrack, Benefiting Dealer Customers",
+   "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQWDNTSlFSXzZjRGowVzFSUFdlc3FhQmJ3am5wVXlqdUFtcVcxM01EQjBGUjl5Yi1TbElTX0lyUUJNNHRCYThUaTBUbDNucVlVV004TjlBUFRiV2ZXeW5pWWFYTEZGQ2JWTEo4dGMwajhwbWc2eHl6UWZOdXZvaVkwQXY2Nk5JTV9fY012SXhuX0oxNGNPMGgyQVlFWE1OZmk0NmZSdWxGRUlHNk9FNFdfS1hZSTU4bUoyRmxJSFJQWndoZUg0VUxKb1dDVFRMQWNoTGktQV9WN0xvQ1N1aUxxVmpIVjAzeEpsZ2hBN2RKVDJZNEpPV0cxMHVqU19MQQ",
+   "source": "StreetInsider",
+   "source_url": "https://www.streetinsider.com",
+   "published": "2026-12-17T15:30:45.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "brand-spelling",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-17T16:39:08.556Z"
+  },
+  {
+   "company": "Frontier Growth",
+   "companies": [
+    "Frontier Growth"
+   ],
+   "title": "Healthcare & Life Sciences Private Equity Deal Tracker: Frontier Growth Invests In Nymbl Systems",
+   "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxPOFZSUTdLcHE2X3lCU1BRdDBHa28zNUhKTFVnem5mdlNIT0FrMzlxbFVrUnh6T2g5UWVCRzUxRG40Q3hZdnFTcG9wdG5GM1AyWGFNSG1vQ0dsTGJjM2JtQlZab1lVeHFIa2Z2ZUI5YS1MVTRQdGxreUYwS1dSc01lM1F0UWNQb0VHRWttaExiTVhHc0pBVzJ0eE14eTlJWWRyQ0VCOWxTai1CZk1ON1BGTkxoUGQtaHJxSnpwTGZydlFmVExLQXBGdWVQT0FfZDFDa3VoazFXMGZNSl9XRk1IUTZzckhjaWN6SElKMVZVVFFqV3lYME5TUElKcmxnOEM2UWJvWUI3YmluaWlmdlVMMw",
+   "source": "Legal 500",
+   "source_url": "https://www.legal500.com",
+   "published": "2026-12-16T01:25:35.000Z",
+   "score": 100,
+   "why": [
+    "name:53%",
+    "context-search",
+    "local-search",
+    "keyword:invests+equity"
+   ],
+   "first_seen": "2026-12-17T16:39:08.556Z"
+  },
+  {
+   "company": "Sevii",
+   "companies": [
+    "Sevii"
+   ],
+   "title": "Sevii Autonomous Cyber Defense on Bedrock: Claims Checked",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQOWxnc3djVXZ3NXo2bm1jTkxzdDRDdUNoSGFZTWFHVkU2Vno2WTdNQmVqc2tZeVN4UV9ocXVoNW5HOFdSLWR6aUZhajhHWDRCRjZERWI0dWZpSjBrejJtVk5hbVBlbmJldTVTNFlSX2lzNFhvUjQ5Z3NKejlYZnFEZEZxN3lCUEFuM1A1THhvZUk5V3VpQkRybnFEa3JBT1FfMnJTcHdYMFEyX1FENW5HVHZXdEkwcGo4cGNJMkMzbENmQWpuWnJMenBoY1Nmdmx2UjQ3LUVveW1JRHNtaU5kV2FmemdTWkd0",
+   "source": "explainx.ai",
+   "source_url": "https://explainx.ai",
+   "published": "2026-12-16T00:00:00.000Z",
+   "score": 92,
+   "why": [
+    "name:40%",
+    "context-search",
+    "about:autonomous+defense",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-17T16:39:08.556Z"
+  },
+  {
    "company": "Polymer",
    "companies": [
     "Polymer"
@@ -128,6 +185,24 @@
     "keyword:parking"
    ],
    "first_seen": "2026-12-15T07:43:25.044Z"
+  },
+  {
+   "company": "NC IDEA",
+   "companies": [
+    "NC IDEA"
+   ],
+   "title": "Conover robotics startup Kathedra awarded $50,000 NC IDEA grant",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQVW42ankwd3k1MVJXa2VrRUlqOWxJYjFWTFlOOTZLMjVtMXVMWTY4OWx1SVVMTk11N3NjMy00aDk1bWVCZVZFekFCaXVjWEl2T21YU1k3dngyelM4V01kZC15OFNBbHhlS1lwN1NGWVVUNDFEeFphM0ZIc2FJaFdXT0xranBncUhtTlVfRy1xTzVONDNrQ1FCT1I3TQ",
+   "source": "Hickory Daily Record",
+   "source_url": "https://hickoryrecord.com",
+   "published": "2026-12-14T01:14:50.000Z",
+   "score": 59,
+   "why": [
+    "name:100%",
+    "keyword:grant",
+    "not-charlotte"
+   ],
+   "first_seen": "2026-12-05T18:48:08.855Z"
   },
   {
    "company": "Path",
@@ -541,25 +616,6 @@
   {
    "company": "NC IDEA",
    "companies": [
-    "NC IDEA"
-   ],
-   "title": "Conover robotics startup Kathedra awarded $50,000 NC IDEA grant",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQVW42ankwd3k1MVJXa2VrRUlqOWxJYjFWTFlOOTZLMjVtMXVMWTY4OWx1SVVMTk11N3NjMy00aDk1bWVCZVZFekFCaXVjWEl2T21YU1k3dngyelM4V01kZC15OFNBbHhlS1lwN1NGWVVUNDFEeFphM0ZIc2FJaFdXT0xranBncUhtTlVfRy1xTzVONDNrQ1FCT1I3TQ",
-   "source": "Hickory Daily Record",
-   "source_url": "https://hickoryrecord.com",
-   "published": "2026-12-05T17:45:00.000Z",
-   "score": 59,
-   "why": [
-    "name:100%",
-    "context-search",
-    "keyword:grant",
-    "not-charlotte"
-   ],
-   "first_seen": "2026-12-05T18:48:08.855Z"
-  },
-  {
-   "company": "NC IDEA",
-   "companies": [
     "NC IDEA",
     "Charlotte startup scene"
    ],
@@ -690,9 +746,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
     "keyword:payments",
     "brand-spelling",
     "maybe-other-name"
@@ -749,6 +802,7 @@
     "name:100%",
     "domain-search",
     "context-search",
+    "local-search",
     "keyword:franchise",
     "headline-subject"
    ],
@@ -1080,8 +1134,6 @@
    "score": 100,
    "why": [
     "name:68%",
-    "custom-search",
-    "context-search",
     "keyword:embedded finance+interlace+banks",
     "headline-subject"
    ],
@@ -1176,7 +1228,7 @@
    "published": "2026-11-19T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:63%",
+    "name:68%",
     "custom-search",
     "context-search",
     "local-search",
@@ -1440,9 +1492,9 @@
    "source": "Physics World",
    "source_url": "https://physicsworld.com",
    "published": "2026-11-14T04:11:48.000Z",
-   "score": 59,
+   "score": 58,
    "why": [
-    "name:3%",
+    "name:1%",
     "context-search",
     "headline-subject"
    ],
@@ -1510,18 +1562,19 @@
     "Passport"
    ],
    "title": "Passport Named Legacy Modernization Platform of the Year in 2026 GovTech Breakthrough Awards",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPckNRNWRtVkhqOEY0dkw4eFF6ZnluSDRvR1JKUF9UbTYtSE1LSEZtU0ZMdGxOQnluUEhDMXc1SVRBR3JadXNoWkR1Y0QyLUx2TlpHZ2RyWDhac1p3S0RnWWdzU2tMQ2lwZUl1Y2dTVHNQMS16Q1RwcGRrZGQtVFU4RzdiZnFDSGJobUVGS3RkeHdaSnlTZ21Fc01hbmdXY3pwOVUyYzlBZzA",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE13bGxMMXJvYUk2Nlg3NENnNzZXQ0Z6NWJmVDlfU1FzWmxGOGxxSTc3MHFfbGZJU3FwN2hfOW5oNHZNMUd0RFJPTlJkNnJ1QUNrQThYeWZzQks",
+   "source": "Webull",
+   "source_url": "https://www.webull.com",
    "published": "2026-11-12T08:00:00.000Z",
    "score": 100,
    "why": [
     "name:2%",
-    "domain-search",
+    "context-search",
+    "local-search",
     "keyword:govtech",
     "headline-subject"
    ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
+   "first_seen": "2026-12-17T16:39:08.556Z"
   },
   {
    "company": "Dualboot Partners",
@@ -1877,9 +1930,9 @@
    "source": "ExecutiveBiz",
    "source_url": "https://www.executivebiz.com",
    "published": "2026-10-29T07:00:00.000Z",
-   "score": 67,
+   "score": 69,
    "why": [
-    "name:34%",
+    "name:40%",
     "context-search",
     "about:autonomous+defense",
     "maybe-other-name"
@@ -2041,9 +2094,11 @@
    "source": "TicketNews",
    "source_url": "https://www.ticketnews.com",
    "published": "2026-10-21T07:00:00.000Z",
-   "score": 79,
+   "score": 100,
    "why": [
     "name:53%",
+    "context-search",
+    "local-search",
     "keyword:investment from"
    ],
    "first_seen": "2026-12-07T23:51:34.389Z",
@@ -2135,9 +2190,9 @@
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com",
    "published": "2026-10-20T07:00:00.000Z",
-   "score": 80,
+   "score": 82,
    "why": [
-    "name:34%",
+    "name:40%",
     "keyword:cybersecurity",
     "headline-subject"
    ],
@@ -2443,7 +2498,7 @@
    "published": "2026-10-06T07:00:00.000Z",
    "score": 87,
    "why": [
-    "name:6%",
+    "name:7%",
     "context-search",
     "keyword:fleet"
    ],
@@ -2462,9 +2517,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
     "keyword:sports",
     "headline-subject"
    ],
@@ -2500,7 +2552,7 @@
    "published": "2026-10-06T07:00:00.000Z",
    "score": 95,
    "why": [
-    "name:6%",
+    "name:7%",
     "context-search",
     "keyword:maintenance",
     "headline-subject"
@@ -2553,10 +2605,11 @@
    "source": "Charlotte Observer",
    "source_url": "https://www.charlotteobserver.com",
    "published": "2026-10-01T07:00:00.000Z",
-   "score": 64,
+   "score": 84,
    "why": [
     "name:10%",
     "context-search",
+    "local-search",
     "local-publisher"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2907,20 +2960,17 @@
     "Rabbu"
    ],
    "title": "Rabbu and SMF Cost Segregation Advisors Announce Exclusive Partnership for Short-Term Rental Investors",
-   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOSW4yeW92Vzh6RkEwdWRRMEJ5WGtYZ1M0XzBSd3JMajBtY29qaFhlTnMwSHJ2aEtLMkNUNnZFdlp6dEEzVEFxSERaTTZDRllOWUdWS3JTYUUwZk5STXhSQ0piVV9PU3poOGZ3d0daT3VWZ1VOWFdfdENpNlF5bHNMYkFzbFU4X0xOQVNyajVUXy1vT1ZJQWpOVzAtcENKdXcwa3VvNzV0QTE2VTc2bE50MGFxY2NXalMtVGlQT0VocEdKbUEzb05meXZrNHdNelE0M3ZsTFVqSk5xdng2aWgtUk1Vcw",
-   "source": "EIN Presswire",
-   "source_url": "https://www.einpresswire.com",
-   "published": "2026-09-22T07:00:00.000Z",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPYUNnR2U3c294LVVjbWMwMXp0MDVITkhEMDRfRW0zMmZQZWtHRHpJcE5mRE5MWU1rZ1pvd0lVRUR3eDNTV2FmOVh0bVQ3dDY5N3AwQ0QxdWNvaGZjeVg4cFRMQS1ScE92bmFCYTlCdjZaSDRRdGl2d0p2aFRjdWRDcFZ4WE1GVUx3ZXVCbmRRRk8wdm1fRmpHYUkyTkJCUmxSellicmxuVzVIQnhBVzF6MDlSTVpxdmM",
+   "source": "The National Law Review",
+   "source_url": "https://natlawreview.com",
+   "published": "2026-09-22T14:31:12.000Z",
    "score": 100,
    "why": [
     "name:63%",
-    "domain-search",
-    "context-search",
-    "local-search",
     "keyword:short-term rental+rental investors+short term",
     "headline-subject"
    ],
-   "first_seen": "2026-12-14T00:22:57.500Z"
+   "first_seen": "2026-12-17T16:39:08.556Z"
   },
   {
    "company": "Finzly",
@@ -3065,7 +3115,7 @@
    "published": "2026-09-15T07:00:00.000Z",
    "score": 92,
    "why": [
-    "name:6%",
+    "name:7%",
     "context-search",
     "local-search",
     "keyword:fleet",
@@ -3086,7 +3136,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
     "keyword:baby gear+good buy gear"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z",
@@ -3135,9 +3184,9 @@
     "Subsalt"
    ],
    "title": "Subsalt Launches Secure Runtime for Broader Health Data Analysis Following Datavant Privacy Evaluation",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNcXM2b254QzdJcVNUUldqZFgzaFRJcFZCYUlBS0d2MmU0N3ZPN01xWVUwRm81ZDV6NWQ2TWtoVkZVWFhZaC05aldXcWV2aFVXQ1l6WUktOWYybXhXMDhydjNjTUlXUzFmZVlLcVFzTXo1TEp0a1p5RGdWTTJDQlBZam82OFNrTmxDNGFKU3ZTZW9VRjNva1duUUNIT3NGZ2s5d1E",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com",
+   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNTGpaZTN2ZHRhLTRsOWFnS3hjd19DcXlTb0xfNzJ2ZER3R21WRW03V0NkcnlYa1R2SWdsNnV6SVlUZzZMZHdSZlQ0Rmg4RnZ2N3RkYk9DeWhmZFNnd1RDeTlhS2hHUUVxUHRWa3hKR0hWaUlNbTRQY29UVDl4MDRoZDRBYUtpdWJndHljSVEzLW5fRVVFYXBKdW1MNGlXbUQzN3IwMGRFcjBBMGQyTm5CVi1ITzRNSXlBcDV3aklVbUtudV9senJCLXcxQ2JJVUR3YTgxOThid1h0TjZzZHJISnBwbU9kNFR2LTRndllOcw",
+   "source": "PR Newswire",
+   "source_url": "https://www.prnewswire.com",
    "published": "2026-09-14T07:00:00.000Z",
    "score": 100,
    "why": [
@@ -3145,7 +3194,7 @@
     "keyword:privacy+secure",
     "headline-subject"
    ],
-   "first_seen": "2026-12-15T07:43:25.044Z"
+   "first_seen": "2026-12-17T16:39:08.556Z"
   },
   {
    "company": "GrepBeat",
@@ -3597,9 +3646,9 @@
    "source": "SecurityWeek",
    "source_url": "https://www.securityweek.com",
    "published": "2026-09-01T07:00:00.000Z",
-   "score": 80,
+   "score": 82,
    "why": [
-    "name:34%",
+    "name:40%",
     "keyword:autonomous defense",
     "headline-subject"
    ],
@@ -3692,9 +3741,11 @@
    "source": "Bisnow",
    "source_url": "https://www.bisnow.com",
    "published": "2026-08-31T07:00:00.000Z",
-   "score": 96,
+   "score": 100,
    "why": [
     "name:100%",
+    "context-search",
+    "local-search",
     "charlotte-in-title",
     "headline-subject"
    ],
@@ -3824,7 +3875,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
     "local-search",
     "keyword:payments",
     "headline-subject"
@@ -4130,11 +4180,10 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-07-30T07:00:00.000Z",
-   "score": 100,
+   "score": 89,
    "why": [
     "name:10%",
     "context-search",
-    "local-search",
     "keyword:innovation district"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -4418,9 +4467,9 @@
    "source": "GrepBeat",
    "source_url": "https://grepbeat.com",
    "published": "2026-07-21T07:00:00.000Z",
-   "score": 82,
+   "score": 80,
    "why": [
-    "name:20%",
+    "name:13%",
     "about:menopause care",
     "charlotte-in-title",
     "local-publisher"
@@ -5170,8 +5219,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
     "local-search",
     "keyword:payments+fintech",
     "brand-spelling"
@@ -5418,9 +5465,10 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-05-11T07:00:00.000Z",
-   "score": 72,
+   "score": 97,
    "why": [
     "name:10%",
+    "context-search",
     "keyword:wake forest+forest university"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -5681,9 +5729,9 @@
    "source": "Big Rigs",
    "source_url": "https://bigrigs.com.au",
    "published": "2026-04-24T07:00:00.000Z",
-   "score": 59,
+   "score": 58,
    "why": [
-    "name:3%",
+    "name:1%",
     "context-search",
     "headline-subject"
    ],
@@ -5753,10 +5801,9 @@
    "source": "GrepBeat",
    "source_url": "https://grepbeat.com",
    "published": "2026-04-14T07:00:00.000Z",
-   "score": 90,
+   "score": 70,
    "why": [
     "name:100%",
-    "local-search",
     "local-publisher"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -5942,10 +5989,9 @@
    "source": "citybiz",
    "source_url": "https://www.citybiz.co",
    "published": "2026-03-31T07:00:00.000Z",
-   "score": 80,
+   "score": 60,
    "why": [
-    "name:100%",
-    "local-search"
+    "name:100%"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
@@ -6174,7 +6220,7 @@
    "published": "2026-03-20T07:00:00.000Z",
    "score": 87,
    "why": [
-    "name:6%",
+    "name:7%",
     "context-search",
     "keyword:accel-kkr"
    ],
@@ -6192,7 +6238,7 @@
    "published": "2026-03-18T07:00:00.000Z",
    "score": 87,
    "why": [
-    "name:6%",
+    "name:7%",
     "context-search",
     "keyword:accel-kkr"
    ],
@@ -6452,7 +6498,7 @@
    "published": "2026-03-03T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:6%",
+    "name:7%",
     "domain-search",
     "context-search",
     "keyword:accel-kkr",
@@ -6899,6 +6945,24 @@
    "first_seen": "2026-12-07T23:51:34.389Z"
   },
   {
+   "company": "The Hurt Hub@Davidson",
+   "companies": [
+    "The Hurt Hub@Davidson"
+   ],
+   "title": "Hurt Hub has new director",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE50YTg0VXBKa3cxUXZNakdzQ3JMRWt0VzhMZ05uVUpMMmlHTW94VXRSbXpMUHVoaVFQZkJidnRfaU4tdlQwbFNrcHU0ME9sYWdaV09nZUc1UmFzT2RJbnpYZUItUU5yWGJP",
+   "source": "Cornelius Today",
+   "source_url": "https://www.corneliustoday.com",
+   "published": "2026-01-02T12:05:49.000Z",
+   "score": 93,
+   "why": [
+    "name:100%",
+    "context-search",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-17T16:39:08.556Z"
+  },
+  {
    "company": "GrepBeat",
    "companies": [
     "GrepBeat"
@@ -6975,24 +7039,6 @@
     "local-search"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
-  },
-  {
-   "company": "AvidXchange",
-   "companies": [
-    "AvidXchange"
-   ],
-   "title": "Foundry Commercial Selected for Retail Leasing at AvidXchange Music Factory",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNamlwSGhvb1RVWi1wc0tGU0Zib01kb3l2WURzbkE0eldvdjBucnl4MHRyR01WSld6NklUV3ZQQWtQbHB4N1ZhVDFoeGQ0RmExcTRhdmZMdzZadDhyRWJ4VHhOZ19PNnB2RXZYRXUzV0VmVDFYdEN5RnoyU3E0dGVWSnZwcUk0NmppckduRFBGRTBHX3R5ZTFidjFiX1NJSnAzTTZYcHlfZXdsWUhNc1FycWRiVGE",
-   "source": "Mecklenburg Times",
-   "source_url": "https://mecktimes.com",
-   "published": "2025-12-17T08:00:00.000Z",
-   "score": 65,
-   "why": [
-    "name:100%",
-    "brand-spelling",
-    "maybe-other-name"
-   ],
-   "first_seen": "2026-12-08T21:57:29.979Z"
   }
  ]
 }
