@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-17T16:56:11.352Z",
+ "generated": "2026-12-18T16:29:42.354Z",
  "algorithm": "jobs-1",
  "companies": [
   {
    "company": "AvidXchange",
    "ecosystem": false,
    "status": "board",
-   "open": 22,
+   "open": 20,
    "ats": "greenhouse",
    "board_url": "https://job-boards.greenhouse.io/avidxchangeinc"
   },
@@ -14,7 +14,7 @@
    "company": "Monetary",
    "ecosystem": false,
    "status": "board",
-   "open": 14,
+   "open": 15,
    "ats": "greenhouse",
    "board_url": "https://job-boards.greenhouse.io/monetary"
   },
@@ -69,14 +69,6 @@
    "open": 3,
    "ats": "yc",
    "board_url": "https://www.ycombinator.com/companies/craftwork/jobs"
-  },
-  {
-   "company": "Skiptown",
-   "ecosystem": false,
-   "status": "board",
-   "open": 2,
-   "ats": "breezy",
-   "board_url": "https://skipper.breezy.hr"
   },
   {
    "company": "Tradier",
@@ -154,10 +146,11 @@
   {
    "company": "Pet Screening",
    "ecosystem": false,
-   "status": "board",
+   "status": "error",
    "open": 1,
    "ats": "rippling",
-   "board_url": "https://ats.rippling.com/pet-screening-job-board/jobs"
+   "board_url": "https://ats.rippling.com/pet-screening-job-board/jobs",
+   "error": "HTTP 403"
   },
   {
    "company": "Siftwell Analytics",
@@ -166,6 +159,14 @@
    "open": 1,
    "ats": "ashby",
    "board_url": "https://jobs.ashbyhq.com/siftwell-analytics"
+  },
+  {
+   "company": "Skiptown",
+   "ecosystem": false,
+   "status": "board",
+   "open": 1,
+   "ats": "breezy",
+   "board_url": "https://skipper.breezy.hr"
   },
   {
    "company": "Subsalt",
@@ -779,11 +780,12 @@
   {
    "company": "Petfolk",
    "ecosystem": false,
-   "status": "board",
+   "status": "error",
    "open": 0,
    "local_only": true,
    "ats": "rippling",
-   "board_url": "https://ats.rippling.com/petfolk/jobs"
+   "board_url": "https://ats.rippling.com/petfolk/jobs",
+   "error": "HTTP 403"
   },
   {
    "company": "Phoozy",
@@ -1213,6 +1215,19 @@
  ],
  "jobs": [
   {
+   "key": "greenhouse:4740542005",
+   "company": "Monetary",
+   "title": "Senior Product Manager",
+   "url": "https://job-boards.greenhouse.io/monetary/jobs/4740542005",
+   "location": "Charlotte NC",
+   "charlotte": true,
+   "remote": false,
+   "team": "Product & Design",
+   "type": "",
+   "posted": "2026-10-05T18:38:55.000Z",
+   "first_seen": "2026-12-18T16:29:42.354Z"
+  },
+  {
    "key": "greenhouse:5323842007",
    "company": "AvidXchange",
    "title": "Customer Care Representative I",
@@ -1366,19 +1381,6 @@
    "team": "Sales",
    "type": "",
    "posted": "2026-12-07T16:34:38.000Z",
-   "first_seen": "2026-12-08T00:02:22.326Z"
-  },
-  {
-   "key": "greenhouse:5315978007",
-   "company": "AvidXchange",
-   "title": "Product Support Specialist I",
-   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5315978007",
-   "location": "Remote · Virtual",
-   "charlotte": false,
-   "remote": true,
-   "team": "Customer",
-   "type": "",
-   "posted": "2026-12-07T17:28:47.000Z",
    "first_seen": "2026-12-08T00:02:22.326Z"
   },
   {
@@ -1549,19 +1551,6 @@
    "type": "",
    "posted": "2026-12-03T15:17:23.000Z",
    "first_seen": "2026-12-04T19:26:57.716Z"
-  },
-  {
-   "key": "greenhouse:5234647007",
-   "company": "AvidXchange",
-   "title": "Principal Data Engineer",
-   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5234647007",
-   "location": "Remote · Charlotte, North Carolina, United States; Virtual",
-   "charlotte": true,
-   "remote": true,
-   "team": "Engineering",
-   "type": "",
-   "posted": "2026-09-23T15:56:04.000Z",
-   "first_seen": "2026-12-03T12:53:06.571Z"
   },
   {
    "key": "lever:33320ca0-9742-41fc-a86e-78f7f2785534",
@@ -1938,19 +1927,6 @@
    "team": "Sales",
    "type": "Contract",
    "posted": "2026-12-15T00:00:00.007Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
-   "key": "breezy:14ed4f4d9dbe",
-   "company": "Skiptown",
-   "title": "Field Marketing Manager",
-   "url": "https://skipper.breezy.hr/p/14ed4f4d9dbe-field-marketing-manager",
-   "location": "Remote · Charlotte (South End & Pineville), NC",
-   "charlotte": true,
-   "remote": true,
-   "team": "Marketing",
-   "type": "Contract",
-   "posted": "2026-11-05T20:33:49.020Z",
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
@@ -2498,6 +2474,25 @@
    "FastBreak.ai": 1,
    "Laundry2U/Laundrolabs": 1,
    "Skiptown": 2,
+   "Aiwyn": 3,
+   "Field Materials": 6,
+   "Siftwell Analytics": 1
+  },
+  "2026-12-18": {
+   "Monetary": 15,
+   "AvidXchange": 20,
+   "LeanTaaS": 5,
+   "Tradier": 2,
+   "Pet Screening": 1,
+   "Lucid Bots": 1,
+   "Subsalt": 1,
+   "Craftwork": 3,
+   "PairPEO": 1,
+   "Botsplash": 5,
+   "CLT Startup House": 1,
+   "FastBreak.ai": 1,
+   "Laundry2U/Laundrolabs": 1,
+   "Skiptown": 1,
    "Aiwyn": 3,
    "Field Materials": 6,
    "Siftwell Analytics": 1
