@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-17T16:39:08.556Z",
+ "generated": "2026-12-18T16:18:11.934Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "scene": "Charlotte startup scene",
  "featured": {
   "startups": [
    "https://www.thecharlotteledger.com/p/a-charlotte-startup-is-calling-the-plays-in-global-sports-be6e",
-   "https://news.google.com/rss/articles/CBMiowFBVV95cUxNSDRPdUhXQVpwUzJ3aXN6T0x1SmMxMHN3Mkc5elJLWk5uNkJHOW9scS1sTXNLSC0yTDd4X05tSG9xY25IZDdac3NOZ3ZtLXFKeEU2dVdpMnE1V1Q3LXh2U3oxVHlGM1JsaGpzWnduQUVZMFR4am5XUkFfWlczLXBuYktZNmZYSDl0RFFzZTRoNVNnRFBPVFBVZUdiUTJCVGxBSEVv"
+   "https://news.google.com/rss/articles/CBMiogFBVV95cUxNN2ZJOFE0MFZDeTVsWG1Ld1RZaWpUNFZxaUJfalFvSUJsZ2FRblQ5cVJ2eTl6S2Fnd3E2OTRwWVFsWlNkbTZHX3JDZEFHTkljbDhCQkVuRnYyX245RG02aEgyUmpuVURDLWQzR09RdnRySDFTTndrbEJMc3hPNUt6NWFsNkxKbExyb2dVY2VwRnQxeVFERzF6YzQtY1hsbnpjZVE"
   ],
   "ecosystem": [
    "https://grepbeat.com/2026/09/29/innovate-charlotte-launchclt-join-forces-to-strengthen-charlotte-ecosystem",
@@ -53,7 +53,7 @@
     ],
     "kind": "profile",
     "from": "2026-12-14T00:22:57.500Z",
-    "to": null
+    "to": "2026-12-18T16:18:11.934Z"
    },
    {
     "view": "ecosystem",
@@ -69,28 +69,78 @@
     "kind": "news",
     "from": "2026-12-14T04:25:15.506Z",
     "to": null
+   },
+   {
+    "view": "startups",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNN2ZJOFE0MFZDeTVsWG1Ld1RZaWpUNFZxaUJfalFvSUJsZ2FRblQ5cVJ2eTl6S2Fnd3E2OTRwWVFsWlNkbTZHX3JDZEFHTkljbDhCQkVuRnYyX245RG02aEgyUmpuVURDLWQzR09RdnRySDFTTndrbEJMc3hPNUt6NWFsNkxKbExyb2dVY2VwRnQxeVFERzF6YzQtY1hsbnpjZVE",
+    "title": "LeanTaaS expands iQueue into ambient intelligence with Lo...",
+    "source": "London School of Business and Research (LSBR)",
+    "source_url": "https://www.lsbr.uk",
+    "published": "2026-12-18T00:08:41.000Z",
+    "companies": [
+     "LeanTaaS"
+    ],
+    "kind": "milestone",
+    "from": "2026-12-18T16:18:11.934Z",
+    "to": null
    }
   ]
  },
  "articles": [
+  {
+   "company": "LeanTaaS",
+   "companies": [
+    "LeanTaaS"
+   ],
+   "title": "LeanTaaS expands iQueue into ambient intelligence with Lo...",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNN2ZJOFE0MFZDeTVsWG1Ld1RZaWpUNFZxaUJfalFvSUJsZ2FRblQ5cVJ2eTl6S2Fnd3E2OTRwWVFsWlNkbTZHX3JDZEFHTkljbDhCQkVuRnYyX245RG02aEgyUmpuVURDLWQzR09RdnRySDFTTndrbEJMc3hPNUt6NWFsNkxKbExyb2dVY2VwRnQxeVFERzF6YzQtY1hsbnpjZVE",
+   "source": "London School of Business and Research (LSBR)",
+   "source_url": "https://www.lsbr.uk",
+   "published": "2026-12-18T00:08:41.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "keyword:iqueue",
+    "brand-spelling",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-18T16:18:11.934Z"
+  },
   {
    "company": "AvidXchange",
    "companies": [
     "AvidXchange"
    ],
    "title": "AvidXchange Announces New Integration with Cox Automotive’s Dealertrack, Benefiting Dealer Customers",
-   "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQWDNTSlFSXzZjRGowVzFSUFdlc3FhQmJ3am5wVXlqdUFtcVcxM01EQjBGUjl5Yi1TbElTX0lyUUJNNHRCYThUaTBUbDNucVlVV004TjlBUFRiV2ZXeW5pWWFYTEZGQ2JWTEo4dGMwajhwbWc2eHl6UWZOdXZvaVkwQXY2Nk5JTV9fY012SXhuX0oxNGNPMGgyQVlFWE1OZmk0NmZSdWxGRUlHNk9FNFdfS1hZSTU4bUoyRmxJSFJQWndoZUg0VUxKb1dDVFRMQWNoTGktQV9WN0xvQ1N1aUxxVmpIVjAzeEpsZ2hBN2RKVDJZNEpPV0cxMHVqU19MQQ",
-   "source": "StreetInsider",
-   "source_url": "https://www.streetinsider.com",
-   "published": "2026-12-17T15:30:45.000Z",
+   "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNOGpzY1dlRkY4cVNsQkVTZld1VzBjN2VmNWZmUkp4VjRYZHFaYXN6NGVtN1hfV2VXQUJzWVRqQi03ZjcxUUVMOFpjeWtaSG1uWGs0Z0NvWHViWFd1N21kYWxzX2hRQllIZDNSRWJHTEd2UWY0M1I0b1hSSTV5N05KZk5fWE5LQzhVZGt3cTJiaTM0ZlJEeG1TdWxvMjFpQ0dpeTBxMkF2eUwyeFRDLU9MaDdYX0hHdTZaWFdaRFhId0dQb1l4cW1YYmdkamx5anlxbnBndmRNRDlYbW5XLWItZGZydFZXdUY2QXhISU1YLXd0RWpsOWdBNGhWTkx5dWg0Z0E",
+   "source": "The Manila Times",
+   "source_url": "https://www.manilatimes.net",
+   "published": "2026-12-17T15:37:36.000Z",
    "score": 100,
    "why": [
     "name:100%",
-    "domain-search",
+    "local-search",
     "brand-spelling",
     "headline-subject"
    ],
-   "first_seen": "2026-12-17T16:39:08.556Z"
+   "first_seen": "2026-12-18T16:18:11.934Z"
+  },
+  {
+   "company": "Tradier",
+   "companies": [
+    "Tradier"
+   ],
+   "title": "Tradier | Opcion Sigma | Part 2 - Cboe Derivatives Insights Videos",
+   "url": "https://news.google.com/rss/articles/CBMi2AJBVV95cUxQeHAwenZHOTlMT0QwV3MwS0VrSnRoRVhpWm1MSWpMcnhudldJV0tvMWlyTEIydkdqX3FvdlFVcEhZLVYwNkl2N1FKZk9GV1JTdUQzWFlReFhGREEzb0Q3aVM1MlNmc2lKZUJweXRpekEyQUVlVURhY0hDMEdNaGFzVzhRSmZsRUtHd2J1VHZxR0g5clJuUVlGa3ZkUWxWVlVBZmVnTkVNSldXWTBTcFhPa3g0TVY1Q2ZWbE1NZ0kxb0FubGNES0xzRTJmblRYbktSNGNkVUdiMXExekdmd090M2VTT3Q1UURaeVhaRUJIaEoxc0FsZ0hfbVAyVEJaS2Nrbk9KWjJoQXNTUi14bHhLRjZVb3Fsc2s3cjJRR0VUYXVRNzFPSm5hYnRDcnl0bkUyRXJTemxNck5vSzE1Wm1scEpzSUdxRmplOUNRdnAtWkFIUGVkX2R4aw",
+   "source": "Cboe Global Markets",
+   "source_url": "https://www.cboe.com",
+   "published": "2026-12-17T10:59:20.000Z",
+   "score": 68,
+   "why": [
+    "name:100%",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-18T16:18:11.934Z"
   },
   {
    "company": "Frontier Growth",
@@ -104,7 +154,7 @@
    "published": "2026-12-16T01:25:35.000Z",
    "score": 100,
    "why": [
-    "name:53%",
+    "name:62%",
     "context-search",
     "local-search",
     "keyword:invests+equity"
@@ -121,9 +171,9 @@
    "source": "explainx.ai",
    "source_url": "https://explainx.ai",
    "published": "2026-12-16T00:00:00.000Z",
-   "score": 92,
+   "score": 90,
    "why": [
-    "name:40%",
+    "name:34%",
     "context-search",
     "about:autonomous+defense",
     "headline-subject"
@@ -199,6 +249,7 @@
    "score": 59,
    "why": [
     "name:100%",
+    "context-search",
     "keyword:grant",
     "not-charlotte"
    ],
@@ -341,26 +392,6 @@
    "first_seen": "2026-12-13T13:12:12.390Z"
   },
   {
-   "company": "REBEL",
-   "companies": [
-    "REBEL"
-   ],
-   "title": "Rebel group wanted me to merge party: RLM chief Upendra Kushwaha",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNU05vc3JXMGp0TjlyckM1akZXMFVkTGxjcDVOTWxsSV96R19UaXZERTlaUVFLeGhac25nY0lHS3V6NjBsRlZpd3JkZDRmSWh1UEZnLUhGMXVXTEx6bjJYMHVXVU9TY1h5d1hvTDBBWnpJRC1PYTl6YXplZC1vdlRqV1B3QWZXYnNLNnhnNllQeGQzaUV3R003MzNjVFE0WWlOcEN5X3BoY3JPVmpXcjRHMklqd0s2M29zamN5R2lEMGvSAc4BQVVfeXFMUFJyZUxQaDlfS3pSd2xIdHJRTHRJUzFkY0JTaWhiaWJIZWl1WFV4Mi1wNGY4eG5jT1NlSUg1ZF9fV3lKdnhzWmNWaFRIWkRiQVJPcjlYTXFtRF9FNkFwY044XzYzNG9jdVh2SlU1WXpXbXhRbWxZTDM0SnlGUzFpdXIyOFQ1SHdLZkh0VGpfUnhuenNtSlVfb3J6ejhzQTVJUXJQY2ZjMzI5Unl5YkZZclZwWEk0dndwMlVTVGtLWks3Qm9CcjJtU3BteElONFE",
-   "source": "The New Indian Express",
-   "source_url": "https://www.newindianexpress.com",
-   "published": "2026-12-11T04:05:35.000Z",
-   "score": 59,
-   "why": [
-    "name:1%",
-    "context-search",
-    "about:wanted",
-    "headline-subject",
-    "needs-proof"
-   ],
-   "first_seen": "2026-12-16T19:56:30.583Z"
-  },
-  {
    "company": "Tradier",
    "companies": [
     "Tradier"
@@ -397,6 +428,26 @@
     "maybe-other-name"
    ],
    "first_seen": "2026-12-11T03:34:15.154Z"
+  },
+  {
+   "company": "REBEL",
+   "companies": [
+    "REBEL"
+   ],
+   "title": "Rebel group wanted me to merge party: RLM chief Upendra Kushwaha",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNNVFHSWFuanZ6Sy0zcHhac1F4OURJTjh1RWZpZE4zRWVqSEJhZ0ZBUE00MHNqYzBuNDFHbE5NXzAtMVZ0b3J1N1ZfUGtIQlc0OWRaQTI0eE5KVW5MSFBCaEV2T0dXOXVjYU9xaHU1ZFB6OE56WnBXUzFkVXgzTEdNWHBIZlFaZDlLMEg2UjBOOVZTU3BCZ0swMTVETVJjNm_SAaQBQVVfeXFMUEx0LWltYVRPWjMxdGNHbXZhSWNuT3k4WTlSTHdyLWhkQm81cXRTU24yc3p6UjN5ZnlzY2hGcmgzQnFyWTlaNXZJcW52UUx1M0o4WjZQdXVndmZ0cUp5S3hWemNlMUFoRWlzUTVtSktERjlkR1k5LW9DdmhFckFhMnQ1TGxqanRIZWx2VlIxM3k0Z1dpZUdSUC1kUzhVSjZxOGQ3UTQ",
+   "source": "ThePrint",
+   "source_url": "https://theprint.in",
+   "published": "2026-12-10T17:45:37.000Z",
+   "score": 59,
+   "why": [
+    "name:1%",
+    "context-search",
+    "about:wanted",
+    "headline-subject",
+    "needs-proof"
+   ],
+   "first_seen": "2026-12-18T16:18:11.934Z"
   },
   {
    "company": "Finzly",
@@ -714,6 +765,25 @@
    "first_seen": "2026-12-04T19:10:50.216Z"
   },
   {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "New AvidXchange Study Shows ERP Providers Are Racing to Embed AP Payments",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOQnFMOHl6X3NBN3EyXzJyVXJaWTVDOEIyUXdNVng2OHlRc01iM0Y1MzdpSXRFczFRMlY2cDdmbFBXY1AxSkJMYjhJSktjVUQzZE9qRGp0MXBUVjQwSHRUUEVsbWlGODlWVmIxWlM2NDBXSThfelI3MURGNW40S05CU3NrUnl2eW5ZRVVKNWJoYzAweUhBVzM1ZTRtOHhqSmlQZjQxaFVMYVkzODc3UDFoamZwRTF2dHM2YUNvQmtiS3kxaXRwRXFWaHFkUTNnbHFBQks4SHUtWHBBcF9CR1c0edIB5gFBVV95cUxNSmozRGw4bkp5T01XR1NWODkwM2VrN2JfMXBINTNfMFdhc25pNl83Um1LTHNXaTBmVkE1YlB4SlNhR0NsMVRNQmJJUVVBeS1KWXZtSjRMOUs3T0xsaVFlZ0dXWkkwZUw3d2o0N2VuWG1pVTFNNm9YbUFqWHBtWVgtVExBRU42dmNyNHprUTZkY2NRR3ZQdGFReG1PeXE2cDc0TWt5SGRwaVlvRUFMdkl5ZDZiTy0xcFB6TVRiaWI2ak1FOXkzcDkyTnZXV2tBdFBIaktUS3BxMEgxYkFGdGI4NElvbFVfQQ",
+   "source": "The Manila Times",
+   "source_url": "https://www.manilatimes.net",
+   "published": "2026-12-03T18:15:51.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "keyword:payments",
+    "brand-spelling",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-12-18T16:18:11.934Z"
+  },
+  {
    "company": "gBETA Charlotte",
    "companies": [
     "gBETA Charlotte"
@@ -734,25 +804,6 @@
    "first_seen": "2026-12-07T23:51:34.389Z"
   },
   {
-   "company": "AvidXchange",
-   "companies": [
-    "AvidXchange"
-   ],
-   "title": "New AvidXchange Study Shows ERP Providers Are Racing to Embed AP Payments",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOM0FXenBNUVdid0J0NmZ3QmFvckp1akNybU1qRDVKNjJ2bTlQYWpoSzNtRFFPdlQtQW9hek53VUhWQU5OQkp5Tm84MURUSmxQYy0zMmxJbTdoYzNpa2J6akNiTU9LOS1qLUpmem9qWXJXMUJIZWRPb2owY1ZTVG1fRTE3OFVnQlhzYUZOR0trb1pVMGlIcFNFc0FIR3p4SXRmSFdF",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com",
-   "published": "2026-12-03T08:00:00.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "keyword:payments",
-    "brand-spelling",
-    "maybe-other-name"
-   ],
-   "first_seen": "2026-12-08T21:57:29.979Z"
-  },
-  {
    "company": "The Pearl",
    "companies": [
     "The Pearl"
@@ -762,9 +813,10 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-12-02T19:06:00.000Z",
-   "score": 64,
+   "score": 89,
    "why": [
     "name:10%",
+    "context-search",
     "keyword:atrium health"
    ],
    "first_seen": "2026-12-03T12:40:55.954Z"
@@ -801,8 +853,6 @@
    "why": [
     "name:100%",
     "domain-search",
-    "context-search",
-    "local-search",
     "keyword:franchise",
     "headline-subject"
    ],
@@ -1001,27 +1051,6 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
-   "company": "FastBreak.ai",
-   "companies": [
-    "FastBreak.ai"
-   ],
-   "title": "Fastbreak AI Partnership Makes It the Tech Backbone of the Kemba Walker Sports Academy",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPbzhrZmMxdDE2ejM5Tlgya2xwazJ0R0JXM1hfX1Q5ZEcyZVpsN0M5amlIM3psODI0OUdRNW5BOUhtdjVKN0ItTkQ0ejF4bWpubUxTaHQwSDd4dnBDOEprMWZ4bWtJMk5yYkdYTzROT2lYWlBIcDRsbGNUR3lsUVZ2T3RzODFqWWRBaERNaXZQN0xScGpmSVEwanRwOFZuOEtkVHlSY1hn",
-   "source": "Youth Sports Business Report",
-   "source_url": "https://youthsportsbusinessreport.com",
-   "published": "2026-11-24T21:52:34.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
-    "keyword:sports",
-    "maybe-other-name"
-   ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
-  },
-  {
    "company": "GrepBeat",
    "companies": [
     "GrepBeat"
@@ -1039,6 +1068,24 @@
     "local-publisher",
     "brand-spelling",
     "headline-subject"
+   ],
+   "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "FastBreak.ai",
+   "companies": [
+    "FastBreak.ai"
+   ],
+   "title": "Fastbreak AI Partnership Makes It the Tech Backbone of the Kemba Walker Sports Academy",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPbzhrZmMxdDE2ejM5Tlgya2xwazJ0R0JXM1hfX1Q5ZEcyZVpsN0M5amlIM3psODI0OUdRNW5BOUhtdjVKN0ItTkQ0ejF4bWpubUxTaHQwSDd4dnBDOEprMWZ4bWtJMk5yYkdYTzROT2lYWlBIcDRsbGNUR3lsUVZ2T3RzODFqWWRBaERNaXZQN0xScGpmSVEwanRwOFZuOEtkVHlSY1hn",
+   "source": "Youth Sports Business Report",
+   "source_url": "https://youthsportsbusinessreport.com",
+   "published": "2026-11-24T08:00:00.000Z",
+   "score": 80,
+   "why": [
+    "name:100%",
+    "keyword:sports",
+    "maybe-other-name"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
@@ -1112,11 +1159,10 @@
    "source": "Uprise RI",
    "source_url": "https://upriseri.com",
    "published": "2026-11-20T08:00:00.000Z",
-   "score": 100,
+   "score": 86,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
-    "local-search",
     "keyword:parking"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -1181,19 +1227,20 @@
     "ekos"
    ],
    "title": "Ekos Launches Co-Packer Portal, Giving Contract Brewers and Beverage Producers a Live Client View of Every Run",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPR2MyUlkwY2oySHNJTkUySEVOdnd6Nmt0ckpQUDB0SExIdXlVbHBaNVozNi1DVzF5dmhEZ1FnTFotcFg4NU1iclNBNzRMSjRvczJCaTFmUW03d3Q0UkF5TlcyVXRfY0ZNdFRoM1pKRmo4R0NHNllYTDBqNlJRQVZFNmt3ZnFkUDFHaEhKcHZoMlgwTl9MVTlsUEVyYzFSbS16ZzZHSlNKNVQtNEl3QUNLZFppMU14aW9GVzF2ZHdhdko1R3JzU082OVkxUVk5YTBZbmwtVjN4S0NkWnlpZkE",
-   "source": "BevNET.com",
-   "source_url": "https://www.bevnet.com",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNcWdjVzZjX1RJeW16Wk9tWDc5ckJkR0ttMVJMSVEyVEs2UHl1SUVSMmZDbzRrM2RtQWJYZUVLa1J3VUladjdaTUNqV21RS2VJQk9acDdtUUVtUmU1SWdwZ1BwWmE4RlE4ZUFUb0YzS3ZHTVRveEx4RXJSdDdiZVlhaUdGRjl5NFdoaEp0MV9LeHVtZXQ0WGdkNllGMWZZYVBwSXhpTzVQekVKY0wwZXg0cDZVTktMcGF2akdwTjhNdkVscERvOTNvQzdRenFKRFJ0WjNHXzBtTklqWHVXOG9STkhB",
+   "source": "Brewbound",
+   "source_url": "https://www.brewbound.com",
    "published": "2026-11-19T08:00:00.000Z",
    "score": 100,
    "why": [
     "name:10%",
     "domain-search",
+    "context-search",
     "local-search",
     "keyword:co-packer+brewery+beverage",
     "headline-subject"
    ],
-   "first_seen": "2026-12-16T04:46:44.235Z"
+   "first_seen": "2026-12-18T16:18:11.934Z"
   },
   {
    "company": "AvidXchange",
@@ -1283,10 +1330,9 @@
    "source": "Proactive financial news",
    "source_url": "https://www.proactiveinvestors.com",
    "published": "2026-11-18T08:00:00.000Z",
-   "score": 100,
+   "score": 80,
    "why": [
     "name:100%",
-    "context-search",
     "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -1568,7 +1614,8 @@
    "published": "2026-11-12T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:2%",
+    "name:1%",
+    "domain-search",
     "context-search",
     "local-search",
     "keyword:govtech",
@@ -1662,9 +1709,9 @@
    "source": "Richmond BizSense",
    "source_url": "https://richmondbizsense.com",
    "published": "2026-11-04T08:00:00.000Z",
-   "score": 90,
+   "score": 87,
    "why": [
-    "name:57%",
+    "name:49%",
     "context-search",
     "local-search"
    ],
@@ -1680,9 +1727,9 @@
    "source": "PEI Private Equity",
    "source_url": "https://www.privateequityinternational.com",
    "published": "2026-11-03T16:15:48.000Z",
-   "score": 87,
+   "score": 90,
    "why": [
-    "name:53%",
+    "name:62%",
     "keyword:invests",
     "headline-subject"
    ],
@@ -1706,28 +1753,6 @@
     "needs-proof"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
-  },
-  {
-   "company": "LeanTaaS",
-   "companies": [
-    "LeanTaaS"
-   ],
-   "title": "LeanTaaS Brings Ambient Intelligence to iQueue, Connecting the Care Environment with Healthcare Operations",
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5xV2F6QWtYbE81N0lNWmxpanJHcmI2XzNXeElCcXdqRmI1QVlBYnJmOUtTcTVNYkRWNnExcjc0cjIxRUtTVjgwQ1lsVnVEMmpNZ0IxRGZMbV8",
-   "source": "Webull",
-   "source_url": "https://www.webull.com",
-   "published": "2026-11-03T08:00:00.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
-    "keyword:iqueue+healthcare",
-    "brand-spelling",
-    "headline-subject"
-   ],
-   "first_seen": "2026-12-13T13:12:12.390Z"
   },
   {
    "company": "LeanTaaS",
@@ -1769,6 +1794,25 @@
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "LeanTaaS",
+   "companies": [
+    "LeanTaaS"
+   ],
+   "title": "LeanTaaS Brings Ambient Intelligence to iQueue, Connecting the Care Environment with Healthcare Operations",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNTmdIX2NEbjFfc3ZwclBnbVQyTkt5SnFGeTZrbDdBblhaU0NyQV85ZS1tX0tXeXlsWHN0cVM3MW1ld2Rlbk5wVW9LVHdWbnlsWXdpa0ZsMnNwLU9rTFhINnRZaDVtcXhrS0lsUGNESW8yRG5ST29sOElJdWM5UWo4R3VlM29seTZpc2NFUnhZT0ZPUjk5SWlXMDIwQkN2cWhFbFp5bDBfYw",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com",
+   "published": "2026-11-03T08:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "keyword:iqueue+healthcare",
+    "brand-spelling",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-18T16:18:11.934Z"
   },
   {
    "company": "LeanTaaS",
@@ -1896,9 +1940,10 @@
    "source": "Queen City News",
    "source_url": "https://www.qcnews.com",
    "published": "2026-10-29T07:00:00.000Z",
-   "score": 70,
+   "score": 90,
    "why": [
     "name:100%",
+    "local-search",
     "local-publisher"
    ],
    "first_seen": "2026-12-02T08:02:46.301Z"
@@ -1930,9 +1975,9 @@
    "source": "ExecutiveBiz",
    "source_url": "https://www.executivebiz.com",
    "published": "2026-10-29T07:00:00.000Z",
-   "score": 69,
+   "score": 67,
    "why": [
-    "name:40%",
+    "name:34%",
     "context-search",
     "about:autonomous+defense",
     "maybe-other-name"
@@ -1949,9 +1994,9 @@
    "source": "Whatnow",
    "source_url": "https://whatnow.com",
    "published": "2026-10-28T07:00:00.000Z",
-   "score": 78,
+   "score": 75,
    "why": [
-    "name:57%",
+    "name:49%",
     "context-search",
     "headline-subject"
    ],
@@ -2096,7 +2141,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:53%",
+    "name:62%",
     "context-search",
     "local-search",
     "keyword:investment from"
@@ -2137,7 +2182,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:53%",
+    "name:62%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -2156,7 +2201,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:53%",
+    "name:62%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -2248,7 +2293,7 @@
    "published": "2026-10-14T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:4%",
+    "name:5%",
     "domain-search",
     "context-search",
     "local-search",
@@ -2307,7 +2352,7 @@
    "published": "2026-10-13T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:4%",
+    "name:5%",
     "context-search",
     "keyword:public finance+treasury",
     "brand-spelling",
@@ -2364,7 +2409,7 @@
    "published": "2026-10-12T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:4%",
+    "name:5%",
     "domain-search",
     "context-search",
     "local-search",
@@ -2460,7 +2505,7 @@
    "published": "2026-10-08T07:00:00.000Z",
    "score": 87,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "charlotte-in-title",
     "headline-subject"
@@ -2758,7 +2803,7 @@
    "published": "2026-09-28T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:2%",
+    "name:1%",
     "domain-search",
     "context-search",
     "keyword:parking+curb",
@@ -2873,9 +2918,9 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-25T23:03:59.000Z",
-   "score": 93,
+   "score": 90,
    "why": [
-    "name:71%",
+    "name:62%",
     "keyword:series a+led by"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -3646,9 +3691,9 @@
    "source": "SecurityWeek",
    "source_url": "https://www.securityweek.com",
    "published": "2026-09-01T07:00:00.000Z",
-   "score": 82,
+   "score": 80,
    "why": [
-    "name:40%",
+    "name:34%",
     "keyword:autonomous defense",
     "headline-subject"
    ],
@@ -3704,7 +3749,7 @@
    "published": "2026-08-31T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "keyword:parking",
     "maybe-other-name",
@@ -3763,9 +3808,10 @@
    "published": "2026-08-28T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:4%",
+    "name:5%",
     "context-search",
-    "headline-subject"
+    "headline-subject",
+    "needs-proof"
    ],
    "first_seen": "2026-11-30T05:32:04.528Z"
   },
@@ -3912,7 +3958,7 @@
    "published": "2026-08-19T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:57%",
+    "name:49%",
     "context-search",
     "local-search",
     "charlotte-in-title",
@@ -3990,7 +4036,7 @@
    "published": "2026-08-11T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:57%",
+    "name:49%",
     "context-search",
     "local-search",
     "charlotte-in-title",
@@ -4180,10 +4226,11 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-07-30T07:00:00.000Z",
-   "score": 89,
+   "score": 100,
    "why": [
     "name:10%",
     "context-search",
+    "local-search",
     "keyword:innovation district"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -4314,11 +4361,10 @@
    "source": "Hypepotamus",
    "source_url": "https://www.hypepotamus.com",
    "published": "2026-07-27T07:00:00.000Z",
-   "score": 100,
+   "score": 89,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
-    "local-search",
     "charlotte-in-title",
     "local-publisher"
    ],
@@ -4355,7 +4401,7 @@
    "published": "2026-07-24T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:57%",
+    "name:49%",
     "domain-search",
     "context-search",
     "headline-subject"
@@ -4667,6 +4713,23 @@
    "first_seen": "2026-11-30T23:26:21.903Z"
   },
   {
+   "company": "Frenos",
+   "companies": [
+    "Frenos"
+   ],
+   "title": "Claroty & Frenos launch industrial cyber risk tool",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQSVZzWGFFS2FYdzU5QjZhdTN0Vk0wRTJ2YmZBV0VGWWtyamlKM3VqNlZJbWJRenplWE1LQzctNVJmWVppMFhyYWZsVEEzLWptSS1qeFc5SlQ4cWxwc1JFN2lFY2JvZ2lna1VETUVOR2lsTGQyaDJiOGJYdThOWURYN2VvUzl0dGpKWWpJ",
+   "source": "SecurityBrief Australia",
+   "source_url": "https://securitybrief.com.au",
+   "published": "2026-07-10T07:00:00.000Z",
+   "score": 85,
+   "why": [
+    "name:100%",
+    "context-search"
+   ],
+   "first_seen": "2026-12-18T16:18:11.934Z"
+  },
+  {
    "company": "RoboLeanX",
    "companies": [
     "RoboLeanX"
@@ -4737,9 +4800,10 @@
    "source": "Industrial Cyber",
    "source_url": "https://industrialcyber.co",
    "published": "2026-07-10T07:00:00.000Z",
-   "score": 95,
+   "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "keyword:ot security"
    ],
    "first_seen": "2026-12-13T13:12:12.390Z"
@@ -4945,7 +5009,7 @@
    "published": "2026-06-25T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:4%",
+    "name:5%",
     "context-search",
     "local-search",
     "keyword:public finance+treasury",
@@ -5155,11 +5219,9 @@
    "source": "Sportcal",
    "source_url": "https://www.sportcal.com",
    "published": "2026-06-05T07:00:00.000Z",
-   "score": 100,
+   "score": 60,
    "why": [
-    "name:100%",
-    "domain-search",
-    "context-search"
+    "name:100%"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
   },
@@ -5219,7 +5281,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "local-search",
     "keyword:payments+fintech",
     "brand-spelling"
    ],
@@ -5801,9 +5862,10 @@
    "source": "GrepBeat",
    "source_url": "https://grepbeat.com",
    "published": "2026-04-14T07:00:00.000Z",
-   "score": 70,
+   "score": 90,
    "why": [
     "name:100%",
+    "local-search",
     "local-publisher"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -5853,9 +5915,9 @@
    "source": "City of Charlotte (.gov)",
    "source_url": "https://www.charlottenc.gov",
    "published": "2026-04-10T07:00:00.000Z",
-   "score": 98,
+   "score": 97,
    "why": [
-    "name:23%",
+    "name:20%",
     "domain-search",
     "context-search",
     "brand-spelling",
@@ -6118,12 +6180,9 @@
    "source": "PR Newswire",
    "source_url": "https://www.prnewswire.com",
    "published": "2026-03-25T07:00:00.000Z",
-   "score": 100,
+   "score": 80,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
     "about:exterior cleaning",
     "headline-subject"
    ],
@@ -6386,7 +6445,7 @@
    "published": "2026-03-05T08:00:00.000Z",
    "score": 86,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "keyword:parking tech"
    ],
@@ -6404,7 +6463,7 @@
    "published": "2026-03-04T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:2%",
+    "name:1%",
     "context-search",
     "local-search",
     "keyword:parking tech",
@@ -6748,7 +6807,6 @@
    "why": [
     "name:100%",
     "context-search",
-    "local-search",
     "keyword:pet care"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -6763,9 +6821,9 @@
    "source": "PR Newswire",
    "source_url": "https://www.prnewswire.com",
    "published": "2026-01-29T08:00:00.000Z",
-   "score": 58,
+   "score": 55,
    "why": [
-    "name:71%",
+    "name:62%",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"

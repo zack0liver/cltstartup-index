@@ -41,7 +41,7 @@
    ],
    "kind": "profile",
    "from": "2026-12-14T00:22:57.500Z",
-   "to": null
+   "to": "2026-12-18T16:18:11.934Z"
   },
   {
    "view": "ecosystem",
@@ -56,6 +56,20 @@
    ],
    "kind": "news",
    "from": "2026-12-14T04:25:15.506Z",
+   "to": null
+  },
+  {
+   "view": "startups",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNN2ZJOFE0MFZDeTVsWG1Ld1RZaWpUNFZxaUJfalFvSUJsZ2FRblQ5cVJ2eTl6S2Fnd3E2OTRwWVFsWlNkbTZHX3JDZEFHTkljbDhCQkVuRnYyX245RG02aEgyUmpuVURDLWQzR09RdnRySDFTTndrbEJMc3hPNUt6NWFsNkxKbExyb2dVY2VwRnQxeVFERzF6YzQtY1hsbnpjZVE",
+   "title": "LeanTaaS expands iQueue into ambient intelligence with Lo...",
+   "source": "London School of Business and Research (LSBR)",
+   "source_url": "https://www.lsbr.uk",
+   "published": "2026-12-18T00:08:41.000Z",
+   "companies": [
+    "LeanTaaS"
+   ],
+   "kind": "milestone",
+   "from": "2026-12-18T16:18:11.934Z",
    "to": null
   }
  ]
