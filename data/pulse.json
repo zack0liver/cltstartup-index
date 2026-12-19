@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T16:18:11.934Z",
+ "generated": "2026-12-19T15:29:52.740Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "scene": "Charlotte startup scene",
@@ -88,6 +88,28 @@
  },
  "articles": [
   {
+   "company": "GrepBeat",
+   "companies": [
+    "GrepBeat"
+   ],
+   "title": "GrepBeat’s Top Stories of 2026",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1MNXlCNkV1Ul81ejlpLUpiUEN5aC1uR19Gc0NtbUhNSXNkWlFhUmFWV1d6UWdwQzFZcUJ4Z2RWMy02SWpJdXZ4UldBWjctb3VIcWtzV25BVkxjeHd1U0Z0Y1U1c09wT0wySnVMaDhHOA",
+   "source": "GrepBeat",
+   "source_url": "https://grepbeat.com",
+   "published": "2026-12-19T09:45:45.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "own-site",
+    "local-publisher",
+    "brand-spelling",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-19T15:29:52.740Z"
+  },
+  {
    "company": "LeanTaaS",
    "companies": [
     "LeanTaaS"
@@ -100,6 +122,7 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "keyword:iqueue",
     "brand-spelling",
     "headline-subject"
@@ -112,18 +135,19 @@
     "AvidXchange"
    ],
    "title": "AvidXchange Announces New Integration with Cox Automotive’s Dealertrack, Benefiting Dealer Customers",
-   "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNOGpzY1dlRkY4cVNsQkVTZld1VzBjN2VmNWZmUkp4VjRYZHFaYXN6NGVtN1hfV2VXQUJzWVRqQi03ZjcxUUVMOFpjeWtaSG1uWGs0Z0NvWHViWFd1N21kYWxzX2hRQllIZDNSRWJHTEd2UWY0M1I0b1hSSTV5N05KZk5fWE5LQzhVZGt3cTJiaTM0ZlJEeG1TdWxvMjFpQ0dpeTBxMkF2eUwyeFRDLU9MaDdYX0hHdTZaWFdaRFhId0dQb1l4cW1YYmdkamx5anlxbnBndmRNRDlYbW5XLWItZGZydFZXdUY2QXhISU1YLXd0RWpsOWdBNGhWTkx5dWg0Z0E",
-   "source": "The Manila Times",
-   "source_url": "https://www.manilatimes.net",
-   "published": "2026-12-17T15:37:36.000Z",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPOE9lZER4ektaNU5iNGVSanQ2RFdJX1ctRmFyVkd3UXNBSjlnbUkzbjNWZ3BpZ3BvR2I4SHpETTgxcWFsak9XVjBzTUVzcHpxZmExaTRhbmRGSHRvOWxhZF9hVDg3SHNGMG1OMHlLMGNCUTJJRjF1NDd1YjZDRHVvd2xmdW5PYjhudXZzcTNzMWRHRGo5N05RdzVpdU15TmN5azJHMFI4blRPdXI3NkE",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com",
+   "published": "2026-12-17T15:30:00.000Z",
    "score": 100,
    "why": [
     "name:100%",
+    "domain-search",
     "local-search",
     "brand-spelling",
     "headline-subject"
    ],
-   "first_seen": "2026-12-18T16:18:11.934Z"
+   "first_seen": "2026-12-19T15:29:52.740Z"
   },
   {
    "company": "Tradier",
@@ -335,26 +359,6 @@
    "first_seen": "2026-12-13T02:02:48.175Z"
   },
   {
-   "company": "NC IDEA",
-   "companies": [
-    "NC IDEA"
-   ],
-   "title": "NC IDEA ENGAGE grant makes Fayetteville storytelling series free for 10 NC women entrepreneurs",
-   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPMTU0ajFMRzd0bFdUWU9pZnpIZ3lZUkFqUVZjdE81YkVLZ1MzS2xyQ1VDNVBhVWRCOUxtNl85anI3Tm5Ta0JLQ1VWTWhkWVEwbkFpQmFNZUltcUFTbjRwQW1GUEwwMjNyeGxwSXZKU09aZnFuNVBYQnNTc3otOFN4Ry1ycUd1UGJaOUhTZmc0NmJiRkEwbXZHT0sxSG9kUGtwS3BOOGdvNWhJQTFFaFNLbVM4anBpbDFZdTJiNHAtLTM3Zjh3dE9oZC1tS1lXWmhqRWU3NGEzUG9kXzRVbEdXdEtGZ3BEa3ROYlhTVg",
-   "source": "NewsBreak: Local News & Alerts",
-   "source_url": "https://www.newsbreak.com",
-   "published": "2026-12-11T16:36:30.000Z",
-   "score": 59,
-   "why": [
-    "name:100%",
-    "context-search",
-    "keyword:grant+storytelling",
-    "part-of-other-name",
-    "not-charlotte"
-   ],
-   "first_seen": "2026-12-13T02:02:48.175Z"
-  },
-  {
    "company": "Tradier",
    "companies": [
     "Tradier"
@@ -371,6 +375,26 @@
     "headline-subject"
    ],
    "first_seen": "2026-12-12T03:26:25.626Z"
+  },
+  {
+   "company": "NC IDEA",
+   "companies": [
+    "NC IDEA"
+   ],
+   "title": "NC IDEA ENGAGE grant makes Fayetteville storytelling series free for 10 NC women entrepreneurs",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOTDJoTktkeGt6RmRQdXFmVGMwV0Fsc1E4WC05LWpEOFN4dGZIbkstd29OZWtfUFk5anpXRUNyWnlKOWlTSEdiclZjUzd0OTZnb0kzQS05Q2l0aGNqT0Y1MnZrZ1pzNEtrMVVPWVRwZENnLTVDNlo2TEEtTEk1dmN2Y1NUMjR2NnZENV9CeC1OaURpc2Zic2tfb1kyeFI4OUhxZjVjT0Y5R2lvV083NjlZS2dCZ3V2UlY2bUIwcWZDMC1mZjUzbFJkbVJKUWdzZw",
+   "source": "Robesonian",
+   "source_url": "https://www.robesonian.com",
+   "published": "2026-12-11T13:58:00.000Z",
+   "score": 59,
+   "why": [
+    "name:100%",
+    "context-search",
+    "keyword:grant+storytelling",
+    "part-of-other-name",
+    "not-charlotte"
+   ],
+   "first_seen": "2026-12-19T15:29:52.740Z"
   },
   {
    "company": "Path",
@@ -421,9 +445,10 @@
    "source": "The Crypto Times",
    "source_url": "https://www.cryptotimes.io",
    "published": "2026-12-10T20:41:26.000Z",
-   "score": 80,
+   "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "keyword:payments",
     "maybe-other-name"
    ],
@@ -468,6 +493,24 @@
    "first_seen": "2026-12-13T02:02:48.175Z"
   },
   {
+   "company": "Finzly",
+   "companies": [
+    "Finzly"
+   ],
+   "title": "Coinbase Shows EFT and Wire Issues Amid Reported Finzly Disruption",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPWlV4S2RuT1pqX0hTYUZQYzdlQXBzTE1UWC1lN3ZFTWFzdlhHVERQLTQ2N1ppaVdkZzk5TGNWaHFHMlkzMHg1bVhoUTI0dXpHbGZZajVGdFB0dlNyWUJ2Unl2M0IxZk1saTNDakZoSW1wSmVNUDI0XzE1MXFYWjM2MkJSNF9mM3ZEUTZQU3JJUG9CWk1KNnpFRTNIS29iY2V3MjB0SEZZWFEyM3g2ZnU2Y3JZeUFJVEM1X0w4ZzlvaEdNQXktMmZz",
+   "source": "WEEX",
+   "source_url": "https://www.weex.com",
+   "published": "2026-12-10T08:00:00.000Z",
+   "score": 70,
+   "why": [
+    "name:100%",
+    "context-search",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-12-19T15:29:52.740Z"
+  },
+  {
    "company": "FastBreak.ai",
    "companies": [
     "FastBreak.ai"
@@ -476,10 +519,13 @@
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxONHJNVE9pOWRkOGhKRnJWSnBoT2tUOWRvTzZWZEdyMVNoLXR0clF1WXQ0YWE0QXo3dVQ3V3Z2ZVlWTFM4Y3F3aXRQYUR5cXU1NDBTLXRpVXlYUEhYY0o2TzJCMmQyMzFyMTE5S1BZQXQ3QktxYlBMM1J3MGJMR0wzSTVPM1o4V0l4bFVybGY5TlNYTGR2TVJsV3FuQQ",
    "source": "High Point University",
    "source_url": "https://www.highpoint.edu",
-   "published": "2026-12-09T18:59:28.000Z",
-   "score": 95,
+   "published": "2026-12-09T08:00:00.000Z",
+   "score": 100,
    "why": [
     "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
     "keyword:sports"
    ],
    "first_seen": "2026-12-10T00:57:01.907Z"
@@ -493,7 +539,7 @@
    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQRHdWV0xWR0ZoUjl3UWtGTGhIeGdfQlFHRmRiT3MyVXhsR0ZwRFJaX3h2RnFuM01iSTI0cVN3UENJNWdvX1BQUTQxd00wa192Z2cwVkJNZWdhRklOWFdsbzljTDNyN21sMEh4WnRtRDhwSTQ2Tm1zMVVVd2ZWaFZqeDZtczBVdTRCQ1VpYzMzOWxxYWQ5emJEZDVNOF9zdzhvRWZZTlZFZFVrNGJmLVNqdG1JZmxMLVhFTmFLQlBZbw",
    "source": "TechBullion",
    "source_url": "https://techbullion.com",
-   "published": "2026-12-09T02:08:23.000Z",
+   "published": "2026-12-09T08:00:00.000Z",
    "score": 100,
    "why": [
     "name:100%",
@@ -1159,10 +1205,11 @@
    "source": "Uprise RI",
    "source_url": "https://upriseri.com",
    "published": "2026-11-20T08:00:00.000Z",
-   "score": 86,
+   "score": 100,
    "why": [
     "name:1%",
     "context-search",
+    "local-search",
     "keyword:parking"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -1177,9 +1224,9 @@
    "source": "FF News",
    "source_url": "https://ffnews.com",
    "published": "2026-11-20T08:00:00.000Z",
-   "score": 100,
+   "score": 98,
    "why": [
-    "name:68%",
+    "name:57%",
     "keyword:embedded finance+interlace+banks",
     "headline-subject"
    ],
@@ -1227,61 +1274,19 @@
     "ekos"
    ],
    "title": "Ekos Launches Co-Packer Portal, Giving Contract Brewers and Beverage Producers a Live Client View of Every Run",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNcWdjVzZjX1RJeW16Wk9tWDc5ckJkR0ttMVJMSVEyVEs2UHl1SUVSMmZDbzRrM2RtQWJYZUVLa1J3VUladjdaTUNqV21RS2VJQk9acDdtUUVtUmU1SWdwZ1BwWmE4RlE4ZUFUb0YzS3ZHTVRveEx4RXJSdDdiZVlhaUdGRjl5NFdoaEp0MV9LeHVtZXQ0WGdkNllGMWZZYVBwSXhpTzVQekVKY0wwZXg0cDZVTktMcGF2akdwTjhNdkVscERvOTNvQzdRenFKRFJ0WjNHXzBtTklqWHVXOG9STkhB",
-   "source": "Brewbound",
-   "source_url": "https://www.brewbound.com",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPR2MyUlkwY2oySHNJTkUySEVOdnd6Nmt0ckpQUDB0SExIdXlVbHBaNVozNi1DVzF5dmhEZ1FnTFotcFg4NU1iclNBNzRMSjRvczJCaTFmUW03d3Q0UkF5TlcyVXRfY0ZNdFRoM1pKRmo4R0NHNllYTDBqNlJRQVZFNmt3ZnFkUDFHaEhKcHZoMlgwTl9MVTlsUEVyYzFSbS16ZzZHSlNKNVQtNEl3QUNLZFppMU14aW9GVzF2ZHdhdko1R3JzU082OVkxUVk5YTBZbmwtVjN4S0NkWnlpZkE",
+   "source": "BevNET.com",
+   "source_url": "https://www.bevnet.com",
    "published": "2026-11-19T08:00:00.000Z",
    "score": 100,
    "why": [
     "name:10%",
     "domain-search",
-    "context-search",
     "local-search",
     "keyword:co-packer+brewery+beverage",
     "headline-subject"
    ],
-   "first_seen": "2026-12-18T16:18:11.934Z"
-  },
-  {
-   "company": "AvidXchange",
-   "companies": [
-    "AvidXchange"
-   ],
-   "title": "AvidXchange Research Identifies Seven Trends That Will Shape Finance in 2027",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPUTczQmQ2TjVPZlZTTDJCRGtwN2Uzd2JvN1JFb1JwSkQtSzFBU3JQNElDYjlQM3RtR25oNGU1RjFNVXlsUWRzd1lzaU1uTXFzWVFPVGxJVG13NmFyMmktR3FGd21PWUJUR2d3QUNyM0hWNGh0QXNwd1BONnozaHI4UUF2cUxPNHNIUGVnN1JEc3R0azJPa29nYnZjTnYwYlBHdG9IOVFCZlVfSkhSRnlhZ1B5Z09tMTRtTXhIT2V3NDQ4RXk2TkJMNHpHMWN1clBBYUtpTl9LeUU5QnJXZ1Q0cnFR",
-   "source": "GlobeNewswire",
-   "source_url": "https://www.globenewswire.com",
-   "published": "2026-11-19T08:00:00.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
-    "brand-spelling",
-    "maybe-other-name"
-   ],
-   "first_seen": "2026-12-13T13:12:12.390Z"
-  },
-  {
-   "company": "Infinant",
-   "companies": [
-    "Infinant"
-   ],
-   "title": "Celtic Bank Selects Infinant to Scale Its Embedded Finance Programs",
-   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQWnZ0dUNWd3dZMkhFWXlqeEotd04xcXB6RThWZXJvU3NUNFpsM3JJako3S3ZIR3Y3T3BLYmcwbTAtVjRGT05uTVRHMHNPcThhLWZQQ2lGd1FxWEFtaTdDSnltMFBYTE95Tzc4OTdvTHFyNGhQdjNsb3UxVkJucmQ1RUNzUXBnVUFFWlFkTWVGZ1ZHaWF1REp3dm1Ta3NmemV5bFNRTzIxVngxYmRqTHNNMTJFVDFBNklTLXlmOUpZdS1obk1QV09WY0ZmQjZ4bUg3WTljLVBKQkE2OWJIeklvMUIzZU5Rblk",
-   "source": "The Joplin Globe",
-   "source_url": "https://www.joplinglobe.com",
-   "published": "2026-11-19T08:00:00.000Z",
-   "score": 100,
-   "why": [
-    "name:68%",
-    "custom-search",
-    "context-search",
-    "local-search",
-    "keyword:embedded finance+banks"
-   ],
-   "first_seen": "2026-12-13T13:12:12.390Z"
+   "first_seen": "2026-12-19T15:29:52.740Z"
   },
   {
    "company": "AvidXchange",
@@ -1300,6 +1305,44 @@
     "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "AvidXchange Research Identifies Seven Trends That Will Shape Finance in 2027",
+   "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOMzZiTWo5SUpaamNTX2VJbVZ5ZnZRTWlTMC16SEE4Zk9PczhkV3IwTDlrNmZOOVMzeFpVUEc5SXZheVBkRnd5OURqcDNKWGRsNFdqbWFyNXdnMnY5WHNaVXNjbk1VVldsRk91ZXdYVHlJRW5LR05qdWQ4Wk1mQVdoN241M1lUSnpzdGRhNmhuZTAtUlZ0N2Y5am9VVU00d2pCUnVBQTdiRGdlVUtmU25FMkpwNkx6NVByNWcwaFZ0WnE0aVlRUFp5dFEzRUZoVG1VaDZBbmZjOW5Ia3E4Z1d3NTJOdW9xUU1wSU9JeGE0MmhrdEVpdXBiRlFLOFd2NEdKRkM4TU9VdzUyUQ",
+   "source": "WBOC TV",
+   "source_url": "https://www.wboc.com",
+   "published": "2026-11-19T08:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
+    "brand-spelling",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-12-19T15:29:52.740Z"
+  },
+  {
+   "company": "Infinant",
+   "companies": [
+    "Infinant"
+   ],
+   "title": "Celtic Bank Selects Infinant to Scale Its Embedded Finance Programs",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxONDNPNGR4OGZsZ1RMN1hZbHA4c1BOUWRsVFZBcU1rM0ZDRzhWdFdTNW01WGpvVEVaODV1SUUtc0x4WHJ3UFVuY04yamhFbE5GNkhYRU5CNU9wejVlTE41RFVMTklDU2c0WWFYejZJU0VHd2Y0cUZTTFNEZzNBVjFFVmUtc0pVZC1ZcW5IUE5hV1RmS0VUQUNmSUJuMA",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com",
+   "published": "2026-11-19T08:00:00.000Z",
+   "score": 88,
+   "why": [
+    "name:57%",
+    "keyword:embedded finance+banks"
+   ],
+   "first_seen": "2026-12-19T15:29:52.740Z"
   },
   {
    "company": "NC IDEA",
@@ -1330,9 +1373,10 @@
    "source": "Proactive financial news",
    "source_url": "https://www.proactiveinvestors.com",
    "published": "2026-11-18T08:00:00.000Z",
-   "score": 80,
+   "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -1370,7 +1414,6 @@
    "why": [
     "name:100%",
     "context-search",
-    "local-search",
     "about:ecosystem",
     "local-publisher",
     "headline-subject",
@@ -1575,9 +1618,9 @@
    "source": "shorttermrentalz.com",
    "source_url": "https://shorttermrentalz.com",
    "published": "2026-11-13T08:00:00.000Z",
-   "score": 70,
+   "score": 68,
    "why": [
-    "name:49%",
+    "name:43%",
     "brand-spelling",
     "headline-subject"
    ],
@@ -1622,6 +1665,23 @@
     "headline-subject"
    ],
    "first_seen": "2026-12-17T16:39:08.556Z"
+  },
+  {
+   "company": "Subsalt",
+   "companies": [
+    "Subsalt"
+   ],
+   "title": "Subsalt overpressure detection with wave equation depth imaging can save time, cost",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNTEVUTkltblJDRkRsd05HYWk2TWZwcHJmWmVDUGYybHNRQ1ZMbFUzTDlfOF9DUmMtRWJJMTBxWXprQV9xNkYySXozSDFqbG1OelJfdWVwOTVRWmVCREJrNERtS1BYaUtoamZPLTVtZUdzRlZlRVl2QTFWWGJNX2JpeFc1ZkQyZFdPNUEzdDlGdWxDTnFxZWs4dGpxSzktaFF2NWhBdmJVaEl2QWozOTNqVmpaQlhCQVlVZkNCYk1ER1UwbWkyVjRrZWx5NVZ0TlhtOG5TNzZzeXh4MmxvTWxON3B3X1VSaWc",
+   "source": "Offshore Magazine",
+   "source_url": "https://www.offshore-mag.com",
+   "published": "2026-11-10T08:45:10.000Z",
+   "score": 68,
+   "why": [
+    "name:100%",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-19T15:29:52.740Z"
   },
   {
    "company": "Dualboot Partners",
@@ -1709,9 +1769,9 @@
    "source": "Richmond BizSense",
    "source_url": "https://richmondbizsense.com",
    "published": "2026-11-04T08:00:00.000Z",
-   "score": 87,
+   "score": 89,
    "why": [
-    "name:49%",
+    "name:53%",
     "context-search",
     "local-search"
    ],
@@ -1994,9 +2054,9 @@
    "source": "Whatnow",
    "source_url": "https://whatnow.com",
    "published": "2026-10-28T07:00:00.000Z",
-   "score": 75,
+   "score": 77,
    "why": [
-    "name:49%",
+    "name:53%",
     "context-search",
     "headline-subject"
    ],
@@ -2139,11 +2199,9 @@
    "source": "TicketNews",
    "source_url": "https://www.ticketnews.com",
    "published": "2026-10-21T07:00:00.000Z",
-   "score": 100,
+   "score": 82,
    "why": [
     "name:62%",
-    "context-search",
-    "local-search",
     "keyword:investment from"
    ],
    "first_seen": "2026-12-07T23:51:34.389Z",
@@ -2218,9 +2276,9 @@
    "source": "PR Newswire",
    "source_url": "https://www.prnewswire.com",
    "published": "2026-10-21T07:00:00.000Z",
-   "score": 62,
+   "score": 60,
    "why": [
-    "name:49%",
+    "name:43%",
     "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2263,6 +2321,25 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
+   "company": "Finzly",
+   "companies": [
+    "Finzly"
+   ],
+   "title": "Finzly Corp Ransomware Attack by N0N | RansomwareRadar",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNMzJLOUl0NWctM2lSOVBfR3Z2SE1wdG1idVFpbzF4dmZHVEQ2dEdGR1V0T1ZzSzg4cXJCUjZPbUhJYi1qQWxTRlFiMTVzaGVYQy1BRjhOZUFwYWhEYUpDRlMzTFJmQXBxUHRodjJLOUNyclFDYjhRbC1YM1E2dHozb3llb3dQcWpkUHFUcE9aSmE",
+   "source": "SOCRadar",
+   "source_url": "https://socradar.io",
+   "published": "2026-10-19T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-12-19T15:29:52.740Z"
+  },
+  {
    "company": "Path",
    "companies": [
     "Path"
@@ -2293,7 +2370,7 @@
    "published": "2026-10-14T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:5%",
+    "name:4%",
     "domain-search",
     "context-search",
     "local-search",
@@ -2352,7 +2429,7 @@
    "published": "2026-10-13T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:5%",
+    "name:4%",
     "context-search",
     "keyword:public finance+treasury",
     "brand-spelling",
@@ -2409,7 +2486,7 @@
    "published": "2026-10-12T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:5%",
+    "name:4%",
     "domain-search",
     "context-search",
     "local-search",
@@ -2586,6 +2663,26 @@
    "first_seen": "2026-12-08T21:57:29.979Z"
   },
   {
+   "company": "Finzly",
+   "companies": [
+    "Finzly"
+   ],
+   "title": "Finzly Named Finalist in 2026 Money20/20 Money Awards for BankOS",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQby1IQ2NNekVjYktxMHRWU1RvVFRKZDNjR1lpOFVOUXlMX3JCdEVKNGkybHF3Qjl2amstbHNXT0gwRzhQelEtX1NZRTc5NlR3WlFBR1hqUURFbTY1VTVwTlRyZnAyekc4V0piMzFJWTNtVlV3SnE5RTdHYXlwcHVpQ1NLQmVWZnQyUUl5MWpFMkc3eS16R3k4cHpSOA",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com",
+   "published": "2026-10-06T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "context-search",
+    "local-search",
+    "keyword:bankos",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-19T15:29:52.740Z"
+  },
+  {
    "company": "Whip Around",
    "companies": [
     "Whip Around"
@@ -2600,24 +2697,6 @@
     "name:7%",
     "context-search",
     "keyword:maintenance",
-    "headline-subject"
-   ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
-  },
-  {
-   "company": "Finzly",
-   "companies": [
-    "Finzly"
-   ],
-   "title": "Finzly Named Finalist in 2026 Money20/20 Money Awards for BankOS",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQUDgxaVNpNF9xOVVyb0FkaHRqbHBWYmFVMnVHVGVYc3hxMGFVWnhfazVVdnViczlRc1MyaUExZ2lXRVJVcnA0SVU2QUJFcVljaU0wOWhjY0k5NlNDY09JaFpDSU02YS1MZnRZRGpacTkzOEZYYmVRSzdfRVBVdml5aktkRDhCcV9NNFc5UTNjbVp2czVzT1F2cHY2RVJpM0xveDdEN0NsbDYwWnlCVF8xek9MQThMdEFZQkdR",
-   "source": "PR Newswire",
-   "source_url": "https://www.prnewswire.com",
-   "published": "2026-10-06T07:00:00.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "keyword:bankos",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2825,8 +2904,6 @@
    "why": [
     "name:100%",
     "domain-search",
-    "context-search",
-    "local-search",
     "keyword:health plans"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2846,6 +2923,7 @@
     "name:100%",
     "domain-search",
     "context-search",
+    "local-search",
     "own-site",
     "local-publisher",
     "brand-spelling",
@@ -3489,7 +3567,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
     "keyword:bankos",
     "headline-subject"
    ],
@@ -3786,11 +3863,9 @@
    "source": "Bisnow",
    "source_url": "https://www.bisnow.com",
    "published": "2026-08-31T07:00:00.000Z",
-   "score": 100,
+   "score": 96,
    "why": [
     "name:100%",
-    "context-search",
-    "local-search",
     "charlotte-in-title",
     "headline-subject"
    ],
@@ -3828,8 +3903,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
-    "local-search",
     "keyword:dog+care",
     "charlotte-in-title",
     "maybe-other-name"
@@ -3958,7 +4031,7 @@
    "published": "2026-08-19T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:49%",
+    "name:53%",
     "context-search",
     "local-search",
     "charlotte-in-title",
@@ -4036,7 +4109,7 @@
    "published": "2026-08-11T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:49%",
+    "name:53%",
     "context-search",
     "local-search",
     "charlotte-in-title",
@@ -4401,7 +4474,7 @@
    "published": "2026-07-24T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:49%",
+    "name:53%",
     "domain-search",
     "context-search",
     "headline-subject"
@@ -4515,7 +4588,7 @@
    "published": "2026-07-21T07:00:00.000Z",
    "score": 80,
    "why": [
-    "name:13%",
+    "name:14%",
     "about:menopause care",
     "charlotte-in-title",
     "local-publisher"
@@ -4952,8 +5025,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
-    "local-search",
     "keyword:drone",
     "charlotte-in-title",
     "headline-subject"
@@ -4972,7 +5043,8 @@
    "published": "2026-07-02T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:100%",
+    "name:4%",
+    "context-search",
     "keyword:public finance+treasury",
     "brand-spelling",
     "headline-subject"
@@ -5009,7 +5081,7 @@
    "published": "2026-06-25T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:5%",
+    "name:4%",
     "context-search",
     "local-search",
     "keyword:public finance+treasury",
@@ -5372,9 +5444,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
     "keyword:payments",
     "brand-spelling",
     "headline-subject"
@@ -5414,7 +5483,7 @@
    "published": "2026-05-21T07:00:00.000Z",
    "score": 82,
    "why": [
-    "name:2%",
+    "name:1%",
     "local-search",
     "charlotte-in-title",
     "headline-subject"
@@ -6101,9 +6170,10 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-03-27T07:00:00.000Z",
-   "score": 96,
+   "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "charlotte-in-title",
     "headline-subject"
    ],
@@ -6259,8 +6329,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
     "keyword:accounts payable",
     "brand-spelling",
     "headline-subject"
@@ -6807,6 +6875,7 @@
    "why": [
     "name:100%",
     "context-search",
+    "local-search",
     "keyword:pet care"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
