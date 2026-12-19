@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-18T16:29:42.354Z",
+ "generated": "2026-12-19T15:36:27.043Z",
  "algorithm": "jobs-1",
  "companies": [
   {
    "company": "AvidXchange",
    "ecosystem": false,
    "status": "board",
-   "open": 20,
+   "open": 19,
    "ats": "greenhouse",
    "board_url": "https://job-boards.greenhouse.io/avidxchangeinc"
   },
@@ -14,7 +14,7 @@
    "company": "Monetary",
    "ecosystem": false,
    "status": "board",
-   "open": 15,
+   "open": 14,
    "ats": "greenhouse",
    "board_url": "https://job-boards.greenhouse.io/monetary"
   },
@@ -69,6 +69,14 @@
    "open": 3,
    "ats": "yc",
    "board_url": "https://www.ycombinator.com/companies/craftwork/jobs"
+  },
+  {
+   "company": "Siftwell Analytics",
+   "ecosystem": false,
+   "status": "board",
+   "open": 2,
+   "ats": "ashby",
+   "board_url": "https://jobs.ashbyhq.com/siftwell-analytics"
   },
   {
    "company": "Tradier",
@@ -153,14 +161,6 @@
    "error": "HTTP 403"
   },
   {
-   "company": "Siftwell Analytics",
-   "ecosystem": false,
-   "status": "board",
-   "open": 1,
-   "ats": "ashby",
-   "board_url": "https://jobs.ashbyhq.com/siftwell-analytics"
-  },
-  {
    "company": "Skiptown",
    "ecosystem": false,
    "status": "board",
@@ -196,7 +196,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-12T03:45:36.026Z",
+    "checked": "2026-12-19T15:36:55.605Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -210,7 +210,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-12T03:45:33.721Z",
+    "checked": "2026-12-19T15:36:53.408Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -535,7 +535,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-12T03:45:29.062Z",
+    "checked": "2026-12-19T15:36:50.085Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -950,7 +950,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-12T03:45:22.150Z",
+    "checked": "2026-12-19T15:36:43.788Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -964,7 +964,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-12T03:45:25.481Z",
+    "checked": "2026-12-19T15:36:46.936Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -1215,6 +1215,19 @@
  ],
  "jobs": [
   {
+   "key": "ashby:babeb500-fc17-4da1-a615-1e07786d1f75",
+   "company": "Siftwell Analytics",
+   "title": "Director of Customer Success",
+   "url": "https://jobs.ashbyhq.com/siftwell-analytics/babeb500-fc17-4da1-a615-1e07786d1f75",
+   "location": "Remote · United States",
+   "charlotte": false,
+   "remote": true,
+   "team": "Customer",
+   "type": "Full-time",
+   "posted": "2026-12-18T21:10:34.924Z",
+   "first_seen": "2026-12-19T15:36:27.043Z"
+  },
+  {
    "key": "greenhouse:4740542005",
    "company": "Monetary",
    "title": "Senior Product Manager",
@@ -1394,19 +1407,6 @@
    "team": "Engineering",
    "type": "",
    "posted": "2026-11-17T15:45:58.000Z",
-   "first_seen": "2026-12-08T00:02:22.326Z"
-  },
-  {
-   "key": "greenhouse:5311542007",
-   "company": "AvidXchange",
-   "title": "Supplier Growth Retention Team Leader",
-   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5311542007",
-   "location": "Charlotte, North Carolina, United States",
-   "charlotte": true,
-   "remote": false,
-   "team": "Sales",
-   "type": "",
-   "posted": "2026-12-07T14:55:36.000Z",
    "first_seen": "2026-12-08T00:02:22.326Z"
   },
   {
@@ -1745,19 +1745,6 @@
    "team": "Engineering",
    "type": "",
    "posted": "2026-11-17T15:01:54.000Z",
-   "first_seen": "2026-11-30T05:07:31.071Z"
-  },
-  {
-   "key": "greenhouse:4746195005",
-   "company": "Monetary",
-   "title": "Senior Partnership Sales Manager",
-   "url": "https://job-boards.greenhouse.io/monetary/jobs/4746195005",
-   "location": "Charlotte, NC",
-   "charlotte": true,
-   "remote": false,
-   "team": "Sales",
-   "type": "",
-   "posted": "2026-10-21T21:45:51.000Z",
    "first_seen": "2026-11-30T05:07:31.071Z"
   },
   {
@@ -2496,6 +2483,25 @@
    "Aiwyn": 3,
    "Field Materials": 6,
    "Siftwell Analytics": 1
+  },
+  "2026-12-19": {
+   "Siftwell Analytics": 2,
+   "Monetary": 14,
+   "AvidXchange": 19,
+   "LeanTaaS": 5,
+   "Tradier": 2,
+   "Pet Screening": 1,
+   "Lucid Bots": 1,
+   "Subsalt": 1,
+   "Craftwork": 3,
+   "PairPEO": 1,
+   "Botsplash": 5,
+   "CLT Startup House": 1,
+   "FastBreak.ai": 1,
+   "Laundry2U/Laundrolabs": 1,
+   "Skiptown": 1,
+   "Aiwyn": 3,
+   "Field Materials": 6
   }
  }
 }
