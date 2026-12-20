@@ -297,3 +297,13 @@
 - First live Corporate tech run: Lowe's Workday refused GitHub's servers (429 on the first request) → new **Phenom** reader via talent.lowes.com's Technology category page (12 Charlotte roles). Feed now 55 roles at 5 employers.
 - #14 merged: Lowe's reads from GitHub's servers via Phenom (9 Charlotte roles; 3 of the earlier 12 have closed). Microsoft's Eightfold search refuses intermittently (429 on the first request from GitHub in two runs; answered from the sandbox later). Corporate feed now keeps an unreadable employer's last roles for at most 7 days (`last_ok` per employer), then drops them and flags it in the run summary.
 - Scheduled runs: none has fired yet for either workflow (no 10:17 / 10:43 runs on 2026-11-30); both workflows are active. To be checked on 2026-12-01.
+
+## Session 7 — 2026-12-20
+
+### Careers feed: more company integrations
+
+- **Tada AI (3 roles), Wellzesta (1), Left Main REI (1)** now read from their own careers pages (`listing` in `scripts/jobs/config.json`). Roles that link out to Wellfound, LinkedIn, Indeed, Dover or JazzHR are taken from the page's list; "Read more" and icon-only links take the card's heading as the title; cards hidden on every screen size (Elementor) are skipped. Discovery version 4 finds such pages on its own.
+- **No openings right now:** CivicEye, Wayhaven, Spidr, Frenos (their careers pages say so). NextGlass stays a link (Paycom).
+- **BUG-002:** Rippling boards (Pet Screening, Petfolk) refuse reads with HTTP 403 since 2026-12-18.
+- **Checked by hand, no careers page or job board on the site (2026-12-20):** Dinkr, Storybutton, ROLARA, BarTopTV, Linxy, Polymer, BatteryXchange, RentReady, Topbins, Skillpop, Path, FlightSuite.ai, Botsi, Phoozy, SetSale, Sevii, Genesis 1 Technologies, LS Adaptive, Dualboot Partners, REBEL, RoboLeanX, RYSE, Graphene Integrations, Ubora Thrive AI, Build-A-Bookie, WheelPrice, 24HRPR, Infinant, Momtech (mōmi). Weekly discovery will find them once they post roles.
+- **Sites that turn automated visits away or didn't load:** Rabbu (403), Amissa (429), Roam AI (404), Msg2ai (now msg2.ai), Foro, Fortified Insight, InfraSight Software. Not checked: funds, accelerators and community orgs; Fixxr (App Store link only); Vectari (no website in the directory).
