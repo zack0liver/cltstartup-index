@@ -48,6 +48,10 @@ test('Rippling public job board API (Pet Screening, Petfolk; live 2026-12-20)', 
   assert.deepEqual(pf.map(j => j.title + ' | ' + j.location), ['Veterinary Business Partner | Houston, TX']);
   assert.equal(pf[0].charlotte, false);         // left out by Petfolk's localOnly in the feed
   assert.equal(dropped.length, 2);
+  // Vet students' clinic externships and clinic assistant managers are on-site roles too.
+  assert.equal(lib.onSiteReason('Veterinary Student Externship'), 'clinician');
+  assert.equal(lib.onSiteReason('Veterinary Assistant Business Manager'), 'clinician');
+  assert.equal(lib.onSiteReason('Veterinary Business Partner'), '');
   assert.deepEqual(lib.findBoards('<a href="https://ats.rippling.com/pet-screening-job-board/jobs">Jobs</a>'),
     [{ ats: 'rippling', slug: 'pet-screening-job-board' }]);
 });

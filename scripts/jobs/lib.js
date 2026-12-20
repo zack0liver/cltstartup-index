@@ -530,10 +530,10 @@ const GENERAL_APPLICATION = /\b(general (interest|application|applications|consi
 
 // On-site jobs left off the page (ENH-030, decided 2026-12-08): work done at a storefront,
 // clinic or on a route (groomers, attendants, cleaners, drivers, store staff), and hands-on
-// clinical roles (vets, doctors, nurses, techs). Clinical leadership stays: chief medical or
+// clinical roles (vets, doctors, nurses, techs), and vet students' clinic externships. Clinical leadership stays: chief medical or
 // clinical officers, medical directors, heads and VPs of clinical teams.
 const STOREFRONT = /\b(groomers?|grooming|bathers?|kennel|dog (daycare|handler|walker|sitter)|pet (sitter|handler)|daycare attendant|(laundry|customer service|front desk|lobby|pool|parking|store|retail|sales floor) (attendant|associate|clerk)|attendant|clothing care|cleaning (position|technician|crew)|cleaners?|custodian|janitor|housekeep\w*|(route|delivery|cdl|truck|courier) drivers?|store (manager|associate|lead)|(assistant )?shift (lead|leader|supervisor)|cashiers?|baristas?|bartenders?|line cook|dishwasher|stock associate|warehouse associate|(front|support) desk (position|associate|agent)|receptionist)\b/i;
-const CLINICIAN = /\b(veterinarians?|dvm|(veterinary|vet) (technician|tech|assistant|nurse)|physicians?|doctors?|surgeons?|hospitalists?|nurses?|rn|lpn|cna|nurse practitioner|np|physician assistant|pa-c|dentists?|dental (hygienist|assistant)|hygienist|pharmacists?|pharmacy technician|medical assistant|phlebotomist|paramedic|emt|(physical|occupational|speech|respiratory|massage) therapist|radiolog\w*|sonographer|psychiatrist|clinician)\b/i;
+const CLINICIAN = /\b(veterinarians?|dvm|(veterinary|vet) (student )?externships?|(veterinary|vet) (technician|tech|assistant|nurse)|physicians?|doctors?|surgeons?|hospitalists?|nurses?|rn|lpn|cna|nurse practitioner|np|physician assistant|pa-c|dentists?|dental (hygienist|assistant)|hygienist|pharmacists?|pharmacy technician|medical assistant|phlebotomist|paramedic|emt|(physical|occupational|speech|respiratory|massage) therapist|radiolog\w*|sonographer|psychiatrist|clinician)\b/i;
 // Office roles that name a clinical field ("Nurse Informatics Product Manager") are not clinicians.
 const CLINICAL_DESK = /\b(product|program|project|software|engineer\w*|developer|data|analyst|informatics|implementation|success|sales|marketing|recruit\w*|account|operations manager)\b/i;
 const CLINICAL_LEAD = /\b(chief|cmo|cno|cco|medical director|clinical director|director of (clinical|medical|nursing)|vp|vice president|head of)\b/i;
