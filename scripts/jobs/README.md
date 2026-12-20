@@ -129,8 +129,8 @@ featured.
 - **Floor.** A role needs 60, so it takes two strengths (say Charlotte HQ and a Charlotte role, or
   pay and a recent round). If nothing qualifies, the slot stays empty.
 - **Variety.** One role per company, and from teams not already featured when another role qualifies.
-- **Hot roles.** Other roles that clear the floor stay in the list with a 🚀 Hot badge (its tooltip
-  gives the reasons), at most two per company (`featured.hotPerCompany`).
+- **Hot roles.** Other roles that clear the floor stay in the list with a 🔥 Hot badge (tap or hover
+  for the reasons), at most two per company (`featured.hotPerCompany`).
 - **Rotation.** A pick stays up to a week while it still qualifies; then its company sits out 30 days,
   unless no other company has a role to fill the slot.
 - **By hand.** `featured.feature` in `config.json` (a link, key or part of a title) features a role
