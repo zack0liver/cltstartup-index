@@ -1,0 +1,4 @@
+{
+ "_help": "Written by scripts/jobs/fetch.js: every role featured at the top of the Careers page, from when to when (to: null = featured now), with its feature score before freshness. Kept for good. To pin or block a role, use scripts/jobs/config.json featured.feature / noFeature instead of editing this file.",
+ "history": []
+}

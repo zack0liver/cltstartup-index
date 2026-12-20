@@ -6,6 +6,24 @@
   "historyDays": 120,
   "maxAgeDays": 180,
   "maxFailedBoardShare": 0.5,
+  "_detailHelp": "Pay, equity and founding roles are read from each posting (scripts/jobs/details.js): from the board's list where it carries descriptions, else from the posting's own page, at most detailPagesPerCompany pages per company per run, each read again after detailRefreshDays.",
+  "detailPagesPerCompany": 10,
+  "detailRefreshDays": 30,
+
+  "featured": {
+    "_help": "Featured roles at the top of the Startups view (scripts/jobs/featured.js; README, Featured roles). A role needs floor to be featured; freshness: full for freshDays, half to halfDays, staleWeight after. feature: links, keys or parts of titles to feature whatever their score; noFeature: never feature.",
+    "slots": 3,
+    "floor": 60,
+    "freshDays": 7,
+    "halfDays": 14,
+    "staleWeight": 0.1,
+    "holdDays": 7,
+    "cooldownDays": 30,
+    "raisedDays": 365,
+    "weights": { "base": 30, "charlotteHq": 20, "charlotteRole": 10, "pay": 15, "pay100k": 5, "pay150k": 5, "raised": 15, "equity": 10, "founding": 20 },
+    "feature": [],
+    "noFeature": []
+  },
   "careersPaths": ["/careers", "/jobs", "/careers/", "/company/careers", "/about/careers", "/join-us"],
 
   "companies": {

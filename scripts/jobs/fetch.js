@@ -12,15 +12,19 @@
 //   node scripts/jobs/fetch.js --rediscover       ignore cached discovery results
 //   node scripts/jobs/fetch.js --report f.md      also write the run report to a file
 //   node scripts/jobs/fetch.js --out f.json       write the feed somewhere else
+//   node scripts/jobs/fetch.js --featured-out f.json   keep the featured log somewhere else
 // ============================================================
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const pulse = require('../pulse/lib.js');
 const lib = require('./lib.js');
+const details = require('./details.js');
+const featured = require('./featured.js');
+const funding = require('../funding/lib.js');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const ALGORITHM = 'jobs-1';
+const ALGORITHM = 'jobs-2';
 // Bump when discovery changes so cached results are redone on the next run.
 const DISCOVERY_VERSION = 4;
 const MAX_JOB_PAGES = 30;
@@ -50,12 +54,50 @@ async function get(url, accept) {
   return { status: res.status, url: res.url || url, text: text };
 }
 
+// The board's list, and its raw response (for descriptions and pay; details.js). Ashby and
+// Workable give more when asked; if Workable refuses the richer request, the plain list still counts.
+const RICHER = { ashby: 'includeCompensation=true', workable: 'details=true' };
 async function readBoard(source) {
   const sys = lib.SYSTEMS[source.ats];
-  const r = await get(sys.feed(source.slug), sys.html ? 'text/html' : 'application/json');
+  const accept = sys.html ? 'text/html' : 'application/json';
+  const plain = sys.feed(source.slug);
+  let r = await get(RICHER[source.ats] ? plain + (plain.indexOf('?') === -1 ? '?' : '&') + RICHER[source.ats] : plain, accept);
+  if (r.status !== 200 && r.status !== 404 && RICHER[source.ats]) r = await get(plain, accept);
   if (r.status === 404) return { missing: true, jobs: [] };
   if (r.status !== 200) throw new Error('HTTP ' + r.status);
-  return { jobs: sys.parse(sys.html ? r.text : JSON.parse(r.text), source.slug) };
+  const data = sys.html ? r.text : JSON.parse(r.text);
+  return { jobs: sys.parse(data, source.slug), data: data };
+}
+
+// Pay, equity and founding role for each role (details.js): from the board's list where it
+// has them, else kept from an earlier run, else read from the posting's own page, within
+// cfg.detailPagesPerCompany pages per company. A page is read again after cfg.detailRefreshDays.
+async function withDetails(jobs, ats, data, slug, ctx) {
+  const list = data ? details.fromList(ats, data) : new Map();
+  const listed = new Map();
+  list.forEach((v, id) => listed.set(ats + ':' + id, v));
+  let pages = ctx.cfg.detailPagesPerCompany;
+  const refresh = new Date(ctx.now - ctx.cfg.detailRefreshDays * 86400000).toISOString().slice(0, 10);
+  for (const j of jobs) {
+    delete j.pay; delete j.equity; delete j.founding; delete j.detailed;
+    if (listed.has(j.key)) { Object.assign(j, details.detailsOf(Object.assign({ title: j.title }, listed.get(j.key)))); continue; }
+    const prev = ctx.prev.get(j.key);
+    if (prev && prev.detailed && prev.detailed >= refresh) {
+      ['pay', 'equity', 'founding', 'detailed'].forEach(k => { if (prev[k] !== undefined) j[k] = prev[k]; });
+      continue;
+    }
+    const url = details.pageUrl(ats, { id: j.key.slice(j.key.indexOf(':') + 1), url: j.url }, slug);
+    if (!url || pages <= 0) continue;
+    pages--;
+    ctx.stats.pages++;
+    try {
+      const r = await get(url, /^https:\/\/api\./.test(url) ? 'application/json' : 'text/html');
+      const page = r.status === 200 ? details.fromPage(ats, r.text) : null;
+      if (!page) { ctx.stats.pagesFailed++; continue; }
+      Object.assign(j, details.detailsOf(Object.assign({ title: j.title }, page)), { detailed: ctx.today });
+    } catch (e) { ctx.stats.pagesFailed++; }
+  }
+  return jobs;
 }
 
 // Look at the company's own site for a job board, or failing that, job listings in its careers page.
@@ -123,10 +165,12 @@ async function main() {
   if (!cfg || !pulseCfg) throw new Error('scripts/jobs/config.json or scripts/pulse/config.json is missing or invalid');
   DELAY = cfg.requestDelayMs;
   const outFile = opt.out ? path.resolve(opt.out) : path.join(ROOT, 'data', 'jobs.json');
+  const featuredFile = opt['featured-out'] ? path.resolve(opt['featured-out']) : path.join(ROOT, 'data', 'jobs-featured.json');
   const now = Date.now();
 
   const csv = opt.companies ? fs.readFileSync(opt.companies, 'utf8') : await (await fetch(pulseCfg.directoryCsvUrl, { signal: AbortSignal.timeout(30000) })).text();
-  let profiles = pulse.buildProfiles(pulse.parseCSV(csv), pulseCfg);
+  const directoryRows = pulse.parseCSV(csv);
+  let profiles = pulse.buildProfiles(directoryRows, pulseCfg);
   if (!profiles.length) throw new Error('No APPROVED companies found in the directory — refusing to overwrite the feed.');
   if (opt.only) {
     const only = opt.only.split(',').map(s => s.trim().toLowerCase());
@@ -136,6 +180,21 @@ async function main() {
   const previous = readJson(outFile, { companies: [], jobs: [], history: {} });
   const prevCompany = new Map((previous.companies || []).map(c => [c.company, c]));
   const staleAfter = cfg.rediscoverDays * 86400000;
+  const detailCtx = {
+    cfg: cfg, now: now, today: new Date(now).toISOString().slice(0, 10), stats: { pages: 0, pagesFailed: 0 },
+    prev: new Map((previous.jobs || []).concat(previous.hidden || []).map(j => [j.key, j]))
+  };
+  // When we first read each company's board: roles with no posting date that were already
+  // there on that first read are not new (featured.js). Before this was kept, the earliest
+  // day the feed saw the company stands in.
+  const firstSeenBy = {};
+  (previous.jobs || []).concat(previous.hidden || []).forEach(j => {
+    const d = (j.first_seen || '').slice(0, 10);
+    if (d && (!firstSeenBy[j.company] || d < firstSeenBy[j.company])) firstSeenBy[j.company] = d;
+  });
+  Object.keys(previous.history || {}).sort().forEach(day => Object.keys(previous.history[day]).forEach(c => {
+    if (!firstSeenBy[c] || day < firstSeenBy[c]) firstSeenBy[c] = day;
+  }));
 
   // On-site jobs left out (storefront and hands-on clinical roles, ENH-030), for the run summary.
   const onSite = [];
@@ -185,7 +244,7 @@ async function main() {
           row.status = 'board-missing';
           if (!disc.confirmed && row.discovery) row.discovery.checked = new Date(0).toISOString(); // look again next run
         } else {
-          const jobs = local(lib.normalizeJobs(r.jobs, p.name, src.ats, onSite));
+          const jobs = await withDetails(local(lib.normalizeJobs(r.jobs, p.name, src.ats, onSite)), src.ats, r.data, src.slug, detailCtx);
           jobs.forEach(j => fresh.push(j));
           row.status = 'board';
           row.open = jobs.length;
@@ -196,7 +255,7 @@ async function main() {
         row.board_url = src.url;
         const page = await get(src.url, 'text/html');
         if (page.status !== 200) throw new Error('HTTP ' + page.status);
-        const jobs = local(lib.normalizeJobs(lib.parseJsonLdJobs(page.text, page.url), p.name, 'page', onSite));
+        const jobs = await withDetails(local(lib.normalizeJobs(lib.parseJsonLdJobs(page.text, page.url), p.name, 'page', onSite)), 'page', null, '', detailCtx);
         jobs.forEach(j => fresh.push(j));
         row.status = 'board';
         row.open = jobs.length;
@@ -207,7 +266,8 @@ async function main() {
         const page = await get(src.url, 'text/html');
         if (page.status !== 200) throw new Error('HTTP ' + page.status);
         const jobs = local(lib.normalizeJobs(lib.parseSingleJobPage(page.text, page.url), p.name, 'site', onSite));
-        jobs.forEach(j => fresh.push(j));
+        const one = details.fromPage('site', page.text);
+        jobs.forEach(j => { if (one) Object.assign(j, details.detailsOf(Object.assign({ title: j.title }, one))); fresh.push(j); });
         row.status = 'board';
         row.open = jobs.length;
       } else if (src && (src.ats === 'site' || src.ats === 'listing')) {
@@ -230,6 +290,8 @@ async function main() {
         }
         const listed = lib.findListedRoles(page.text, page.url).filter(j => !raw.some(r => r.title.toLowerCase() === j.title.toLowerCase()));
         const jobs = local(lib.normalizeJobs(raw, p.name, 'site', onSite).concat(lib.normalizeJobs(listed, p.name, 'listing', onSite)));
+        await withDetails(jobs.filter(j => j.key.startsWith('site:')), 'site', null, '', detailCtx);
+        await withDetails(jobs.filter(j => j.key.startsWith('listing:')), 'listing', null, '', detailCtx);
         jobs.forEach(j => fresh.push(j));
         row.status = 'board';
         row.open = jobs.length;
@@ -244,6 +306,10 @@ async function main() {
       row.open = (previous.jobs || []).filter(j => j.company === p.name).length;
     }
     if (row.local_only && !row.open) { delete row.careers_url; if (row.status === 'careers-page') row.status = 'none'; }
+    if (row.status === 'board' || row.status === 'error') {
+      const prev = prevCompany.get(p.name);
+      row.since = (prev && prev.since) || firstSeenBy[p.name] || detailCtx.today;
+    }
     rows.push(row);
     console.log(p.name.padEnd(30).slice(0, 30) + ' ' + row.status.padEnd(13) + ' ' +
       String(row.open).padStart(3) + '  ' + (row.ats ? row.ats + ' ' : '') + (row.board_url || row.careers_url || row.note || (disc && disc.note) || ''));
@@ -265,7 +331,17 @@ async function main() {
   const allRows = rows.concat(opt.only ? (previous.companies || []).filter(c => !ran.has(c.company)) : [])
     .sort((a, b) => b.open - a.open || a.company.localeCompare(b.company));
 
-  const report = buildReport(allRows, merged, onSite);
+  // Featured roles (featured.js), from the roles the page shows.
+  const directoryByName = new Map(directoryRows.map(r => [(r.title || '').trim(), r]));
+  const rounds = featured.lastRounds(readJson(path.join(ROOT, 'data', 'funding.json'), {}), directoryRows, funding.normName);
+  const companyFacts = new Map(allRows.map(r => [r.company, {
+    hq: featured.isHq((directoryByName.get(r.company) || {}).location), ecosystem: !!r.ecosystem,
+    raised: rounds.get(r.company) || '', since: r.since || ''
+  }]));
+  const featuredLog = readJson(featuredFile, {});
+  const feat = featured.selectFeatured(merged, { companies: companyFacts, history: featuredLog.history || [], now: now }, cfg);
+
+  const report = buildReport(allRows, merged, onSite, feat, companyFacts, detailCtx.stats);
   if (opt.report) fs.writeFileSync(opt.report, report);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
   const hiring = allRows.filter(r => r.open > 0).length;
@@ -278,10 +354,16 @@ async function main() {
     algorithm: ALGORITHM,
     companies: allRows,
     jobs: merged,
+    // Keys of the featured roles, in the order picked (featured.js).
+    featured: feat.picks.map(j => j.key),
     hidden: hidden,
     history: lib.updateHistory(previous.history, merged, now, cfg.historyDays)
   };
-  const comparable = o => JSON.stringify({ c: o.companies.map(c => Object.assign({}, c, { discovery: undefined })), j: o.jobs, h: o.hidden || [] });
+  const comparable = o => JSON.stringify({ c: o.companies.map(c => Object.assign({}, c, { discovery: undefined })), j: o.jobs, h: o.hidden || [], f: o.featured || [] });
+  if (JSON.stringify(feat.history) !== JSON.stringify(featuredLog.history || [])) {
+    fs.writeFileSync(featuredFile, JSON.stringify({ _help: FEATURED_HELP, history: feat.history }, null, 1) + '\n');
+    console.log('Wrote ' + path.relative(ROOT, featuredFile));
+  }
   if (previous.generated && comparable(previous) === comparable(out) &&
       Object.keys(previous.history || {}).indexOf(new Date(now).toISOString().slice(0, 10)) !== -1) {
     console.log('No change to the feed — file left as is.');
@@ -292,9 +374,25 @@ async function main() {
   console.log('Wrote ' + path.relative(ROOT, outFile));
 }
 
-function buildReport(rows, jobs, onSite) {
+const FEATURED_HELP = 'Written by scripts/jobs/fetch.js: every role featured at the top of the Careers page, from when to when (to: null = featured now), ' +
+  'with its feature score before freshness. Kept for good. To pin or block a role, use scripts/jobs/config.json featured.feature / noFeature instead of editing this file.';
+
+function buildReport(rows, jobs, onSite, feat, facts, stats) {
   const L = ['## Careers run', ''];
   L.push('- ' + jobs.length + ' open roles at ' + rows.filter(r => r.open > 0).length + ' companies');
+  const withPay = jobs.filter(j => j.pay).length;
+  L.push('- Details: pay listed on ' + withPay + ' roles, equity on ' + jobs.filter(j => j.equity).length +
+    ', founding roles ' + jobs.filter(j => j.founding).length + '; ' + stats.pages + ' posting pages read (' + stats.pagesFailed + ' gave nothing)');
+  if (feat) {
+    const line = j => { const s = feat.scores.get(j.key); return j.company + ': ' + j.title + ' (' + s.score + '; ' + s.why.join(', ') + (s.age === null ? '; no date' : '; ' + s.age + 'd') + ')'; };
+    L.push('- Featured: ' + (feat.picks.map(line).join(' | ') || 'none'));
+    const next = jobs.filter(j => feat.scores.has(j.key) && feat.picks.indexOf(j) === -1)
+      .sort((a, b) => feat.scores.get(b.key).score - feat.scores.get(a.key).score).slice(0, 5);
+    if (next.length) L.push('- Next in line: ' + next.map(line).join(' | '));
+    const hiring = rows.filter(r => r.open > 0 && !r.ecosystem);
+    L.push('- Charlotte HQ (the directory location says HQ): ' + (hiring.filter(r => facts.get(r.company).hq).map(r => r.company).join(', ') || 'none') +
+      '; not marked HQ: ' + (hiring.filter(r => !facts.get(r.company).hq).map(r => r.company).join(', ') || 'none'));
+  }
   const bySys = {};
   rows.filter(r => r.ats).forEach(r => { bySys[r.ats] = (bySys[r.ats] || 0) + 1; });
   L.push('- Boards read: ' + (Object.keys(bySys).map(k => k + ' ' + bySys[k]).join(', ') || 'none'));
