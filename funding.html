@@ -7,6 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="assets/filters.css" rel="stylesheet">
+    <link href="assets/filterbar.css" rel="stylesheet">
     <link href="assets/nav.css" rel="stylesheet">
     <style>
         :root {
@@ -38,17 +39,9 @@
         .beta-tag { display: inline-block; vertical-align: middle; border: 1px solid rgba(0,229,160,0.45); color: var(--accent); border-radius: 100px; padding: 2px 8px; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.4; }
         #heroSummary b { color: #fff; font-weight: 900; }
 
-        /* Chips — same idiom as the directory's category pills */
-        .chip {
-            white-space: nowrap; transition: all 0.2s; font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
-            cursor: pointer; padding: 6px 14px; border-radius: 999px; background: #fff; border: 1.5px solid var(--border);
-            color: var(--muted); box-shadow: 0 1px 3px rgba(10, 15, 30, 0.04);
-        }
-        .chip.active, .chip:not(.active):hover { background: var(--dark); color: #fff; border-color: var(--dark); }
         .group-head { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 8px 4px 0; }
         .group-head span { opacity: 0.6; margin-left: 4px; }
         #feed .group-head:not(:first-child) { margin-top: 32px; }
-        .chip .n { opacity: 0.55; margin-left: 4px; font-weight: 600; }
 
         #chipBar {
             background: rgba(245, 242, 235, 0.92); border-bottom: 1px solid var(--border);
@@ -146,17 +139,8 @@
     </section>
 
     <!-- Sticky filter bar -->
-    <div id="chipBar" class="sticky top-0 z-50 px-6 py-3">
-        <div class="max-w-2xl mx-auto flex flex-col gap-3">
-            <div id="viewToggle"></div>
-            <div id="searchWrap" class="pf-search-wrap">
-                <input type="text" id="search" class="pf-search" placeholder="Search companies, former names, cities...">
-                <svg class="pf-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-            </div>
-            <div id="sectorChips" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-        </div>
+    <div id="chipBar" class="sticky top-0 z-50 px-6 py-3 fb-sticky">
+        <div class="max-w-2xl mx-auto"><div id="filterBar"></div></div>
     </div>
 
     <!-- Feed -->
@@ -205,6 +189,7 @@
 
     <div id="tip" hidden></div>
     <script src="assets/filters.js"></script>
+    <script src="assets/filterbar.js"></script>
     <script src="assets/submit.js"></script>
     <script>
         // The feed is built by scripts/funding/fetch.js (.github/workflows/funding.yml).
@@ -223,7 +208,7 @@
 
         // Two views: every company with its funding history (directory companies first),
         // or the raises filed in the last 12 months, newest first.
-        let companies = [], sector = 'All', query = '', view = 'companies';
+        let companies = [], sector = 'All', query = '', view = 'companies', bar = null, sectorCounts = {}, shownCount = 0, scopedCount = 0;
         let dataThrough = '', latestFiled = '', recentThrough = '';
 
         const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -262,16 +247,17 @@
                 latestFiled = companies.reduce((m, c) => c.lastFiled > m ? c.lastFiled : m, '');
                 dataThrough = feed.dataSetsThrough || latestFiled;     // complete through here (the latest quarterly data set)
                 recentThrough = feed.recentThrough || '';             // newer filings, known companies only
-                PulseFilters.buildToggle('viewToggle', {
-                    active: view,
-                    options: [{ value: 'companies', label: 'Companies' }, { value: 'raises', label: 'Recent raises' }],
-                    onChange: v => { view = v; sector = 'All'; render(); }
+                bar = FilterBar.create(document.getElementById('filterBar'), {
+                    search: { placeholder: 'Search companies, former names, cities…', onInput: q => { query = q.trim().toLowerCase(); render(); } },
+                    groups: filterGroups,
+                    count: () => ({ shown: shownCount, total: scopedCount, noun: 'companies', one: 'company' }),
+                    onClear: () => { query = ''; sector = 'All'; render(); },
+                    sticky: document.getElementById('chipBar')
                 });
                 document.getElementById('updated').textContent = [
                     dataThrough ? 'Complete through ' + fmtDate(dataThrough) + (recentThrough > dataThrough ? '; later filings, through ' + fmtDate(recentThrough) + ', only for companies already listed.' : '.') : '',
                     feed.generated ? 'Updated ' + fmtDate(feed.generated.slice(0, 10)) + '.' : ''
                 ].filter(Boolean).join(' ');
-                document.getElementById('search').oninput = e => { query = e.target.value.trim().toLowerCase(); render(); };
                 render();
             } catch (e) {
                 console.error(e);
@@ -331,14 +317,11 @@
             const scoped = companies.map(c => ({ c, fs: inView(c) })).filter(x => x.fs.length);
             const matches = x => !query || [nameOf(x.c), x.c.name, x.c.city].concat(x.c.alsoKnownAs || []).some(s => (s || '').toLowerCase().includes(query));
 
-            // Sector chips count what the search would show
+            // Sector counts follow the search
             const counts = {};
             scoped.filter(matches).forEach(x => { const s = sectorOf(x.c); counts[s] = (counts[s] || 0) + 1; });
-            const order = ['Tech', 'Health', 'Biotech', 'Energy', 'Manufacturing', 'Services', 'Consumer', 'Other'].filter(s => counts[s]);
-            const total = Object.values(counts).reduce((a, b) => a + b, 0);
-            document.getElementById('sectorChips').innerHTML = ['All'].concat(order).map(s =>
-                `<button class="chip ${s === sector ? 'active' : ''}" data-s="${esc(s)}">${esc(s)}<span class="n">${s === 'All' ? total : counts[s]}</span></button>`).join('');
-            document.querySelectorAll('#sectorChips .chip').forEach(b => b.onclick = () => { sector = b.dataset.s; render(); });
+            sectorCounts = counts;
+            scopedCount = scoped.length;
 
             let rows = scoped.filter(matches).filter(x => sector === 'All' || sectorOf(x.c) === sector);
             // Newest activity first; in Companies, directory companies come before everyone else.
@@ -366,7 +349,24 @@
                 : (rep.length ? groupHead('Reported by readers', rep.length) + rep.map(reportedCard).join('') +
                     (shown.length ? groupHead('From SEC filings', rows.length) : '') : '') + shown.map(x => card(x.c, x.lead)).join('');
             bindTips(feedEl);
+            shownCount = rows.length + rep.length;
+            if (bar) bar.refresh();
         }
+
+        // What the filter bar shows (assets/filterbar.js): sectors by count, Other last.
+        function filterGroups() {
+            const c = sectorCounts;
+            const order = Object.keys(c).sort((a, b) => (a === 'Other') - (b === 'Other') || c[b] - c[a]);
+            return [
+                { id: 'view', kind: 'segment', label: 'Show', value: view, reset: 'companies',
+                  options: [{ value: 'companies', label: 'Companies' }, { value: 'raises', label: 'Recent raises' }],
+                  onChange: v => { view = v; sector = 'All'; render(); toList(); } },
+                { id: 'sector', kind: 'single', label: 'Sector', value: sector, reset: 'All', allLabel: 'All sectors',
+                  options: order.map(s => ({ value: s, label: s, count: c[s] })),
+                  onChange: v => { sector = v; render(); toList(); } }
+            ];
+        }
+        function toList() { if (bar) bar.toTop(); }
 
         function card(c, lead) {
             const rounds = c._rounds, latest = lead;

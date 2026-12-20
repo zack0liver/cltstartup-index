@@ -7,6 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="assets/filters.css" rel="stylesheet">
+    <link href="assets/filterbar.css" rel="stylesheet">
     <link href="assets/nav.css" rel="stylesheet">
     <style>
         :root {
@@ -202,9 +203,6 @@
         .also-link:hover { border-color: var(--dark); }
 
         /* Both switches must fit a 375px phone inside the bar's padding. */
-        #placeToggle, #viewToggle { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-        #placeToggle::-webkit-scrollbar, #viewToggle::-webkit-scrollbar { display: none; }
-        #placeToggle .pf-toggle-btn, #viewToggle .pf-toggle-btn { padding: 6px 14px; }
 
         #chipBar {
             background: rgba(245, 242, 235, 0.92);
@@ -265,24 +263,8 @@
     </section>
 
     <!-- Sticky filter bar -->
-    <div id="chipBar" class="sticky top-0 z-50 px-6 py-3">
-        <div class="max-w-5xl mx-auto flex flex-col gap-3">
-            <div class="flex flex-wrap items-center gap-3">
-                <div id="viewToggle"></div>
-                <div id="placeToggle"></div>
-            </div>
-            <div class="pf-search-wrap">
-                <input type="text" id="jobSearch" class="pf-search" placeholder="Search roles, companies or teams...">
-                <svg class="pf-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-            </div>
-            <div id="teamChips" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-            <div id="activeFilterBanner" class="pf-banner hidden">
-                <span id="activeFilterLabel" class="pf-banner-label"></span>
-                <button onclick="clearAllFilters()" class="pf-clear">Clear</button>
-            </div>
-        </div>
+    <div id="chipBar" class="sticky top-0 z-50 px-6 py-3 fb-sticky">
+        <div class="max-w-5xl mx-auto"><div id="filterBar"></div></div>
     </div>
 
     <!-- Jobs -->
@@ -351,6 +333,7 @@
     </footer>
 
     <script src="assets/filters.js"></script>
+    <script src="assets/filterbar.js"></script>
     <script src="assets/submit.js"></script>
     <script>
         // Built daily by .github/workflows/jobs.yml: startups by scripts/jobs/fetch.js,
@@ -387,7 +370,7 @@
         let allJobs = [], companies = [], feedStart = '', featuredKeys = [], hotRoles = {};
         let startupJobs = [], corporateJobs = [], corporateStart = '';
         let view = location.hash === '#corporate' ? 'corporate' : 'startups';
-        let place = 'all', team = 'all', query = '', placeToggle = null, viewToggle = null;
+        let place = 'all', team = 'all', query = '', extras = [], bar = null;
 
         window.onload = load;
 
@@ -412,28 +395,16 @@
                 corporateStart = (corp.jobs || []).map(j => (j.first_seen || '').slice(0, 10)).filter(Boolean).sort()[0] || '';
                 corporateJobs = prepare(corp.jobs || [], corporateStart);
 
-                viewToggle = PulseFilters.buildToggle('viewToggle', {
-                    active: view,
-                    options: [
-                        { value: 'startups', label: 'Startups' },
-                        { value: 'corporate', label: 'Corporate tech' }
-                    ],
-                    onChange: v => { setView(v); }
-                });
-
-                placeToggle = PulseFilters.buildToggle('placeToggle', {
-                    active: place,
-                    options: [
-                        { value: 'all', label: 'All' },
-                        { value: 'charlotte', label: 'Charlotte area' },
-                        { value: 'remote', label: 'Remote' }
-                    ],
-                    onChange: v => { place = v; team = 'all'; renderAll(); }
-                });
-                document.getElementById('jobSearch').oninput = e => { query = e.target.value; renderAll(); };
                 // The directory's "Hiring" badge links here as jobs.html?company=<name>.
                 const company = new URLSearchParams(location.search).get('company');
-                if (company) { query = company; document.getElementById('jobSearch').value = company; view = 'startups'; }
+                if (company) { query = company; view = 'startups'; }
+                bar = FilterBar.create(document.getElementById('filterBar'), {
+                    search: { placeholder: 'Search roles, companies or teams…', value: query, onInput: q => { query = q; renderJobs(); } },
+                    groups: filterGroups,
+                    count: () => ({ shown: visible().length, total: allJobs.length, noun: 'roles', one: 'role' }),
+                    onClear: clearAllFilters,
+                    sticky: document.getElementById('chipBar')
+                });
                 renderAlso();
                 setView(view, true);
                 loadLogos();
@@ -486,10 +457,7 @@
         function setView(v, initial) {
             view = v;
             allJobs = v === 'corporate' ? corporateJobs : startupJobs;
-            place = 'all'; team = 'all';
-            if (placeToggle) placeToggle.set('all');
-            if (viewToggle) viewToggle.set(v);
-            document.getElementById('placeToggle').classList.toggle('hidden', v === 'corporate');
+            place = 'all'; team = 'all'; extras = [];
             document.getElementById('alsoHiring').classList.toggle('hidden', v === 'corporate' || !document.getElementById('alsoLinks').innerHTML);
             document.getElementById('heroSub').textContent = VIEWS[v].sub;
             document.getElementById('heroCompaniesLabel').textContent = VIEWS[v].companiesLabel;
@@ -536,15 +504,15 @@
             let list = placePool();
             const field = VIEWS[view].field;
             if (team !== 'all') list = list.filter(j => j[field] === team);
+            extras.forEach(x => { list = list.filter(EXTRAS[x].test); });
             const q = query.trim().toLowerCase();
             if (q) list = list.filter(j => (j.title + ' ' + j.company + ' ' + (j[field] || '') + ' ' + j.location).toLowerCase().includes(q));
             return list;
         }
 
         function renderAll() {
-            renderTeams();
             renderJobs();
-            renderBanner();
+            if (bar) bar.refresh();
         }
 
         function renderHero() {
@@ -555,23 +523,39 @@
             document.getElementById('heroNewPill').classList.toggle('hidden', fresh === 0);   // "0 new" reads as broken
         }
 
-        function renderTeams() {
-            const counts = {};
+        // Optional filters under "More": what a posting lists or how it scored (scripts/jobs).
+        const EXTRAS = {
+            pay: { label: '💵 Lists pay', test: j => !!j.pay },
+            hot: { label: '🔥 Hot', test: j => !!hotRoles[j.key] || featuredKeys.includes(j.key) },
+            equity: { label: 'Equity', test: j => !!j.equity }
+        };
+
+        // What the filter bar shows (assets/filterbar.js). Team counts follow the place filter.
+        function filterGroups() {
             const field = VIEWS[view].field;
+            const counts = {};
             placePool().forEach(j => { counts[j[field]] = (counts[j[field]] || 0) + 1; });
-            const teams = Object.keys(counts).sort((a, b) => (a === 'Other') - (b === 'Other') || counts[b] - counts[a]);
-            const chip = (value, label) =>
-                `<button onclick="setTeam(this.dataset.team)" data-team="${escHtml(value)}"
-                    class="category-pill px-4 py-1.5 rounded-full uppercase ${team === value ? 'active' : ''}">${escHtml(label)}</button>`;
-            document.getElementById('teamChips').innerHTML =
-                chip('all', VIEWS[view].allLabel) + teams.map(t => chip(t, t + ' ' + counts[t])).join('');
+            const teams = Object.keys(counts).filter(Boolean).sort((a, b) => (a === 'Other') - (b === 'Other') || counts[b] - counts[a]);
+            const extraOptions = Object.keys(EXTRAS).map(x => ({ value: x, label: EXTRAS[x].label, count: allJobs.filter(EXTRAS[x].test).length }))
+                .filter(o => o.count);
+            const changed = () => { renderAll(); toList(); };
+            return [
+                { id: 'view', kind: 'segment', label: 'Show', value: view, reset: 'startups',
+                  options: [{ value: 'startups', label: 'Startups' }, { value: 'corporate', label: 'Corporate tech' }],
+                  onChange: v => { setView(v); toList(); } },
+                { id: 'place', kind: 'single', label: 'Where', value: place, reset: 'all', allLabel: 'Anywhere', prefix: false, hidden: view === 'corporate',
+                  options: [{ value: 'charlotte', label: 'Charlotte area' }, { value: 'remote', label: 'Remote' }],
+                  onChange: v => { place = v; team = 'all'; changed(); } },
+                { id: 'team', kind: 'single', label: view === 'corporate' ? 'Role' : 'Team', value: team, reset: 'all', allLabel: VIEWS[view].allLabel,
+                  options: teams.map(t => ({ value: t, label: t, count: counts[t] })),
+                  onChange: v => { team = v; changed(); } },
+                { id: 'extras', kind: 'multi', label: 'More', values: extras, hidden: !extraOptions.length,
+                  options: extraOptions,
+                  onChange: (v, on) => { extras = on ? extras.concat(v) : extras.filter(x => x !== v); changed(); } }
+            ];
         }
 
-        function setTeam(t) {
-            team = t;
-            renderAll();
-            window.scrollTo({ top: document.getElementById('chipBar').offsetTop, behavior: 'smooth' });
-        }
+        function toList() { if (bar) bar.toTop(); }
 
         function renderJobs() {
             document.getElementById('loadingState').classList.add('hidden');
@@ -593,7 +577,7 @@
 
         function renderFeatured() {
             const block = document.getElementById('featuredBlock');
-            const unfiltered = view === 'startups' && place === 'all' && team === 'all' && !query.trim();
+            const unfiltered = view === 'startups' && place === 'all' && team === 'all' && !extras.length && !query.trim();
             const picks = unfiltered ? featuredKeys.map(k => startupJobs.find(j => j.key === k)).filter(Boolean) : [];
             block.classList.toggle('hidden', !picks.length);
             if (!picks.length) return [];
@@ -731,26 +715,11 @@
             if (view === 'startups') document.getElementById('alsoHiring').classList.remove('hidden');
         }
 
-        function renderBanner() {
-            const parts = [];
-            if (place === 'charlotte') parts.push('Charlotte area');
-            if (place === 'remote') parts.push('Remote');
-            if (team !== 'all') parts.push(team);
-            if (query.trim()) parts.push('“' + query.trim() + '”');
-            const banner = document.getElementById('activeFilterBanner');
-            if (parts.length) {
-                document.getElementById('activeFilterLabel').textContent =
-                    'Filtering: ' + parts.join(' · ') + ' — ' + visible().length + ' of ' + allJobs.length + ' roles';
-                banner.classList.remove('hidden');
-            } else banner.classList.add('hidden');
-        }
-
         function clearAllFilters() {
-            place = 'all'; team = 'all'; query = '';
-            document.getElementById('jobSearch').value = '';
-            if (placeToggle) placeToggle.set('all');
+            place = 'all'; team = 'all'; query = ''; extras = [];
+            if (bar) bar.setSearch('');
             renderAll();   // stays in the current view
-            window.scrollTo({ top: document.getElementById('chipBar').offsetTop, behavior: 'smooth' });
+            toList();
         }
     </script>
     <script src="assets/analytics.js" defer></script>

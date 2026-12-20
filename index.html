@@ -8,6 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="assets/filters.css" rel="stylesheet">
+    <link href="assets/filterbar.css" rel="stylesheet">
     <link href="assets/nav.css" rel="stylesheet">
     <style>
         :root {
@@ -72,23 +73,6 @@
             color: white !important;
             border-color: var(--dark) !important;
         }
-
-        /* Sector dropdown (phones and tablets) */
-        .group-select {
-            appearance: none; -webkit-appearance: none;
-            max-width: 52vw;
-            padding: 8px 34px 8px 16px;
-            border-radius: 999px;
-            border: 1.5px solid var(--border);
-            background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 20 20' fill='%230a0f1e'%3E%3Cpath d='M5.3 7.3a1 1 0 011.4 0L10 10.6l3.3-3.3a1 1 0 111.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 010-1.4z'/%3E%3C/svg%3E") no-repeat right 14px center;
-            color: var(--dark);
-            font-size: 13px; font-weight: 800;
-            text-overflow: ellipsis;
-            outline: none;
-        }
-        .group-select:focus { border-color: var(--dark); }
-        .group-select.on { background-color: var(--dark); color: white; border-color: var(--dark);
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 20 20' fill='white'%3E%3Cpath d='M5.3 7.3a1 1 0 011.4 0L10 10.6l3.3-3.3a1 1 0 111.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 010-1.4z'/%3E%3C/svg%3E"); }
 
         /* Utilities */
         .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -311,31 +295,10 @@
     </section>
 
     <!-- Sticky Search + Filters -->
-    <header id="explore" class="sticky top-0 z-50 backdrop-blur-md">
+    <header id="explore" class="sticky top-0 z-50 backdrop-blur-md fb-sticky">
         <div class="max-w-7xl mx-auto px-6 py-4">
-            <div class="flex flex-col gap-3 w-full">
-                <div class="flex items-center justify-between gap-3 flex-wrap">
-                    <div id="typeToggle"></div>
-                    <div id="viewToggle" class="hidden lg:block"></div>
-                    <!-- Phones and tablets: one dropdown instead of a row of pills to scroll sideways -->
-                    <label class="lg:hidden relative">
-                        <span class="sr-only">Filter by sector</span>
-                        <select id="groupSelect" onchange="setFilter(this.value)" class="group-select"></select>
-                    </label>
-                </div>
-                <div class="relative w-full">
-                    <input type="text" id="searchInput"
-                           placeholder="Search startups by name, industry, keyword..."
-                           class="w-full pl-11 pr-4 py-3 rounded-xl outline-none transition-all text-sm font-medium"
-                           style="background: white; border: 1.5px solid var(--border); color: var(--text);"
-                           onfocus="this.style.borderColor='var(--dark)'"
-                           onblur="this.style.borderColor='var(--border)'">
-                    <svg class="absolute left-3.5 top-3.5 h-5 w-5" style="color: #9ca3af;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
-                </div>
-                <div id="filterRow"><div id="filterContainer" class="hidden lg:flex flex-wrap gap-2 w-full"></div></div>
-            </div>
+            <div id="filterBar"></div>
+            <div id="viewToggle" class="hidden lg:block"></div>
         </div>
     </header>
 
@@ -363,17 +326,6 @@
                 <p class="lg:hidden text-xs font-semibold mb-3" style="color: var(--muted); opacity: 0.7;">
                     Open on a laptop to see the full market map 🗺️
                 </p>
-                <div id="activeFilterBanner" class="hidden mb-4 px-4 py-2.5 rounded-xl flex items-center justify-between"
-                     style="background: rgba(0, 229, 160, 0.08); border: 1px solid rgba(0, 229, 160, 0.2);">
-                    <div class="flex items-center gap-2">
-                        <svg class="w-3.5 h-3.5 flex-shrink-0" style="color: var(--accent);" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
-                        </svg>
-                        <span id="activeFilterLabel" class="text-xs font-bold" style="color: var(--dark);"></span>
-                    </div>
-                    <button onclick="clearAllFilters()" class="text-xs font-bold px-2.5 py-1 rounded-lg transition-all hover:opacity-70"
-                            style="color: var(--muted); background: rgba(10, 15, 30, 0.05);">Clear</button>
-                </div>
                 <div id="loadingState" class="flex flex-col items-center py-24">
                     <div class="w-8 h-8 border-4 rounded-full spinner"
                          style="border-color: var(--border); border-top-color: var(--dark);"></div>
@@ -436,6 +388,7 @@
     </div>
 
     <script src="assets/filters.js"></script>
+    <script src="assets/filterbar.js"></script>
     <script>
         const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTNHcumKyuDJq7RH4oKSp-ANUo97oODMgmy3UBFKRISv-F5bnGawPcc_bTRyRm_Nqm0Oa44WzQl3Qcg/pub?gid=0&single=true&output=csv';
         const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxJMWzAyzORr1SqFlyKmerxhQ3LoeFnPNJmzZzk_k5yG3gResiW7V1QAZlxQ1zUyBhSCw/exec';
@@ -456,7 +409,7 @@
         let currentType = 'startups';
         let searchQuery = '';
         let locationClusters = {};
-        let typeToggle = null;
+        let bar = null;
         let viewToggle = null;
         let currentView = 'map';      // 'map' | 'list'; phones always get the list
         let currentSector = 'all';    // the sector (startups) or group (ecosystem) filter; the map's sector rows set it too
@@ -605,7 +558,6 @@
             if (noun) noun.textContent = currentType === 'ecosystem' ? 'organizations' : 'startups';
 
             buildLocationClusters();
-            setupFilters();
             render();
         }
 
@@ -670,13 +622,20 @@
                 resources.forEach(r => { if (r.category) cats.add(r.category); });
                 uniqueCategories = Array.from(cats).sort();
 
-                typeToggle = PulseFilters.buildToggle('typeToggle', {
-                    active: currentType,
-                    onChange: (v) => {
-                        currentType = v;
-                        refreshType();
-                        window.scrollTo({ top: document.getElementById('explore').offsetTop, behavior: 'smooth' });
-                    }
+                bar = FilterBar.create(document.getElementById('filterBar'), {
+                    search: {
+                        placeholder: 'Search startups by name, industry, keyword…',
+                        onInput: q => { searchQuery = q; render(); },
+                        // On the map, Enter takes the search to the list.
+                        onEnter: () => { if (searchQuery && effectiveView() === 'map') setView('list'); }
+                    },
+                    groups: filterGroups,
+                    count: () => ({ shown: filteredList().length, total: population.length,
+                                    noun: currentType === 'ecosystem' ? 'organizations' : 'startups',
+                                    one: currentType === 'ecosystem' ? 'organization' : 'startup' }),
+                    onClear: clearAllFilters,
+                    sticky: document.getElementById('explore'),
+                    slot: document.getElementById('viewToggle')
                 });
 
                 viewToggle = PulseFilters.buildToggle('viewToggle', {
@@ -755,84 +714,67 @@
             container.innerHTML = allBtn + clusters;
         }
 
-        // One filter for both widths: pills on desktop, a dropdown below 1024px (no sideways scrolling).
-        function setupFilters() {
+        // What the filter bar shows (assets/filterbar.js). Picking a filter on the map opens the list.
+        function filterGroups() {
             const eco = currentType === 'ecosystem';
-            const counts = {};
-            population.forEach(r => { const g = groupOf(r); counts[g] = (counts[g] || 0) + 1; });
+            const counts = {}, stages = {}, places = {};
+            population.forEach(r => {
+                const g = groupOf(r); counts[g] = (counts[g] || 0) + 1;
+                const st = stageOf(r); if (st) stages[st] = (stages[st] || 0) + 1;
+                if (r.location) { const l = categorizeLocation(r.location); places[l] = (places[l] || 0) + 1; }
+            });
             const names = eco
                 ? ECO_GROUPS.map(g => g.name).filter(n => counts[n])
                 : Object.keys(counts).sort((a, b) => (a === 'Other') - (b === 'Other') || counts[b] - counts[a]);
-            const esc = PulseFilters.escHtml;
-            const pill = (value, label) => `<button type="button" data-group="${esc(value)}" onclick="setFilter(this.dataset.group)"
-                        class="category-pill px-4 py-1.5 rounded-full border uppercase"
-                        style="border-color: var(--border); background: white; color: var(--dark);">${esc(label)}</button>`;
-            document.getElementById('filterContainer').innerHTML =
-                pill('all', 'All') + names.map(n => pill(n, groupLabel(n))).join('');
-            document.getElementById('groupSelect').innerHTML =
-                `<option value="all">${eco ? 'All organizations' : 'All sectors'}</option>` +
-                names.map(n => `<option value="${esc(n)}">${esc(groupLabel(n))} (${counts[n]})</option>`).join('');
-            syncFilterUI();
+            const toListView = () => { if (effectiveView() === 'map') currentView = 'list'; if (viewToggle) viewToggle.set(currentView); };
+            const changed = () => { toListView(); render(); toTop(); };
+            return [
+                { id: 'type', kind: 'segment', label: 'Show', value: currentType, reset: 'startups',
+                  options: [{ value: 'startups', label: 'Startups' }, { value: 'ecosystem', label: 'Ecosystem' }],
+                  onChange: v => { currentType = v; refreshType(); toTop(); } },
+                { id: 'sector', kind: 'single', label: eco ? 'Type' : 'Sector', value: currentSector, reset: 'all',
+                  allLabel: eco ? 'All organizations' : 'All sectors',
+                  options: names.map(n => ({ value: n, label: groupLabel(n), count: counts[n] })),
+                  onChange: v => { currentSector = v; changed(); } },
+                { id: 'stage', kind: 'single', label: 'Stage', value: currentStage, reset: 'all', allLabel: 'All stages', hidden: eco,
+                  options: STAGES.filter(st => stages[st.name]).map(st => ({ value: st.name, label: st.name, count: stages[st.name] })),
+                  onChange: v => { currentStage = v; changed(); } },
+                { id: 'where', kind: 'single', label: 'Where', value: currentLocationFilter, reset: 'all', allLabel: 'All of Charlotte',
+                  options: Object.keys(places).sort((a, b) => places[b] - places[a]).map(l => ({ value: l, label: l, count: places[l] })),
+                  onChange: v => { currentLocationFilter = v; displayLocationClusters(); changed(); } }
+            ];
         }
 
-        function syncFilterUI() {
-            document.querySelectorAll('#filterContainer .category-pill').forEach(el => el.classList.toggle('active', el.dataset.group === currentSector));
-            const sel = document.getElementById('groupSelect');
-            sel.value = currentSector;
-            if (sel.value !== currentSector) sel.value = 'all';
-            sel.classList.toggle('on', sel.value !== 'all');
-        }
+        function toTop() { if (bar) bar.toTop(); }
 
         function clearAllFilters() {
             searchQuery = '';
-            const si = document.getElementById('searchInput');
-            if (si) si.value = '';
+            if (bar) bar.setSearch('');
             currentType = 'startups';
-            if (typeToggle) typeToggle.set('startups');
-            // refreshType resets category + location to 'all' and rebuilds pills/clusters/feed.
+            // refreshType resets sector, stage and location to 'all' and redraws.
             refreshType();
-            window.scrollTo({ top: document.getElementById('explore').offsetTop, behavior: 'smooth' });
+            toTop();
         }
 
-        function setFilter(group) {
-            currentSector = group;
-            render();
-            window.scrollTo({ top: document.getElementById('explore').offsetTop, behavior: 'smooth' });
+        function filteredList() {
+            const q = searchQuery.toLowerCase();
+            return population.filter(r =>
+                (currentSector === 'all' || groupOf(r) === currentSector) &&
+                (currentStage === 'all' || stageOf(r) === currentStage) &&
+                (currentLocationFilter === 'all' || categorizeLocation(r.location) === currentLocationFilter) &&
+                (r.title.toLowerCase().includes(q) || (r.description || '').toLowerCase().includes(q)));
         }
 
         function render() {
             document.getElementById('loadingState').classList.add('hidden');
+            if (bar) bar.refresh();
             const onMap = effectiveView() === 'map';
             document.getElementById('mapView').classList.toggle('hidden', !onMap);
             document.getElementById('listView').classList.toggle('hidden', onMap);
-            document.getElementById('filterRow').classList.toggle('hidden', onMap);
-            syncFilterUI();
             if (onMap) { renderMap(); return; }
             const grid = document.getElementById('directoryGrid');
             const emptyState = document.getElementById('emptyState');
-
-            const banner = document.getElementById('activeFilterBanner');
-            const hasLocationFilter = currentLocationFilter !== 'all';
-            const hasMapFilter = currentSector !== 'all' || currentStage !== 'all';
-            if (hasLocationFilter || hasMapFilter) {
-                banner.classList.remove('hidden');
-                const parts = [];
-                if (currentSector !== 'all') parts.push(currentSector);
-                if (currentStage !== 'all') parts.push(currentStage);
-                if (hasLocationFilter) parts.push(currentLocationFilter);
-                document.getElementById('activeFilterLabel').textContent = 'Filtering: ' + parts.join(' · ');
-            } else {
-                banner.classList.add('hidden');
-            }
-
-            const filtered = population.filter(r => {
-                const matchesFilter = (currentSector === 'all' || groupOf(r) === currentSector) &&
-                                      (currentStage === 'all' || stageOf(r) === currentStage);
-                const matchesLocation = (currentLocationFilter === 'all' || categorizeLocation(r.location) === currentLocationFilter);
-                const matchesSearch = r.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                                      r.description.toLowerCase().includes(searchQuery.toLowerCase());
-                return matchesFilter && matchesLocation && matchesSearch;
-            });
+            const filtered = filteredList();
 
             if (filtered.length === 0) {
                 grid.classList.add('hidden');
@@ -1121,9 +1063,7 @@
             };
         }
 
-        document.getElementById('searchInput').oninput = (e) => { searchQuery = e.target.value; render(); };
-        // On the map, Enter takes the search to the list; Esc closes a pop-up card.
-        document.getElementById('searchInput').onkeydown = (e) => { if (e.key === 'Enter' && searchQuery && effectiveView() === 'map') setView('list'); };
+        // Esc closes a pop-up card.
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.getElementById('uiModal').classList.contains('hidden')) closeModal(); });
         window.onload = fetchData;
     </script>
