@@ -148,7 +148,10 @@ first is (it must be in the feed; add it with `add` first if it isn't). Remove i
 end it sooner. **To keep one out**, put its link, or part of its headline, in `noFeature`.
 
 The log of what was featured and when is `data/pulse-featured.json`, written by the build; it
-drives the rotation and "Featured this month". Every number above is in `config.json` under
+drives the rotation, "Featured this month" and the archive page, `featured.html`. It keeps every
+feature for good; the rotation only looks at the last year of it, and `featured.html` shows the last
+12 months (`SHOW_MONTHS` in the page), each month's stories highest score first (`score` in the log:
+the feature score before the age fade, the highest it reached while featured). Every number above is in `config.json` under
 `featured`, and each run's summary lists the picks and the next stories in line.
 
 ## Tuning

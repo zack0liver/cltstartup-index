@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Featured stories | CLT Startups</title>
+    <meta name="description" content="Every story featured at the top of CLT Startups News, month by month.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="assets/filters.css" rel="stylesheet">
+    <link href="assets/nav.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f5f2eb;
+            --dark: #0a0f1e;
+            --accent: #00e5a0;
+            --surface: #ffffff;
+            --border: #e8e4da;
+            --text: #0a0f1e;
+            --muted: #6b7280;
+            --warn: #f59e0b;
+        }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hero-grid {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .spinner { animation: spin 1s linear infinite; }
+
+        .feature-label {
+            font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dark);
+        }
+        .feature-star { color: var(--warn); font-size: 14px; }
+
+        /* Month heading: label, rule, count. */
+        .month-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+        .month-rule { flex-grow: 1; height: 1px; background: var(--border); }
+
+        /* Same dark cards as "Featured this month" on pulse.html. */
+        .feature-card {
+            position: relative; overflow: hidden;
+            background: var(--dark);
+            border-radius: 20px;
+            padding: 22px 24px 20px;
+            display: flex; flex-direction: column; gap: 14px;
+            box-shadow: 0 16px 40px -16px rgba(10, 15, 30, 0.45);
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s;
+        }
+        .feature-card::before {
+            content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--accent);
+        }
+        .feature-card:hover { transform: translateY(-2px); box-shadow: 0 20px 44px -14px rgba(10, 15, 30, 0.55); }
+        .feature-card .feature-title { color: #fff; font-weight: 900; font-size: 1.2rem; line-height: 1.3; }
+        .feature-card .feature-meta { color: rgba(255,255,255,0.55); font-size: 12px; font-weight: 600; }
+        .archive-meta { color: var(--muted); font-size: 12px; font-weight: 600; }
+        .back-link { color: rgba(255,255,255,0.5); font-size: 13px; font-weight: 700; }
+        .back-link:hover { color: #fff; }
+
+        #chipBar {
+            background: rgba(245, 242, 235, 0.92);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 4px 24px -4px rgba(10, 15, 30, 0.06);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Nav: same as pulse.html; this page sits under News -->
+    <nav style="background: var(--dark);" class="px-6 pt-4 pb-3 sm:py-4 relative z-10">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-y-3">
+            <a href="index.html" class="text-xl font-black tracking-tight whitespace-nowrap">
+                <span class="text-white">CLT</span><span style="color: var(--accent);">Startups</span>
+            </a>
+            <button onclick="CommunitySubmit.open('story')" style="background: var(--accent); color: var(--dark);" class="sm:order-last sm:ml-6 px-4 sm:px-5 py-2 rounded-full text-sm font-black whitespace-nowrap hover:opacity-90 transition-all active:scale-95">
+                + Submit
+            </button>
+            <div class="w-full sm:w-auto order-last sm:order-none sm:ml-auto flex items-center justify-between sm:justify-end gap-2 sm:gap-6 pt-3 sm:pt-0 border-t sm:border-t-0" style="border-color: rgba(255,255,255,0.08);">
+                <a href="index.html" class="flex items-center gap-1.5 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);">Directory</a>
+                <a href="pulse.html" class="flex items-center gap-1.5 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap" style="color: var(--accent);" aria-current="page">News</a>
+                <a href="jobs.html" class="flex items-center gap-1.5 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);">Jobs</a>
+                <a href="funding.html" class="relative flex items-center gap-0 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);">Funding<span class="nav-beta">Beta</span></a>
+                <a href="reports.html" class="relative flex items-center gap-0 text-[13px] min-[375px]:text-sm font-bold whitespace-nowrap transition-all hover:opacity-70" style="color: rgba(255,255,255,0.6);">Reports<span class="nav-beta">Beta</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero: shorter than News, with a way back -->
+    <section style="background: var(--dark);" class="relative overflow-hidden px-6 pt-10 pb-14">
+        <div class="hero-grid"></div>
+        <div class="max-w-2xl mx-auto relative z-10">
+            <a href="pulse.html" class="back-link inline-block mb-6">← Back to News</a>
+            <div class="flex items-center gap-2 mb-3">
+                <span class="feature-star">★</span>
+                <span class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">Featured archive</span>
+            </div>
+            <h1 class="font-black text-white tracking-tighter leading-none mb-4" style="font-size: clamp(2rem, 5vw, 3.25rem);">Featured stories</h1>
+            <p class="text-base font-medium max-w-lg" style="color: rgba(255,255,255,0.45);">
+                Every story that led the News page, month by month, strongest first. Picks favour local reporting,
+                profiles and milestones, and rotate so more companies get a turn.
+            </p>
+        </div>
+    </section>
+
+    <!-- Startups / Ecosystem / All -->
+    <div id="chipBar" class="sticky top-0 z-50 px-6 py-3">
+        <div class="max-w-2xl mx-auto flex items-center justify-between gap-3 flex-wrap">
+            <div id="typeToggle"></div>
+            <span id="countLabel" class="text-xs font-bold" style="color: var(--muted);"></span>
+        </div>
+    </div>
+
+    <main class="flex-grow py-10 px-6">
+        <div class="max-w-2xl mx-auto">
+            <div id="loadingState" class="flex flex-col items-center py-24">
+                <div class="w-8 h-8 border-4 rounded-full spinner" style="border-color: var(--border); border-top-color: var(--dark);"></div>
+            </div>
+            <div id="emptyState" class="hidden text-center py-20 rounded-3xl border-2 border-dashed" style="border-color: var(--border);">
+                <div class="text-3xl mb-3" style="color: var(--warn);">★</div>
+                <p class="font-black text-lg" style="color: var(--dark);">Nothing featured here yet</p>
+                <p class="text-sm mt-1" style="color: var(--muted);">Featured stories are picked when the feed updates each morning.</p>
+            </div>
+            <div id="archive" class="hidden space-y-10"></div>
+        </div>
+    </main>
+
+    <footer style="background: var(--dark);" class="mt-20 relative overflow-hidden">
+        <div class="hero-grid opacity-40"></div>
+        <div class="max-w-7xl mx-auto px-6 py-12 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-8">
+                <div>
+                    <div class="text-2xl font-black tracking-tight mb-3">
+                        <span class="text-white">CLT</span><span style="color: var(--accent);">Startups</span>
+                    </div>
+                    <p class="font-medium max-w-xs text-sm" style="color: rgba(255,255,255,0.35);">
+                        A living index of startups building in Charlotte. Community-driven, always free.
+                    </p>
+                </div>
+                <a href="pulse.html" style="background: var(--accent); color: var(--dark);"
+                   class="px-6 py-3 rounded-full font-black text-sm hover:opacity-90 transition-all active:scale-95 inline-block">
+                    Latest news →
+                </a>
+            </div>
+            <div class="mt-12 pt-8 border-t text-center text-xs font-bold uppercase tracking-widest"
+                 style="border-color: rgba(255,255,255,0.07); color: rgba(255,255,255,0.2);">
+                &copy; 2026 Charlotte Startup Index · Built in the Queen City
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/filters.js"></script>
+    <script src="assets/submit.js"></script>
+    <script>
+        // The log of every featured story, written by scripts/pulse/fetch.js
+        // (see "Featured stories" in scripts/pulse/README.md).
+        const FEATURED_JSON_URL = 'data/pulse-featured.json';
+        const VIEW_LABEL = { startups: 'Startups', ecosystem: 'Ecosystem' };
+        // The log keeps every feature; the page shows this many months, this one included.
+        const SHOW_MONTHS = 12;
+
+        let stories = [];          // one entry per story and view, newest feature first
+        let currentView = 'all';
+        let sceneName = 'Charlotte startup scene';
+
+        window.onload = load;
+
+        async function load() {
+            try {
+                const log = await fetch(FEATURED_JSON_URL + '?t=' + Date.now()).then(r => {
+                    if (!r.ok) throw new Error('featured log ' + r.status);
+                    return r.json();
+                });
+                stories = mergeSpells(log.history || []);
+                const fromUrl = new URLSearchParams(location.search).get('view');
+                if (VIEW_LABEL[fromUrl]) currentView = fromUrl;
+                PulseFilters.buildToggle('typeToggle', {
+                    active: currentView,
+                    options: [
+                        { value: 'all', label: 'All' },
+                        { value: 'startups', label: 'Startups' },
+                        { value: 'ecosystem', label: 'Ecosystem' }
+                    ],
+                    onChange: v => { currentView = v; render(); }
+                });
+                render();
+            } catch (e) {
+                console.error('Featured log failed to load:', e);
+                document.getElementById('loadingState').innerHTML =
+                    '<p class="font-bold text-sm" style="color: #ef4444;">Couldn\'t load the archive. Check back later.</p>';
+            }
+        }
+
+        // A story can be featured more than once (it left and came back). Show it once
+        // per view, dated by its first feature, and current if any spell is still open.
+        function mergeSpells(history) {
+            const byKey = new Map();
+            history.forEach(h => {
+                if (!h.url || !h.title || !h.from) return;
+                const key = h.view + ' ' + h.url;
+                const s = byKey.get(key);
+                if (!s) { byKey.set(key, Object.assign({}, h, { current: !h.to })); return; }
+                if (h.from < s.from) s.from = h.from;
+                if (h.score != null && (s.score == null || h.score > s.score)) s.score = h.score;
+                if (!h.to) s.current = true;
+                else if (!s.current && (!s.to || h.to > s.to)) s.to = h.to;
+            });
+            return Array.from(byKey.values()).sort((a, b) => b.from.localeCompare(a.from));
+        }
+
+        function render() {
+            const now = new Date();
+            const since = new Date(now.getFullYear(), now.getMonth() - (SHOW_MONTHS - 1), 1).toISOString();
+            const inView = stories.filter(s => currentView === 'all' || s.view === currentView);
+            const list = inView.filter(s => s.from >= since);
+            const hidden = inView.length - list.length;
+            document.getElementById('loadingState').classList.add('hidden');
+            document.getElementById('countLabel').textContent = list.length ? list.length + (list.length === 1 ? ' story' : ' stories') : '';
+            const archive = document.getElementById('archive');
+            if (!list.length) {
+                archive.classList.add('hidden');
+                document.getElementById('emptyState').classList.remove('hidden');
+                return;
+            }
+            document.getElementById('emptyState').classList.add('hidden');
+
+            // Group by the month the story was first featured.
+            const months = [];
+            list.forEach(s => {
+                const d = new Date(s.from);
+                const key = d.getFullYear() + '-' + d.getMonth();
+                let m = months[months.length - 1];
+                if (!m || m.key !== key) { m = { key, label: d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }), items: [] }; months.push(m); }
+                m.items.push(s);
+            });
+
+            archive.innerHTML = months.map(m => `
+                <section>
+                    <div class="month-head">
+                        <span class="feature-label">${escHtml(m.label)}</span>
+                        <span class="month-rule"></span>
+                        <span class="archive-meta">${m.items.length}</span>
+                    </div>
+                    <div class="space-y-4">${m.items.sort(byScore).map(renderStory).join('')}</div>
+                </section>`).join('') + (hidden ? `
+                <p class="archive-meta text-center">Showing the last ${SHOW_MONTHS} months.</p>` : '');
+            archive.classList.remove('hidden');
+        }
+
+        // Within a month: highest feature score first (the build records it in the log),
+        // then the most recently featured. Entries without a score go last.
+        function byScore(a, b) {
+            return (b.score ?? -1) - (a.score ?? -1) || b.from.localeCompare(a.from);
+        }
+
+        function renderStory(s) {
+            const companies = (s.companies || []).filter(c => c && c !== sceneName);
+            const pills = companies.map(c => {
+                const color = getCatColor(c);
+                return `<span class="text-[10px] font-black uppercase tracking-wide px-2 py-0.5 rounded-md"
+                          style="background: ${color}2e; color: #fff; border: 1px solid ${color}66;">${escHtml(c)}</span>`;
+            }).join(' ');
+            const favicon = faviconUrl(s.source_url, s.url);
+            const when = s.current ? 'Featured since ' + shortDate(s.from) : 'Featured ' + shortDate(s.from) + (s.to ? ' – ' + shortDate(s.to) : '');
+            const view = currentView === 'all' ? `<span class="feature-meta">·</span><span class="feature-meta">${VIEW_LABEL[s.view] || ''}</span>` : '';
+            return `
+            <a href="${escHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="feature-card">
+                <span class="feature-title">${escHtml(s.title)}</span>
+                <div class="flex items-center gap-2 flex-wrap mt-auto">
+                    ${favicon ? `<img src="${favicon}" class="w-4 h-4 rounded-sm" onerror="this.style.display='none'" alt="">` : ''}
+                    <span class="feature-meta">${escHtml(s.source || 'News')}</span>
+                    <span class="feature-meta">·</span>
+                    <span class="feature-meta">${escHtml(when)}</span>
+                    ${view}
+                    ${pills}
+                </div>
+            </a>`;
+        }
+
+        // ── Helpers (same as pulse.html) ─────────────────────────────────────────
+        const CAT_PALETTE = ['#6366f1','#10b981','#f59e0b','#ec4899','#0ea5e9','#f97316','#8b5cf6','#14b8a6','#ef4444','#a855f7','#84cc16'];
+        function getCatColor(name) {
+            if (!name) return CAT_PALETTE[0];
+            let h = 0;
+            for (let c of name) h = ((h << 5) - h) + c.charCodeAt(0);
+            return CAT_PALETTE[Math.abs(h) % CAT_PALETTE.length];
+        }
+        function faviconUrl(sourceUrl, articleUrl) {
+            let domain = '';
+            try { domain = new URL(sourceUrl).hostname; } catch(e) {}
+            if (!domain) { try { domain = new URL(articleUrl).hostname; } catch(e) {} }
+            return domain ? 'https://www.google.com/s2/favicons?domain=' + domain + '&sz=32' : '';
+        }
+        function shortDate(iso) {
+            return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        }
+        const escHtml = PulseFilters.escHtml;
+    </script>
+    <script src="assets/analytics.js" defer></script>
+</body>
+</html>

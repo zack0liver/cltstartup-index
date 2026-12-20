@@ -540,6 +540,27 @@ test('featured: a pick keeps its place unless clearly beaten, and the log closes
   assert.ok(r.history.find(h => h.url === profile.url && h.to === null));
 });
 
+test('featured: the log keeps each story\'s best feature score (before the age fade)', () => {
+  const a = story('Charlotte startup SetSale lands $2M to overhaul HVAC sales with AI', ['SetSale']);
+  const one = Object.assign({}, config, { featured: Object.assign({}, config.featured, { slots: { startups: 1, ecosystem: 1 } }) });
+  const sel = h => featured.selectFeatured([a], { ecosystem: ECO, sceneName: config.scene.name, history: h }, one, FNOW);
+  const quality = featured.featureScore(a, [a], one, FNOW).quality;
+  assert.equal(sel([]).history[0].score, quality, 'a new entry records the score');
+  const open = [{ view: 'startups', url: a.url, title: a.title, companies: ['SetSale'], from: '2026-12-10T12:00:00.000Z', to: null, score: quality + 20 }];
+  assert.equal(sel(open).history[0].score, quality + 20, 'never lowered while featured');
+  const old = [{ view: 'ecosystem', url: a.url, title: a.title, companies: ['SetSale'], from: '2026-12-01T12:00:00.000Z', to: '2026-12-05T12:00:00.000Z' }];
+  assert.equal(sel(old).history.find(h => h.view === 'ecosystem').score, quality, 'an old entry without one is filled in');
+});
+
+test('featured: the log keeps features older than the rotation year', () => {
+  const a = story('Charlotte startup SetSale lands $2M to overhaul HVAC sales with AI', ['SetSale']);
+  const ancient = { view: 'startups', url: 'https://example.com/old', title: 'Old', companies: ['SetSale'],
+    from: '2023-01-01T00:00:00.000Z', to: '2023-01-20T00:00:00.000Z', score: 70 };
+  const r = featured.selectFeatured([a], { ecosystem: ECO, sceneName: config.scene.name, history: [ancient] }, config, FNOW);
+  assert.ok(r.history.find(h => h.url === ancient.url), 'kept in the log');
+  assert.equal(r.picks.startups[0].url, a.url, 'and does not count against the company');
+});
+
 test('featured: companies rotate (recently featured waits; three a year is the limit)', () => {
   const daysAgo = d => new Date(FNOW - d * 86400000).toISOString();
   const entry = (url, from, to) => ({ view: 'startups', url: url, title: 'x', companies: ['SetSale'], from: daysAgo(from), to: to == null ? null : daysAgo(to) });
