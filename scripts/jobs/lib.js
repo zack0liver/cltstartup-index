@@ -328,8 +328,31 @@ function findCareersLinks(html, baseUrl) {
 
 const NOT_A_JOB = /^(benefits|perks|culture|our culture|life at\b.*|our (team|values|story|mission)|values|team|about( us)?|faq|faqs|apply( now)?|view (all|more|jobs|openings|positions|roles)|see (all|more|openings|open positions)|learn more|read more|careers?|jobs|open (positions|roles)|openings|internships?|students|university|diversity.*|inclusion|equal opportunity|privacy.*|terms.*|back|next|previous|home|contact( us)?|search|explore|join (us|our team))$/i;
 
+const GENERIC_LINK = /^(read more|learn more|view( (role|job|position|details))?|details|more( info)?|apply( now)?|see (role|job|details))\s*(→|->|›)?$/i;
+
 function cleanText(s) {
   return pulse.decodeEntities(String(s || '').replace(/<svg[\s\S]*?<\/svg>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+}
+
+// A card hidden on every screen size is a role taken down but left in the page (Elementor's
+// hidden-desktop/tablet/mobile classes; Left Main REI, 2026-12-20).
+function hiddenEverywhere(chunk) {
+  return (String(chunk).match(/class\s*=\s*["'][^"']*["']/gi) || []).some(c =>
+    /elementor-hidden-desktop/.test(c) && /elementor-hidden-tablet/.test(c) && /elementor-hidden-mobile/.test(c));
+}
+
+// The role card around a link whose own text is generic or empty ("Read more", an arrow icon):
+// the last heading before the link (after the previous link) is the title, and the short
+// lines between them ("Full Time", "Remote") describe it.
+function cardBefore(html, index) {
+  let before = String(html).slice(Math.max(0, index - 3000), index);
+  before = before.slice(before.lastIndexOf('</a>') + 1);
+  const re = /<h([1-5])[^>]*>([\s\S]*?)<\/h\1>/gi;
+  let m, last = null;
+  while ((m = re.exec(before))) last = m;
+  if (!last) return { title: '', pieces: [], hidden: hiddenEverywhere(before) };
+  const pieces = before.slice(last.index + last[0].length).replace(/<br\s*\/?>/gi, '<i>').split(/<[^>]+>/).map(cleanText).filter(Boolean);
+  return { title: cleanText(last[2]), pieces: pieces, hidden: hiddenEverywhere(before) };
 }
 
 function findJobPageLinks(html, pageUrl) {
@@ -345,10 +368,16 @@ function findJobPageLinks(html, pageUrl) {
     if (pulse.hostOf(u.href) !== pulse.hostOf(base.href)) continue;
     const p = u.pathname.replace(/\/+$/, '');
     const child = basePath && p.indexOf(basePath + '/') === 0 && p.length > basePath.length + 3;
-    const jobPath = /\/(jobs?|careers?|positions?|openings?|roles?|opportunities)\/[a-z0-9][a-z0-9-]{2,}$/i.test(p);
+    const jobPath = /\/(jobs?|careers?|positions?|openings?|roles?|opportunities)\/[a-z0-9][a-z0-9-]{2,}$/i.test(p) ||
+      // One page per role at the top of the site: /career-marketing-manager (Wellzesta, Webflow).
+      /^\/(careers?|jobs?|positions?|openings?)-[a-z0-9][a-z0-9-]{2,}$/i.test(p);
     if (!child && !jobPath) continue;
     const heading = /<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/i.exec(m[2]);
-    const title = cleanText(heading ? heading[1] : m[2]);
+    let title = cleanText(heading ? heading[1] : m[2]);
+    const card = cardBefore(html, m.index);
+    if (card.hidden) continue;
+    // A "Read more" link or bare icon under the role's card: the card's own heading is the title.
+    if (!title || GENERIC_LINK.test(title)) title = card.title;
     if (title.length < 3 || title.length > 120 || NOT_A_JOB.test(title)) continue;
     const url = u.origin + u.pathname;
     if (seen.has(url)) continue;
@@ -403,6 +432,17 @@ function parseJobDetail(html, url) {
     }
   }
   }
+  // Labelled rows at the top of the description: "Location: Greenville, SC", "Employment Type: Full-time".
+  const body = h.slice(h1.index, h1.index + 5000);
+  const lab = /<(p|li|div)[^>]*>\s*(?:<(?:strong|b|span)[^>]*>)?\s*(location|job location|location type|workplace|work type|employment type|job type|type)\s*:?\s*(?:<\/(?:strong|b|span)>)?\s*:?\s*([^<]{2,80})<\/\1>/gi;
+  while ((m = lab.exec(body))) {
+    const label = m[2].toLowerCase(), value = cleanText(m[3]).replace(/^:\s*/, '');
+    if (!value) continue;
+    if (label === 'location' || label === 'job location') { if (!location) location = value; }
+    else if (/location type|workplace|work type/.test(label)) {
+      if (!workplace) workplace = /hybrid/i.test(value) ? 'Hybrid' : /remote/i.test(value) ? 'Remote' : /on-?site|in[- ]office/i.test(value) ? 'On-site' : '';
+    } else if (!type) type = typeOf(value);
+  }
   // A directory company's on-site or hybrid role with no city named is in Charlotte.
   if (!location && (workplace === 'On-site' || workplace === 'Hybrid')) location = 'Charlotte area (' + workplace.toLowerCase() + ')';
   return { id: url, title: cleanText(h1[1].replace(/<br\s*\/?>/gi, ' ')), url: url, locations: [location], team: '', type: type, workplace: workplace === 'Remote' ? 'Remote' : '', posted: '' };
@@ -439,7 +479,11 @@ function findListedRoles(html, pageUrl) {
     if (!ROLE_LINK.some(r => r.test(href))) continue;
     // The card's text pieces, in order: the first is the title, a later one that reads
     // as a place is the location.
-    const pieces = m[2].replace(/<svg[\s\S]*?<\/svg>/gi, ' ').split(/<[^>]+>/).map(cleanText).filter(Boolean);
+    let pieces = m[2].replace(/<svg[\s\S]*?<\/svg>/gi, ' ').split(/<[^>]+>/).map(cleanText).filter(Boolean);
+    const card = cardBefore(html, m.index);
+    if (card.hidden) continue;
+    // A bare icon or "Apply" link: the card's heading and the lines under it describe the role.
+    if (!pieces.length || GENERIC_LINK.test(pieces.join(' '))) pieces = card.title ? [card.title].concat(card.pieces) : [];
     const title = (pieces[0] || '').replace(/\s*(→|->|›)\s*$/, '');
     if (title.length < 3 || title.length > 120 || NOT_A_JOB.test(title) || LOOKS_LIKE_PLACE.test(title)) continue;
     const location = pieces.slice(1).find(p => p.length <= 60 && (LOOKS_LIKE_PLACE.test(p) || CHARLOTTE_AREA.test(p))) || '';

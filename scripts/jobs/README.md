@@ -62,9 +62,12 @@ such as "Benefits", and each job page gives the title (its main heading) and the
 location line under it. At most 30 job pages per company per run.
 
 Some careers pages list each opening (title and location) but link the role to a board
-that can't be read: Wellfound, LinkedIn, Dover, JazzHR, Indeed (Tada AI). The roles are
-taken from the page's own list, one per title (a desktop and a mobile copy of a card count
-once), and link to the posting on that board. Discovery finds these pages too.
+that can't be read: Wellfound, LinkedIn, Dover, JazzHR, Indeed (Tada AI, Left Main REI). The
+roles are taken from the page's own list, one per title (a desktop and a mobile copy of a card
+count once), and link to the posting on that board. A page can mix both kinds of link. Where a
+role's link is only "Read more" or an arrow icon, the card's heading is its title. Cards hidden
+on every screen size (Elementor) are roles taken down and are skipped. Discovery finds these
+pages too.
 
 A company whose careers page we can find but not read (Rippling, Workday,
 Wellfound, a plain web page…) is listed under "More careers pages" with a link.
@@ -90,8 +93,9 @@ Wellfound, a plain web page…) is listed under "More careers pages" with a link
 - `{ "careers": "https://…" }` — point discovery at a specific careers page.
 - `{ "link": "https://…" }` — for a site that refuses automated visits or lists roles only in
   the browser: list its careers page under "More careers pages" without reading it.
-- `{ "listing": "https://…" }` — a careers page that lists its roles but links each to a board that
-  can't be read (Wellfound, LinkedIn…): the roles are read from the page's list.
+- `{ "listing": "https://…" }` — the company's own careers page, read for its list of roles: links
+  to role pages on the site (each read for details) and to boards that can't be read (Wellfound,
+  LinkedIn, Indeed…).
 - `{ "jobPage": "https://…" }` — a careers site that is one role's page: the role shows while
   the page still has a role title and an Apply button.
 - `{ "localOnly": true }` — for an acquired company: keep only Charlotte-area roles

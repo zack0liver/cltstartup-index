@@ -322,3 +322,31 @@ test('careers page that lists roles but links out to Wellfound (Tada AI, live pa
     '<a href="https://www.linkedin.com/company/tadaai/">LinkedIn</a><a href="https://wellfound.com/jobs/1-x">Apply now</a>', 'u'), []);
   assert.equal(lib.findListedRoles('<a href="https://www.linkedin.com/jobs/view/42"><h3>Data Analyst</h3><p>Remote</p><p>Full-time</p></a>', 'u')[0].type, 'Full-time');
 });
+
+test('careers page with role cards and "Read more" links, and labelled rows on the role page (Wellzesta, 2026-12-20)', () => {
+  const page = fs.readFileSync(path.join(__dirname, 'fixtures', 'site-careers-cards.html'), 'utf8');
+  assert.deepEqual(lib.findJobPageLinks(page, 'https://www.wellzesta.com/careers'),
+    [{ url: 'https://www.wellzesta.com/career-marketing-manager', title: 'Marketing Manager' }]);
+  const d = lib.parseJobDetail(fs.readFileSync(path.join(__dirname, 'fixtures', 'site-job-labelled.html'), 'utf8'),
+    'https://www.wellzesta.com/career-marketing-manager');
+  assert.equal(d.title, 'Marketing Manager');
+  assert.deepEqual(d.locations, ['Greenville, SC']);
+  assert.equal(d.type, 'Full-time');
+  // Top-level pages that only start like careers pages are not roles.
+  assert.deepEqual(lib.findJobPageLinks('<a href="/careers-benefits"><h3>Benefits</h3></a><a href="/about">Read more</a>', 'https://x.com/careers'), []);
+});
+
+test('careers cards with bare icon links, and a card hidden on every screen size (Left Main REI, 2026-12-20)', () => {
+  const html = fs.readFileSync(path.join(__dirname, 'fixtures', 'listing-careers-icons.html'), 'utf8');
+  const listed = lib.findListedRoles(html, 'https://leftmainrei.co/careers/');
+  assert.equal(listed.length, 1);
+  assert.equal(listed[0].title, 'Sales Development Representative');
+  assert.equal(listed[0].url, 'https://www.indeed.com/job/sales-development-representative-7115002c75f7daa6');
+  const jobs = lib.normalizeJobs(listed, 'Left Main REI', 'listing');
+  assert.equal(jobs[0].location, 'Remote');
+  assert.equal(jobs[0].remote, true);
+  assert.equal(jobs[0].type, 'Full-time');
+  // "Product Communications Manager" links to a page of its own, but its card is hidden everywhere.
+  assert.deepEqual(lib.findJobPageLinks(html, 'https://leftmainrei.co/careers/'), []);
+  assert.equal(lib.findJobPageLinks(html.replace(/elementor-hidden-mobile/g, ''), 'https://leftmainrei.co/careers/')[0].title, 'Product Communications Manager');
+});

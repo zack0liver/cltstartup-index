@@ -210,19 +210,11 @@ async function main() {
         jobs.forEach(j => fresh.push(j));
         row.status = 'board';
         row.open = jobs.length;
-      } else if (src && src.ats === 'listing') {
+      } else if (src && (src.ats === 'site' || src.ats === 'listing')) {
+        // A careers page of the company's own: roles with pages of their own on the site (read
+        // each for details), and roles it lists with a link to a board we can't read (Wellfound…).
         boardsTried++;
-        row.ats = 'listing';
-        row.board_url = src.url;
-        const page = await get(src.url, 'text/html');
-        if (page.status !== 200) throw new Error('HTTP ' + page.status);
-        const jobs = local(lib.normalizeJobs(lib.findListedRoles(page.text, page.url), p.name, 'listing', onSite));
-        jobs.forEach(j => fresh.push(j));
-        row.status = 'board';
-        row.open = jobs.length;
-      } else if (src && src.ats === 'site') {
-        boardsTried++;
-        row.ats = 'site';
+        row.ats = src.ats;
         row.board_url = src.url;
         const page = await get(src.url, 'text/html');
         if (page.status !== 200) throw new Error('HTTP ' + page.status);
@@ -236,7 +228,8 @@ async function main() {
           raw.push(Object.assign({ id: link.url, url: link.url, locations: [], team: '', type: '', workplace: '', posted: '' },
             job || {}, { title: (job && job.title) || link.title, url: link.url }));
         }
-        const jobs = local(lib.normalizeJobs(raw, p.name, 'site', onSite));
+        const listed = lib.findListedRoles(page.text, page.url).filter(j => !raw.some(r => r.title.toLowerCase() === j.title.toLowerCase()));
+        const jobs = local(lib.normalizeJobs(raw, p.name, 'site', onSite).concat(lib.normalizeJobs(listed, p.name, 'listing', onSite)));
         jobs.forEach(j => fresh.push(j));
         row.status = 'board';
         row.open = jobs.length;
