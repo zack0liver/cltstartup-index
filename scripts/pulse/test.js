@@ -396,6 +396,104 @@ test('a scene story about a directory startup stays with the startup; one about 
   ]);
 });
 
+// ── Podcasts ──
+const podcastXml = fs.readFileSync(path.join(__dirname, 'fixtures', 'podcast-feed.xml'), 'utf8');
+const GREPBEAT_POD = config.podcasts.find(p => p.name === 'The GrepBeat Podcast');
+const LEDGER_POD = config.podcasts.find(p => p.name === 'The Charlotte Ledger Podcast');
+
+test('podcasts: only Charlotte episodes are kept, by directory company or by place', () => {
+  const items = lib.parseFeed(podcastXml, GREPBEAT_POD);
+  assert.equal(items.length, 6);
+  // An episode with no page of its own links to its audio.
+  assert.equal(items[3].url, 'https://audio.pod.co/the-grepbeat-podcast/side-quest-capacity.mp3');
+  const withGrep = profiles.concat(lib.buildProfiles([{ title: 'GrepBeat', description: 'Startup news for North Carolina.',
+    domain: 'grepbeat.com', link: 'https://grepbeat.com', status: 'APPROVED' }], config));
+  const { companies, scene } = lib.scorePodcastItems(items, GREPBEAT_POD, withGrep, {}, config, NOW);
+
+  // A directory company named in the show notes: shown under it, tagged as a podcast.
+  const lt = companies.find(a => a.company === 'LeanTaaS');
+  assert.ok(lt && lt.score >= config.showScore, JSON.stringify(lt));
+  assert.equal(lt.why[0], 'podcast');
+  assert.equal(lt.localPublisher, true);
+  // The show's own organisation never counts, however often its notes name it.
+  assert.equal(companies.find(a => a.company === 'GrepBeat'), undefined);
+
+  // Charlotte in the opening of a startup show's notes: the Charlotte startup scene.
+  assert.deepEqual(scene.map(a => a.url), ['https://pod.co/the-grepbeat-podcast/in-the-soup-getting-plugged-in']);
+  assert.equal(scene[0].company, config.scene.name);
+  assert.ok(scene[0].score >= config.showScore);
+  assert.ok(scene[0].why.includes('podcast') && scene[0].why.includes('in:notes') && scene[0].why.includes('topic:startup-show'), scene[0].why.join());
+
+  // "Triangle, Wilmington, and Charlotte" boilerplate, Durham and Wilmington episodes, and one older than the window: nothing.
+  const all = companies.concat(scene).map(a => a.url);
+  ['monday-mix-deadlines', 'side-quest-nick-jordan', 'friday-nooner-blue-economy', 'in-the-soup-old']
+    .forEach(s => assert.ok(!all.some(u => u.endsWith(s)), s));
+});
+
+test('podcasts: lines a show repeats are dropped; a general Charlotte show needs a startup or tech topic', () => {
+  let n = 0;
+  const ep = (title, text) => ({ title, url: 'https://example.fm/ep' + (++n), source: 'Show', sourceUrl: 'https://example.fm',
+    published: new Date(NOW - n * 86400000).toISOString(), html: '', text });
+
+  // Ecosysteming ends every episode the same way, naming NC IDEA: those lines go.
+  const outro = "Join NC IDEA's Thom Ruhe as he talks with founders. Catch new episodes every other Tuesday.";
+  const eco = ['Anne', 'Frank', 'Lauren', 'Runbin'].map(g => ep('With ' + g, g + ' talks about grants in Wilson County. ' + outro));
+  const stripped = lib.stripBoilerplate(eco, {});
+  assert.ok(stripped.every(it => !/NC IDEA|every other Tuesday/.test(it.text)), stripped[0].text);
+  assert.match(stripped[0].text, /^Anne talks about grants/);
+  // A line in only a few episodes stays (a two-part interview shares its intro).
+  const twoPart = lib.stripBoilerplate([ep('Part 1', 'FastBreak.ai schedules leagues.'), ep('Part 2', 'FastBreak.ai schedules leagues.'), ep('Other', 'x'), ep('Other 2', 'y')], {});
+  assert.match(twoPart[0].text, /FastBreak/);
+
+  // The Ledger covers all of Charlotte, so an episode needs a startup or tech topic.
+  const yes = [
+    ep("Understanding Charlotte's tech sector, with John Espey", 'How does the region stack up nationally?'),
+    ep('Why founders keep moving here', 'Charlotte startups are raising more venture capital than ever.')
+  ];
+  const no = [
+    ep('Behind the deal to bring 2,000 bank jobs to Charlotte', 'Japanese banking giant SMBC is adding jobs.'),
+    ep("How Counter- became Charlotte's only Michelin-starred restaurant", 'The chef uses AI to plan menus.'),
+    ep('Keeping ballet alive in Charlotte', 'Charlotte Ballet enters a new chapter.'),
+    ep('The 2026 Republican primary election in Mecklenburg', 'Who is running for county commission.')
+  ];
+  yes.forEach(it => assert.ok(lib.podcastSceneMatch(it, LEDGER_POD, config), it.title));
+  no.forEach(it => assert.equal(lib.podcastSceneMatch(it, LEDGER_POD, config), '', it.title));
+
+  // A startup show only needs Charlotte, or a nearby town; a person named Charlotte doesn't count.
+  const show = { startupShow: true };
+  assert.ok(lib.podcastSceneMatch(ep('Meet the founder', 'A Charlotte-based fintech founder joins David this week.'), show, config));
+  assert.ok(lib.podcastSceneMatch(ep('A Davidson spinout', 'Two professors built it.'), show, config));
+  assert.equal(lib.podcastSceneMatch(ep('Charlotte Smith of Acme', 'Charlotte Smith joins us from Raleigh.'), show, config), '');
+});
+
+test('podcasts: Buzzsprout pages, common-word names in titles, weekly recaps', () => {
+  // A Buzzsprout item has no <link>: its audio address, less ".mp3", is the episode page.
+  const xml = '<rss><channel><title>Show</title><link>https://www.buzzsprout.com/2116908</link>' +
+    '<item><title>E229 The Charlotte Angel Fund</title><guid isPermaLink="false">Buzzsprout-1</guid>' +
+    '<enclosure url="https://www.buzzsprout.com/2116908/episodes/1-the-charlotte-angel-fund.mp3" type="audio/mpeg"/>' +
+    '<pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate><description>Charlotte angels.</description></item></channel></rss>';
+  assert.equal(lib.parseFeed(xml, { name: 'Show' })[0].url, 'https://www.buzzsprout.com/2116908/episodes/1-the-charlotte-angel-fund');
+
+  let n = 0;
+  const ep = (title, text) => ({ title, url: 'https://example.fm/r' + (++n), source: 'Show', sourceUrl: 'https://example.fm',
+    published: new Date(NOW - n * 86400000).toISOString(), html: '', text });
+  const path = lib.buildProfiles([{ title: 'Path', description: 'Software for home sellers.', domain: 'trypath.com',
+    link: 'https://trypath.com', status: 'APPROVED' }], config);
+  assert.equal(path[0].nameKind, 'shared');
+  // "A Founder's Path" in a Title Case podcast title is not the company.
+  const titled = lib.scorePodcastItems([ep("A Founder's Path to a Fellowship", 'A founder talks about grants.')], {}, path, {}, config, NOW);
+  assert.ok(titled.companies.every(a => a.score < config.showScore), JSON.stringify(titled.companies));
+
+  // A weekly recap that previews another episode doesn't count for the company it previews.
+  const recapShow = { startupShow: true, recapTitles: ['^E\\d+ The Week In Venture'] };
+  const fb = profiles.filter(p => p.name === 'FastBreak.ai');
+  const found = lib.scorePodcastItems([
+    ep('E276 The Week In Venture', 'FastBreak.ai schedules pro sports leagues, on Wednesday\'s show.'),
+    ep('E277 FastBreak.ai schedules the leagues', 'FastBreak.ai schedules pro sports leagues.')
+  ], recapShow, fb, {}, config, NOW).companies.filter(a => a.score >= config.showScore);
+  assert.deepEqual(found.map(a => a.title), ['E277 FastBreak.ai schedules the leagues']);
+});
+
 test('a story added by hand with no company is filed under the scene', () => {
   const added = lib.manualArticles({ add: [
     { url: 'https://www.bizjournals.com/charlotte/news/2026/12/08/venture-135-startups-raise-funding-capital.html?csrc=6398&utm_source=linkedin',

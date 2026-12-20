@@ -63,6 +63,37 @@ is noted in the run summary and doesn't stop the run; stories already stored sta
 posts may carry only their opening in the feed. To add an outlet, add a line to `localFeeds`
 and its domain to `localPublishers` and `charlottePublishers`.
 
+## Podcasts
+
+Startup podcasts are read from their RSS feeds the same way (`podcasts` in `config.json`: The
+GrepBeat Podcast, Ecosysteming from NC IDEA, NC Tweener Talks, The Charlotte Ledger Podcast and
+Venture in the South). Most episodes aren't about Charlotte, so one is kept only when:
+
+- **it names a directory company** in its title or show notes, by the newsletter rules above.
+  The show's own organisation (`skip`: GrepBeat, NC IDEA) never counts. It is filed under that
+  company, with `podcast` first in its reasons; or
+- **it is about Charlotte**: its title, or a sentence in the opening of its notes, names
+  Charlotte ("Charlotte-based", "Queen City", "CLT"; not "Charlotte Smith") or a `scene.places`
+  town, and the show is a startup show (`startupShow: true`) or the episode names a
+  `scene.topics` word or one of the show's own `topics`. These are filed under the Charlotte
+  startup scene, like scene stories. The Charlotte Ledger Podcast covers all of Charlotte, so it
+  isn't a startup show: its episodes need a startup or tech topic.
+
+Before matching, show notes lose the show's `ignore` phrases (GrepBeat's "Triangle, Wilmington,
+and Charlotte") and every sentence repeated in 4 or more of the feed's episodes (sign-offs,
+sponsor reads, partner blurbs), so boilerplate never counts as a mention. Also:
+
+- In a show's weekly recap (`recapTitles`: Venture in the South's "The Week In Venture"), which
+  previews its other episodes, a company counts only when the episode title names it.
+- Podcast titles are in Title Case, so a title is no proof for a name marked as a common word
+  (`"name": "shared"`, like Path).
+- An episode with no page of its own links to its audio; on Buzzsprout, to its episode page.
+- `local: true` marks a Charlotte outlet; `site` sets the source link and favicon.
+
+Feed addresses come from Apple's lookup (`https://itunes.apple.com/lookup?id=<show id>`, field
+`feedUrl`). The run summary has a Podcasts section listing every episode kept and why. On the
+page, episodes carry a 🎧 Podcast label.
+
 ## The Charlotte startup scene
 
 Some stories are about Charlotte's startups in general, not one directory company ("Charlotte

@@ -132,6 +132,17 @@
   ],
   "_localFeeds_help": "Local newsletters read from their own RSS feeds, story text included, because their headlines often don't name the company. url: the feed, or a home page that links to its feed. A company named in the story counts when it is in the headline, in the opening (localFeedLedeChars), or named twice or more; names that are common words still need proof (a link to the company's site, or a hand-picked keyword next to the name).",
   "localFeedLedeChars": 600,
+  "podcasts": [
+    { "name": "The GrepBeat Podcast", "url": "https://feed.pod.co/the-grepbeat-podcast", "site": "grepbeat.com", "startupShow": true, "local": true, "skip": ["GrepBeat"],
+      "ignore": ["(the\\s+)?Triangle,?\\s+Wilmington,?\\s+and\\s+Charlotte"] },
+    { "name": "Ecosysteming (NC IDEA)", "url": "https://rss.buzzsprout.com/2396970.rss", "site": "www.buzzsprout.com/2396970", "startupShow": true, "skip": ["NC IDEA"] },
+    { "name": "NC Tweener Talks", "url": "https://feeds.transistor.fm/triangle-tweener-talks", "site": "www.tweenertalks.com", "startupShow": true },
+    { "name": "The Charlotte Ledger Podcast", "url": "https://rss.beehiiv.com/podcasts/01a03a6a-88e0-74d0-9da2-fde7838d9be6.xml", "site": "www.thecharlotteledger.com", "local": true,
+      "topics": ["tech (sector|scene|industry|economy|startups?|companies|company|firms?|jobs|workers|talent)", "fintech", "venture", "artificial intelligence"] },
+    { "name": "Venture in the South", "url": "https://rss.buzzsprout.com/2116908.rss", "site": "www.buzzsprout.com/2116908", "startupShow": true,
+      "recapTitles": ["^E\\d+ The Week In Venture"] }
+  ],
+  "_podcasts_help": "Startup podcasts read from their RSS feeds; only Charlotte episodes are kept. An episode counts when its title or show notes name a directory company (same rules as the newsletters), or when its title or the opening of its notes names Charlotte or a scene.places town AND the show is about startups (startupShow: true) or the episode names a scene.topics word. Charlotte-place episodes go under the Charlotte startup scene. url: the feed (from Apple's lookup, itunes.apple.com/lookup?id=<show id>, feedUrl), or a page that links to it. skip: directory names that are the show's own organisation and never count. ignore: phrases (regular expressions) removed from show notes before matching. topics: extra topic words (regular expressions) for this show only. recapTitles: titles (regular expressions) of the show's weekly recaps, which preview its other episodes; in those, a company counts only when the episode title names it. Lines a show repeats in 4 or more episodes are dropped automatically. local: a Charlotte outlet. The Charlotte Ledger Podcast covers all of Charlotte, so it has no startupShow: its episodes need a startup or tech topic (scene.topics plus its own topics) or a directory company.",
   "scene": {
     "name": "Charlotte startup scene",
     "queries": ["Charlotte startups", "Charlotte startup", "Charlotte venture capital", "Charlotte entrepreneurship", "Charlotte accelerator", "Charlotte innovation district"],

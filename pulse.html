@@ -161,6 +161,8 @@
         .notice-cta:active { transform: scale(0.95); }
 
         /* Sticky chip bar */
+        .pod-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.04em; padding: 1px 7px; border-radius: 6px;
+                   background: rgba(124, 92, 255, 0.1); color: #6d4fe0; border: 1px solid rgba(124, 92, 255, 0.25); flex-shrink: 0; }
         #chipBar {
             background: rgba(245, 242, 235, 0.92);
             border-bottom: 1px solid var(--border);
@@ -618,6 +620,7 @@
                         ${faviconImg}
                         <span class="text-xs font-semibold truncate" style="color: var(--muted);">${escHtml(article.source || 'News')}</span>
                     </div>
+                    ${isPodcast(article) ? '<span class="pod-tag" title="A podcast episode">🎧 Podcast</span>' : ''}
                     <span style="color: var(--border); flex-shrink: 0;">·</span>
                     ${pills ? pills + '<span style="color: var(--border); flex-shrink: 0;">·</span>' : ''}
                     <span class="text-xs font-medium flex-shrink-0" style="color: var(--muted);">${relativeDate(article.published)}</span>
@@ -631,6 +634,8 @@
         }
 
         // ── Helpers ──────────────────────────────────────────────────────────────
+        // Podcast episodes (scripts/pulse, "Podcasts") carry "podcast" in their reasons.
+        const isPodcast = a => (a.why || []).includes('podcast');
         function faviconUrl(sourceUrl, articleUrl) {
             let domain = '';
             try { domain = new URL(sourceUrl).hostname; } catch(e) {}
