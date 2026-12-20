@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T19:00:21.399Z",
+ "generated": "2026-12-20T19:19:24.933Z",
  "employers": [
   {
    "company": "Intuit / Credit Karma",
@@ -8,7 +8,7 @@
    "sources": [
     "radancy: 48 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-20T19:00:21.399Z",
+   "last_ok": "2026-12-20T19:19:24.933Z",
    "complete": true
   },
   {
@@ -18,7 +18,7 @@
    "sources": [
     "greenhouse: 178 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-20T19:00:21.399Z",
+   "last_ok": "2026-12-20T19:19:24.933Z",
    "complete": true
   },
   {
@@ -29,17 +29,17 @@
     "greenhouse: 25 listed, 1 request(s)",
     "smartrecruiters: 9 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-20T19:00:21.399Z",
+   "last_ok": "2026-12-20T19:19:24.933Z",
    "complete": true
   },
   {
    "company": "Lowe's",
    "status": "ok",
-   "open": 19,
+   "open": 18,
    "sources": [
     "phenomsearch: 150 listed, 2 request(s)"
    ],
-   "last_ok": "2026-12-20T19:00:21.399Z",
+   "last_ok": "2026-12-20T19:19:24.933Z",
    "complete": true
   },
   {
@@ -49,7 +49,7 @@
    "sources": [
     "mcloud: 328 listed, 4 request(s)"
    ],
-   "last_ok": "2026-12-20T19:00:21.399Z",
+   "last_ok": "2026-12-20T19:19:24.933Z",
    "complete": true
   },
   {
@@ -59,7 +59,7 @@
    "sources": [
     "phenomsearch: 87 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-20T19:00:21.399Z",
+   "last_ok": "2026-12-20T19:19:24.933Z",
    "complete": true
   },
   {
@@ -69,7 +69,7 @@
    "sources": [
     "preloadstate: 6 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-20T19:00:21.399Z",
+   "last_ok": "2026-12-20T19:19:24.933Z",
    "complete": true
   },
   {
@@ -79,7 +79,7 @@
    "sources": [
     "radancy: 25 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-20T19:00:21.399Z",
+   "last_ok": "2026-12-20T19:19:24.933Z",
    "complete": true
   },
   {
@@ -89,7 +89,7 @@
    "sources": [
     "phenomsearch: 13 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-20T19:00:21.399Z",
+   "last_ok": "2026-12-20T19:19:24.933Z",
    "complete": true
   },
   {
@@ -108,7 +108,7 @@
    "sources": [
     "successfactors: 4 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-20T19:00:21.399Z",
+   "last_ok": "2026-12-20T19:19:24.933Z",
    "complete": true
   },
   {
@@ -123,26 +123,15 @@
  ],
  "jobs": [
   {
-   "key": "Truist:R0119161",
+   "key": "Truist:R0122320",
    "company": "Truist",
-   "title": "Ansible Automation Platform Engineer",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Raleigh-NC/Ansible-Automation-Platform-Engineer_R0119161",
+   "title": "Senior Security Engineer - Penetration Tester",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Senior-Security-Engineer---Penetration-Tester_R0122320",
    "location": "Charlotte, North Carolina, USA",
-   "role": "Software Engineering",
+   "role": "Security",
    "posted": "2026-12-01T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-12-08T02:38:00.778Z"
-  },
-  {
-   "key": "Lowe's:JR-02677991",
-   "company": "Lowe's",
-   "title": "Lead Software Engineer - Lowe's Commerce Solutions",
-   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Lead-Software-Engineer---Lowe-s-Commerce-Solutions_JR-02677991",
-   "location": "Charlotte, North Carolina, United States of America",
-   "role": "Software Engineering",
-   "posted": "2026-10-15T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-20T15:55:47.216Z"
   },
   {
    "key": "Microsoft:1970393556952699",
@@ -1456,12 +1445,12 @@
  ],
  "hidden": [
   {
-   "key": "Truist:R0122320",
+   "key": "Truist:R0119161",
    "company": "Truist",
-   "title": "Senior Security Engineer - Penetration Tester",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Senior-Security-Engineer---Penetration-Tester_R0122320",
+   "title": "Ansible Automation Platform Engineer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Raleigh-NC/Ansible-Automation-Platform-Engineer_R0119161",
    "location": "Charlotte, North Carolina, USA",
-   "role": "Security",
+   "role": "Software Engineering",
    "posted": "2026-12-01T00:00:00.000Z",
    "remote": false,
    "hidden": "cap",
