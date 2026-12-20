@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T18:11:44.296Z",
+ "generated": "2026-12-20T18:59:58.458Z",
  "algorithm": "jobs-2",
  "companies": [
   {
@@ -2303,10 +2303,15 @@
   }
  ],
  "featured": [
-  "ashby:babeb500-fc17-4da1-a615-1e07786d1f75",
-  "rippling:5ae962a0-602c-4159-b2da-3b61afcaeb3e",
-  "greenhouse:5324510007"
+  "ashby:babeb500-fc17-4da1-a615-1e07786d1f75"
  ],
+ "hot": {
+  "rippling:5ae962a0-602c-4159-b2da-3b61afcaeb3e": "Charlotte HQ, Charlotte role, raised in the last year",
+  "greenhouse:5308590007": "Charlotte HQ, Charlotte role",
+  "greenhouse:5321365007": "Charlotte HQ, Charlotte role",
+  "lever:ef00add3-e35b-471c-8ded-afe5ba92a8d0": "lists pay, $100k+, equity",
+  "rippling:918da39b-3066-42c9-9c33-9dc43c129e8f": "Charlotte HQ, Charlotte role"
+ },
  "hidden": [
   {
    "key": "site:Engagement Manager",
