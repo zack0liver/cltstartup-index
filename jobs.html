@@ -128,6 +128,19 @@
         .feature-job .jc-chip { background: color-mix(in srgb, var(--c) 22%, transparent); color: #fff; }
         .feature-job .apply-btn { background: var(--accent); color: var(--dark); }
         .feature-job .jc-when { color: rgba(255,255,255,0.5); }
+        /* One featured role on a wide screen: details left, date and Apply right. */
+        @media (min-width: 768px) {
+            .feature-job.wide { display: grid; grid-template-columns: 1fr auto; column-gap: 32px; row-gap: 12px; padding: 26px 30px; }
+            .feature-job.wide > * { grid-column: 1; }
+            .feature-job.wide > .jc-foot { grid-column: 2; grid-row: 1 / span 6; flex-direction: column; align-items: flex-end; justify-content: flex-end; padding-top: 0; }
+            .feature-job.wide .jc-title { font-size: 1.5rem; }
+        }
+        /* Hot roles: the other roles that reach the featured bar (featured.js hotRoles). */
+        .hot-badge {
+            background: rgba(249, 115, 22, 0.1); color: #c2410c; border: 1px solid rgba(249, 115, 22, 0.3);
+            border-radius: 6px; padding: 1px 7px; font-size: 10px; font-weight: 900; letter-spacing: 0.06em;
+            text-transform: uppercase; white-space: nowrap; cursor: help;
+        }
         .jc-chip {
             font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 100px;
             background: color-mix(in srgb, var(--c) 13%, white); color: color-mix(in srgb, var(--c) 75%, black);
@@ -271,7 +284,7 @@
             </div>
             <section id="featuredBlock" class="hidden mb-6" aria-label="Featured roles">
                 <div class="flex items-center gap-3 mb-4">
-                    <span class="feature-label"><span class="feature-star">★</span> Featured roles</span>
+                    <span class="feature-label"><span class="feature-star">★</span> Featured role</span>
                 </div>
                 <div id="featuredCards" class="grid grid-cols-1 gap-4"></div>
                 <div class="flex items-center gap-3 mt-8">
@@ -356,7 +369,7 @@
         }
         const escHtml = PulseFilters.escHtml;
 
-        let allJobs = [], companies = [], feedStart = '', featuredKeys = [];
+        let allJobs = [], companies = [], feedStart = '', featuredKeys = [], hotRoles = {};
         let startupJobs = [], corporateJobs = [], corporateStart = '';
         let view = location.hash === '#corporate' ? 'corporate' : 'startups';
         let place = 'all', team = 'all', query = '', placeToggle = null, viewToggle = null;
@@ -374,6 +387,7 @@
                 const feed = await r.json();
                 companies = feed.companies || [];
                 featuredKeys = feed.featured || [];
+                hotRoles = feed.hot || {};
                 if (window.CommunitySubmit) CommunitySubmit.setCompanies(companies.map(c => c.company));
                 feedStart = Object.keys(feed.history || {}).sort()[0] || '';
                 const subs = rs && rs.ok ? await rs.json().catch(() => ({})) : {};
@@ -570,7 +584,7 @@
             if (!picks.length) return [];
             const cards = document.getElementById('featuredCards');
             cards.className = 'grid grid-cols-1 gap-4' + (picks.length > 2 ? ' md:grid-cols-3' : picks.length > 1 ? ' md:grid-cols-2' : '');
-            cards.innerHTML = picks.map(j => renderCard(j, true)).join('');
+            cards.innerHTML = picks.map(j => renderCard(j, picks.length === 1 ? 'wide' : true)).join('');
             return picks;
         }
 
@@ -600,11 +614,12 @@
                 j.community ? '<span class="jc-chip" style="--c: #10b981;" title="Sent in with the Submit form and approved by hand">Community post</span>' : ''
             ].join('');
             return `
-            <article class="${isFeature ? 'feature-job' : 'job-card'}">
+            <article class="${isFeature ? 'feature-job' + (isFeature === 'wide' ? ' wide' : '') : 'job-card'}">
                 <div class="jc-head">
                     <div class="jc-logo" style="--c: ${color};">${escHtml(j.company.charAt(0).toUpperCase())}${logo ?
                         `<img src="${escHtml(logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
                     <div class="jc-company flex-1">${escHtml(j.company)}</div>
+                    ${!isFeature && hotRoles[j.key] ? `<span class="hot-badge" title="Hot role: ${escHtml(hotRoles[j.key])}">🚀 Hot</span>` : ''}
                     ${j.isNew ? '<span class="new-badge">New</span>' : ''}
                 </div>
                 <a href="${escHtml(j.url)}" target="_blank" rel="noopener noreferrer" class="jc-title">${escHtml(j.title)}</a>

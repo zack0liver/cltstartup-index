@@ -95,7 +95,9 @@ test('featured: freshness halves in the second week; undated roles from a newly 
 
 // ── Picking ──────────────────────────────────────────────────
 const companies = names => new Map(names.map(n => [n, co({})]));
-const pick = (jobs, history, facts) => featured.selectFeatured(jobs, { companies: facts || companies(jobs.map(j => j.company)), history: history || [], now: NOW }, config);
+// Three slots, to test variety (the site shows one).
+const three = Object.assign({}, config, { featured: Object.assign({}, config.featured, { slots: 3 }) });
+const pick = (jobs, history, facts) => featured.selectFeatured(jobs, { companies: facts || companies(jobs.map(j => j.company)), history: history || [], now: NOW }, three);
 
 test('featured: one role per company, from different teams when possible', () => {
   const jobs = [
@@ -113,6 +115,21 @@ test('featured: one role per company, from different teams when possible', () =>
   assert.deepEqual(pick(jobs.slice(0, 3)).picks.map(j => j.company), ['A', 'B']);
 });
 
+test('featured: one pick on the site; the other roles over the floor are hot, two per company at most', () => {
+  const jobs = [
+    job({ company: 'A', title: 'Best', charlotte: true, pay: { annual_min: 160000 } }),
+    job({ company: 'B', title: 'B1', charlotte: true }), job({ company: 'B', title: 'B2', charlotte: true }), job({ company: 'B', title: 'B3', charlotte: true }),
+    job({ company: 'C', title: 'Weak' })
+  ];
+  const facts = new Map([['A', co({ raised: '2026-09-22' })], ['B', co({})], ['C', co({ hq: false })]]);
+  const feat = featured.selectFeatured(jobs, { companies: facts, history: [], now: NOW }, config);
+  assert.equal(config.featured.slots, 1);
+  assert.deepEqual(feat.picks.map(j => j.title), ['Best']);
+  const hot = featured.hotRoles(jobs, feat, config);
+  assert.deepEqual(Array.from(hot.keys()).map(k => jobs.find(j => j.key === k).title).sort(), ['B1', 'B2']);
+  assert.equal(hot.get(jobs[1].key), 'Charlotte HQ, Charlotte role');
+});
+
 test('featured: nothing under the floor', () => {
   const r = pick([job({ company: 'A' })], [], new Map([['A', co({ hq: false })]]));
   assert.deepEqual(r.picks, []);
@@ -121,10 +138,14 @@ test('featured: nothing under the floor', () => {
 test('featured: a pick holds up to a week, then its company sits out', () => {
   const held = job({ company: 'A', title: 'Held', team: 'Sales', charlotte: true });
   const better = job({ company: 'B', title: 'Better', team: 'Sales', charlotte: true, pay: { annual_min: 160000 } });
-  const one = Object.assign({}, config, { featured: Object.assign({}, config.featured, { slots: 1 }) });
+  const one = config;
   const sel = (jobs, history) => featured.selectFeatured(jobs, { companies: companies(['A', 'B']), history, now: NOW }, one);
   const entry = from => [{ key: held.key, company: 'A', title: held.title, from: daysAgo(from), to: null }];
   assert.equal(sel([held, better], entry(3)).picks[0].key, held.key, 'held while inside the week');
+  // Fewer slots than held picks (the site went from three to one): the best of them stays.
+  const both = [{ key: held.key, company: 'A', title: held.title, from: daysAgo(2), to: null },
+    { key: better.key, company: 'B', title: better.title, from: daysAgo(2), to: null }];
+  assert.equal(sel([held, better], both).picks[0].key, better.key);
   const after = sel([held, better], entry(8));
   assert.equal(after.picks[0].key, better.key, 'then makes way');
   assert.ok(after.history.find(h => h.key === held.key).to, 'and the log closes it');
