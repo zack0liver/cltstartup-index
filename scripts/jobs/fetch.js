@@ -357,7 +357,7 @@ async function main() {
     jobs: merged,
     // Keys of the featured roles, in the order picked (featured.js).
     featured: feat.picks.map(j => j.key),
-    // The other strong roles, wearing a rocket on the page: key → why (featured.js hotRoles).
+    // The other strong roles, wearing a fire badge on the page: key → why (featured.js hotRoles).
     hot: Object.fromEntries(hot),
     hidden: hidden,
     history: lib.updateHistory(previous.history, merged, now, cfg.historyDays)
@@ -390,7 +390,7 @@ function buildReport(rows, jobs, onSite, feat, facts, stats, hot) {
     const line = j => { const s = feat.scores.get(j.key); return j.company + ': ' + j.title + ' (' + s.score + '; ' + s.why.join(', ') + (s.age === null ? '; no date' : '; ' + s.age + 'd') + ')'; };
     L.push('- Featured: ' + (feat.picks.map(line).join(' | ') || 'none'));
     const hotJobs = jobs.filter(j => hot.has(j.key));
-    L.push('- Hot (rocket): ' + (hotJobs.map(line).join(' | ') || 'none'));
+    L.push('- Hot (fire): ' + (hotJobs.map(line).join(' | ') || 'none'));
     const next = jobs.filter(j => feat.scores.has(j.key) && feat.picks.indexOf(j) === -1 && !hot.has(j.key))
       .sort((a, b) => feat.scores.get(b.key).score - feat.scores.get(a.key).score).slice(0, 5);
     if (next.length) L.push('- Next in line: ' + next.map(line).join(' | '));

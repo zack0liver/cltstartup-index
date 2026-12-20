@@ -19,7 +19,7 @@
 // company sits out cooldownDays, unless no other company has a role to fill the slot.
 // The log (data/jobs-featured.json) keeps every feature for good.
 //
-// Hot roles: the other roles that reach the floor get a rocket on their card, at most
+// Hot roles: the other roles that reach the floor get a fire badge on their card, at most
 // hotPerCompany per company (its best), so one busy employer doesn't fill the page.
 // ============================================================
 'use strict';

@@ -132,15 +132,30 @@
         @media (min-width: 768px) {
             .feature-job.wide { display: grid; grid-template-columns: 1fr auto; column-gap: 32px; row-gap: 12px; padding: 26px 30px; }
             .feature-job.wide > * { grid-column: 1; }
-            .feature-job.wide > .jc-foot { grid-column: 2; grid-row: 1 / span 6; flex-direction: column; align-items: flex-end; justify-content: flex-end; padding-top: 0; }
+            .feature-job.wide > .jc-head { grid-column: 1 / -1; }
+            .feature-job.wide > .jc-foot { grid-column: 2; grid-row: 2 / span 5; flex-direction: column; align-items: flex-end; justify-content: flex-end; padding-top: 0; }
             .feature-job.wide .jc-title { font-size: 1.5rem; }
         }
         /* Hot roles: the other roles that reach the featured bar (featured.js hotRoles). */
         .hot-badge {
             background: rgba(249, 115, 22, 0.1); color: #c2410c; border: 1px solid rgba(249, 115, 22, 0.3);
             border-radius: 6px; padding: 1px 7px; font-size: 10px; font-weight: 900; letter-spacing: 0.06em;
-            text-transform: uppercase; white-space: nowrap; cursor: help;
+            text-transform: uppercase; white-space: nowrap; cursor: pointer; font-family: inherit; line-height: inherit;
         }
+        .hot-badge:hover, .hot-badge[aria-expanded="true"] { background: rgba(249, 115, 22, 0.18); }
+        .hot-badge:focus-visible { outline: 2px solid #f97316; outline-offset: 2px; }
+        /* "Why it's hot" bubble: one shared element, placed by showHotTip(). */
+        .hot-tip {
+            position: fixed; z-index: 60; max-width: min(260px, calc(100vw - 24px));
+            background: var(--dark); color: #fff; border-radius: 12px; padding: 10px 13px 11px;
+            box-shadow: 0 14px 34px -10px rgba(10, 15, 30, 0.5); pointer-events: none;
+            opacity: 0; transform: translateY(4px); transition: opacity 0.12s, transform 0.12s;
+        }
+        .hot-tip.show { opacity: 1; transform: none; }
+        .hot-tip .tip-label { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #fb923c; margin-bottom: 5px; }
+        .hot-tip ul { margin: 0; padding: 0; list-style: none; }
+        .hot-tip li { font-size: 13px; font-weight: 600; line-height: 1.45; }
+        .hot-tip .tip-arrow { position: absolute; width: 10px; height: 10px; background: var(--dark); transform: rotate(45deg); }
         .jc-chip {
             font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 100px;
             background: color-mix(in srgb, var(--c) 13%, white); color: color-mix(in srgb, var(--c) 75%, black);
@@ -598,6 +613,75 @@
             return `<div class="jc-pay">${icon}${lo === hi ? lo : lo + ' – ' + hi}<span class="per">/ ${hourly ? 'hr' : 'yr'}</span></div>`;
         }
 
+        // Plain-language reasons for a hot role, from the feed's short tags (featured.js scoreJob).
+        function hotReasons(tags) {
+            const t = String(tags || '').split(/\s*,\s*/).filter(Boolean);
+            const has = x => t.includes(x);
+            const out = [];
+            if (has('Charlotte HQ')) out.push('Headquartered in Charlotte');
+            if (has('Charlotte role')) out.push('Based in the Charlotte area');
+            if (has('lists pay')) out.push(has('$150k+') ? 'Lists pay, starting at $150k+' : has('$100k+') ? 'Lists pay, starting at $100k+' : 'Lists pay');
+            if (has('equity')) out.push('Offers equity or stock options');
+            if (has('founding role')) out.push('Founding role');
+            if (has('raised in the last year')) out.push('Company raised funding in the last year');
+            const known = ['Charlotte HQ', 'Charlotte role', 'lists pay', '$100k+', '$150k+', 'equity', 'founding role', 'raised in the last year'];
+            t.filter(x => !known.includes(x)).forEach(x => out.push(x.charAt(0).toUpperCase() + x.slice(1)));
+            return out;
+        }
+
+        // Tooltip for the Hot badge: shows on hover and keyboard focus, and toggles on tap.
+        const hotTip = document.createElement('div');
+        hotTip.className = 'hot-tip';
+        hotTip.setAttribute('role', 'tooltip');
+        hotTip.id = 'hotTip';
+        document.body.appendChild(hotTip);
+        let hotFor = null;
+        function showHotTip(btn) {
+            if (hotFor && hotFor !== btn) hotFor.setAttribute('aria-expanded', 'false');
+            hotFor = btn;
+            btn.setAttribute('aria-expanded', 'true');
+            btn.setAttribute('aria-describedby', 'hotTip');
+            hotTip.innerHTML = '<div class="tip-label">Why it\'s hot</div><ul>' +
+                hotReasons(hotRoles[btn.dataset.key]).map(r => `<li>${escHtml(r)}</li>`).join('') + '</ul><span class="tip-arrow"></span>';
+            hotTip.classList.add('show');
+            const b = btn.getBoundingClientRect(), tw = hotTip.offsetWidth, th = hotTip.offsetHeight, gap = 10;
+            const left = Math.max(12, Math.min(window.innerWidth - tw - 12, b.left + b.width / 2 - tw / 2));
+            const above = b.top - th - gap >= 8;
+            hotTip.style.left = left + 'px';
+            hotTip.style.top = (above ? b.top - th - gap : b.bottom + gap) + 'px';
+            const arrow = hotTip.querySelector('.tip-arrow');
+            arrow.style.left = Math.max(10, Math.min(tw - 20, b.left + b.width / 2 - left - 5)) + 'px';
+            arrow.style.top = above ? (th - 5) + 'px' : '-5px';
+        }
+        function hideHotTip() {
+            if (!hotFor) return;
+            hotFor.setAttribute('aria-expanded', 'false');
+            hotFor.removeAttribute('aria-describedby');
+            hotFor = null;
+            hotTip.classList.remove('show');
+        }
+        document.addEventListener('pointerover', e => {
+            const btn = e.target.closest && e.target.closest('.hot-badge');
+            if (btn && e.pointerType === 'mouse') showHotTip(btn);
+        });
+        document.addEventListener('pointerout', e => {
+            const btn = e.target.closest && e.target.closest('.hot-badge');
+            if (btn && e.pointerType === 'mouse' && !btn.contains(e.relatedTarget)) hideHotTip();
+        });
+        // iOS sends no click for taps on plain page areas, so close on pointerdown outside the badge.
+        document.addEventListener('pointerdown', e => { if (!(e.target.closest && e.target.closest('.hot-badge'))) hideHotTip(); });
+        document.addEventListener('click', e => {
+            const btn = e.target.closest && e.target.closest('.hot-badge');
+            if (!btn) return;
+            e.preventDefault();
+            if (hotFor === btn && e.pointerType !== 'mouse') hideHotTip(); else showHotTip(btn);
+        });
+        document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('.hot-badge:focus-visible')) showHotTip(e.target); });
+        document.addEventListener('focusout', e => { if (e.target.matches && e.target.matches('.hot-badge')) hideHotTip(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') hideHotTip(); });
+        window.addEventListener('scroll', hideHotTip, { passive: true });
+        window.addEventListener('resize', hideHotTip);
+
         function renderCard(j, isFeature) {
             const color = getCatColor(j.company);
             const group = j.role || (j.team !== 'Other' ? j.team : '');
@@ -619,7 +703,7 @@
                     <div class="jc-logo" style="--c: ${color};">${escHtml(j.company.charAt(0).toUpperCase())}${logo ?
                         `<img src="${escHtml(logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
                     <div class="jc-company flex-1">${escHtml(j.company)}</div>
-                    ${!isFeature && hotRoles[j.key] ? `<span class="hot-badge" title="Hot role: ${escHtml(hotRoles[j.key])}">🚀 Hot</span>` : ''}
+                    ${!isFeature && hotRoles[j.key] ? `<button type="button" class="hot-badge" data-key="${escHtml(j.key)}" aria-expanded="false" aria-label="Hot role: ${escHtml(hotReasons(hotRoles[j.key]).join(', '))}">🔥 Hot</button>` : ''}
                     ${j.isNew ? '<span class="new-badge">New</span>' : ''}
                 </div>
                 <a href="${escHtml(j.url)}" target="_blank" rel="noopener noreferrer" class="jc-title">${escHtml(j.title)}</a>
