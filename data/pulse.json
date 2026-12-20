@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T15:42:23.912Z",
+ "generated": "2026-12-20T16:51:38.623Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "scene": "Charlotte startup scene",
@@ -25,7 +25,8 @@
     ],
     "kind": "news",
     "from": "2026-12-14T00:22:57.500Z",
-    "to": null
+    "to": null,
+    "score": 50
    },
    {
     "view": "startups",
@@ -39,7 +40,8 @@
     ],
     "kind": "profile",
     "from": "2026-12-14T00:22:57.500Z",
-    "to": null
+    "to": null,
+    "score": 95
    },
    {
     "view": "startups",
@@ -53,7 +55,8 @@
     ],
     "kind": "profile",
     "from": "2026-12-14T00:22:57.500Z",
-    "to": "2026-12-18T16:18:11.934Z"
+    "to": "2026-12-18T16:18:11.934Z",
+    "score": 75
    },
    {
     "view": "ecosystem",
@@ -68,7 +71,8 @@
     ],
     "kind": "news",
     "from": "2026-12-14T04:25:15.506Z",
-    "to": null
+    "to": null,
+    "score": 65
    },
    {
     "view": "startups",
@@ -82,7 +86,8 @@
     ],
     "kind": "milestone",
     "from": "2026-12-18T16:18:11.934Z",
-    "to": null
+    "to": null,
+    "score": 55
    }
   ]
  },
@@ -143,6 +148,7 @@
    "why": [
     "name:100%",
     "domain-search",
+    "local-search",
     "brand-spelling",
     "headline-subject"
    ],
@@ -463,10 +469,9 @@
    "source": "DysruptionHub",
    "source_url": "https://dysruptionhub.com",
    "published": "2026-12-10T08:00:00.000Z",
-   "score": 100,
+   "score": 95,
    "why": [
     "name:100%",
-    "context-search",
     "keyword:payments"
    ],
    "first_seen": "2026-12-13T02:02:48.175Z"
@@ -557,9 +562,9 @@
    "source": "Creative Review",
    "source_url": "https://www.creativereview.co.uk",
    "published": "2026-12-08T20:00:27.000Z",
-   "score": 56,
+   "score": 55,
    "why": [
-    "name:65%",
+    "name:62%",
     "headline-subject"
    ],
    "first_seen": "2026-12-16T04:46:44.235Z"
@@ -1785,9 +1790,9 @@
    "source": "Richmond BizSense",
    "source_url": "https://richmondbizsense.com",
    "published": "2026-11-04T08:00:00.000Z",
-   "score": 89,
+   "score": 92,
    "why": [
-    "name:53%",
+    "name:62%",
     "context-search",
     "local-search"
    ],
@@ -2068,9 +2073,9 @@
    "source": "Whatnow",
    "source_url": "https://whatnow.com",
    "published": "2026-10-28T07:00:00.000Z",
-   "score": 77,
+   "score": 80,
    "why": [
-    "name:53%",
+    "name:62%",
     "context-search",
     "headline-subject"
    ],
@@ -2742,11 +2747,10 @@
    "source": "Charlotte Observer",
    "source_url": "https://www.charlotteobserver.com",
    "published": "2026-10-01T07:00:00.000Z",
-   "score": 84,
+   "score": 64,
    "why": [
     "name:10%",
     "context-search",
-    "local-search",
     "local-publisher"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -4041,7 +4045,7 @@
    "published": "2026-08-19T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:53%",
+    "name:62%",
     "context-search",
     "local-search",
     "charlotte-in-title",
@@ -4119,7 +4123,7 @@
    "published": "2026-08-11T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:53%",
+    "name:62%",
     "context-search",
     "local-search",
     "charlotte-in-title",
@@ -4271,10 +4275,9 @@
    "source": "Community Impact Newspaper",
    "source_url": "https://communityimpact.com",
    "published": "2026-08-03T07:00:00.000Z",
-   "score": 100,
+   "score": 80,
    "why": [
-    "name:65%",
-    "domain-search",
+    "name:62%",
     "context-search",
     "headline-subject"
    ],
@@ -4484,7 +4487,7 @@
    "published": "2026-07-24T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:53%",
+    "name:62%",
     "domain-search",
     "context-search",
     "headline-subject"
@@ -4523,7 +4526,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
     "keyword:daycare",
     "headline-subject"
    ],
@@ -5299,11 +5301,10 @@
    "source": "Sportcal",
    "source_url": "https://www.sportcal.com",
    "published": "2026-06-05T07:00:00.000Z",
-   "score": 100,
+   "score": 95,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search"
+    "domain-search"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
   },
@@ -7069,11 +7070,9 @@
    "source": "Community Impact Newspaper",
    "source_url": "https://communityimpact.com",
    "published": "2026-01-06T08:00:00.000Z",
-   "score": 100,
+   "score": 55,
    "why": [
-    "name:57%",
-    "domain-search",
-    "context-search",
+    "name:62%",
     "headline-subject"
    ],
    "first_seen": "2026-12-05T18:48:08.855Z"

@@ -13,7 +13,8 @@
    ],
    "kind": "news",
    "from": "2026-12-14T00:22:57.500Z",
-   "to": null
+   "to": null,
+   "score": 50
   },
   {
    "view": "startups",
@@ -27,7 +28,8 @@
    ],
    "kind": "profile",
    "from": "2026-12-14T00:22:57.500Z",
-   "to": null
+   "to": null,
+   "score": 95
   },
   {
    "view": "startups",
@@ -41,7 +43,8 @@
    ],
    "kind": "profile",
    "from": "2026-12-14T00:22:57.500Z",
-   "to": "2026-12-18T16:18:11.934Z"
+   "to": "2026-12-18T16:18:11.934Z",
+   "score": 75
   },
   {
    "view": "ecosystem",
@@ -56,7 +59,8 @@
    ],
    "kind": "news",
    "from": "2026-12-14T04:25:15.506Z",
-   "to": null
+   "to": null,
+   "score": 65
   },
   {
    "view": "startups",
@@ -70,7 +74,8 @@
    ],
    "kind": "milestone",
    "from": "2026-12-18T16:18:11.934Z",
-   "to": null
+   "to": null,
+   "score": 55
   }
  ]
 }
