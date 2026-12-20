@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T15:36:27.043Z",
+ "generated": "2026-12-20T15:54:56.800Z",
  "algorithm": "jobs-1",
  "companies": [
   {
@@ -461,7 +461,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-13T06:09:31.842Z",
+    "checked": "2026-12-20T15:55:34.549Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -476,7 +476,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-13T06:09:33.970Z",
+    "checked": "2026-12-20T15:55:36.877Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -499,7 +499,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-13T06:09:22.182Z",
+    "checked": "2026-12-20T15:55:20.562Z",
     "source": null,
     "careers_url": "https://frenos.io/careers",
     "link_only": "",
@@ -570,7 +570,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-13T06:09:27.352Z",
+    "checked": "2026-12-20T15:55:29.759Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -584,7 +584,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-13T06:09:36.215Z",
+    "checked": "2026-12-20T15:55:39.496Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -641,7 +641,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-13T04:55:34.009Z",
+    "checked": "2026-12-20T15:55:24.885Z",
     "source": null,
     "careers_url": "https://leftmainrei.co/careers/",
     "link_only": "",
@@ -684,7 +684,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-13T06:09:11.534Z",
+    "checked": "2026-12-20T15:55:09.646Z",
     "source": {
      "ats": "site",
      "url": "https://lucemhealth.com/careers/"
@@ -704,7 +704,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-13T06:09:40.881Z",
+    "checked": "2026-12-20T15:55:44.491Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -1137,7 +1137,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-13T06:09:36.215Z",
+    "checked": "2026-12-20T15:55:39.496Z",
     "source": null,
     "careers_url": "",
     "link_only": "",
@@ -1175,7 +1175,7 @@
    "open": 0,
    "discovery": {
     "version": 3,
-    "checked": "2026-12-13T06:09:38.399Z",
+    "checked": "2026-12-20T15:55:41.745Z",
     "source": null,
     "careers_url": "https://www.wellzesta.com/careers",
     "link_only": "",
@@ -2485,6 +2485,25 @@
    "Siftwell Analytics": 1
   },
   "2026-12-19": {
+   "Siftwell Analytics": 2,
+   "Monetary": 14,
+   "AvidXchange": 19,
+   "LeanTaaS": 5,
+   "Tradier": 2,
+   "Pet Screening": 1,
+   "Lucid Bots": 1,
+   "Subsalt": 1,
+   "Craftwork": 3,
+   "PairPEO": 1,
+   "Botsplash": 5,
+   "CLT Startup House": 1,
+   "FastBreak.ai": 1,
+   "Laundry2U/Laundrolabs": 1,
+   "Skiptown": 1,
+   "Aiwyn": 3,
+   "Field Materials": 6
+  },
+  "2026-12-20": {
    "Siftwell Analytics": 2,
    "Monetary": 14,
    "AvidXchange": 19,
