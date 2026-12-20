@@ -33,15 +33,25 @@ test('each tested hiring system parses its real feed', () => {
   assert.equal(sr[0].type, 'Full-time');
 });
 
-test('Rippling boards carry their jobs in the page data (Pet Screening, live 2026-11-30)', () => {
-  const html = fs.readFileSync(path.join(__dirname, 'fixtures', 'rippling.html'), 'utf8');
-  const jobs = lib.normalizeJobs(lib.SYSTEMS.rippling.parse(html, 'pet-screening-job-board'), 'Pet Screening', 'rippling');
-  assert.deepEqual(jobs.map(j => j.title).sort(), ['Multimedia Designer', 'Short Term Rental Account Executive']);
-  const d = jobs.find(j => j.title === 'Multimedia Designer');
-  assert.equal(d.location, 'Mooresville, NC');
-  assert.equal(d.charlotte, true);          // Mooresville is in the Charlotte area
-  assert.equal(d.team, 'Marketing');
-  assert.match(d.url, /^https:\/\/ats\.rippling\.com\/pet-screening-job-board\/jobs\//);
+test('Rippling public job board API (Pet Screening, Petfolk; live 2026-12-20)', () => {
+  const ps = lib.normalizeJobs(lib.SYSTEMS.rippling.parse(fx('rippling')['pet-screening-job-board'], 'pet-screening-job-board'), 'Pet Screening', 'rippling');
+  assert.deepEqual(ps.map(j => j.title), ['Short Term Rental Account Executive']);
+  assert.equal(ps[0].location, 'Mooresville, NC');
+  assert.equal(ps[0].charlotte, true);          // Mooresville is in the Charlotte area
+  assert.equal(ps[0].team, 'Sales');
+  assert.equal(ps[0].key, 'rippling:918da39b-3066-42c9-9c33-9dc43c129e8f');   // same id as the board page gave
+  assert.match(ps[0].url, /^https:\/\/ats\.rippling\.com\/pet-screening-job-board\/jobs\//);
+  assert.equal(lib.SYSTEMS.rippling.feed('petfolk'), 'https://api.rippling.com/platform/api/ats/v1/board/petfolk/jobs');
+  // Petfolk: names come with stray spaces; clinicians are left out as on-site roles.
+  const dropped = [];
+  const pf = lib.normalizeJobs(lib.SYSTEMS.rippling.parse(fx('rippling').petfolk, 'petfolk'), 'Petfolk', 'rippling', dropped);
+  assert.deepEqual(pf.map(j => j.title + ' | ' + j.location), ['Veterinary Business Partner | Houston, TX']);
+  assert.equal(pf[0].charlotte, false);         // left out by Petfolk's localOnly in the feed
+  assert.equal(dropped.length, 2);
+  // Vet students' clinic externships and clinic assistant managers are on-site roles too.
+  assert.equal(lib.onSiteReason('Veterinary Student Externship'), 'clinician');
+  assert.equal(lib.onSiteReason('Veterinary Assistant Business Manager'), 'clinician');
+  assert.equal(lib.onSiteReason('Veterinary Business Partner'), '');
   assert.deepEqual(lib.findBoards('<a href="https://ats.rippling.com/pet-screening-job-board/jobs">Jobs</a>'),
     [{ ats: 'rippling', slug: 'pet-screening-job-board' }]);
 });
@@ -300,4 +310,53 @@ test('tooOld: posted more than maxAgeDays ago; undated roles and no limit never 
   assert.equal(lib.tooOld({ posted: '2026-07-02T00:00:00Z' }, 180, now), false);
   assert.equal(lib.tooOld({ posted: '' }, 180, now), false);
   assert.equal(lib.tooOld({ posted: '2015-08-20T00:00:00Z' }, 0, now), false);
+});
+
+test('careers page that lists roles but links out to Wellfound (Tada AI, live page 2026-12-20)', () => {
+  const html = fs.readFileSync(path.join(__dirname, 'fixtures', 'listing-careers.html'), 'utf8');
+  const raw = lib.findListedRoles(html, 'https://tadatoday.ai/careers');
+  // Desktop and mobile copies of each card count once; two roles sharing one link stay two.
+  assert.deepEqual(raw.map(j => j.title), ['GTM - Sales', 'Enterprise Account Executive', 'Mid-Level Software Engineer']);
+  const jobs = lib.normalizeJobs(raw, 'Tada AI', 'listing');
+  assert.equal(jobs.length, 3);
+  assert.equal(jobs[0].url, 'https://wellfound.com/jobs/5183840-account-executive');
+  assert.equal(jobs[1].url, jobs[0].url);
+  assert.notEqual(jobs[1].key, jobs[0].key);
+  assert.equal(jobs[2].key, 'listing:https://tadatoday.ai/careers#mid-level-software-engineer');
+  assert.equal(jobs[2].location, 'Charlotte (NC)');
+  assert.equal(jobs[2].charlotte, true);
+  assert.equal(jobs[2].team, 'Engineering');
+  assert.equal(jobs[0].team, 'Sales');
+  // Company-level board links, navigation and social links are not roles.
+  assert.deepEqual(lib.findListedRoles('<a href="https://wellfound.com/company/tada">Careers</a>' +
+    '<a href="https://www.linkedin.com/company/tadaai/">LinkedIn</a><a href="https://wellfound.com/jobs/1-x">Apply now</a>', 'u'), []);
+  assert.equal(lib.findListedRoles('<a href="https://www.linkedin.com/jobs/view/42"><h3>Data Analyst</h3><p>Remote</p><p>Full-time</p></a>', 'u')[0].type, 'Full-time');
+});
+
+test('careers page with role cards and "Read more" links, and labelled rows on the role page (Wellzesta, 2026-12-20)', () => {
+  const page = fs.readFileSync(path.join(__dirname, 'fixtures', 'site-careers-cards.html'), 'utf8');
+  assert.deepEqual(lib.findJobPageLinks(page, 'https://www.wellzesta.com/careers'),
+    [{ url: 'https://www.wellzesta.com/career-marketing-manager', title: 'Marketing Manager' }]);
+  const d = lib.parseJobDetail(fs.readFileSync(path.join(__dirname, 'fixtures', 'site-job-labelled.html'), 'utf8'),
+    'https://www.wellzesta.com/career-marketing-manager');
+  assert.equal(d.title, 'Marketing Manager');
+  assert.deepEqual(d.locations, ['Greenville, SC']);
+  assert.equal(d.type, 'Full-time');
+  // Top-level pages that only start like careers pages are not roles.
+  assert.deepEqual(lib.findJobPageLinks('<a href="/careers-benefits"><h3>Benefits</h3></a><a href="/about">Read more</a>', 'https://x.com/careers'), []);
+});
+
+test('careers cards with bare icon links, and a card hidden on every screen size (Left Main REI, 2026-12-20)', () => {
+  const html = fs.readFileSync(path.join(__dirname, 'fixtures', 'listing-careers-icons.html'), 'utf8');
+  const listed = lib.findListedRoles(html, 'https://leftmainrei.co/careers/');
+  assert.equal(listed.length, 1);
+  assert.equal(listed[0].title, 'Sales Development Representative');
+  assert.equal(listed[0].url, 'https://www.indeed.com/job/sales-development-representative-7115002c75f7daa6');
+  const jobs = lib.normalizeJobs(listed, 'Left Main REI', 'listing');
+  assert.equal(jobs[0].location, 'Remote');
+  assert.equal(jobs[0].remote, true);
+  assert.equal(jobs[0].type, 'Full-time');
+  // "Product Communications Manager" links to a page of its own, but its card is hidden everywhere.
+  assert.deepEqual(lib.findJobPageLinks(html, 'https://leftmainrei.co/careers/'), []);
+  assert.equal(lib.findJobPageLinks(html.replace(/elementor-hidden-mobile/g, ''), 'https://leftmainrei.co/careers/')[0].title, 'Product Communications Manager');
 });

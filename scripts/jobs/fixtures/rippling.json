@@ -1,0 +1,59 @@
+{
+ "_source": "api.rippling.com/platform/api/ats/v1/board/{slug}/jobs, live 2026-12-20: pet-screening-job-board (all) and petfolk (3 of 520)",
+ "pet-screening-job-board": [
+  {
+   "uuid": "918da39b-3066-42c9-9c33-9dc43c129e8f",
+   "name": "Short Term Rental Account Executive",
+   "department": {
+    "id": "Sales",
+    "label": "Sales"
+   },
+   "url": "https://ats.rippling.com/pet-screening-job-board/jobs/918da39b-3066-42c9-9c33-9dc43c129e8f",
+   "workLocation": {
+    "label": "Mooresville, NC",
+    "id": "Mooresville, NC"
+   }
+  }
+ ],
+ "petfolk": [
+  {
+   "uuid": "5d0a2ca8-c273-4bbd-9497-ab9a94dd67c2",
+   "name": "  Veterinary Business Partner",
+   "department": {
+    "id": "Operations",
+    "label": "Operations"
+   },
+   "url": "https://ats.rippling.com/petfolk/jobs/5d0a2ca8-c273-4bbd-9497-ab9a94dd67c2",
+   "workLocation": {
+    "label": "Houston, TX",
+    "id": "Houston, TX"
+   }
+  },
+  {
+   "uuid": "d5ef9e86-cccb-4f78-9015-4e80431eb2c3",
+   "name": "  Partner Veterinarian",
+   "department": {
+    "id": "Medical & Medical Strategy",
+    "label": "Medical & Medical Strategy"
+   },
+   "url": "https://ats.rippling.com/petfolk/jobs/d5ef9e86-cccb-4f78-9015-4e80431eb2c3",
+   "workLocation": {
+    "label": "Charlotte, NC",
+    "id": "Charlotte, NC"
+   }
+  },
+  {
+   "uuid": "ded5bd89-cc47-43fd-b5e4-b0ac79bf4a9b",
+   "name": " Associate Veterinarian",
+   "department": {
+    "id": "Medical & Medical Strategy",
+    "label": "Medical & Medical Strategy"
+   },
+   "url": "https://ats.rippling.com/petfolk/jobs/ded5bd89-cc47-43fd-b5e4-b0ac79bf4a9b",
+   "workLocation": {
+    "label": "Raleigh, NC",
+    "id": "Raleigh, NC"
+   }
+  }
+ ]
+}

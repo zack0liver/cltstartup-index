@@ -112,34 +112,20 @@ const SYSTEMS = {
   },
   rippling: {
     tested: true,
-    // The board page carries its job list as JSON in __NEXT_DATA__.
-    html: true,
+    // Rippling's public job board API (api.rippling.com/platform/api/ats/v1/board/{slug}/jobs).
+    // The board page itself refuses automated reads since 2026-12-18 (BUG-002).
     link: [/ats\.rippling\.com\/(?:[a-z]{2}-[A-Z]{2}\/)?([a-z0-9_-]+)/i],
-    feed: s => 'https://ats.rippling.com/' + s + '/jobs',
+    feed: s => 'https://api.rippling.com/platform/api/ats/v1/board/' + s + '/jobs',
     board: s => 'https://ats.rippling.com/' + s + '/jobs',
-    parse: (html) => {
-      const m = /<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/.exec(String(html || ''));
-      if (!m) return [];
-      const items = [];
-      const walk = o => {
-        if (Array.isArray(o)) {
-          if (o.length && o[0] && typeof o[0] === 'object' && o[0].name && /\/jobs\//.test(o[0].url || '')) o.forEach(x => items.push(x));
-          else o.forEach(walk);
-        } else if (o && typeof o === 'object') Object.keys(o).forEach(k => walk(o[k]));
+    parse: (d) => (Array.isArray(d) ? d : []).map(j => {
+      const loc = (j.workLocation && (j.workLocation.label || j.workLocation.id)) || '';
+      return {
+        id: j.uuid, title: String(j.name || '').trim(), url: j.url,
+        locations: [loc],
+        team: (j.department && (j.department.label || j.department.id)) || '',
+        type: '', workplace: /\bremote\b/i.test(loc) ? 'Remote' : '', posted: ''
       };
-      walk(JSON.parse(m[1]));
-      return items.map(j => {
-        const locs = j.locations || [];
-        return {
-          id: j.id, title: j.name, url: j.url,
-          locations: locs.map(l => l.name || [l.city, l.stateCode].filter(Boolean).join(', ')),
-          team: (j.department && (j.department.displayName || j.department.name)) || '',
-          type: j.employmentType && (j.employmentType.label || j.employmentType) || '',
-          workplace: locs.some(l => /REMOTE/.test(l.workplaceType || '')) ? 'Remote' : '',
-          posted: ''
-        };
-      });
-    }
+    })
   },
   yc: {
     tested: true,
@@ -328,8 +314,31 @@ function findCareersLinks(html, baseUrl) {
 
 const NOT_A_JOB = /^(benefits|perks|culture|our culture|life at\b.*|our (team|values|story|mission)|values|team|about( us)?|faq|faqs|apply( now)?|view (all|more|jobs|openings|positions|roles)|see (all|more|openings|open positions)|learn more|read more|careers?|jobs|open (positions|roles)|openings|internships?|students|university|diversity.*|inclusion|equal opportunity|privacy.*|terms.*|back|next|previous|home|contact( us)?|search|explore|join (us|our team))$/i;
 
+const GENERIC_LINK = /^(read more|learn more|view( (role|job|position|details))?|details|more( info)?|apply( now)?|see (role|job|details))\s*(→|->|›)?$/i;
+
 function cleanText(s) {
   return pulse.decodeEntities(String(s || '').replace(/<svg[\s\S]*?<\/svg>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+}
+
+// A card hidden on every screen size is a role taken down but left in the page (Elementor's
+// hidden-desktop/tablet/mobile classes; Left Main REI, 2026-12-20).
+function hiddenEverywhere(chunk) {
+  return (String(chunk).match(/class\s*=\s*["'][^"']*["']/gi) || []).some(c =>
+    /elementor-hidden-desktop/.test(c) && /elementor-hidden-tablet/.test(c) && /elementor-hidden-mobile/.test(c));
+}
+
+// The role card around a link whose own text is generic or empty ("Read more", an arrow icon):
+// the last heading before the link (after the previous link) is the title, and the short
+// lines between them ("Full Time", "Remote") describe it.
+function cardBefore(html, index) {
+  let before = String(html).slice(Math.max(0, index - 3000), index);
+  before = before.slice(before.lastIndexOf('</a>') + 1);
+  const re = /<h([1-5])[^>]*>([\s\S]*?)<\/h\1>/gi;
+  let m, last = null;
+  while ((m = re.exec(before))) last = m;
+  if (!last) return { title: '', pieces: [], hidden: hiddenEverywhere(before) };
+  const pieces = before.slice(last.index + last[0].length).replace(/<br\s*\/?>/gi, '<i>').split(/<[^>]+>/).map(cleanText).filter(Boolean);
+  return { title: cleanText(last[2]), pieces: pieces, hidden: hiddenEverywhere(before) };
 }
 
 function findJobPageLinks(html, pageUrl) {
@@ -345,10 +354,16 @@ function findJobPageLinks(html, pageUrl) {
     if (pulse.hostOf(u.href) !== pulse.hostOf(base.href)) continue;
     const p = u.pathname.replace(/\/+$/, '');
     const child = basePath && p.indexOf(basePath + '/') === 0 && p.length > basePath.length + 3;
-    const jobPath = /\/(jobs?|careers?|positions?|openings?|roles?|opportunities)\/[a-z0-9][a-z0-9-]{2,}$/i.test(p);
+    const jobPath = /\/(jobs?|careers?|positions?|openings?|roles?|opportunities)\/[a-z0-9][a-z0-9-]{2,}$/i.test(p) ||
+      // One page per role at the top of the site: /career-marketing-manager (Wellzesta, Webflow).
+      /^\/(careers?|jobs?|positions?|openings?)-[a-z0-9][a-z0-9-]{2,}$/i.test(p);
     if (!child && !jobPath) continue;
     const heading = /<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/i.exec(m[2]);
-    const title = cleanText(heading ? heading[1] : m[2]);
+    let title = cleanText(heading ? heading[1] : m[2]);
+    const card = cardBefore(html, m.index);
+    if (card.hidden) continue;
+    // A "Read more" link or bare icon under the role's card: the card's own heading is the title.
+    if (!title || GENERIC_LINK.test(title)) title = card.title;
     if (title.length < 3 || title.length > 120 || NOT_A_JOB.test(title)) continue;
     const url = u.origin + u.pathname;
     if (seen.has(url)) continue;
@@ -403,6 +418,17 @@ function parseJobDetail(html, url) {
     }
   }
   }
+  // Labelled rows at the top of the description: "Location: Greenville, SC", "Employment Type: Full-time".
+  const body = h.slice(h1.index, h1.index + 5000);
+  const lab = /<(p|li|div)[^>]*>\s*(?:<(?:strong|b|span)[^>]*>)?\s*(location|job location|location type|workplace|work type|employment type|job type|type)\s*:?\s*(?:<\/(?:strong|b|span)>)?\s*:?\s*([^<]{2,80})<\/\1>/gi;
+  while ((m = lab.exec(body))) {
+    const label = m[2].toLowerCase(), value = cleanText(m[3]).replace(/^:\s*/, '');
+    if (!value) continue;
+    if (label === 'location' || label === 'job location') { if (!location) location = value; }
+    else if (/location type|workplace|work type/.test(label)) {
+      if (!workplace) workplace = /hybrid/i.test(value) ? 'Hybrid' : /remote/i.test(value) ? 'Remote' : /on-?site|in[- ]office/i.test(value) ? 'On-site' : '';
+    } else if (!type) type = typeOf(value);
+  }
   // A directory company's on-site or hybrid role with no city named is in Charlotte.
   if (!location && (workplace === 'On-site' || workplace === 'Hybrid')) location = 'Charlotte area (' + workplace.toLowerCase() + ')';
   return { id: url, title: cleanText(h1[1].replace(/<br\s*\/?>/gi, ' ')), url: url, locations: [location], team: '', type: type, workplace: workplace === 'Remote' ? 'Remote' : '', posted: '' };
@@ -415,6 +441,49 @@ function parseSingleJobPage(html, url) {
   if (!d || !d.title || d.title.length > 120 || NOT_A_JOB.test(d.title)) return [];
   if (!/>\s*apply\b/i.test(String(html || ''))) return [];
   return [d];
+}
+
+// ── Careers pages that list roles but link out to a board we can't read ──
+// Some companies list each opening on their own careers page (title and location)
+// but the role link goes to Wellfound, LinkedIn or another board that refuses
+// automated reads (Tada AI: Framer page → wellfound.com/jobs/…). The page itself
+// is the company's word on what is open, so the roles are taken from it.
+const ROLE_LINK = [
+  /^https?:\/\/(www\.)?wellfound\.com\/jobs\/\d+/i, /^https?:\/\/(www\.)?angel\.co\/[^/]+\/jobs\/\d+/i,
+  /^https?:\/\/([a-z]+\.)?linkedin\.com\/jobs\/view\/[^/?#]+/i,
+  /^https?:\/\/app\.dover\.com\/apply\/[^/]+\/[0-9a-f-]{8,}/i, /^https?:\/\/jobs\.dover\.com\/[^/]+\/[0-9a-f-]{8,}/i,
+  /^https?:\/\/[a-z0-9-]+\.applytojob\.com\/apply\/[a-z0-9]+/i,
+  /^https?:\/\/(www\.)?indeed\.com\/(viewjob|job)\b/i
+];
+
+function findListedRoles(html, pageUrl) {
+  const out = [], seen = new Set();
+  const re = /<a\b[^>]*href\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  let m;
+  while ((m = re.exec(String(html || '')))) {
+    const href = pulse.decodeEntities(m[1].trim());
+    if (!ROLE_LINK.some(r => r.test(href))) continue;
+    // The card's text pieces, in order: the first is the title, a later one that reads
+    // as a place is the location.
+    let pieces = m[2].replace(/<svg[\s\S]*?<\/svg>/gi, ' ').split(/<[^>]+>/).map(cleanText).filter(Boolean);
+    const card = cardBefore(html, m.index);
+    if (card.hidden) continue;
+    // A bare icon or "Apply" link: the card's heading and the lines under it describe the role.
+    if (!pieces.length || GENERIC_LINK.test(pieces.join(' '))) pieces = card.title ? [card.title].concat(card.pieces) : [];
+    const title = (pieces[0] || '').replace(/\s*(→|->|›)\s*$/, '');
+    if (title.length < 3 || title.length > 120 || NOT_A_JOB.test(title) || LOOKS_LIKE_PLACE.test(title)) continue;
+    const location = pieces.slice(1).find(p => p.length <= 60 && (LOOKS_LIKE_PLACE.test(p) || CHARLOTTE_AREA.test(p))) || '';
+    // Two roles can share one link (a copied card), so a role is its title on this page.
+    const id = String(pageUrl).replace(/[#?].*$/, '') + '#' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    if (seen.has(id)) continue;                                      // desktop and mobile copies of a card
+    seen.add(id);
+    out.push({
+      id: id, title: title, url: href.replace(/^http:/, 'https:'), locations: [location], team: '',
+      type: pieces.slice(1).map(typeOf).find(Boolean) || '',
+      workplace: pieces.slice(1).some(p => /^remote\b/i.test(p)) ? 'Remote' : '', posted: ''
+    });
+  }
+  return out;
 }
 
 // schema.org JobPosting entries embedded in a careers page.
@@ -461,10 +530,10 @@ const GENERAL_APPLICATION = /\b(general (interest|application|applications|consi
 
 // On-site jobs left off the page (ENH-030, decided 2026-12-08): work done at a storefront,
 // clinic or on a route (groomers, attendants, cleaners, drivers, store staff), and hands-on
-// clinical roles (vets, doctors, nurses, techs). Clinical leadership stays: chief medical or
+// clinical roles (vets, doctors, nurses, techs), and vet students' clinic externships. Clinical leadership stays: chief medical or
 // clinical officers, medical directors, heads and VPs of clinical teams.
 const STOREFRONT = /\b(groomers?|grooming|bathers?|kennel|dog (daycare|handler|walker|sitter)|pet (sitter|handler)|daycare attendant|(laundry|customer service|front desk|lobby|pool|parking|store|retail|sales floor) (attendant|associate|clerk)|attendant|clothing care|cleaning (position|technician|crew)|cleaners?|custodian|janitor|housekeep\w*|(route|delivery|cdl|truck|courier) drivers?|store (manager|associate|lead)|(assistant )?shift (lead|leader|supervisor)|cashiers?|baristas?|bartenders?|line cook|dishwasher|stock associate|warehouse associate|(front|support) desk (position|associate|agent)|receptionist)\b/i;
-const CLINICIAN = /\b(veterinarians?|dvm|(veterinary|vet) (technician|tech|assistant|nurse)|physicians?|doctors?|surgeons?|hospitalists?|nurses?|rn|lpn|cna|nurse practitioner|np|physician assistant|pa-c|dentists?|dental (hygienist|assistant)|hygienist|pharmacists?|pharmacy technician|medical assistant|phlebotomist|paramedic|emt|(physical|occupational|speech|respiratory|massage) therapist|radiolog\w*|sonographer|psychiatrist|clinician)\b/i;
+const CLINICIAN = /\b(veterinarians?|dvm|(veterinary|vet) (student )?externships?|(veterinary|vet) (technician|tech|assistant|nurse)|physicians?|doctors?|surgeons?|hospitalists?|nurses?|rn|lpn|cna|nurse practitioner|np|physician assistant|pa-c|dentists?|dental (hygienist|assistant)|hygienist|pharmacists?|pharmacy technician|medical assistant|phlebotomist|paramedic|emt|(physical|occupational|speech|respiratory|massage) therapist|radiolog\w*|sonographer|psychiatrist|clinician)\b/i;
 // Office roles that name a clinical field ("Nurse Informatics Product Manager") are not clinicians.
 const CLINICAL_DESK = /\b(product|program|project|software|engineer\w*|developer|data|analyst|informatics|implementation|success|sales|marketing|recruit\w*|account|operations manager)\b/i;
 const CLINICAL_LEAD = /\b(chief|cmo|cno|cco|medical director|clinical director|director of (clinical|medical|nursing)|vp|vice president|head of)\b/i;
@@ -599,5 +668,5 @@ function updateHistory(history, jobs, now, days) {
 module.exports = {
   tooOld,
   SYSTEMS, LINK_ONLY, findBoards, findCareersLinks, parseJsonLdJobs,
-  looksLikeCareersPage, findJobPageLinks, parseJobDetail, parseSingleJobPage, inCharlotteArea, placeOf, typeOf, teamOf, normalizeJobs, onSiteReason, mergeJobs, updateHistory, GENERAL_APPLICATION
+  looksLikeCareersPage, findJobPageLinks, findListedRoles, parseJobDetail, parseSingleJobPage, inCharlotteArea, placeOf, typeOf, teamOf, normalizeJobs, onSiteReason, mergeJobs, updateHistory, GENERAL_APPLICATION
 };
