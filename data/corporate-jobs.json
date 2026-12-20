@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T16:21:52.128Z",
+ "generated": "2026-12-20T18:12:15.174Z",
  "employers": [
   {
    "company": "Intuit / Credit Karma",
@@ -8,7 +8,7 @@
    "sources": [
     "radancy: 48 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-20T16:21:52.128Z",
+   "last_ok": "2026-12-20T18:12:15.174Z",
    "complete": true
   },
   {
@@ -18,7 +18,7 @@
    "sources": [
     "greenhouse: 178 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-20T16:21:52.128Z",
+   "last_ok": "2026-12-20T18:12:15.174Z",
    "complete": true
   },
   {
@@ -29,7 +29,7 @@
     "greenhouse: 25 listed, 1 request(s)",
     "smartrecruiters: 9 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-20T16:21:52.128Z",
+   "last_ok": "2026-12-20T18:12:15.174Z",
    "complete": true
   },
   {
@@ -39,7 +39,7 @@
    "sources": [
     "phenomsearch: 150 listed, 2 request(s)"
    ],
-   "last_ok": "2026-12-20T16:21:52.128Z",
+   "last_ok": "2026-12-20T18:12:15.174Z",
    "complete": true
   },
   {
@@ -49,7 +49,7 @@
    "sources": [
     "mcloud: 328 listed, 4 request(s)"
    ],
-   "last_ok": "2026-12-20T16:21:52.128Z",
+   "last_ok": "2026-12-20T18:12:15.174Z",
    "complete": true
   },
   {
@@ -59,7 +59,7 @@
    "sources": [
     "phenomsearch: 87 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-20T16:21:52.128Z",
+   "last_ok": "2026-12-20T18:12:15.174Z",
    "complete": true
   },
   {
@@ -69,7 +69,7 @@
    "sources": [
     "preloadstate: 6 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-20T16:21:52.128Z",
+   "last_ok": "2026-12-20T18:12:15.174Z",
    "complete": true
   },
   {
@@ -79,7 +79,7 @@
    "sources": [
     "radancy: 25 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-20T16:21:52.128Z",
+   "last_ok": "2026-12-20T18:12:15.174Z",
    "complete": true
   },
   {
@@ -89,7 +89,7 @@
    "sources": [
     "phenomsearch: 13 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-20T16:21:52.128Z",
+   "last_ok": "2026-12-20T18:12:15.174Z",
    "complete": true
   },
   {
@@ -108,17 +108,18 @@
    "sources": [
     "successfactors: 4 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-20T16:21:52.128Z",
+   "last_ok": "2026-12-20T18:12:15.174Z",
    "complete": true
   },
   {
    "company": "Microsoft",
-   "status": "error",
-   "open": 4,
+   "status": "ok",
+   "open": 2,
    "sources": [
-    "eightfold: rate-limited (HTTP 429) after 1 request(s)"
+    "eightfold: 10 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-20T15:55:47.216Z"
+   "last_ok": "2026-12-20T18:12:15.174Z",
+   "complete": true
   }
  ],
  "jobs": [
@@ -306,17 +307,6 @@
    "location": "Charlotte, North Carolina, United States of America",
    "role": "Software Engineering",
    "posted": "2026-12-17T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-17T16:56:38.619Z"
-  },
-  {
-   "key": "Microsoft:1970393557040170",
-   "company": "Microsoft",
-   "title": "Strategic Account Technologist, Financial Services",
-   "url": "https://apply.careers.microsoft.com/careers/job/1970393557040170",
-   "location": "United States, North Carolina, Charlotte",
-   "role": "Solutions & Forward-Deployed",
-   "posted": "2026-10-14T21:17:25.000Z",
    "remote": false,
    "first_seen": "2026-12-17T16:56:38.619Z"
   },
@@ -627,17 +617,6 @@
    "posted": "2026-12-14T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-12-15T08:00:24.013Z"
-  },
-  {
-   "key": "Microsoft:1970393557050141",
-   "company": "Microsoft",
-   "title": "Senior Technical Support Engineer",
-   "url": "https://apply.careers.microsoft.com/careers/job/1970393557050141",
-   "location": "United States, North Carolina, Charlotte",
-   "role": "Customer Success",
-   "posted": "2026-11-04T16:24:30.000Z",
-   "remote": false,
-   "first_seen": "2026-12-13T04:55:37.143Z"
   },
   {
    "key": "Citi:/job/charlotte/data-science-lead-omni-channel-customer-service/287/104434844672",

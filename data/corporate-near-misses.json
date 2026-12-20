@@ -1,6 +1,6 @@
 {
  "_help": "Near misses for the Corporate tech role filter (ENH-009): Charlotte-area titles left out that look technical. reason: no-match (no role type fits: tune ROLES in scripts/jobs/corporate.js), or leadership / it-business / vehicle (out by policy, ENH-024). open: still listed at the last successful read. Forgotten 120 days after last seen.",
- "updated": "2026-12-20T15:55:47.216Z",
+ "updated": "2026-12-20T18:12:15.174Z",
  "titles": [
   {
    "company": "Belk",
@@ -32,7 +32,7 @@
   {
    "company": "Belk",
    "title": "Technical Designer, Hybrid",
-   "url": "https://belk.wd1.myworkdayjobs.com/Careers-Corporate/job/Charlotte-NC---Corporate-Office---Merchandising/Technical-Designer--Hybrid_JR-107198-1",
+   "url": "https://belk.wd1.myworkdayjobs.com/Careers-Merchandising/job/Charlotte-NC---Corporate-Office---Merchandising/Technical-Designer--Hybrid_JR-107198",
    "reason": "no-match",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-20",
@@ -935,8 +935,8 @@
    "url": "https://apply.careers.microsoft.com/careers/job/1970393557132177",
    "reason": "no-match",
    "first_seen": "2026-12-15",
-   "last_seen": "2026-12-16",
-   "open": false
+   "last_seen": "2026-12-20",
+   "open": true
   },
   {
    "company": "Microsoft",

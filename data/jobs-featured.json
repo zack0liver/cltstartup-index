@@ -1,4 +1,43 @@
 {
  "_help": "Written by scripts/jobs/fetch.js: every role featured at the top of the Careers page, from when to when (to: null = featured now), with its feature score before freshness. Kept for good. To pin or block a role, use scripts/jobs/config.json featured.feature / noFeature instead of editing this file.",
- "history": []
+ "history": [
+  {
+   "key": "ashby:babeb500-fc17-4da1-a615-1e07786d1f75",
+   "company": "Siftwell Analytics",
+   "title": "Director of Customer Success",
+   "url": "https://jobs.ashbyhq.com/siftwell-analytics/babeb500-fc17-4da1-a615-1e07786d1f75",
+   "team": "Customer",
+   "location": "Remote · United States",
+   "score": 100,
+   "from": "2026-12-20T18:11:44.296Z",
+   "to": null,
+   "pay": {
+    "min": 160000,
+    "max": 180000,
+    "period": "year"
+   }
+  },
+  {
+   "key": "greenhouse:5324510007",
+   "company": "AvidXchange",
+   "title": "Talent Business Partner",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5324510007",
+   "team": "Finance & People",
+   "location": "Charlotte, North Carolina, United States",
+   "score": 60,
+   "from": "2026-12-20T18:11:44.296Z",
+   "to": null
+  },
+  {
+   "key": "rippling:5ae962a0-602c-4159-b2da-3b61afcaeb3e",
+   "company": "Petfolk",
+   "title": "Veterinary Business Partner",
+   "url": "https://ats.rippling.com/petfolk/jobs/5ae962a0-602c-4159-b2da-3b61afcaeb3e",
+   "team": "Operations",
+   "location": "Charlotte, NC",
+   "score": 75,
+   "from": "2026-12-20T18:11:44.296Z",
+   "to": null
+  }
+ ]
 }

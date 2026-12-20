@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-20T16:17:59.603Z",
- "algorithm": "jobs-1",
+ "generated": "2026-12-20T18:11:44.296Z",
+ "algorithm": "jobs-2",
  "companies": [
   {
    "company": "AvidXchange",
@@ -8,7 +8,8 @@
    "status": "board",
    "open": 19,
    "ats": "greenhouse",
-   "board_url": "https://job-boards.greenhouse.io/avidxchangeinc"
+   "board_url": "https://job-boards.greenhouse.io/avidxchangeinc",
+   "since": "2026-11-30"
   },
   {
    "company": "Monetary",
@@ -16,7 +17,8 @@
    "status": "board",
    "open": 14,
    "ats": "greenhouse",
-   "board_url": "https://job-boards.greenhouse.io/monetary"
+   "board_url": "https://job-boards.greenhouse.io/monetary",
+   "since": "2026-11-30"
   },
   {
    "company": "Field Materials",
@@ -24,7 +26,8 @@
    "status": "board",
    "open": 6,
    "ats": "ashby",
-   "board_url": "https://jobs.ashbyhq.com/fieldmaterials"
+   "board_url": "https://jobs.ashbyhq.com/fieldmaterials",
+   "since": "2026-11-30"
   },
   {
    "company": "Botsplash",
@@ -44,7 +47,8 @@
    },
    "careers_url": "https://www.botsplash.com/careers",
    "ats": "site",
-   "board_url": "https://www.botsplash.com/careers"
+   "board_url": "https://www.botsplash.com/careers",
+   "since": "2026-11-30"
   },
   {
    "company": "LeanTaaS",
@@ -52,7 +56,8 @@
    "status": "board",
    "open": 5,
    "ats": "lever",
-   "board_url": "https://jobs.lever.co/leantaas"
+   "board_url": "https://jobs.lever.co/leantaas",
+   "since": "2026-11-30"
   },
   {
    "company": "Aiwyn",
@@ -60,7 +65,8 @@
    "status": "board",
    "open": 3,
    "ats": "ashby",
-   "board_url": "https://jobs.ashbyhq.com/aiwyn"
+   "board_url": "https://jobs.ashbyhq.com/aiwyn",
+   "since": "2026-11-30"
   },
   {
    "company": "Craftwork",
@@ -68,7 +74,8 @@
    "status": "board",
    "open": 3,
    "ats": "yc",
-   "board_url": "https://www.ycombinator.com/companies/craftwork/jobs"
+   "board_url": "https://www.ycombinator.com/companies/craftwork/jobs",
+   "since": "2026-11-30"
   },
   {
    "company": "Tada AI",
@@ -77,7 +84,8 @@
    "open": 3,
    "careers_url": "https://tadatoday.ai/careers",
    "ats": "listing",
-   "board_url": "https://tadatoday.ai/careers"
+   "board_url": "https://tadatoday.ai/careers",
+   "since": "2026-12-20"
   },
   {
    "company": "Siftwell Analytics",
@@ -85,7 +93,8 @@
    "status": "board",
    "open": 2,
    "ats": "ashby",
-   "board_url": "https://jobs.ashbyhq.com/siftwell-analytics"
+   "board_url": "https://jobs.ashbyhq.com/siftwell-analytics",
+   "since": "2026-11-30"
   },
   {
    "company": "Tradier",
@@ -105,7 +114,8 @@
    },
    "careers_url": "https://tradier.com/company/careers",
    "ats": "site",
-   "board_url": "https://tradier.com/company/careers"
+   "board_url": "https://tradier.com/company/careers",
+   "since": "2026-11-30"
   },
   {
    "company": "CLT Startup House",
@@ -125,7 +135,8 @@
    },
    "careers_url": "https://cltstartuphouse.com/careers/",
    "ats": "site",
-   "board_url": "https://cltstartuphouse.com/careers/"
+   "board_url": "https://cltstartuphouse.com/careers/",
+   "since": "2026-11-30"
   },
   {
    "company": "FastBreak.ai",
@@ -133,7 +144,8 @@
    "status": "board",
    "open": 1,
    "ats": "workable",
-   "board_url": "https://apply.workable.com/fastbreak-ai"
+   "board_url": "https://apply.workable.com/fastbreak-ai",
+   "since": "2026-11-30"
   },
   {
    "company": "Laundry2U/Laundrolabs",
@@ -141,7 +153,8 @@
    "status": "board",
    "open": 1,
    "ats": "breezy",
-   "board_url": "https://2ulaundry.breezy.hr"
+   "board_url": "https://2ulaundry.breezy.hr",
+   "since": "2026-11-30"
   },
   {
    "company": "Left Main REI",
@@ -150,7 +163,8 @@
    "open": 1,
    "careers_url": "https://leftmainrei.co/careers/",
    "ats": "listing",
-   "board_url": "https://leftmainrei.co/careers/"
+   "board_url": "https://leftmainrei.co/careers/",
+   "since": "2026-12-20"
   },
   {
    "company": "Lucid Bots",
@@ -158,7 +172,8 @@
    "status": "board",
    "open": 1,
    "ats": "ashby",
-   "board_url": "https://jobs.ashbyhq.com/lucid-bots"
+   "board_url": "https://jobs.ashbyhq.com/lucid-bots",
+   "since": "2026-12-13"
   },
   {
    "company": "PairPEO",
@@ -167,7 +182,8 @@
    "open": 1,
    "careers_url": "https://careers.pairpeo.com/",
    "ats": "jobpage",
-   "board_url": "https://careers.pairpeo.com/"
+   "board_url": "https://careers.pairpeo.com/",
+   "since": "2026-11-30"
   },
   {
    "company": "Pet Screening",
@@ -175,7 +191,8 @@
    "status": "board",
    "open": 1,
    "ats": "rippling",
-   "board_url": "https://ats.rippling.com/pet-screening-job-board/jobs"
+   "board_url": "https://ats.rippling.com/pet-screening-job-board/jobs",
+   "since": "2026-11-30"
   },
   {
    "company": "Petfolk",
@@ -184,7 +201,8 @@
    "open": 1,
    "local_only": true,
    "ats": "rippling",
-   "board_url": "https://ats.rippling.com/petfolk/jobs"
+   "board_url": "https://ats.rippling.com/petfolk/jobs",
+   "since": "2026-12-04"
   },
   {
    "company": "Skiptown",
@@ -192,7 +210,8 @@
    "status": "board",
    "open": 1,
    "ats": "breezy",
-   "board_url": "https://skipper.breezy.hr"
+   "board_url": "https://skipper.breezy.hr",
+   "since": "2026-11-30"
   },
   {
    "company": "Subsalt",
@@ -213,7 +232,8 @@
    },
    "careers_url": "https://subsalt.ai/about",
    "ats": "site",
-   "board_url": "https://subsalt.ai/about"
+   "board_url": "https://subsalt.ai/about",
+   "since": "2026-12-08"
   },
   {
    "company": "Wellzesta",
@@ -222,7 +242,8 @@
    "open": 1,
    "careers_url": "https://www.wellzesta.com/careers",
    "ats": "listing",
-   "board_url": "https://www.wellzesta.com/careers"
+   "board_url": "https://www.wellzesta.com/careers",
+   "since": "2026-12-20"
   },
   {
    "company": "24HRPR",
@@ -525,7 +546,8 @@
    "status": "board",
    "open": 0,
    "ats": "breezy",
-   "board_url": "https://franzy.breezy.hr"
+   "board_url": "https://franzy.breezy.hr",
+   "since": "2026-12-20"
   },
   {
    "company": "Frenos",
@@ -715,7 +737,8 @@
    },
    "careers_url": "https://lucemhealth.com/careers/",
    "ats": "site",
-   "board_url": "https://lucemhealth.com/careers/"
+   "board_url": "https://lucemhealth.com/careers/",
+   "since": "2026-12-13"
   },
   {
    "company": "Momtech (mōmi)",
@@ -773,7 +796,8 @@
    "status": "board",
    "open": 0,
    "ats": "ashby",
-   "board_url": "https://jobs.ashbyhq.com/old-well-labs"
+   "board_url": "https://jobs.ashbyhq.com/old-well-labs",
+   "since": "2026-11-30"
   },
   {
    "company": "Passport",
@@ -781,7 +805,8 @@
    "status": "board",
    "open": 0,
    "ats": "adp",
-   "board_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=d23cef2c-fce4-4674-b862-6dab50ccc850&ccId=19000101_000001&lang=en_US"
+   "board_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=d23cef2c-fce4-4674-b862-6dab50ccc850&ccId=19000101_000001&lang=en_US",
+   "since": "2026-12-20"
   },
   {
    "company": "Path",
@@ -1046,7 +1071,8 @@
    "open": 0,
    "local_only": true,
    "ats": "ashby",
-   "board_url": "https://jobs.ashbyhq.com/thumbtack"
+   "board_url": "https://jobs.ashbyhq.com/thumbtack",
+   "since": "2026-12-20"
   },
   {
    "company": "The Hurt Hub@Davidson",
@@ -1183,7 +1209,8 @@
    "status": "board",
    "open": 0,
    "ats": "workable",
-   "board_url": "https://apply.workable.com/whiparound"
+   "board_url": "https://apply.workable.com/whiparound",
+   "since": "2026-12-20"
   },
   {
    "company": "Zinnia",
@@ -1218,6 +1245,7 @@
    "team": "Operations",
    "type": "",
    "posted": "",
+   "detailed": "2026-12-20",
    "first_seen": "2026-12-20T16:17:59.603Z"
   },
   {
@@ -1283,6 +1311,14 @@
    "team": "Customer",
    "type": "Full-time",
    "posted": "2026-12-18T21:10:34.924Z",
+   "pay": {
+    "min": 160000,
+    "max": 180000,
+    "period": "year",
+    "annual_min": 160000,
+    "annual_max": 180000
+   },
+   "equity": true,
    "first_seen": "2026-12-19T15:36:27.043Z"
   },
   {
@@ -1296,6 +1332,7 @@
    "team": "Product & Design",
    "type": "",
    "posted": "2026-10-05T18:38:55.000Z",
+   "equity": true,
    "first_seen": "2026-12-18T16:29:42.354Z"
   },
   {
@@ -1335,6 +1372,14 @@
    "team": "Operations",
    "type": "Full-time",
    "posted": "2026-12-15T21:24:26.116Z",
+   "pay": {
+    "min": 100000,
+    "max": 130000,
+    "period": "year",
+    "annual_min": 100000,
+    "annual_max": 130000
+   },
+   "equity": true,
    "first_seen": "2026-12-17T16:56:11.352Z"
   },
   {
@@ -1413,6 +1458,7 @@
    "team": "Sales",
    "type": "",
    "posted": "",
+   "detailed": "2026-12-20",
    "first_seen": "2026-12-15T07:57:12.433Z"
   },
   {
@@ -1426,6 +1472,7 @@
    "team": "Finance & People",
    "type": "Full-time",
    "posted": "2026-12-09T19:14:06.133Z",
+   "equity": true,
    "first_seen": "2026-12-13T06:09:05.001Z"
   },
   {
@@ -1478,6 +1525,7 @@
    "team": "Sales",
    "type": "",
    "posted": "2026-12-07T15:24:12.000Z",
+   "equity": true,
    "first_seen": "2026-12-08T00:02:22.326Z"
   },
   {
@@ -1491,6 +1539,7 @@
    "team": "Customer",
    "type": "",
    "posted": "2026-12-07T15:25:49.000Z",
+   "equity": true,
    "first_seen": "2026-12-08T00:02:22.326Z"
   },
   {
@@ -1504,6 +1553,14 @@
    "team": "Engineering",
    "type": "Full-time",
    "posted": "2026-08-13T00:00:00.000Z",
+   "pay": {
+    "min": 150000,
+    "max": 170000,
+    "period": "year",
+    "annual_min": 150000,
+    "annual_max": 170000
+   },
+   "detailed": "2026-12-20",
    "first_seen": "2026-12-08T00:02:22.326Z"
   },
   {
@@ -1556,6 +1613,7 @@
    "team": "Sales",
    "type": "Full-time",
    "posted": "",
+   "detailed": "2026-12-20",
    "first_seen": "2026-12-04T19:26:57.716Z"
   },
   {
@@ -1569,6 +1627,7 @@
    "team": "Customer",
    "type": "Full-time",
    "posted": "",
+   "detailed": "2026-12-20",
    "first_seen": "2026-12-04T19:26:57.716Z"
   },
   {
@@ -1582,6 +1641,7 @@
    "team": "Sales",
    "type": "Contract",
    "posted": "",
+   "detailed": "2026-12-20",
    "first_seen": "2026-12-04T19:26:57.716Z"
   },
   {
@@ -1595,6 +1655,7 @@
    "team": "Customer",
    "type": "",
    "posted": "2026-12-03T15:18:06.000Z",
+   "equity": true,
    "first_seen": "2026-12-04T19:26:57.716Z"
   },
   {
@@ -1608,6 +1669,7 @@
    "team": "Sales",
    "type": "",
    "posted": "2026-12-03T15:17:23.000Z",
+   "equity": true,
    "first_seen": "2026-12-04T19:26:57.716Z"
   },
   {
@@ -1621,6 +1683,14 @@
    "team": "Customer",
    "type": "Full-time",
    "posted": "2026-12-02T16:55:06.450Z",
+   "pay": {
+    "min": 90000,
+    "max": 125000,
+    "period": "year",
+    "annual_min": 90000,
+    "annual_max": 125000
+   },
+   "equity": true,
    "first_seen": "2026-12-03T12:53:06.571Z"
   },
   {
@@ -1634,6 +1704,14 @@
    "team": "Customer",
    "type": "Full-time",
    "posted": "2026-12-02T23:34:02.300Z",
+   "pay": {
+    "min": 120000,
+    "max": 150000,
+    "period": "year",
+    "annual_min": 120000,
+    "annual_max": 150000
+   },
+   "equity": true,
    "first_seen": "2026-12-03T12:53:06.571Z"
   },
   {
@@ -1647,6 +1725,7 @@
    "team": "Customer",
    "type": "",
    "posted": "2026-11-30T21:39:30.000Z",
+   "equity": true,
    "first_seen": "2026-11-30T23:41:58.038Z"
   },
   {
@@ -1673,6 +1752,7 @@
    "team": "Sales",
    "type": "Full-time",
    "posted": "",
+   "detailed": "2026-12-20",
    "first_seen": "2026-11-30T05:07:31.071Z"
   },
   {
@@ -1686,6 +1766,7 @@
    "team": "Customer",
    "type": "Full-time",
    "posted": "",
+   "detailed": "2026-12-20",
    "first_seen": "2026-11-30T05:07:31.071Z"
   },
   {
@@ -1699,6 +1780,7 @@
    "team": "Engineering",
    "type": "Full-time",
    "posted": "",
+   "detailed": "2026-12-20",
    "first_seen": "2026-11-30T05:07:31.071Z"
   },
   {
@@ -1712,6 +1794,7 @@
    "team": "Sales",
    "type": "Full-time",
    "posted": "",
+   "detailed": "2026-12-20",
    "first_seen": "2026-11-30T05:07:31.071Z"
   },
   {
@@ -1725,6 +1808,7 @@
    "team": "Engineering",
    "type": "Full-time",
    "posted": "",
+   "detailed": "2026-12-20",
    "first_seen": "2026-11-30T05:07:31.071Z"
   },
   {
@@ -1751,6 +1835,7 @@
    "team": "Sales",
    "type": "",
    "posted": "2026-10-21T21:35:11.000Z",
+   "equity": true,
    "first_seen": "2026-11-30T05:07:31.071Z"
   },
   {
@@ -1764,6 +1849,7 @@
    "team": "Operations",
    "type": "",
    "posted": "2026-11-04T18:32:37.000Z",
+   "equity": true,
    "first_seen": "2026-11-30T05:07:31.071Z"
   },
   {
@@ -1777,6 +1863,7 @@
    "team": "Sales",
    "type": "",
    "posted": "2026-10-26T20:50:09.000Z",
+   "equity": true,
    "first_seen": "2026-11-30T05:07:31.071Z"
   },
   {
@@ -1790,6 +1877,7 @@
    "team": "Sales",
    "type": "",
    "posted": "2026-10-26T20:50:58.000Z",
+   "equity": true,
    "first_seen": "2026-11-30T05:07:31.071Z"
   },
   {
@@ -1803,6 +1891,7 @@
    "team": "Engineering",
    "type": "",
    "posted": "2026-11-17T15:01:54.000Z",
+   "equity": true,
    "first_seen": "2026-11-30T05:07:31.071Z"
   },
   {
@@ -1816,6 +1905,14 @@
    "team": "Engineering",
    "type": "",
    "posted": "2026-10-26T20:46:29.000Z",
+   "pay": {
+    "min": 135000,
+    "max": 150000,
+    "period": "year",
+    "annual_min": 135000,
+    "annual_max": 150000
+   },
+   "equity": true,
    "first_seen": "2026-11-30T05:07:31.071Z"
   },
   {
@@ -1829,6 +1926,14 @@
    "team": "Engineering",
    "type": "",
    "posted": "2026-11-17T15:30:53.000Z",
+   "pay": {
+    "min": 160000,
+    "max": 180000,
+    "period": "year",
+    "annual_min": 160000,
+    "annual_max": 180000
+   },
+   "equity": true,
    "first_seen": "2026-11-30T05:07:31.071Z"
   },
   {
@@ -1842,6 +1947,7 @@
    "team": "Sales",
    "type": "",
    "posted": "2026-11-24T20:19:47.000Z",
+   "equity": true,
    "first_seen": "2026-11-30T05:07:31.071Z"
   },
   {
@@ -1972,6 +2078,7 @@
    "team": "Sales",
    "type": "Contract",
    "posted": "2026-12-15T00:00:00.007Z",
+   "detailed": "2026-12-20",
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
@@ -1985,6 +2092,14 @@
    "team": "Customer",
    "type": "Part-time",
    "posted": "2026-12-16T21:25:13.036Z",
+   "pay": {
+    "min": 14,
+    "max": 14,
+    "period": "hour",
+    "annual_min": 29120,
+    "annual_max": 29120
+   },
+   "detailed": "2026-12-20",
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
@@ -1998,6 +2113,7 @@
    "team": "Finance & People",
    "type": "Full-time",
    "posted": "2026-09-21T21:52:46.865Z",
+   "equity": true,
    "first_seen": "2026-11-30T04:29:43.646Z"
   },
   {
@@ -2011,6 +2127,7 @@
    "team": "Engineering",
    "type": "Full-time",
    "posted": "2026-10-28T22:25:38.745Z",
+   "equity": true,
    "first_seen": "2026-11-30T04:29:43.646Z"
   },
   {
@@ -2024,6 +2141,7 @@
    "team": "Engineering",
    "type": "Full-time",
    "posted": "2026-07-02T16:16:10.363Z",
+   "equity": true,
    "first_seen": "2026-11-30T04:29:43.646Z"
   },
   {
@@ -2037,6 +2155,14 @@
    "team": "Sales",
    "type": "Full-time",
    "posted": "2026-09-02T23:54:07.739Z",
+   "pay": {
+    "min": 220000,
+    "max": 250000,
+    "period": "year",
+    "annual_min": 220000,
+    "annual_max": 250000
+   },
+   "equity": true,
    "first_seen": "2026-11-30T04:29:43.646Z"
   },
   {
@@ -2076,6 +2202,7 @@
    "team": "Customer",
    "type": "Full-time",
    "posted": "2026-11-13T15:46:01.681Z",
+   "equity": true,
    "first_seen": "2026-11-30T04:29:43.646Z"
   },
   {
@@ -2089,6 +2216,13 @@
    "team": "Sales",
    "type": "Full-time",
    "posted": "2026-09-03T21:01:46.080Z",
+   "pay": {
+    "min": 95400,
+    "max": 100400,
+    "period": "year",
+    "annual_min": 95400,
+    "annual_max": 100400
+   },
    "first_seen": "2026-11-30T04:29:43.646Z"
   },
   {
@@ -2115,6 +2249,14 @@
    "team": "Customer",
    "type": "Full-time",
    "posted": "2026-11-11T22:14:00.713Z",
+   "pay": {
+    "min": 120000,
+    "max": 160000,
+    "period": "year",
+    "annual_min": 120000,
+    "annual_max": 160000
+   },
+   "equity": true,
    "first_seen": "2026-11-30T04:29:43.646Z"
   },
   {
@@ -2128,6 +2270,14 @@
    "team": "Customer",
    "type": "Full-time",
    "posted": "2026-11-02T03:16:08.397Z",
+   "pay": {
+    "min": 95000,
+    "max": 130000,
+    "period": "year",
+    "annual_min": 95000,
+    "annual_max": 130000
+   },
+   "equity": true,
    "first_seen": "2026-11-30T04:29:43.646Z"
   },
   {
@@ -2141,8 +2291,21 @@
    "team": "Product & Design",
    "type": "Full-time",
    "posted": "2026-11-03T19:48:38.556Z",
+   "pay": {
+    "min": 130000,
+    "max": 140000,
+    "period": "year",
+    "annual_min": 130000,
+    "annual_max": 140000
+   },
+   "equity": true,
    "first_seen": "2026-11-30T04:29:43.646Z"
   }
+ ],
+ "featured": [
+  "ashby:babeb500-fc17-4da1-a615-1e07786d1f75",
+  "rippling:5ae962a0-602c-4159-b2da-3b61afcaeb3e",
+  "greenhouse:5324510007"
  ],
  "hidden": [
   {
