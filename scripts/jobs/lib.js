@@ -417,6 +417,45 @@ function parseSingleJobPage(html, url) {
   return [d];
 }
 
+// ── Careers pages that list roles but link out to a board we can't read ──
+// Some companies list each opening on their own careers page (title and location)
+// but the role link goes to Wellfound, LinkedIn or another board that refuses
+// automated reads (Tada AI: Framer page → wellfound.com/jobs/…). The page itself
+// is the company's word on what is open, so the roles are taken from it.
+const ROLE_LINK = [
+  /^https?:\/\/(www\.)?wellfound\.com\/jobs\/\d+/i, /^https?:\/\/(www\.)?angel\.co\/[^/]+\/jobs\/\d+/i,
+  /^https?:\/\/([a-z]+\.)?linkedin\.com\/jobs\/view\/[^/?#]+/i,
+  /^https?:\/\/app\.dover\.com\/apply\/[^/]+\/[0-9a-f-]{8,}/i, /^https?:\/\/jobs\.dover\.com\/[^/]+\/[0-9a-f-]{8,}/i,
+  /^https?:\/\/[a-z0-9-]+\.applytojob\.com\/apply\/[a-z0-9]+/i,
+  /^https?:\/\/(www\.)?indeed\.com\/(viewjob|job)\b/i
+];
+
+function findListedRoles(html, pageUrl) {
+  const out = [], seen = new Set();
+  const re = /<a\b[^>]*href\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  let m;
+  while ((m = re.exec(String(html || '')))) {
+    const href = pulse.decodeEntities(m[1].trim());
+    if (!ROLE_LINK.some(r => r.test(href))) continue;
+    // The card's text pieces, in order: the first is the title, a later one that reads
+    // as a place is the location.
+    const pieces = m[2].replace(/<svg[\s\S]*?<\/svg>/gi, ' ').split(/<[^>]+>/).map(cleanText).filter(Boolean);
+    const title = (pieces[0] || '').replace(/\s*(→|->|›)\s*$/, '');
+    if (title.length < 3 || title.length > 120 || NOT_A_JOB.test(title) || LOOKS_LIKE_PLACE.test(title)) continue;
+    const location = pieces.slice(1).find(p => p.length <= 60 && (LOOKS_LIKE_PLACE.test(p) || CHARLOTTE_AREA.test(p))) || '';
+    // Two roles can share one link (a copied card), so a role is its title on this page.
+    const id = String(pageUrl).replace(/[#?].*$/, '') + '#' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    if (seen.has(id)) continue;                                      // desktop and mobile copies of a card
+    seen.add(id);
+    out.push({
+      id: id, title: title, url: href.replace(/^http:/, 'https:'), locations: [location], team: '',
+      type: pieces.slice(1).map(typeOf).find(Boolean) || '',
+      workplace: pieces.slice(1).some(p => /^remote\b/i.test(p)) ? 'Remote' : '', posted: ''
+    });
+  }
+  return out;
+}
+
 // schema.org JobPosting entries embedded in a careers page.
 function parseJsonLdJobs(html, pageUrl) {
   const jobs = [];
@@ -599,5 +638,5 @@ function updateHistory(history, jobs, now, days) {
 module.exports = {
   tooOld,
   SYSTEMS, LINK_ONLY, findBoards, findCareersLinks, parseJsonLdJobs,
-  looksLikeCareersPage, findJobPageLinks, parseJobDetail, parseSingleJobPage, inCharlotteArea, placeOf, typeOf, teamOf, normalizeJobs, onSiteReason, mergeJobs, updateHistory, GENERAL_APPLICATION
+  looksLikeCareersPage, findJobPageLinks, findListedRoles, parseJobDetail, parseSingleJobPage, inCharlotteArea, placeOf, typeOf, teamOf, normalizeJobs, onSiteReason, mergeJobs, updateHistory, GENERAL_APPLICATION
 };

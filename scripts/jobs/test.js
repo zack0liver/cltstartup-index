@@ -301,3 +301,24 @@ test('tooOld: posted more than maxAgeDays ago; undated roles and no limit never 
   assert.equal(lib.tooOld({ posted: '' }, 180, now), false);
   assert.equal(lib.tooOld({ posted: '2015-08-20T00:00:00Z' }, 0, now), false);
 });
+
+test('careers page that lists roles but links out to Wellfound (Tada AI, live page 2026-12-20)', () => {
+  const html = fs.readFileSync(path.join(__dirname, 'fixtures', 'listing-careers.html'), 'utf8');
+  const raw = lib.findListedRoles(html, 'https://tadatoday.ai/careers');
+  // Desktop and mobile copies of each card count once; two roles sharing one link stay two.
+  assert.deepEqual(raw.map(j => j.title), ['GTM - Sales', 'Enterprise Account Executive', 'Mid-Level Software Engineer']);
+  const jobs = lib.normalizeJobs(raw, 'Tada AI', 'listing');
+  assert.equal(jobs.length, 3);
+  assert.equal(jobs[0].url, 'https://wellfound.com/jobs/5183840-account-executive');
+  assert.equal(jobs[1].url, jobs[0].url);
+  assert.notEqual(jobs[1].key, jobs[0].key);
+  assert.equal(jobs[2].key, 'listing:https://tadatoday.ai/careers#mid-level-software-engineer');
+  assert.equal(jobs[2].location, 'Charlotte (NC)');
+  assert.equal(jobs[2].charlotte, true);
+  assert.equal(jobs[2].team, 'Engineering');
+  assert.equal(jobs[0].team, 'Sales');
+  // Company-level board links, navigation and social links are not roles.
+  assert.deepEqual(lib.findListedRoles('<a href="https://wellfound.com/company/tada">Careers</a>' +
+    '<a href="https://www.linkedin.com/company/tadaai/">LinkedIn</a><a href="https://wellfound.com/jobs/1-x">Apply now</a>', 'u'), []);
+  assert.equal(lib.findListedRoles('<a href="https://www.linkedin.com/jobs/view/42"><h3>Data Analyst</h3><p>Remote</p><p>Full-time</p></a>', 'u')[0].type, 'Full-time');
+});

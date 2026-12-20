@@ -22,7 +22,7 @@ const lib = require('./lib.js');
 const ROOT = path.resolve(__dirname, '..', '..');
 const ALGORITHM = 'jobs-1';
 // Bump when discovery changes so cached results are redone on the next run.
-const DISCOVERY_VERSION = 3;
+const DISCOVERY_VERSION = 4;
 const MAX_JOB_PAGES = 30;
 const UA = 'Mozilla/5.0 (compatible; careers-feed/1.0)';
 
@@ -100,6 +100,12 @@ async function discover(profile, cfg) {
       result.careers_url = page.url;
       break;
     }
+    // A careers page that lists its roles but links each to a board we can't read (Wellfound…).
+    if (careersLike && lib.findListedRoles(page.html, page.url).length) {
+      result.source = { ats: 'listing', url: page.url };
+      result.careers_url = page.url;
+      break;
+    }
   }
   const readable = boards.filter(b => b.ats !== 'link');
   if (readable.length) result.source = { ats: readable[0].ats, slug: readable[0].slug };
@@ -154,6 +160,8 @@ async function main() {
     let disc;
     if (conf.jobPage) {
       disc = { source: { ats: 'jobpage', url: conf.jobPage }, careers_url: conf.jobPage, confirmed: true };
+    } else if (conf.listing) {
+      disc = { source: { ats: 'listing', url: conf.listing }, careers_url: conf.listing, confirmed: true };
     } else if (conf.ats) {
       disc = { source: { ats: conf.ats, slug: conf.slug }, careers_url: conf.careers || '', confirmed: true };
     } else {
@@ -199,6 +207,16 @@ async function main() {
         const page = await get(src.url, 'text/html');
         if (page.status !== 200) throw new Error('HTTP ' + page.status);
         const jobs = local(lib.normalizeJobs(lib.parseSingleJobPage(page.text, page.url), p.name, 'site', onSite));
+        jobs.forEach(j => fresh.push(j));
+        row.status = 'board';
+        row.open = jobs.length;
+      } else if (src && src.ats === 'listing') {
+        boardsTried++;
+        row.ats = 'listing';
+        row.board_url = src.url;
+        const page = await get(src.url, 'text/html');
+        if (page.status !== 200) throw new Error('HTTP ' + page.status);
+        const jobs = local(lib.normalizeJobs(lib.findListedRoles(page.text, page.url), p.name, 'listing', onSite));
         jobs.forEach(j => fresh.push(j));
         row.status = 'board';
         row.open = jobs.length;
