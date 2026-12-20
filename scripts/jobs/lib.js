@@ -112,34 +112,20 @@ const SYSTEMS = {
   },
   rippling: {
     tested: true,
-    // The board page carries its job list as JSON in __NEXT_DATA__.
-    html: true,
+    // Rippling's public job board API (api.rippling.com/platform/api/ats/v1/board/{slug}/jobs).
+    // The board page itself refuses automated reads since 2026-12-18 (BUG-002).
     link: [/ats\.rippling\.com\/(?:[a-z]{2}-[A-Z]{2}\/)?([a-z0-9_-]+)/i],
-    feed: s => 'https://ats.rippling.com/' + s + '/jobs',
+    feed: s => 'https://api.rippling.com/platform/api/ats/v1/board/' + s + '/jobs',
     board: s => 'https://ats.rippling.com/' + s + '/jobs',
-    parse: (html) => {
-      const m = /<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/.exec(String(html || ''));
-      if (!m) return [];
-      const items = [];
-      const walk = o => {
-        if (Array.isArray(o)) {
-          if (o.length && o[0] && typeof o[0] === 'object' && o[0].name && /\/jobs\//.test(o[0].url || '')) o.forEach(x => items.push(x));
-          else o.forEach(walk);
-        } else if (o && typeof o === 'object') Object.keys(o).forEach(k => walk(o[k]));
+    parse: (d) => (Array.isArray(d) ? d : []).map(j => {
+      const loc = (j.workLocation && (j.workLocation.label || j.workLocation.id)) || '';
+      return {
+        id: j.uuid, title: String(j.name || '').trim(), url: j.url,
+        locations: [loc],
+        team: (j.department && (j.department.label || j.department.id)) || '',
+        type: '', workplace: /\bremote\b/i.test(loc) ? 'Remote' : '', posted: ''
       };
-      walk(JSON.parse(m[1]));
-      return items.map(j => {
-        const locs = j.locations || [];
-        return {
-          id: j.id, title: j.name, url: j.url,
-          locations: locs.map(l => l.name || [l.city, l.stateCode].filter(Boolean).join(', ')),
-          team: (j.department && (j.department.displayName || j.department.name)) || '',
-          type: j.employmentType && (j.employmentType.label || j.employmentType) || '',
-          workplace: locs.some(l => /REMOTE/.test(l.workplaceType || '')) ? 'Remote' : '',
-          posted: ''
-        };
-      });
-    }
+    })
   },
   yc: {
     tested: true,

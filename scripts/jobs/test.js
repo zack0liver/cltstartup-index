@@ -33,15 +33,21 @@ test('each tested hiring system parses its real feed', () => {
   assert.equal(sr[0].type, 'Full-time');
 });
 
-test('Rippling boards carry their jobs in the page data (Pet Screening, live 2026-11-30)', () => {
-  const html = fs.readFileSync(path.join(__dirname, 'fixtures', 'rippling.html'), 'utf8');
-  const jobs = lib.normalizeJobs(lib.SYSTEMS.rippling.parse(html, 'pet-screening-job-board'), 'Pet Screening', 'rippling');
-  assert.deepEqual(jobs.map(j => j.title).sort(), ['Multimedia Designer', 'Short Term Rental Account Executive']);
-  const d = jobs.find(j => j.title === 'Multimedia Designer');
-  assert.equal(d.location, 'Mooresville, NC');
-  assert.equal(d.charlotte, true);          // Mooresville is in the Charlotte area
-  assert.equal(d.team, 'Marketing');
-  assert.match(d.url, /^https:\/\/ats\.rippling\.com\/pet-screening-job-board\/jobs\//);
+test('Rippling public job board API (Pet Screening, Petfolk; live 2026-12-20)', () => {
+  const ps = lib.normalizeJobs(lib.SYSTEMS.rippling.parse(fx('rippling')['pet-screening-job-board'], 'pet-screening-job-board'), 'Pet Screening', 'rippling');
+  assert.deepEqual(ps.map(j => j.title), ['Short Term Rental Account Executive']);
+  assert.equal(ps[0].location, 'Mooresville, NC');
+  assert.equal(ps[0].charlotte, true);          // Mooresville is in the Charlotte area
+  assert.equal(ps[0].team, 'Sales');
+  assert.equal(ps[0].key, 'rippling:918da39b-3066-42c9-9c33-9dc43c129e8f');   // same id as the board page gave
+  assert.match(ps[0].url, /^https:\/\/ats\.rippling\.com\/pet-screening-job-board\/jobs\//);
+  assert.equal(lib.SYSTEMS.rippling.feed('petfolk'), 'https://api.rippling.com/platform/api/ats/v1/board/petfolk/jobs');
+  // Petfolk: names come with stray spaces; clinicians are left out as on-site roles.
+  const dropped = [];
+  const pf = lib.normalizeJobs(lib.SYSTEMS.rippling.parse(fx('rippling').petfolk, 'petfolk'), 'Petfolk', 'rippling', dropped);
+  assert.deepEqual(pf.map(j => j.title + ' | ' + j.location), ['Veterinary Business Partner | Houston, TX']);
+  assert.equal(pf[0].charlotte, false);         // left out by Petfolk's localOnly in the feed
+  assert.equal(dropped.length, 2);
   assert.deepEqual(lib.findBoards('<a href="https://ats.rippling.com/pet-screening-job-board/jobs">Jobs</a>'),
     [{ ats: 'rippling', slug: 'pet-screening-job-board' }]);
 });

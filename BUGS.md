@@ -20,13 +20,6 @@ When it's fixed, move it to **Fixed** and add a `**Fixed:**` line with the date 
 
 ## Open
 
-### BUG-002: Rippling job boards refuse the careers feed (HTTP 403)
-- **Found:** 2026-12-20
-- **What happens:** Since 2026-12-18, every read of `ats.rippling.com/<board>/jobs` returns HTTP 403, so Pet Screening and Petfolk show as `error` and keep their last-read roles (which never close).
-- **Expected:** Their boards are read daily as before (they read fine through 2026-12-17).
-- **Notes:** The 403 also comes back from a cloud session, not only GitHub Actions, so Rippling appears to be turning automated reads away. Not worked around by imitating a browser. Options: find a public Rippling feed, or switch both to `link` so their careers pages are listed without stale roles.
-- **Workaround (2026-12-20):** both switched to `link` in `scripts/jobs/config.json`: listed under "More careers pages" with no roles. To restore, put back `{ "ats": "rippling", "slug": "pet-screening-job-board" }` and `{ "ats": "rippling", "slug": "petfolk", "localOnly": true }` once Rippling reads work again.
-
 ### BUG-001: Logo accent color extraction produces wrong colors for many companies
 - **Found:** 2026-02-28
 - **What happens:** The canvas-based logo color extraction (`getDominantColor`) frequently picks the wrong accent color for company cards, landing on a secondary or incorrect hue.
@@ -55,4 +48,9 @@ When it's fixed, move it to **Fixed** and add a `**Fixed:**` line with the date 
 
 ## Fixed
 
-_None._
+### BUG-002: Rippling job boards refuse the careers feed (HTTP 403)
+- **Found:** 2026-12-20
+- **What happens:** Since 2026-12-18, every read of `ats.rippling.com/<board>/jobs` returns HTTP 403, so Pet Screening and Petfolk show as `error` and keep their last-read roles (which never close).
+- **Expected:** Their boards are read daily as before (they read fine through 2026-12-17).
+- **Notes:** The 403 also comes back from a cloud session, not only GitHub Actions, so Rippling appears to be turning automated reads away. Not worked around by imitating a browser. Options: find a public Rippling feed, or switch both to `link` so their careers pages are listed without stale roles.
+- **Fixed:** 2026-12-20. The Rippling reader now uses Rippling's public job board API (`api.rippling.com/platform/api/ats/v1/board/{slug}/jobs`, and `/jobs/{id}` for one posting's details in the hiring history), which answers automated reads. Same job ids as before, so roles keep their history. Both companies are read again.

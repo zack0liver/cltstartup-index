@@ -35,7 +35,7 @@ feed:
 | Lever | `api.lever.co/v0/postings/{board}` | yes |
 | Ashby | `api.ashbyhq.com/posting-api/job-board/{board}` | yes |
 | SmartRecruiters | `api.smartrecruiters.com/v1/companies/{board}/postings` | yes |
-| Rippling | the job list in the board page's own data | yes |
+| Rippling | `api.rippling.com/platform/api/ats/v1/board/{board}/jobs` (public job board API; the board page refuses automated reads) | yes |
 | YC (ycombinator.com/companies/…/jobs) | the job list in the page's own data | yes |
 | Workable, Breezy | their public job lists | yes (live boards in use) |
 | ADP Workforce Now | `…/careercenter/public/events/staffing/v1/job-requisitions` | empty board only |
@@ -69,7 +69,7 @@ role's link is only "Read more" or an arrow icon, the card's heading is its titl
 on every screen size (Elementor) are roles taken down and are skipped. Discovery finds these
 pages too.
 
-A company whose careers page we can find but not read (Rippling, Workday,
+A company whose careers page we can find but not read (Workday,
 Wellfound, a plain web page…) is listed under "More careers pages" with a link.
 
 ## What is shown
