@@ -11,8 +11,9 @@
   "detailRefreshDays": 30,
 
   "featured": {
-    "_help": "Featured roles at the top of the Startups view (scripts/jobs/featured.js; README, Featured roles). A role needs floor to be featured; freshness: full for freshDays, half to halfDays, staleWeight after. feature: links, keys or parts of titles to feature whatever their score; noFeature: never feature.",
-    "slots": 3,
+    "_help": "Featured roles at the top of the Startups view (scripts/jobs/featured.js; README, Featured roles). A role needs floor to be featured, and the other roles that reach it get a rocket (at most hotPerCompany per company); freshness: full for freshDays, half to halfDays, staleWeight after. feature: links, keys or parts of titles to feature whatever their score; noFeature: never feature.",
+    "slots": 1,
+    "hotPerCompany": 2,
     "floor": 60,
     "freshDays": 7,
     "halfDays": 14,

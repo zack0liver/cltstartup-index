@@ -340,8 +340,9 @@ async function main() {
   }]));
   const featuredLog = readJson(featuredFile, {});
   const feat = featured.selectFeatured(merged, { companies: companyFacts, history: featuredLog.history || [], now: now }, cfg);
+  const hot = featured.hotRoles(merged, feat, cfg);
 
-  const report = buildReport(allRows, merged, onSite, feat, companyFacts, detailCtx.stats);
+  const report = buildReport(allRows, merged, onSite, feat, companyFacts, detailCtx.stats, hot);
   if (opt.report) fs.writeFileSync(opt.report, report);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
   const hiring = allRows.filter(r => r.open > 0).length;
@@ -356,10 +357,12 @@ async function main() {
     jobs: merged,
     // Keys of the featured roles, in the order picked (featured.js).
     featured: feat.picks.map(j => j.key),
+    // The other strong roles, wearing a rocket on the page: key → why (featured.js hotRoles).
+    hot: Object.fromEntries(hot),
     hidden: hidden,
     history: lib.updateHistory(previous.history, merged, now, cfg.historyDays)
   };
-  const comparable = o => JSON.stringify({ c: o.companies.map(c => Object.assign({}, c, { discovery: undefined })), j: o.jobs, h: o.hidden || [], f: o.featured || [] });
+  const comparable = o => JSON.stringify({ c: o.companies.map(c => Object.assign({}, c, { discovery: undefined })), j: o.jobs, h: o.hidden || [], f: o.featured || [], hot: o.hot || {} });
   if (JSON.stringify(feat.history) !== JSON.stringify(featuredLog.history || [])) {
     fs.writeFileSync(featuredFile, JSON.stringify({ _help: FEATURED_HELP, history: feat.history }, null, 1) + '\n');
     console.log('Wrote ' + path.relative(ROOT, featuredFile));
@@ -377,7 +380,7 @@ async function main() {
 const FEATURED_HELP = 'Written by scripts/jobs/fetch.js: every role featured at the top of the Careers page, from when to when (to: null = featured now), ' +
   'with its feature score before freshness. Kept for good. To pin or block a role, use scripts/jobs/config.json featured.feature / noFeature instead of editing this file.';
 
-function buildReport(rows, jobs, onSite, feat, facts, stats) {
+function buildReport(rows, jobs, onSite, feat, facts, stats, hot) {
   const L = ['## Careers run', ''];
   L.push('- ' + jobs.length + ' open roles at ' + rows.filter(r => r.open > 0).length + ' companies');
   const withPay = jobs.filter(j => j.pay).length;
@@ -386,7 +389,9 @@ function buildReport(rows, jobs, onSite, feat, facts, stats) {
   if (feat) {
     const line = j => { const s = feat.scores.get(j.key); return j.company + ': ' + j.title + ' (' + s.score + '; ' + s.why.join(', ') + (s.age === null ? '; no date' : '; ' + s.age + 'd') + ')'; };
     L.push('- Featured: ' + (feat.picks.map(line).join(' | ') || 'none'));
-    const next = jobs.filter(j => feat.scores.has(j.key) && feat.picks.indexOf(j) === -1)
+    const hotJobs = jobs.filter(j => hot.has(j.key));
+    L.push('- Hot (rocket): ' + (hotJobs.map(line).join(' | ') || 'none'));
+    const next = jobs.filter(j => feat.scores.has(j.key) && feat.picks.indexOf(j) === -1 && !hot.has(j.key))
       .sort((a, b) => feat.scores.get(b.key).score - feat.scores.get(a.key).score).slice(0, 5);
     if (next.length) L.push('- Next in line: ' + next.map(line).join(' | '));
     const hiring = rows.filter(r => r.open > 0 && !r.ecosystem);

@@ -106,8 +106,8 @@ on Indeed, LinkedIn, Wellfound and Workday are not read: they refuse automated v
 
 ## Featured roles
 
-The Startups view opens with up to **three featured roles** (`featured.js`), in the same dark cards
-as Pulse's featured stories; they leave the list below. Filters and search hide them. Each run scores
+The Startups view opens with **one featured role** (`featured.js`, `featured.slots`), in the same dark
+card as Pulse's featured stories; it leaves the list below. Filters and search hide them. Each run scores
 every shown role, 0–100:
 
 | Signal | Points |
@@ -129,13 +129,15 @@ featured.
 - **Floor.** A role needs 60, so it takes two strengths (say Charlotte HQ and a Charlotte role, or
   pay and a recent round). If nothing qualifies, the slot stays empty.
 - **Variety.** One role per company, and from teams not already featured when another role qualifies.
+- **Hot roles.** Other roles that clear the floor stay in the list with a 🚀 Hot badge (its tooltip
+  gives the reasons), at most two per company (`featured.hotPerCompany`).
 - **Rotation.** A pick stays up to a week while it still qualifies; then its company sits out 30 days,
   unless no other company has a role to fill the slot.
 - **By hand.** `featured.feature` in `config.json` (a link, key or part of a title) features a role
   whatever its score; `featured.noFeature` keeps one out.
 
 `data/jobs-featured.json` logs every feature, with its score before freshness, and keeps it for good.
-Each run's summary lists the picks with their reasons, the next five in line, and which hiring
+Each run's summary lists the picks with their reasons, the hot roles, the next five in line, and which hiring
 companies the directory marks as Charlotte HQ. Every number above is in `config.json` under `featured`.
 
 ## Tuning

@@ -18,6 +18,9 @@
 // teams when possible. A pick stays up to holdDays while it still qualifies; then its
 // company sits out cooldownDays, unless no other company has a role to fill the slot.
 // The log (data/jobs-featured.json) keeps every feature for good.
+//
+// Hot roles: the other roles that reach the floor get a rocket on their card, at most
+// hotPerCompany per company (its best), so one busy employer doesn't fill the page.
 // ============================================================
 'use strict';
 
@@ -94,7 +97,7 @@ function selectFeatured(jobs, ctx, config) {
   // Pinned roles first (whatever their score), then current picks still qualifying and inside holdDays.
   jobs.filter(j => ok(j) && isPinned(j)).forEach(add);
   jobs.filter(j => open.has(j.key) && qualifies(j) && now - Date.parse(open.get(j.key).from) < cfg.holdDays * DAY)
-    .sort((a, b) => open.get(a.key).from.localeCompare(open.get(b.key).from)).forEach(add);
+    .sort((a, b) => scores.get(b.key).score - scores.get(a.key).score || open.get(a.key).from.localeCompare(open.get(b.key).from)).forEach(add);
 
   const ranked = jobs.filter(qualifies).sort((a, b) => scores.get(b.key).score - scores.get(a.key).score ||
     (b.posted || b.first_seen || '').localeCompare(a.posted || a.first_seen || '') || a.key.localeCompare(b.key));
@@ -128,6 +131,22 @@ function selectFeatured(jobs, ctx, config) {
   return { picks, scores, history };
 }
 
+// Map(key → reasons) for roles scoring at least the floor that aren't featured, best first,
+// at most cfg.hotPerCompany per company.
+function hotRoles(jobs, feat, config) {
+  const cfg = config.featured, perCompany = {}, out = new Map();
+  const picked = new Set(feat.picks.map(j => j.key));
+  jobs.filter(j => !picked.has(j.key) && feat.scores.has(j.key) && feat.scores.get(j.key).score >= cfg.floor)
+    .sort((a, b) => feat.scores.get(b.key).score - feat.scores.get(a.key).score || a.key.localeCompare(b.key))
+    .forEach(j => {
+      if ((perCompany[j.company] || 0) >= cfg.hotPerCompany) return;
+      perCompany[j.company] = (perCompany[j.company] || 0) + 1;
+      out.set(j.key, feat.scores.get(j.key).why.filter(w => !/^raised /.test(w)).concat(
+        feat.scores.get(j.key).why.some(w => /^raised /.test(w)) ? ['raised in the last year'] : []).join(', '));
+    });
+  return out;
+}
+
 // ── Company facts for scoring ────────────────────────────────
 // Last new round (Form D, not an amendment) per directory company, from data/funding.json:
 // matched on the directory's sec_cik column, else on the company's names.
@@ -157,4 +176,4 @@ function lastRounds(funding, directoryRows, normName) {
 // else is a hub, a Charlotte office of a company based elsewhere (same rule as index.html).
 const isHq = location => /\bhq\b/i.test(location || '');
 
-module.exports = { scoreJob, selectFeatured, lastRounds, isHq, ageDays, freshness };
+module.exports = { scoreJob, selectFeatured, hotRoles, lastRounds, isHq, ageDays, freshness };
