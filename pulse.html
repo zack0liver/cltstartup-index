@@ -7,6 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="assets/filters.css" rel="stylesheet">
+    <link href="assets/filterbar.css" rel="stylesheet">
     <link href="assets/nav.css" rel="stylesheet">
     <style>
         :root {
@@ -219,25 +220,8 @@
     </section>
 
     <!-- Sticky filter bar -->
-    <div id="chipBar" class="sticky top-0 z-50 px-6 py-3">
-        <div class="max-w-2xl mx-auto flex flex-col gap-3">
-            <div class="flex items-center justify-between gap-3 flex-wrap">
-                <div id="typeToggle"></div>
-            </div>
-            <div id="filterControls" class="flex flex-col gap-3">
-                <div class="pf-search-wrap">
-                    <input type="text" id="companySearch" class="pf-search" placeholder="Search companies or headlines...">
-                    <svg class="pf-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
-                </div>
-                <div id="companyChips" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-            </div>
-            <div id="activeFilterBanner" class="pf-banner hidden">
-                <span id="activeFilterLabel" class="pf-banner-label"></span>
-                <button onclick="clearAllFilters()" class="pf-clear">Clear</button>
-            </div>
-        </div>
+    <div id="chipBar" class="sticky top-0 z-50 px-6 py-3 fb-sticky">
+        <div class="max-w-2xl mx-auto"><div id="filterBar"></div></div>
     </div>
 
     <!-- Feed -->
@@ -316,6 +300,7 @@
     </footer>
 
     <script src="assets/filters.js"></script>
+    <script src="assets/filterbar.js"></script>
     <script src="assets/submit.js"></script>
     <script>
         // ── Config ──────────────────────────────────────────────────────────────
@@ -347,7 +332,7 @@
         let currentType   = DEFAULT_TYPE;
         let feedGenerated = '';
         let companySearch = '';
-        let typeToggle    = null;
+        let bar           = null;
         let featured      = { startups: [], ecosystem: [], recent: [] };   // from the feed; see renderFeatured
 
         // ── Boot ─────────────────────────────────────────────────────────────────
@@ -380,20 +365,13 @@
                     .map(a => Object.assign({}, a, { companies: a.companies && a.companies.length ? a.companies : [a.company] }))
                     .sort((a, b) => new Date(b.published) - new Date(a.published));
 
-                typeToggle = PulseFilters.buildToggle('typeToggle', {
-                    active: currentType,
-                    onChange: (v) => {
-                        currentType = v;
-                        activeCompany = 'all';
-                        renderAll();
-                        window.scrollTo({ top: document.getElementById('chipBar').offsetTop, behavior: 'smooth' });
-                    }
+                bar = FilterBar.create(document.getElementById('filterBar'), {
+                    search: { placeholder: 'Search companies or headlines…', onInput: q => { companySearch = q; renderFeed(); } },
+                    groups: filterGroups,
+                    count: () => ({ shown: getVisible().length, total: typePool().length, noun: 'stories', one: 'story' }),
+                    onClear: clearAllFilters,
+                    sticky: document.getElementById('chipBar')
                 });
-
-                document.getElementById('companySearch').oninput = (e) => {
-                    companySearch = e.target.value;
-                    renderAll();
-                };
 
                 renderAll();
             } catch(e) {
@@ -451,53 +429,29 @@
 
         function renderAll() {
             updateHeroStats();
-            const filterControls = document.getElementById('filterControls');
-            if (startupsUnderConstruction()) {
-                filterControls.classList.add('hidden');
-            } else {
-                filterControls.classList.remove('hidden');
-                buildCompanyChips();
-            }
             renderFeed();
-            updateBanner();
+            if (bar) bar.refresh();
         }
 
         function startupsUnderConstruction() {
             return currentType === 'startups' && !STARTUPS_FEED_LIVE;
         }
 
-        function updateBanner() {
-            const banner = document.getElementById('activeFilterBanner');
-            const parts = [];
-            if (activeCompany !== 'all') parts.push(activeCompany);
-            if (companySearch.trim()) parts.push('“' + companySearch.trim() + '”');
-            if (parts.length) {
-                document.getElementById('activeFilterLabel').textContent = 'Filtering: ' + parts.join(' · ');
-                banner.classList.remove('hidden');
-            } else {
-                banner.classList.add('hidden');
-            }
-        }
-
-        // CTA on the under-construction notice. typeToggle.set() only repaints the
-        // toggle — it intentionally doesn't fire onChange — so drive the switch here.
+        // CTA on the under-construction notice: switch to the Ecosystem view.
         function goToEcosystem() {
             currentType   = 'ecosystem';
             activeCompany = 'all';
-            if (typeToggle) typeToggle.set('ecosystem');
             renderAll();
-            window.scrollTo({ top: document.getElementById('chipBar').offsetTop, behavior: 'smooth' });
+            toList();
         }
 
         function clearAllFilters() {
             activeCompany = 'all';
             companySearch = '';
-            const si = document.getElementById('companySearch');
-            if (si) si.value = '';
+            if (bar) bar.setSearch('');
             currentType = DEFAULT_TYPE;
-            if (typeToggle) typeToggle.set(DEFAULT_TYPE);
             renderAll();
-            window.scrollTo({ top: document.getElementById('chipBar').offsetTop, behavior: 'smooth' });
+            toList();
         }
 
         // ── Hero stats ───────────────────────────────────────────────────────────
@@ -516,43 +470,25 @@
             if (latest) document.getElementById('heroUpdated').textContent = relativeDate(latest);
         }
 
-        // ── Company chips ────────────────────────────────────────────────────────
-        function buildCompanyChips() {
-            // Chips reflect the active toggle population, narrowed by the search box.
-            const q = companySearch.trim().toLowerCase();
-            let companies = [...new Set(typePool().flatMap(a => a.companies).filter(c => c && companyMatchesType(c)))].sort();
-            if (q) companies = companies.filter(c => c.toLowerCase().includes(q));
-            // The scene's chip leads the Ecosystem row.
-            if (companies.includes(sceneName)) companies = [sceneName].concat(companies.filter(c => c !== sceneName));
-            const container = document.getElementById('companyChips');
-
-            const allActive = activeCompany === 'all';
-            const allChip = `<button onclick="setCompanyFilter('all')"
-                data-company="all"
-                class="category-pill px-4 py-1.5 rounded-full border transition-all uppercase ${allActive ? 'active' : ''}"
-                style="border-color: ${allActive ? 'var(--dark)' : 'var(--border)'}; background: ${allActive ? 'var(--dark)' : 'white'}; color: ${allActive ? 'white' : 'var(--dark)'};">
-                All
-            </button>`;
-
-            const chips = companies.map(c => {
-                const isActive = c === activeCompany;
-                return `
-                <button onclick="setCompanyFilter(this.dataset.company)"
-                    data-company="${escHtml(c)}"
-                    class="category-pill px-4 py-1.5 rounded-full border transition-all uppercase ${isActive ? 'active' : ''}"
-                    style="border-color: ${isActive ? 'var(--dark)' : 'var(--border)'}; background: ${isActive ? 'var(--dark)' : 'white'}; color: ${isActive ? 'white' : 'var(--dark)'};">
-                    ${escHtml(c)}
-                </button>`;
-            }).join('');
-
-            container.innerHTML = allChip + chips;
+        // ── Filters (assets/filterbar.js) ────────────────────────────────────────
+        // Companies are ordered by how many stories name them; the scene's stories lead the Ecosystem list.
+        function filterGroups() {
+            const counts = {};
+            typePool().forEach(a => a.companies.forEach(c => { if (c && companyMatchesType(c)) counts[c] = (counts[c] || 0) + 1; }));
+            const names = Object.keys(counts).sort((a, b) => (b === sceneName) - (a === sceneName) || counts[b] - counts[a] || a.localeCompare(b));
+            return [
+                { id: 'type', kind: 'segment', label: 'Show', value: currentType, reset: DEFAULT_TYPE,
+                  options: [{ value: 'startups', label: 'Startups' }, { value: 'ecosystem', label: 'Ecosystem' }],
+                  onChange: v => { currentType = v; activeCompany = 'all'; renderAll(); toList(); } },
+                { id: 'company', kind: 'single', label: 'Company', value: activeCompany, reset: 'all', allLabel: 'All companies',
+                  hidden: startupsUnderConstruction(),
+                  searchable: { placeholder: 'Find a company…', top: 8, title: 'Companies' },
+                  options: names.map(c => ({ value: c, label: c, count: counts[c] })),
+                  onChange: v => { activeCompany = v; renderAll(); toList(); } }
+            ];
         }
 
-        function setCompanyFilter(company) {
-            activeCompany = company;
-            renderAll();
-            window.scrollTo({ top: document.getElementById('chipBar').offsetTop, behavior: 'smooth' });
-        }
+        function toList() { if (bar) bar.toTop(); }
 
         // ── Render ───────────────────────────────────────────────────────────────
         function renderFeed() {
