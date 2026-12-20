@@ -145,7 +145,10 @@ function selectFeatured(articles, ctx, config, now) {
   const cfg = config.featured;
   const eco = new Set(ctx.ecosystem || []);
   const scene = ctx.sceneName || '';
-  const history = (ctx.history || []).filter(h => now - Date.parse(h.to || h.from) <= (cfg.rotation.yearDays + 35) * DAY);
+  // The log keeps every feature for good (featured.html is the public archive); the
+  // picking below only looks at the last year or so of it.
+  const fullHistory = ctx.history || [];
+  const history = fullHistory.filter(h => now - Date.parse(h.to || h.from) <= (cfg.rotation.yearDays + 35) * DAY);
   const overrides = ctx.overrides || {};
   // A link, or part of a headline, matches a story.
   const matcher = list => {
@@ -206,8 +209,15 @@ function selectFeatured(articles, ctx, config, now) {
   });
 
   // The log: open an entry for each new pick, close the ones no longer picked.
+  // score is the story's feature score before the age fade (quality), the highest seen
+  // while featured; featured.html orders each month by it. An entry from before scores
+  // were kept gets one the next time its story is in the feed.
   const nowIso = new Date(now).toISOString();
-  const next = history.map(h => Object.assign({}, h));
+  const next = fullHistory.map(h => {
+    const e = Object.assign({}, h), f = scores.get(h.url);
+    if (f && (!h.to || h.score == null)) e.score = Math.max(h.score || 0, f.quality);
+    return e;
+  });
   const open = new Map(next.filter(h => !h.to).map(h => [h.view + ' ' + h.url, h]));
   const picked = new Set();
   Object.keys(picks).forEach(view => picks[view].forEach(a => {
@@ -218,7 +228,7 @@ function selectFeatured(articles, ctx, config, now) {
     next.push({
       view, url: a.url, title: a.title, source: a.source, source_url: a.source_url,
       published: a.published, companies: a.companies.slice(), kind: f ? f.kind : 'news',
-      from: nowIso, to: null
+      score: f ? f.quality : null, from: nowIso, to: null
     });
   }));
   open.forEach((h, key) => { if (!picked.has(key)) h.to = nowIso; });

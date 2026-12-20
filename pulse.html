@@ -104,6 +104,9 @@
         .feature-card .feature-meta { color: rgba(255,255,255,0.55); font-size: 12px; font-weight: 600; }
         .earlier-link { color: var(--dark); font-weight: 700; font-size: 14px; line-height: 1.35; }
         .earlier-link:hover { opacity: 0.6; }
+        /* Quiet link to featured.html, the archive of every featured story. */
+        .archive-link { color: var(--muted); font-size: 12px; font-weight: 700; white-space: nowrap; }
+        .archive-link:hover { color: var(--dark); }
 
         /* Standout stories (a high feature score; scripts/pulse/featured.js): a warm card,
            a stronger outline and a faint star. The star's tooltip says why. */
@@ -266,6 +269,7 @@
             <section id="featuredBlock" class="hidden mb-5" aria-label="Featured this month">
                 <div class="flex items-center gap-3 mb-4">
                     <span class="feature-label"><span class="feature-star">★</span> Featured this month</span>
+                    <a id="featuredArchiveLink" href="featured.html" class="archive-link ml-auto">All featured →</a>
                 </div>
                 <div id="featuredCards" class="grid gap-4"></div>
                 <div id="featuredEarlier" class="hidden mt-5">
@@ -306,6 +310,7 @@
             <div class="mt-16 pt-8 border-t text-center text-xs font-bold uppercase tracking-widest"
                  style="border-color: rgba(255,255,255,0.07); color: rgba(255,255,255,0.2);">
                 &copy; 2026 Charlotte Startup Index · Built in the Queen City
+                · <a href="featured.html" class="hover:opacity-70" style="color: rgba(255,255,255,0.35);">Featured archive</a>
             </div>
         </div>
     </footer>
@@ -623,6 +628,7 @@
                     <span class="text-xs font-semibold" style="color: var(--muted);"> · ${escHtml([h.source].concat((h.companies || []).filter(c => c !== sceneName)).filter(Boolean).join(' · '))}</span></span>
                 </li>`).join('');
             document.getElementById('featuredEarlier').classList.toggle('hidden', !earlier.length);
+            document.getElementById('featuredArchiveLink').href = 'featured.html?view=' + currentType;
             block.classList.remove('hidden');
             return picks;
         }
