@@ -101,6 +101,33 @@
         .jc-meta span { display: inline-flex; align-items: center; gap: 5px; }
         .jc-meta svg { width: 15px; height: 15px; flex-shrink: 0; }
         .jc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        /* Pay range the posting states (scripts/jobs/details.js). */
+        .jc-pay { display: inline-flex; align-items: baseline; gap: 6px; font-size: 15px; font-weight: 800; color: var(--dark); }
+        .jc-pay svg { width: 15px; height: 15px; align-self: center; color: #059669; flex-shrink: 0; }
+        .jc-pay .per { color: var(--muted); font-size: 12px; font-weight: 600; }
+
+        /* Featured roles (scripts/jobs/featured.js picks them when the feed is built): the same
+           dark cards as Pulse's "Featured this month". */
+        .feature-label { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dark); }
+        .feature-star { color: #f59e0b; font-size: 14px; }
+        .feature-job {
+            position: relative; overflow: hidden;
+            background: var(--dark); border-radius: 20px; padding: 22px 22px 20px;
+            display: flex; flex-direction: column; gap: 12px;
+            box-shadow: 0 16px 40px -16px rgba(10, 15, 30, 0.45);
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s;
+        }
+        .feature-job::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--accent); }
+        .feature-job:hover { transform: translateY(-2px); box-shadow: 0 20px 44px -14px rgba(10, 15, 30, 0.55); }
+        .feature-job .jc-logo { border-color: rgba(255,255,255,0.12); }
+        .feature-job .jc-company { color: rgba(255,255,255,0.75); }
+        .feature-job .jc-title { color: #fff; font-size: 1.2rem; }
+        .feature-job .jc-pay { color: #fff; }
+        .feature-job .jc-pay svg { color: var(--accent); }
+        .feature-job .jc-pay .per, .feature-job .jc-meta { color: rgba(255,255,255,0.55); }
+        .feature-job .jc-chip { background: color-mix(in srgb, var(--c) 22%, transparent); color: #fff; }
+        .feature-job .apply-btn { background: var(--accent); color: var(--dark); }
+        .feature-job .jc-when { color: rgba(255,255,255,0.5); }
         .jc-chip {
             font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 100px;
             background: color-mix(in srgb, var(--c) 13%, white); color: color-mix(in srgb, var(--c) 75%, black);
@@ -242,6 +269,16 @@
                 <p class="font-black text-lg" style="color: var(--dark);">No roles match</p>
                 <p class="text-sm mt-1" style="color: var(--muted);">Try another filter, or clear the search.</p>
             </div>
+            <section id="featuredBlock" class="hidden mb-6" aria-label="Featured roles">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="feature-label"><span class="feature-star">★</span> Featured roles</span>
+                </div>
+                <div id="featuredCards" class="grid grid-cols-1 gap-4"></div>
+                <div class="flex items-center gap-3 mt-8">
+                    <span class="feature-label" style="color: var(--muted);">All roles</span>
+                    <span class="flex-grow" style="height: 1px; background: var(--border);"></span>
+                </div>
+            </section>
             <div id="jobList" class="grid grid-cols-1 md:grid-cols-2 gap-4 hidden"></div>
 
             <section id="alsoHiring" class="hidden mt-14">
@@ -319,7 +356,7 @@
         }
         const escHtml = PulseFilters.escHtml;
 
-        let allJobs = [], companies = [], feedStart = '';
+        let allJobs = [], companies = [], feedStart = '', featuredKeys = [];
         let startupJobs = [], corporateJobs = [], corporateStart = '';
         let view = location.hash === '#corporate' ? 'corporate' : 'startups';
         let place = 'all', team = 'all', query = '', placeToggle = null, viewToggle = null;
@@ -336,6 +373,7 @@
                 if (!r.ok) throw new Error('feed ' + r.status);
                 const feed = await r.json();
                 companies = feed.companies || [];
+                featuredKeys = feed.featured || [];
                 if (window.CommunitySubmit) CommunitySubmit.setCompanies(companies.map(c => c.company));
                 feedStart = Object.keys(feed.history || {}).sort()[0] || '';
                 const subs = rs && rs.ok ? await rs.json().catch(() => ({})) : {};
@@ -508,13 +546,15 @@
 
         function renderJobs() {
             document.getElementById('loadingState').classList.add('hidden');
-            const list = visible();
+            // Unfiltered, the featured roles lead the Startups view and leave the list below.
+            const picks = renderFeatured();
+            const list = visible().filter(j => picks.indexOf(j) === -1);
             const el = document.getElementById('jobList');
             const empty = document.getElementById('emptyState');
             if (!list.length) { el.classList.add('hidden'); empty.classList.remove('hidden'); return; }
             empty.classList.add('hidden');
             el.classList.remove('hidden');
-            el.innerHTML = list.map(renderCard).join('');
+            el.innerHTML = list.map(j => renderCard(j)).join('');
         }
 
         const ICON = {
@@ -522,7 +562,29 @@
             case: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>'
         };
 
-        function renderCard(j) {
+        function renderFeatured() {
+            const block = document.getElementById('featuredBlock');
+            const unfiltered = view === 'startups' && place === 'all' && team === 'all' && !query.trim();
+            const picks = unfiltered ? featuredKeys.map(k => startupJobs.find(j => j.key === k)).filter(Boolean) : [];
+            block.classList.toggle('hidden', !picks.length);
+            if (!picks.length) return [];
+            const cards = document.getElementById('featuredCards');
+            cards.className = 'grid grid-cols-1 gap-4' + (picks.length > 2 ? ' md:grid-cols-3' : picks.length > 1 ? ' md:grid-cols-2' : '');
+            cards.innerHTML = picks.map(j => renderCard(j, true)).join('');
+            return picks;
+        }
+
+        // Pay range from the posting: "$160k – $180k / yr", or hourly pay as stated.
+        function payLine(p) {
+            if (!p || !p.min) return '';
+            const hourly = p.period === 'hour';
+            const amount = n => hourly ? '$' + (Math.round(n * 100) / 100) : '$' + Math.round(n / 1000) + 'k';
+            const lo = amount(hourly ? p.min : p.annual_min), hi = amount(hourly ? p.max : p.annual_max || p.annual_min);
+            const icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>';
+            return `<div class="jc-pay">${icon}${lo === hi ? lo : lo + ' – ' + hi}<span class="per">/ ${hourly ? 'hr' : 'yr'}</span></div>`;
+        }
+
+        function renderCard(j, isFeature) {
             const color = getCatColor(j.company);
             const group = j.role || (j.team !== 'Other' ? j.team : '');
             const logo = logos[j.company.toLowerCase()];
@@ -533,10 +595,12 @@
             const chips = [
                 group ? `<span class="jc-chip" style="--c: ${getCatColor(group)};">${escHtml(group)}</span>` : '',
                 j.remote && !/remote/i.test(j.location || '') ? '<span class="jc-chip" style="--c: #0ea5e9;">Remote</span>' : '',
+                j.founding ? '<span class="jc-chip" style="--c: #f97316;" title="A founding or first-hire role">Founding role</span>' : '',
+                j.equity ? '<span class="jc-chip" style="--c: #8b5cf6;" title="The posting offers equity or stock options">Equity</span>' : '',
                 j.community ? '<span class="jc-chip" style="--c: #10b981;" title="Sent in with the Submit form and approved by hand">Community post</span>' : ''
             ].join('');
             return `
-            <article class="job-card">
+            <article class="${isFeature ? 'feature-job' : 'job-card'}">
                 <div class="jc-head">
                     <div class="jc-logo" style="--c: ${color};">${escHtml(j.company.charAt(0).toUpperCase())}${logo ?
                         `<img src="${escHtml(logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
@@ -544,6 +608,7 @@
                     ${j.isNew ? '<span class="new-badge">New</span>' : ''}
                 </div>
                 <a href="${escHtml(j.url)}" target="_blank" rel="noopener noreferrer" class="jc-title">${escHtml(j.title)}</a>
+                ${payLine(j.pay)}
                 ${meta ? `<div class="jc-meta">${meta}</div>` : ''}
                 ${chips ? `<div class="jc-chips">${chips}</div>` : ''}
                 <div class="jc-foot">

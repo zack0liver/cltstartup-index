@@ -15,11 +15,13 @@ on:
     paths:
       - 'scripts/jobs/**'
       - 'scripts/pulse/lib.js'
+      - 'scripts/funding/lib.js'
       - '.github/workflows/jobs.yml'
   pull_request:
     paths:
       - 'scripts/jobs/**'
       - 'scripts/pulse/lib.js'
+      - 'scripts/funding/lib.js'
       - '.github/workflows/jobs.yml'
 
 permissions:
@@ -42,7 +44,7 @@ jobs:
           package-manager-cache: false
 
       - name: Unit tests
-        run: node --test scripts/jobs/test.js scripts/jobs/corporate-test.js
+        run: node --test scripts/jobs/test.js scripts/jobs/corporate-test.js scripts/jobs/featured-test.js
 
       - name: Dry run (pull requests)
         if: github.event_name == 'pull_request'
@@ -64,13 +66,13 @@ jobs:
       - name: Commit the feed if it changed
         if: github.event_name != 'pull_request'
         run: |
-          if [ -z "$(git status --porcelain data/jobs.json data/corporate-jobs.json data/corporate-near-misses.json)" ]; then
+          if [ -z "$(git status --porcelain data/jobs.json data/jobs-featured.json data/corporate-jobs.json data/corporate-near-misses.json)" ]; then
             echo "Feed unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/jobs.json data/corporate-jobs.json data/corporate-near-misses.json
+          git add data/jobs.json data/jobs-featured.json data/corporate-jobs.json data/corporate-near-misses.json
           git commit -m "Update Careers feed"
           git pull --rebase
           git push

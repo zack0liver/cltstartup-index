@@ -85,6 +85,59 @@ Wellfound, a plain web page…) is listed under "More careers pages" with a link
 - `history` in the JSON keeps a daily count of open roles per company for 120
   days, for hiring trends later.
 
+## Pay, equity and founding roles
+
+`details.js` reads each startup posting for three things, using the same pay rules as the private
+hiring scanner:
+
+- **Pay**: a range the posting states, from the job system's own pay field or the description
+  ("$120,000 – $150,000", "$55/hr"). Where ranges are given by location, the Charlotte or North
+  Carolina one counts; ranges only for other places don't. USD only. The card shows it under the
+  title ("$160k – $180k / yr").
+- **Equity**: stock options, RSUs, an equity package or "salary + equity", but not health equity,
+  pay equity, DEI, home or private equity. The card shows an Equity chip.
+- **Founding role**: "Founding" in the title, or "our first … hire" / "employee #8" in the text.
+  The card shows a Founding role chip.
+
+Greenhouse, Ashby, Lever, Gem and Workable lists carry descriptions, so they cost no extra requests.
+Other roles have their posting page read (Rippling and SmartRecruiters through their detail APIs), at
+most `detailPagesPerCompany` pages per company per run, and again after `detailRefreshDays`. Postings
+on Indeed, LinkedIn, Wellfound and Workday are not read: they refuse automated visits.
+
+## Featured roles
+
+The Startups view opens with up to **three featured roles** (`featured.js`), in the same dark cards
+as Pulse's featured stories; they leave the list below. Filters and search hide them. Each run scores
+every shown role, 0–100:
+
+| Signal | Points |
+|---|---|
+| Starting score | 30 |
+| Company headquartered in Charlotte (the directory's `location` says HQ, e.g. "South End HQ") | +20 |
+| Role in the Charlotte area | +10 |
+| Lists pay / range starts at $100k / at $150k | +15 / +5 / +5 more |
+| Company raised a round in the last 12 months (a Form D in `data/funding.json`, matched on the directory's `sec_cik`, else by name) | +15 |
+| Offers equity or stock options | +10 |
+| Founding role | +20 |
+
+Then **freshness**: full for a week from the posting date, half in the second week, a tenth after.
+Where the board gives no date, the day the feed first saw the role counts, except for roles already
+there the first time we read the company's board (`since` on the company row): those are newly read,
+not new, and aren't featured. Part-time roles, internships and Ecosystem organisations' roles are never
+featured.
+
+- **Floor.** A role needs 60, so it takes two strengths (say Charlotte HQ and a Charlotte role, or
+  pay and a recent round). If nothing qualifies, the slot stays empty.
+- **Variety.** One role per company, and from teams not already featured when another role qualifies.
+- **Rotation.** A pick stays up to a week while it still qualifies; then its company sits out 30 days,
+  unless no other company has a role to fill the slot.
+- **By hand.** `featured.feature` in `config.json` (a link, key or part of a title) features a role
+  whatever its score; `featured.noFeature` keeps one out.
+
+`data/jobs-featured.json` logs every feature, with its score before freshness, and keeps it for good.
+Each run's summary lists the picks with their reasons, the next five in line, and which hiring
+companies the directory marks as Charlotte HQ. Every number above is in `config.json` under `featured`.
+
 ## Tuning
 
 `config.json` → `companies`:
