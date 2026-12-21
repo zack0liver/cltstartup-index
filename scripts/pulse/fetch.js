@@ -172,7 +172,7 @@ async function main() {
       const items = lib.parseFeed(xml, feed);
       fs_.items = items.length;
       if (opt.feedsOnly && !podcast) items.forEach(it => console.log('    ' + it.published.slice(0, 10) + '  ' + it.title + '  (' + it.text.length + ' characters of text)'));
-      const found = podcast ? lib.scorePodcastItems(items, feed, profiles, distinct, config, now)
+      const found = podcast ? { companies: lib.scorePodcastItems(items, feed, profiles, distinct, config, now), scene: [] }
         : { companies: lib.scoreFeedItems(items, profiles, distinct, config, now), scene: lib.scoreScene(items, config, now) };
       found.companies.forEach(a => {
         scored.push(a);
@@ -191,7 +191,7 @@ async function main() {
     fs_.matched.slice().sort((a, b) => b.score - a.score).forEach(a =>
       console.log('    ' + (a.score >= config.showScore ? 'SHOWN ' : 'below ') + a.score + '  ' + a.company + '  ·  ' + a.title + '  (' + a.why.join(', ') + ')'));
     console.log(feed.name.padEnd(28) + (podcast ? ' episodes ' : ' stories ') + String(fs_.items).padStart(3) +
-      (podcast ? '  about Charlotte ' : '  naming a company ') +
+      (podcast ? '  about a company ' : '  naming a company ') +
       String(fs_.matched.filter(a => a.score >= config.showScore).length).padStart(3) + (fs_.error ? '  FAILED' : ''));
   }
 
@@ -303,7 +303,7 @@ function buildReport(stats, merged, config, run) {
     feeds.forEach(f => {
       if (f.error) { L.push('- **' + f.name + '**: could not be read (' + f.error + ')'); return; }
       const shown = f.matched.filter(a => a.score >= config.showScore);
-      L.push('- **' + f.name + '**: ' + f.items + ' ' + unit + ' in the feed, ' + shown.length + (podcast ? ' shown (a directory company or Charlotte)' : ' shown for a company') +
+      L.push('- **' + f.name + '**: ' + f.items + ' ' + unit + ' in the feed, ' + shown.length + (podcast ? ' shown (about one directory company)' : ' shown for a company') +
         (f.matched.length > shown.length ? ', ' + (f.matched.length - shown.length) + ' below the display score' : ''));
       f.matched.slice().sort((a, b) => b.score - a.score || (b.published < a.published ? -1 : 1)).slice(0, podcast ? 25 : 15).forEach(a => {
         L.push('  - ' + a.score + ' · **' + a.company + '** · ' + (podcast ? a.published.slice(0, 10) + ' · ' : '') + a.title + ' _(' + a.why.join(', ') + ')_');

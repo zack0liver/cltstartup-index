@@ -42,5 +42,18 @@
   <pubDate>Mon, 03 Mar 2025 12:00:00 +0000</pubDate>
   <description><![CDATA[<p>An old episode, outside the window.</p><p>Find out more about GrepBeat and everything else we do from https://grepbeat.com.</p>]]></description>
 </item>
+<item>
+  <title>Ep. 12 | LeanTaaS on selling software to hospitals</title>
+  <link>https://pod.co/the-grepbeat-podcast/leantaas-hospitals</link>
+  <pubDate>Mon, 16 Nov 2026 12:00:00 +0000</pubDate>
+  <itunes:duration>41:30</itunes:duration>
+  <content:encoded><![CDATA[<p>LeanTaaS helps hospitals use their operating rooms and infusion chairs better.</p>]]></content:encoded>
+</item>
+<item>
+  <title>The Side Quest: LeanTaaS and FastBreak.ai on hiring</title>
+  <link>https://pod.co/the-grepbeat-podcast/side-quest-two-companies</link>
+  <pubDate>Tue, 17 Nov 2026 12:00:00 +0000</pubDate>
+  <content:encoded><![CDATA[<p>Two Charlotte founders compare notes on hiring.</p>]]></content:encoded>
+</item>
 </channel>
 </rss>

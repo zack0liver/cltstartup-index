@@ -67,38 +67,31 @@ and its domain to `localPublishers` and `charlottePublishers`.
 
 Startup podcasts are read from their RSS feeds the same way (`podcasts` in `config.json`: The
 GrepBeat Podcast, Ecosysteming from NC IDEA, NC Tweener Talks, The Charlotte Ledger Podcast and
-Venture in the South). Most episodes aren't about Charlotte, so one is kept only when:
+Venture in the South). Only an episode **about one directory company** is kept: its title names
+exactly one directory company, by the newsletter rules above. That leaves a handful a year,
+each worth a listen; the rest would repeat news the feed already has:
 
-- **it names a directory company** in its title or show notes, by the newsletter rules above.
-  The show's own organisation (`skip`: GrepBeat, NC IDEA) never counts. It is filed under that
-  company, with `podcast` first in its reasons; or
-- **it is about Charlotte**: its title, or a sentence in the opening of its notes, names
-  Charlotte ("Charlotte-based", "Queen City", "CLT"; not "Charlotte Smith") or a `scene.places`
-  town, and the show is a startup show (`startupShow: true`) or the episode names a
-  `scene.topics` word or one of the show's own `topics`. These are filed under the Charlotte
-  startup scene, like scene stories. The Charlotte Ledger Podcast covers all of Charlotte, so it
-  isn't a startup show: its episodes need a startup or tech topic **in the episode title**. Its
-  notes name Charlotte and business words in nearly every episode, so they don't count.
-
-Before matching, show notes lose the show's `ignore` phrases (GrepBeat's "Triangle, Wilmington,
-and Charlotte") and every sentence repeated in 4 or more of the feed's episodes (sign-offs,
-sponsor reads, partner blurbs), so boilerplate never counts as a mention. Also:
-
-- A recurring series that isn't news (`dropTitles`: GrepBeat's Monday Mix events calendar) is
-  left out.
+- A company named only in the show notes doesn't count (a passing mention, a guest's old job).
+- A title naming two or more directory companies is a roundup, and doesn't count.
+- A show's recurring roundup series (`dropTitles`: GrepBeat's Monday Mix and Friday Fix,
+  Venture in the South's "The Week In Venture") are left out whatever they name.
+- The show's own organisation (`skip`: GrepBeat, NC IDEA) never counts.
 - A show keeps at most one episode per company per 30 days (`podcastRepeatDays`), the best
-  scored, so a sponsor, partner or regular guest doesn't fill the feed. An episode that names
-  several companies is one card with a pill for each.
-- In a show's weekly recap (`recapTitles`: Venture in the South's "The Week In Venture"), which
-  previews its other episodes, a company counts only when the episode title names it.
-- Podcast titles are in Title Case, so a title is no proof for a name marked as a common word
+  scored, so a partner or regular guest doesn't fill the feed.
+- Episode numbers ("E277 Botsi…", "… | Ep. 39") are ignored when matching, and podcast titles
+  are in Title Case, so a title is no proof for a name marked as a common word
   (`"name": "shared"`, like Path).
-- An episode with no page of its own links to its audio; on Buzzsprout, to its episode page.
-- `local: true` marks a Charlotte outlet; `site` sets the source link and favicon.
+
+Show notes lose the show's `ignore` phrases and every sentence repeated in 4 or more of the
+feed's episodes (sign-offs, sponsor reads, partner blurbs) before matching. An episode with no
+page of its own links to its audio; on Buzzsprout, to its episode page. The episode's length
+(`<itunes:duration>`) is stored as `minutes`. `local: true` marks a Charlotte outlet; `site`
+sets the source link.
 
 Feed addresses come from Apple's lookup (`https://itunes.apple.com/lookup?id=<show id>`, field
 `feedUrl`). The run summary has a Podcasts section listing every episode kept and why. On the
-page, episodes carry a 🎧 Podcast label.
+page, an episode is a listen card, not a story card: a purple play button, "🎧 Podcast", the
+show, its length and date, the title without its episode number, and a Listen button.
 
 ## The Charlotte startup scene
 

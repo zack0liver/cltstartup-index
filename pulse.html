@@ -161,8 +161,35 @@
         .notice-cta:active { transform: scale(0.95); }
 
         /* Sticky chip bar */
-        .pod-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.04em; padding: 1px 7px; border-radius: 6px;
-                   background: rgba(124, 92, 255, 0.1); color: #6d4fe0; border: 1px solid rgba(124, 92, 255, 0.25); flex-shrink: 0; }
+        /* Podcast episodes (scripts/pulse, "Podcasts"): a listen card, not a story card. */
+        .pod-card {
+            display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px;
+            background: linear-gradient(135deg, #f7f4ff 0%, #ffffff 70%);
+            border-color: rgba(124, 92, 255, 0.28);
+        }
+        .pod-card:hover { border-color: rgba(109, 79, 224, 0.55); }
+        .pod-play {
+            width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+            display: grid; place-items: center; background: #6d4fe0; color: #fff;
+            box-shadow: 0 6px 16px -6px rgba(109, 79, 224, 0.7); transition: transform 0.15s;
+        }
+        .pod-play:hover { transform: scale(1.06); }
+        .pod-play svg { width: 20px; height: 20px; margin-left: 3px; }
+        .pod-meta { white-space: nowrap; }
+        .pod-meta + .pod-meta::before { content: '·'; color: var(--border); margin: 0 7px; }
+        .pod-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #6d4fe0; }
+        .pod-listen {
+            font-size: 13px; font-weight: 800; color: #6d4fe0; white-space: nowrap;
+            border: 1.5px solid rgba(109, 79, 224, 0.35); border-radius: 999px; padding: 7px 14px;
+        }
+        .pod-listen:hover { background: rgba(109, 79, 224, 0.08); }
+        @media (max-width: 639px) {
+            .pod-card { grid-template-columns: auto 1fr; gap: 14px; padding: 18px; }
+            .pod-play { width: 44px; height: 44px; align-self: start; }
+            .pod-listen { display: none; }
+            .pod-meta:first-child { flex-basis: 100%; margin-bottom: 2px; }
+            .pod-meta:nth-child(2)::before { content: none; }
+        }
         #chipBar {
             background: rgba(245, 242, 235, 0.92);
             border-bottom: 1px solid var(--border);
@@ -612,6 +639,8 @@
                 ? `<img src="${favicon}" class="w-4 h-4 rounded-sm flex-shrink-0" onerror="this.style.display='none'" alt="">`
                 : '';
 
+            if (isPodcast(article)) return renderPodcastCard(article, pills);
+
             return `
             <div class="news-card${STANDOUT_WHY[article.badge] ? ' is-hot' : ''}">
                 ${hotStar(article.badge)}
@@ -620,7 +649,6 @@
                         ${faviconImg}
                         <span class="text-xs font-semibold truncate" style="color: var(--muted);">${escHtml(article.source || 'News')}</span>
                     </div>
-                    ${isPodcast(article) ? '<span class="pod-tag" title="A podcast episode">🎧 Podcast</span>' : ''}
                     <span style="color: var(--border); flex-shrink: 0;">·</span>
                     ${pills ? pills + '<span style="color: var(--border); flex-shrink: 0;">·</span>' : ''}
                     <span class="text-xs font-medium flex-shrink-0" style="color: var(--muted);">${relativeDate(article.published)}</span>
@@ -630,6 +658,32 @@
                    style="color: var(--dark);">
                     ${escHtml(article.title)}
                 </a>
+            </div>`;
+        }
+
+        // A podcast episode: a play button, the show and length, and a Listen link.
+        function renderPodcastCard(article, pills) {
+            const url  = escHtml(article.url);
+            const meta = ['<span class="pod-kicker">🎧 Podcast</span>', escHtml(article.source || ''),
+                article.minutes ? article.minutes + ' min' : '', relativeDate(article.published)]
+                .filter(Boolean).map(m => `<span class="pod-meta">${m}</span>`).join('');
+            // The show's episode number ("E277 …", "… | Ep. 39") is noise on the card.
+            const title = String(article.title || '').replace(/^\s*(?:E|Ep\.?|Episode|#)\s*\d+\s*[:.|\-–—]?\s*/i, '')
+                .replace(/\s*[|:\-–—]\s*(?:E|Ep\.?|Episode|#)\s*\d+\s*$/i, '') || article.title;
+            return `
+            <div class="news-card pod-card">
+                <a href="${url}" target="_blank" rel="noopener noreferrer" class="pod-play" aria-label="Listen: ${escHtml(article.title)}">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>
+                </a>
+                <div class="min-w-0">
+                    <div class="flex items-center mb-1.5 flex-wrap text-xs font-semibold" style="color: var(--muted);">${meta}</div>
+                    <a href="${url}" target="_blank" rel="noopener noreferrer"
+                       class="font-black text-base leading-snug hover:opacity-60 transition-opacity block" style="color: var(--dark);">
+                        ${escHtml(title)}
+                    </a>
+                    ${pills ? `<div class="flex items-center gap-1.5 flex-wrap mt-2.5">${pills}</div>` : ''}
+                </div>
+                <a href="${url}" target="_blank" rel="noopener noreferrer" class="pod-listen">Listen ↗</a>
             </div>`;
         }
 

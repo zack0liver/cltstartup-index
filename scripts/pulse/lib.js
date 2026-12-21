@@ -705,6 +705,7 @@ function toOutput(a) {
     published: a.published,
     score: a.score,
     why: a.why,
+    ...(a.minutes ? { minutes: a.minutes } : {}),
     first_seen: a.first_seen
   };
 }
@@ -725,6 +726,20 @@ function htmlToText(html) {
 }
 
 // An RSS 2.0 feed (Substack, Beehiiv, WordPress) with the story body.
+// A podcast title without its episode number ("E277 Botsi shows…", "Ep. 39 | …", "… | Ep. 39"),
+// which would otherwise read as part of a longer name ("E277 Botsi").
+function episodeTitle(t) {
+  return String(t || '').replace(/^\s*(?:E|Ep\.?|Episode|#)\s*\d+\s*[:.|\-–—]?\s*/i, '')
+    .replace(/\s*[|:\-–—]\s*(?:E|Ep\.?|Episode|#)\s*\d+\s*$/i, '').trim();
+}
+
+// An episode's length from <itunes:duration> ("1:02:03", "42:10" or seconds), in whole minutes.
+function podcastMinutes(d) {
+  if (!d || !/^\d+(:\d+){0,2}$/.test(d)) return 0;
+  const secs = d.split(':').reduce((t, n) => t * 60 + Number(n), 0);
+  return secs ? Math.max(1, Math.round(secs / 60)) : 0;
+}
+
 function parseFeed(xml, feed) {
   const items = [];
   const re = /<item>([\s\S]*?)<\/item>/g;
@@ -746,10 +761,13 @@ function parseFeed(xml, feed) {
     const published = new Date(decodeEntities(raw('pubDate')).trim());
     if (!title || !/^https?:\/\//.test(link) || isNaN(published.getTime())) continue;
     const html = raw('content:encoded') || decodeEntities(raw('description')) || decodeEntities(raw('itunes:summary'));
-    items.push({
+    const item = {
       title: title, url: canonicalUrl(link), source: feed.name, sourceUrl: site,
       published: published.toISOString(), html: html, text: htmlToText(html)
-    });
+    };
+    const minutes = podcastMinutes(decodeEntities(raw('itunes:duration')).trim());
+    if (minutes) item.minutes = minutes;
+    items.push(item);
   }
   return items;
 }
@@ -787,7 +805,8 @@ function findInStory(item, profile, config) {
     }
     pos += s.length + 1;
   });
-  const inTitle = (() => { const n = analyzeName(item.title, profile); return !!(n && !n.commonNoun && !n.partOfOtherName); })();
+  const title = item.kind === 'podcast' ? episodeTitle(item.title) : item.title;
+  const inTitle = (() => { const n = analyzeName(title, profile); return !!(n && !n.commonNoun && !n.partOfOtherName); })();
   const keywords = [];
   near.forEach(i => {
     if (!sentences[i]) return;
@@ -843,14 +862,9 @@ function scoreFeedItems(items, profiles, distinct, config, now) {
 
 // ── Podcasts ─────────────────────────────────────────────────
 // Startup podcasts (config.podcasts) are read from their RSS feeds like the newsletters,
-// and an episode is kept only when it is about Charlotte:
-//  - it names a directory company, by the newsletter rules above, in its title or show
-//    notes (the show's own organisation, `skip`, doesn't count: Ecosysteming always names
-//    NC IDEA), or
-//  - it names Charlotte or a nearby town in its title or the opening of its notes, and
-//    the show is about startups (`startupShow: true`) or the episode names a startup
-//    topic (config.scene.topics). Those are filed under the Charlotte startup scene.
-// Lines a show repeats in 4+ episodes (its sign-off, sponsors, its description) are
+// and an episode is kept only when it is about one directory company: its title names
+// exactly one, by the newsletter rules above (the show's own organisation, `skip`, doesn't
+// count: Ecosysteming always names NC IDEA). Lines a show repeats in 4+ episodes (its sign-off, sponsors, its description) are
 // dropped first, and so are the `ignore` phrases ("Triangle, Wilmington, and Charlotte"),
 // so boilerplate never counts as a mention.
 
@@ -869,29 +883,6 @@ function stripBoilerplate(items, feed) {
   }));
 }
 
-// Why an episode is about the Charlotte startup scene, or '' when it isn't.
-function podcastSceneMatch(item, feed, config) {
-  const scene = config.scene;
-  if (!scene || !scene.name || !item) return '';
-  const re = sceneRegexes(scene);
-  if (re.exclude && re.exclude.test(item.title)) return '';
-  const lede = String(item.text || '').slice(0, config.localFeedLedeChars || 600);
-  const placeIn = s => localityInTitle(s) ? 'charlotte' : ((re.places.exec(s) || [])[1] || '').toLowerCase();
-  let place = placeIn(item.title), where = 'title';
-  if (!place) {
-    for (const s of splitSentences(lede)) { place = placeIn(s); if (place) { where = 'notes'; break; } }
-  }
-  if (!place) return '';
-  const topics = (feed && feed.topics && feed.topics.length)
-    ? new RegExp('\\b(' + (scene.topics || []).concat(feed.topics).join('|') + ')\\b', 'i') : re.topics;
-  // A general-interest show (not a startup show) must put the startup topic in the episode
-  // title: its notes name Charlotte and business words in nearly every episode.
-  const topic = feed && feed.startupShow ? 'startup-show'
-    : ((topics.exec(item.title) || [])[1] || '').toLowerCase();
-  if (!topic) return '';
-  return 'place:' + place + ',in:' + where + ',topic:' + topic;
-}
-
 // A show that names the same company again and again (a sponsor, a partner, a regular
 // guest) would fill its feed: keep one episode per company per `days`, the best scored.
 function onePerCompany(list, days) {
@@ -904,32 +895,23 @@ function onePerCompany(list, days) {
   return kept.sort((a, b) => a.published < b.published ? 1 : -1);
 }
 
-// One podcast feed's episodes: { companies: [...], scene: [...] }, scored like newsletter stories.
+// One podcast feed's episodes about a directory company. Only an episode about one company
+// counts: its title names exactly one directory company (a passing mention in the show notes,
+// or a roundup naming several, is the same news the feed already has). A show's recurring
+// roundup series (`dropTitles`) are left out whatever they name.
 function scorePodcastItems(items, feed, profiles, distinct, config, now) {
   const skip = new Set(((feed && feed.skip) || []).map(s => s.toLowerCase()));
-  const local = !!(feed && feed.local);
-  // `dropTitles`: a show's recurring series that are not news (an events calendar) are left out.
   const drop = ((feed && feed.dropTitles) || []).map(p => new RegExp(p, 'i'));
   const clean = stripBoilerplate(items || [], feed).filter(it => !drop.some(re => re.test(it.title)))
     .map(it => Object.assign(it, { kind: 'podcast' }));
-  // A show's weekly recap (`recapTitles`) previews its other episodes, so there only a company
-  // named in the episode title counts.
-  const recap = ((feed && feed.recapTitles) || []).map(p => new RegExp(p, 'i'));
-  const isRecap = url => recap.length && clean.some(it => it.url === url && recap.some(re => re.test(it.title)));
-  const companies = scoreFeedItems(clean, profiles.filter(p => !skip.has(p.name.toLowerCase())), distinct, config, now)
-    .filter(a => !isRecap(a.url) || a.why.includes('in-headline'))
-    .map(a => Object.assign(a, { localPublisher: local }));
-  companies.splice(0, companies.length, ...onePerCompany(companies, config.podcastRepeatDays || 30));
-  const scene = [];
-  const cutoff = new Date((now || Date.now()) - config.windowDays * 86400000).toISOString();
-  clean.filter(it => it.published >= cutoff).forEach(it => {
-    if ((config.junkTitlePatterns || []).some(p => new RegExp(p, 'i').test(it.title))) return;
-    const why = podcastSceneMatch(it, feed, config);
-    if (!why) return;
-    scene.push({ company: config.scene.name, score: config.scene.score || 70, why: ['scene', 'podcast'].concat(why.split(',')),
-      localPublisher: local, title: it.title, url: it.url, source: it.source, sourceUrl: it.sourceUrl, published: it.published });
-  });
-  return { companies, scene };
+  const byUrl = new Map(clean.map(it => [it.url, it]));
+  const named = scoreFeedItems(clean, profiles.filter(p => !skip.has(p.name.toLowerCase())), distinct, config, now)
+    .filter(a => a.why.includes('in-headline'));
+  const perEpisode = {};
+  named.forEach(a => { perEpisode[a.url] = (perEpisode[a.url] || 0) + 1; });
+  const about = named.filter(a => perEpisode[a.url] === 1).map(a => Object.assign(a, {
+    localPublisher: !!(feed && feed.local), minutes: byUrl.get(a.url).minutes }));
+  return onePerCompany(about, config.podcastRepeatDays || 30);
 }
 
 // ── The Charlotte startup scene ──────────────────────────────
@@ -1045,7 +1027,7 @@ function submittedStories(subs, companies) {
 module.exports = {
   manualArticles, submittedStories, sceneMatch, sceneQueries, scoreScene, settleScene,
   htmlToText, parseFeed, discoverFeedUrl, splitSentences, findInStory, scoreStory, scoreFeedItems,
-  stripBoilerplate, podcastSceneMatch, scorePodcastItems,
+  stripBoilerplate, scorePodcastItems, podcastMinutes, episodeTitle,
   escapeRegex, decodeEntities, normalizeTitle, titleSimilarity, hostOf, canonicalUrl,
   parseCSV, parseRSS, cleanTitle,
   tokenize, stem, sameStem, contextTerms, nameForms, buildProfiles, buildQueries,
