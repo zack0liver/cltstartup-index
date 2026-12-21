@@ -11,10 +11,11 @@
   "detailRefreshDays": 30,
 
   "featured": {
-    "_help": "Featured roles at the top of the Startups view (scripts/jobs/featured.js; README, Featured roles). A role needs floor to be featured, and the other roles that reach it get a fire badge (at most hotPerCompany per company); freshness: full for freshDays, half to halfDays, staleWeight after. feature: links, keys or parts of titles to feature whatever their score; noFeature: never feature.",
+    "_help": "Featured roles at the top of the Startups view (scripts/jobs/featured.js; README, Featured roles). A role needs floor to be featured, and the other roles that reach it get a fire badge, as do roles of any age whose score before the freshness fade reaches hotFloor (at most hotPerCompany per company); freshness: full for freshDays, half to halfDays, staleWeight after. feature: links, keys or parts of titles to feature whatever their score; noFeature: never feature.",
     "slots": 1,
     "hotPerCompany": 2,
     "floor": 60,
+    "hotFloor": 75,
     "freshDays": 7,
     "halfDays": 14,
     "staleWeight": 0.1,

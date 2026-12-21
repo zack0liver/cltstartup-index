@@ -130,7 +130,9 @@ featured.
   pay and a recent round). If nothing qualifies, the slot stays empty.
 - **Variety.** One role per company, and from teams not already featured when another role qualifies.
 - **Hot roles.** Other roles that clear the floor stay in the list with a 🔥 Hot badge (tap or hover
-  for the reasons), at most two per company (`featured.hotPerCompany`).
+  for the reasons), at most two per company (`featured.hotPerCompany`). A strong role stays hot
+  however old it is: one whose score before the freshness fade reaches `featured.hotFloor` (75),
+  such as good listed pay with equity at a Charlotte company, keeps the badge while it's open.
 - **Rotation.** A pick stays up to a week while it still qualifies; then its company sits out 30 days,
   unless no other company has a role to fill the slot.
 - **By hand.** `featured.feature` in `config.json` (a link, key or part of a title) features a role
