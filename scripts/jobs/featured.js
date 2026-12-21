@@ -19,8 +19,10 @@
 // company sits out cooldownDays, unless no other company has a role to fill the slot.
 // The log (data/jobs-featured.json) keeps every feature for good.
 //
-// Hot roles: the other roles that reach the floor get a fire badge on their card, at most
-// hotPerCompany per company (its best), so one busy employer doesn't fill the page.
+// Hot roles: the other roles that reach the floor get a fire badge on their card, and so do
+// strong roles however old: those whose score before the freshness fade (quality) reaches
+// hotFloor stay hot while they're open. At most hotPerCompany per company (its best), so one
+// busy employer doesn't fill the page.
 // ============================================================
 'use strict';
 
@@ -131,13 +133,16 @@ function selectFeatured(jobs, ctx, config) {
   return { picks, scores, history };
 }
 
-// Map(key → reasons) for roles scoring at least the floor that aren't featured, best first,
-// at most cfg.hotPerCompany per company.
+// Map(key → reasons) for roles that aren't featured and score at least the floor, or whose
+// quality (the score before the freshness fade) reaches cfg.hotFloor whatever their age;
+// best first, at most cfg.hotPerCompany per company.
 function hotRoles(jobs, feat, config) {
   const cfg = config.featured, perCompany = {}, out = new Map();
   const picked = new Set(feat.picks.map(j => j.key));
-  jobs.filter(j => !picked.has(j.key) && feat.scores.has(j.key) && feat.scores.get(j.key).score >= cfg.floor)
-    .sort((a, b) => feat.scores.get(b.key).score - feat.scores.get(a.key).score || a.key.localeCompare(b.key))
+  const q = j => feat.scores.get(j.key).quality;
+  const isHot = j => feat.scores.get(j.key).score >= cfg.floor || q(j) >= (cfg.hotFloor || Infinity);
+  jobs.filter(j => !picked.has(j.key) && feat.scores.has(j.key) && isHot(j))
+    .sort((a, b) => q(b) - q(a) || feat.scores.get(b.key).score - feat.scores.get(a.key).score || a.key.localeCompare(b.key))
     .forEach(j => {
       if ((perCompany[j.company] || 0) >= cfg.hotPerCompany) return;
       perCompany[j.company] = (perCompany[j.company] || 0) + 1;

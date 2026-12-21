@@ -130,6 +130,22 @@ test('featured: one pick on the site; the other roles over the floor are hot, tw
   assert.equal(hot.get(jobs[1].key), 'Charlotte HQ, Charlotte role');
 });
 
+test('featured: a strong role stays hot however old; an ordinary one only while new', () => {
+  const old = daysAgo(100);
+  const jobs = [
+    job({ company: 'A', title: 'Pick', charlotte: true, pay: { annual_min: 160000 } }),
+    job({ company: 'B', title: 'Strong and old', pay: { annual_min: 160000 }, equity: true, posted: old, first_seen: old }),
+    job({ company: 'C', title: 'Ordinary and old', charlotte: true, posted: old, first_seen: old }),
+    job({ company: 'D', title: 'Ordinary and new', charlotte: true })
+  ];
+  const facts = new Map(['A', 'B', 'C', 'D'].map(c => [c, co({})]));
+  const feat = featured.selectFeatured(jobs, { companies: facts, history: [], now: NOW }, config);
+  assert.ok(feat.scores.get(jobs[1].key).quality >= config.featured.hotFloor);
+  assert.ok(feat.scores.get(jobs[1].key).score < config.featured.floor, 'faded below the floor by age');
+  const hot = featured.hotRoles(jobs, feat, config);
+  assert.deepEqual(jobs.filter(j => hot.has(j.key)).map(j => j.title), ['Strong and old', 'Ordinary and new']);
+});
+
 test('featured: nothing under the floor', () => {
   const r = pick([job({ company: 'A' })], [], new Map([['A', co({ hq: false })]]));
   assert.deepEqual(r.picks, []);

@@ -602,12 +602,14 @@
             const t = String(tags || '').split(/\s*,\s*/).filter(Boolean);
             const has = x => t.includes(x);
             const out = [];
-            if (has('Charlotte HQ')) out.push('Headquartered in Charlotte');
-            if (has('Charlotte role')) out.push('Based in the Charlotte area');
-            if (has('lists pay')) out.push(has('$150k+') ? 'Lists pay, starting at $150k+' : has('$100k+') ? 'Lists pay, starting at $100k+' : 'Lists pay');
-            if (has('equity')) out.push('Offers equity or stock options');
-            if (has('founding role')) out.push('Founding role');
-            if (has('raised in the last year')) out.push('Company raised funding in the last year');
+            // Where the company is and where the job is read alike, so they share one line.
+            if (has('Charlotte HQ') && has('Charlotte role')) out.push('Charlotte company, hiring in Charlotte');
+            else if (has('Charlotte HQ')) out.push('Charlotte company');
+            else if (has('Charlotte role')) out.push('Job is in the Charlotte area');
+            if (has('lists pay')) out.push(has('$150k+') ? 'Shows pay: $150k+' : has('$100k+') ? 'Shows pay: $100k+' : 'Shows pay');
+            if (has('equity')) out.push('Includes equity');
+            if (has('founding role')) out.push('Founding team role');
+            if (has('raised in the last year')) out.push('Raised funding in the past year');
             const known = ['Charlotte HQ', 'Charlotte role', 'lists pay', '$100k+', '$150k+', 'equity', 'founding role', 'raised in the last year'];
             t.filter(x => !known.includes(x)).forEach(x => out.push(x.charAt(0).toUpperCase() + x.slice(1)));
             return out;
@@ -702,8 +704,10 @@
         }
 
         // Companies whose careers page we found but cannot read, plus readable boards with nothing open today.
+        // Startup companies with a careers page but no role on the page. Built from the startup
+        // roles whatever the current view (it runs before setView picks one).
         function renderAlso() {
-            const listed = new Set(allJobs.map(j => j.company));
+            const listed = new Set(startupJobs.map(j => j.company));
             const also = companies
                 .filter(c => !listed.has(c.company) && !c.local_only && (c.careers_url || (c.status === 'board' && c.board_url)))
                 .map(c => ({ company: c.company, url: c.careers_url || c.board_url }))
