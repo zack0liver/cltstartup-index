@@ -161,18 +161,24 @@ async function main() {
   const distinct = {};
   stats.forEach(s => { distinct[s.name] = s.distinctiveness; });
   const feedStats = [];
-  for (const feed of (config.localFeeds || [])) {
-    const fs_ = { name: feed.name, items: 0, matched: [], error: '' };
+  // Podcasts (config.podcasts) are read the same way, keeping only Charlotte episodes
+  // (see lib.js, "Podcasts").
+  const feeds = (config.localFeeds || []).map(f => ({ feed: f, podcast: false }))
+    .concat((config.podcasts || []).map(f => ({ feed: f, podcast: true })));
+  for (const { feed, podcast } of feeds) {
+    const fs_ = { name: feed.name, items: 0, matched: [], error: '', podcast: podcast };
     try {
       const xml = await readFeed(feed);
       const items = lib.parseFeed(xml, feed);
       fs_.items = items.length;
-      if (opt.feedsOnly) items.forEach(it => console.log('    ' + it.published.slice(0, 10) + '  ' + it.title + '  (' + it.text.length + ' characters of text)'));
-      lib.scoreFeedItems(items, profiles, distinct, config, now).forEach(a => {
+      if (opt.feedsOnly && !podcast) items.forEach(it => console.log('    ' + it.published.slice(0, 10) + '  ' + it.title + '  (' + it.text.length + ' characters of text)'));
+      const found = podcast ? { companies: lib.scorePodcastItems(items, feed, profiles, distinct, config, now), scene: [] }
+        : { companies: lib.scoreFeedItems(items, profiles, distinct, config, now), scene: lib.scoreScene(items, config, now) };
+      found.companies.forEach(a => {
         scored.push(a);
         fs_.matched.push(a);
       });
-      lib.scoreScene(items, config, now).forEach(a => {
+      found.scene.forEach(a => {
         scored.push(a);
         fs_.matched.push(a);
         sceneFound.push(a);
@@ -184,7 +190,8 @@ async function main() {
     feedStats.push(fs_);
     fs_.matched.slice().sort((a, b) => b.score - a.score).forEach(a =>
       console.log('    ' + (a.score >= config.showScore ? 'SHOWN ' : 'below ') + a.score + '  ' + a.company + '  ·  ' + a.title + '  (' + a.why.join(', ') + ')'));
-    console.log(feed.name.padEnd(28) + ' stories ' + String(fs_.items).padStart(3) + '  naming a company ' +
+    console.log(feed.name.padEnd(28) + (podcast ? ' episodes ' : ' stories ') + String(fs_.items).padStart(3) +
+      (podcast ? '  about a company ' : '  naming a company ') +
       String(fs_.matched.filter(a => a.score >= config.showScore).length).padStart(3) + (fs_.error ? '  FAILED' : ''));
   }
 
@@ -289,18 +296,20 @@ function buildReport(stats, merged, config, run) {
   stats.slice().sort((a, b) => b.named - a.named).forEach(s => {
     L.push('| ' + s.name + ' | ' + Math.round(s.distinctiveness * 100) + '% | ' + s.named + ' | ' + s.shown + ' |');
   });
-  if (run.feeds && run.feeds.length) {
-    L.push('', '### Local newsletters', '');
-    run.feeds.forEach(f => {
+  [[false, 'Local newsletters', 'stories'], [true, 'Podcasts', 'episodes']].forEach(([podcast, heading, unit]) => {
+    const feeds = (run.feeds || []).filter(f => !!f.podcast === podcast);
+    if (!feeds.length) return;
+    L.push('', '### ' + heading, '');
+    feeds.forEach(f => {
       if (f.error) { L.push('- **' + f.name + '**: could not be read (' + f.error + ')'); return; }
       const shown = f.matched.filter(a => a.score >= config.showScore);
-      L.push('- **' + f.name + '**: ' + f.items + ' stories in the feed, ' + shown.length + ' shown for a company' +
+      L.push('- **' + f.name + '**: ' + f.items + ' ' + unit + ' in the feed, ' + shown.length + (podcast ? ' shown (about one directory company)' : ' shown for a company') +
         (f.matched.length > shown.length ? ', ' + (f.matched.length - shown.length) + ' below the display score' : ''));
-      f.matched.slice().sort((a, b) => b.score - a.score).slice(0, 15).forEach(a => {
-        L.push('  - ' + a.score + ' · **' + a.company + '** · ' + a.title + ' _(' + a.why.join(', ') + ')_');
+      f.matched.slice().sort((a, b) => b.score - a.score || (b.published < a.published ? -1 : 1)).slice(0, podcast ? 25 : 15).forEach(a => {
+        L.push('  - ' + a.score + ' · **' + a.company + '** · ' + (podcast ? a.published.slice(0, 10) + ' · ' : '') + a.title + ' _(' + a.why.join(', ') + ')_');
       });
     });
-  }
+  });
   if (run.scene && run.scene.length) {
     const seen = new Set();
     L.push('', '### ' + ((config.scene && config.scene.name) || 'Charlotte startup scene'), '');

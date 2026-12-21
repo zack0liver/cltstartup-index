@@ -63,6 +63,36 @@ is noted in the run summary and doesn't stop the run; stories already stored sta
 posts may carry only their opening in the feed. To add an outlet, add a line to `localFeeds`
 and its domain to `localPublishers` and `charlottePublishers`.
 
+## Podcasts
+
+Startup podcasts are read from their RSS feeds the same way (`podcasts` in `config.json`: The
+GrepBeat Podcast, Ecosysteming from NC IDEA, NC Tweener Talks, The Charlotte Ledger Podcast and
+Venture in the South). Only an episode **about one directory company** is kept: its title names
+exactly one directory company, by the newsletter rules above. That leaves a handful a year,
+each worth a listen; the rest would repeat news the feed already has:
+
+- A company named only in the show notes doesn't count (a passing mention, a guest's old job).
+- A title naming two or more directory companies is a roundup, and doesn't count.
+- A show's recurring roundup series (`dropTitles`: GrepBeat's Monday Mix and Friday Fix,
+  Venture in the South's "The Week In Venture") are left out whatever they name.
+- The show's own organisation (`skip`: GrepBeat, NC IDEA) never counts.
+- A show keeps at most one episode per company per 30 days (`podcastRepeatDays`), the best
+  scored, so a partner or regular guest doesn't fill the feed.
+- Episode numbers ("E277 Botsi…", "… | Ep. 39") are ignored when matching, and podcast titles
+  are in Title Case, so a title is no proof for a name marked as a common word
+  (`"name": "shared"`, like Path).
+
+Show notes lose the show's `ignore` phrases and every sentence repeated in 4 or more of the
+feed's episodes (sign-offs, sponsor reads, partner blurbs) before matching. An episode with no
+page of its own links to its audio; on Buzzsprout, to its episode page. The episode's length
+(`<itunes:duration>`) is stored as `minutes`. `local: true` marks a Charlotte outlet; `site`
+sets the source link.
+
+Feed addresses come from Apple's lookup (`https://itunes.apple.com/lookup?id=<show id>`, field
+`feedUrl`). The run summary has a Podcasts section listing every episode kept and why. On the
+page, an episode is a listen card, not a story card: a purple play button, "🎧 Podcast", the
+show, its length and date, the title without its episode number, and a Listen button.
+
 ## The Charlotte startup scene
 
 Some stories are about Charlotte's startups in general, not one directory company ("Charlotte

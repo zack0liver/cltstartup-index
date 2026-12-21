@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+<title>The GrepBeat Podcast</title>
+<link>https://grepbeat.com</link>
+<description>Stories, advice and news for the tech startup communities of the Triangle, Wilmington, and Charlotte.</description>
+<item>
+  <title>In The Soup: Getting Plugged in With a New Ecosystem</title>
+  <itunes:title>Getting Plugged in With a New Ecosystem</itunes:title>
+  <link>https://pod.co/the-grepbeat-podcast/in-the-soup-getting-plugged-in</link>
+  <pubDate>Tue, 17 Nov 2026 12:00:00 +0000</pubDate>
+  <description><![CDATA[<p>Happy In The Soup Tuesday!</p><p>Today, hosts Jenn Summe and Melissa Crosby are joined by Juan Garzón of Innovate Charlotte and Chip Kennedy of CivicReach. They talk about finding your people when you move to a new city.</p><p>Thank you for joining us for this episode of In The Soup, a show under The GrepBeat Podcast.</p><p>Find out more about GrepBeat and everything else we do from https://grepbeat.com.</p>]]></description>
+</item>
+<item>
+  <title>The Side Quest: Nick Jordan of Smashing Boxes</title>
+  <link>https://pod.co/the-grepbeat-podcast/the-side-quest-nick-jordan</link>
+  <pubDate>Thu, 12 Nov 2026 12:00:00 +0000</pubDate>
+  <description><![CDATA[<p>This week's guest is Nick Jordan of Smashing Boxes. He talks about bringing AI into his Durham venture studio in a human-first way.</p><p>Thank you for joining us for this episode of The Side Quest, a show under The GrepBeat Podcast.</p><p>Find out more about GrepBeat and everything else we do from https://grepbeat.com.</p>]]></description>
+</item>
+<item>
+  <title>Monday Mix: Deadlines, One Million Cups, and the Triangle Startup Collective</title>
+  <link>https://pod.co/the-grepbeat-podcast/monday-mix-deadlines</link>
+  <pubDate>Mon, 09 Nov 2026 12:00:00 +0000</pubDate>
+  <description><![CDATA[<p>Nothing ever really slows down for startups, and it can be hard to keep up with deadlines and events in our fast-moving Triangle, Wilmington, and Charlotte ecosystems! Here is what is coming up in Raleigh and Durham this week.</p><p>Find out more about GrepBeat and everything else we do from https://grepbeat.com.</p>]]></description>
+</item>
+<item>
+  <title>The Side Quest: Building hospital capacity software</title>
+  <guid isPermaLink="false">pod-co-episode-4417</guid>
+  <enclosure url="https://audio.pod.co/the-grepbeat-podcast/side-quest-capacity.mp3" length="1" type="audio/mpeg"/>
+  <pubDate>Thu, 05 Nov 2026 12:00:00 +0000</pubDate>
+  <content:encoded><![CDATA[<p>Our guest started LeanTaaS to help hospitals use their operating rooms and infusion chairs better. He shares what LeanTaaS learned selling to health systems.</p><p>Find out more about GrepBeat and everything else we do from https://grepbeat.com.</p>]]></content:encoded>
+</item>
+<item>
+  <title>Friday Nooner: Wilmington's blue economy</title>
+  <link>https://pod.co/the-grepbeat-podcast/friday-nooner-blue-economy</link>
+  <pubDate>Fri, 30 Oct 2026 12:00:00 +0000</pubDate>
+  <description><![CDATA[<p>The crew talks ocean tech and the coast's growing startup community.</p><p>Find out more about GrepBeat and everything else we do from https://grepbeat.com.</p>]]></description>
+</item>
+<item>
+  <title>In The Soup: Charlotte founders on raising a seed round</title>
+  <link>https://pod.co/the-grepbeat-podcast/in-the-soup-old</link>
+  <pubDate>Mon, 03 Mar 2025 12:00:00 +0000</pubDate>
+  <description><![CDATA[<p>An old episode, outside the window.</p><p>Find out more about GrepBeat and everything else we do from https://grepbeat.com.</p>]]></description>
+</item>
+<item>
+  <title>Ep. 12 | LeanTaaS on selling software to hospitals</title>
+  <link>https://pod.co/the-grepbeat-podcast/leantaas-hospitals</link>
+  <pubDate>Mon, 16 Nov 2026 12:00:00 +0000</pubDate>
+  <itunes:duration>41:30</itunes:duration>
+  <content:encoded><![CDATA[<p>LeanTaaS helps hospitals use their operating rooms and infusion chairs better.</p>]]></content:encoded>
+</item>
+<item>
+  <title>The Side Quest: LeanTaaS and FastBreak.ai on hiring</title>
+  <link>https://pod.co/the-grepbeat-podcast/side-quest-two-companies</link>
+  <pubDate>Tue, 17 Nov 2026 12:00:00 +0000</pubDate>
+  <content:encoded><![CDATA[<p>Two Charlotte founders compare notes on hiring.</p>]]></content:encoded>
+</item>
+</channel>
+</rss>

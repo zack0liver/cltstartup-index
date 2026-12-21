@@ -132,6 +132,17 @@
   ],
   "_localFeeds_help": "Local newsletters read from their own RSS feeds, story text included, because their headlines often don't name the company. url: the feed, or a home page that links to its feed. A company named in the story counts when it is in the headline, in the opening (localFeedLedeChars), or named twice or more; names that are common words still need proof (a link to the company's site, or a hand-picked keyword next to the name).",
   "localFeedLedeChars": 600,
+  "podcasts": [
+    { "name": "The GrepBeat Podcast", "url": "https://feed.pod.co/the-grepbeat-podcast", "site": "grepbeat.com", "local": true, "skip": ["GrepBeat"],
+      "dropTitles": ["^Monday Mix\\b", "^Friday Fix\\b"],
+      "ignore": ["(the\\s+)?Triangle,?\\s+Wilmington,?\\s+and\\s+Charlotte"] },
+    { "name": "Ecosysteming (NC IDEA)", "url": "https://rss.buzzsprout.com/2396970.rss", "site": "www.buzzsprout.com/2396970", "skip": ["NC IDEA"] },
+    { "name": "NC Tweener Talks", "url": "https://feeds.transistor.fm/triangle-tweener-talks", "site": "www.tweenertalks.com" },
+    { "name": "The Charlotte Ledger Podcast", "url": "https://rss.beehiiv.com/podcasts/01a03a6a-88e0-74d0-9da2-fde7838d9be6.xml", "site": "www.thecharlotteledger.com", "local": true },
+    { "name": "Venture in the South", "url": "https://rss.buzzsprout.com/2116908.rss", "site": "www.buzzsprout.com/2116908",
+      "dropTitles": ["^E\\d+ The Week In Venture"] }
+  ],
+  "_podcasts_help": "Startup podcasts read from their RSS feeds. Only an episode about one directory company is kept: its title names exactly one directory company (same name rules as the newsletters). A passing mention in the show notes, or a title naming several companies, does not count. url: the feed (from Apple's lookup, itunes.apple.com/lookup?id=<show id>, feedUrl), or a page that links to it. skip: directory names that are the show's own organisation and never count. dropTitles: titles (regular expressions) of a recurring roundup series (an events calendar, a weekly news recap); those episodes are left out. ignore: phrases (regular expressions) removed from show notes before matching. Lines a show repeats in 4 or more episodes are dropped automatically, and a show keeps at most one episode per company per podcastRepeatDays (30), the best scored. local: a Charlotte outlet. site: the source link.",
   "scene": {
     "name": "Charlotte startup scene",
     "queries": ["Charlotte startups", "Charlotte startup", "Charlotte venture capital", "Charlotte entrepreneurship", "Charlotte accelerator", "Charlotte innovation district"],
