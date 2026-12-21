@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T01:22:01.935Z",
+ "generated": "2026-12-21T01:45:37.666Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "scene": "Charlotte startup scene",
@@ -791,6 +791,8 @@
    "why": [
     "name:100%",
     "domain-search",
+    "context-search",
+    "local-search",
     "keyword:payments",
     "brand-spelling",
     "maybe-other-name"
@@ -1248,7 +1250,7 @@
    "score": 100,
    "why": [
     "name:57%",
-    "custom-search",
+    "context-search",
     "keyword:embedded finance+interlace+banks",
     "headline-subject"
    ],
@@ -1296,18 +1298,20 @@
     "ekos"
    ],
    "title": "Ekos Launches Co-Packer Portal, Giving Contract Brewers and Beverage Producers a Live Client View of Every Run",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPR2MyUlkwY2oySHNJTkUySEVOdnd6Nmt0ckpQUDB0SExIdXlVbHBaNVozNi1DVzF5dmhEZ1FnTFotcFg4NU1iclNBNzRMSjRvczJCaTFmUW03d3Q0UkF5TlcyVXRfY0ZNdFRoM1pKRmo4R0NHNllYTDBqNlJRQVZFNmt3ZnFkUDFHaEhKcHZoMlgwTl9MVTlsUEVyYzFSbS16ZzZHSlNKNVQtNEl3QUNLZFppMU14aW9GVzF2ZHdhdko1R3JzU082OVkxUVk5YTBZbmwtVjN4S0NkWnlpZkE",
-   "source": "BevNET.com",
-   "source_url": "https://www.bevnet.com",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNcWdjVzZjX1RJeW16Wk9tWDc5ckJkR0ttMVJMSVEyVEs2UHl1SUVSMmZDbzRrM2RtQWJYZUVLa1J3VUladjdaTUNqV21RS2VJQk9acDdtUUVtUmU1SWdwZ1BwWmE4RlE4ZUFUb0YzS3ZHTVRveEx4RXJSdDdiZVlhaUdGRjl5NFdoaEp0MV9LeHVtZXQ0WGdkNllGMWZZYVBwSXhpTzVQekVKY0wwZXg0cDZVTktMcGF2akdwTjhNdkVscERvOTNvQzdRenFKRFJ0WjNHXzBtTklqWHVXOG9STkhB",
+   "source": "Brewbound",
+   "source_url": "https://www.brewbound.com",
    "published": "2026-11-19T08:00:00.000Z",
    "score": 100,
    "why": [
     "name:10%",
+    "domain-search",
+    "context-search",
     "local-search",
     "keyword:co-packer+brewery+beverage",
     "headline-subject"
    ],
-   "first_seen": "2026-12-19T15:29:52.740Z"
+   "first_seen": "2026-12-21T01:45:37.666Z"
   },
   {
    "company": "AvidXchange",
@@ -1337,11 +1341,10 @@
    "source": "WBOC TV",
    "source_url": "https://www.wboc.com",
    "published": "2026-11-19T08:00:00.000Z",
-   "score": 100,
+   "score": 90,
    "why": [
     "name:100%",
     "context-search",
-    "local-search",
     "brand-spelling",
     "maybe-other-name"
    ],
@@ -1393,10 +1396,9 @@
    "source": "Proactive financial news",
    "source_url": "https://www.proactiveinvestors.com",
    "published": "2026-11-18T08:00:00.000Z",
-   "score": 100,
+   "score": 80,
    "why": [
     "name:100%",
-    "context-search",
     "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2390,7 +2392,7 @@
    "published": "2026-10-14T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:9%",
+    "name:8%",
     "domain-search",
     "context-search",
     "local-search",
@@ -2411,7 +2413,7 @@
    "published": "2026-10-14T07:00:00.000Z",
    "score": 56,
    "why": [
-    "name:9%",
+    "name:8%",
     "brand-spelling",
     "headline-subject"
    ],
@@ -2448,7 +2450,7 @@
    "published": "2026-10-13T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "keyword:public finance+treasury",
     "brand-spelling",
@@ -2505,7 +2507,7 @@
    "published": "2026-10-12T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:9%",
+    "name:8%",
     "domain-search",
     "context-search",
     "local-search",
@@ -2748,10 +2750,11 @@
    "source": "Charlotte Observer",
    "source_url": "https://www.charlotteobserver.com",
    "published": "2026-10-01T07:00:00.000Z",
-   "score": 64,
+   "score": 84,
    "why": [
     "name:10%",
     "context-search",
+    "local-search",
     "local-publisher"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -4145,6 +4148,7 @@
    "score": 100,
    "why": [
     "name:62%",
+    "context-search",
     "local-search",
     "charlotte-in-title",
     "headline-subject"
@@ -4317,10 +4321,10 @@
    "source": "Community Impact Newspaper",
    "source_url": "https://communityimpact.com",
    "published": "2026-08-03T07:00:00.000Z",
-   "score": 90,
+   "score": 80,
    "why": [
     "name:62%",
-    "domain-search",
+    "context-search",
     "headline-subject"
    ],
    "first_seen": "2026-12-05T18:48:08.855Z"
@@ -5097,7 +5101,7 @@
    "published": "2026-07-02T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "keyword:public finance+treasury",
     "brand-spelling",
@@ -5135,7 +5139,7 @@
    "published": "2026-06-25T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:9%",
+    "name:8%",
     "context-search",
     "local-search",
     "keyword:public finance+treasury",
@@ -5407,6 +5411,7 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "keyword:payments+fintech",
     "brand-spelling"
    ],
@@ -6761,9 +6766,10 @@
    "source": "PEI Private Equity",
    "source_url": "https://www.privateequityinternational.com",
    "published": "2026-03-03T08:00:00.000Z",
-   "score": 71,
+   "score": 91,
    "why": [
     "name:7%",
+    "local-search",
     "keyword:fleet maintenance+accel-kkr"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
