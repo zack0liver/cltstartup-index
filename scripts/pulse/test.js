@@ -445,12 +445,16 @@ test('podcasts: lines a show repeats are dropped; a general Charlotte show needs
   const twoPart = lib.stripBoilerplate([ep('Part 1', 'FastBreak.ai schedules leagues.'), ep('Part 2', 'FastBreak.ai schedules leagues.'), ep('Other', 'x'), ep('Other 2', 'y')], {});
   assert.match(twoPart[0].text, /FastBreak/);
 
-  // The Ledger covers all of Charlotte, so an episode needs a startup or tech topic.
+  // The Ledger covers all of Charlotte, so an episode needs a startup or tech topic in its
+  // title: topic words in the notes alone don't count.
   const yes = [
     ep("Understanding Charlotte's tech sector, with John Espey", 'How does the region stack up nationally?'),
-    ep('Why founders keep moving here', 'Charlotte startups are raising more venture capital than ever.')
+    ep('Why Charlotte startups keep raising venture money', 'Founders explain.')
   ];
   const no = [
+    ep('Why founders keep moving here', 'Charlotte startups are raising more venture capital than ever.'),
+    ep('The power of storytelling and starting over', 'A Charlotte journalist on entrepreneurship.'),
+    ep("LendingTree's new CEO", 'The Charlotte company, one of the area\'s big tech companies, has a new leader.'),
     ep('Behind the deal to bring 2,000 bank jobs to Charlotte', 'Japanese banking giant SMBC is adding jobs.'),
     ep("How Counter- became Charlotte's only Michelin-starred restaurant", 'The chef uses AI to plan menus.'),
     ep('Keeping ballet alive in Charlotte', 'Charlotte Ballet enters a new chapter.'),
@@ -464,6 +468,20 @@ test('podcasts: lines a show repeats are dropped; a general Charlotte show needs
   assert.ok(lib.podcastSceneMatch(ep('Meet the founder', 'A Charlotte-based fintech founder joins David this week.'), show, config));
   assert.ok(lib.podcastSceneMatch(ep('A Davidson spinout', 'Two professors built it.'), show, config));
   assert.equal(lib.podcastSceneMatch(ep('Charlotte Smith of Acme', 'Charlotte Smith joins us from Raleigh.'), show, config), '');
+});
+
+test('podcasts: dropped series, one episode per company per month', () => {
+  const pb = lib.buildProfiles([{ title: 'PitchBreakfast', description: 'Monthly pitch event for Charlotte founders.',
+    domain: 'pitchbreakfast.com', link: 'https://pitchbreakfast.com', status: 'APPROVED' }], config);
+  const ep = (title, days) => ({ title, url: 'https://example.fm/' + encodeURIComponent(title), source: 'Show', sourceUrl: 'https://example.fm',
+    published: new Date(NOW - days * 86400000).toISOString(), html: '', text: 'This week: ' + title + '.' });
+  const feed = { name: 'Show', startupShow: true, dropTitles: ['^Monday Mix\\b'] };
+  const items = [ep('Monday Mix: PitchBreakfast and more', 1), ep('PitchBreakfast returns', 2),
+    ep('Inside PitchBreakfast', 9), ep('PitchBreakfast turns five', 60)];
+  const got = lib.scorePodcastItems(items, feed, pb, {}, config, NOW).companies.map(a => a.title);
+  assert.ok(!got.some(t => /^Monday Mix/.test(t)), got.join(' | '));
+  assert.equal(got.filter(t => t === 'PitchBreakfast returns' || t === 'Inside PitchBreakfast').length, 1, got.join(' | '));
+  assert.ok(got.includes('PitchBreakfast turns five'), got.join(' | '));
 });
 
 test('podcasts: Buzzsprout pages, common-word names in titles, weekly recaps', () => {

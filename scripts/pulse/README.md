@@ -77,12 +77,18 @@ Venture in the South). Most episodes aren't about Charlotte, so one is kept only
   town, and the show is a startup show (`startupShow: true`) or the episode names a
   `scene.topics` word or one of the show's own `topics`. These are filed under the Charlotte
   startup scene, like scene stories. The Charlotte Ledger Podcast covers all of Charlotte, so it
-  isn't a startup show: its episodes need a startup or tech topic.
+  isn't a startup show: its episodes need a startup or tech topic **in the episode title**. Its
+  notes name Charlotte and business words in nearly every episode, so they don't count.
 
 Before matching, show notes lose the show's `ignore` phrases (GrepBeat's "Triangle, Wilmington,
 and Charlotte") and every sentence repeated in 4 or more of the feed's episodes (sign-offs,
 sponsor reads, partner blurbs), so boilerplate never counts as a mention. Also:
 
+- A recurring series that isn't news (`dropTitles`: GrepBeat's Monday Mix events calendar) is
+  left out.
+- A show keeps at most one episode per company per 30 days (`podcastRepeatDays`), the best
+  scored, so a sponsor, partner or regular guest doesn't fill the feed. An episode that names
+  several companies is one card with a pill for each.
 - In a show's weekly recap (`recapTitles`: Venture in the South's "The Week In Venture"), which
   previews its other episodes, a company counts only when the episode title names it.
 - Podcast titles are in Title Case, so a title is no proof for a name marked as a common word

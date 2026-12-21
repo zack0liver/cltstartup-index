@@ -884,17 +884,34 @@ function podcastSceneMatch(item, feed, config) {
   if (!place) return '';
   const topics = (feed && feed.topics && feed.topics.length)
     ? new RegExp('\\b(' + (scene.topics || []).concat(feed.topics).join('|') + ')\\b', 'i') : re.topics;
+  // A general-interest show (not a startup show) must put the startup topic in the episode
+  // title: its notes name Charlotte and business words in nearly every episode.
   const topic = feed && feed.startupShow ? 'startup-show'
-    : ((topics.exec(item.title) || topics.exec(lede) || [])[1] || '').toLowerCase();
+    : ((topics.exec(item.title) || [])[1] || '').toLowerCase();
   if (!topic) return '';
   return 'place:' + place + ',in:' + where + ',topic:' + topic;
+}
+
+// A show that names the same company again and again (a sponsor, a partner, a regular
+// guest) would fill its feed: keep one episode per company per `days`, the best scored.
+function onePerCompany(list, days) {
+  const kept = [];
+  list.slice().sort((a, b) => b.score - a.score || (a.published < b.published ? 1 : -1)).forEach(a => {
+    const near = kept.some(k => k.company === a.company &&
+      Math.abs(new Date(k.published) - new Date(a.published)) < days * 86400000);
+    if (!near) kept.push(a);
+  });
+  return kept.sort((a, b) => a.published < b.published ? 1 : -1);
 }
 
 // One podcast feed's episodes: { companies: [...], scene: [...] }, scored like newsletter stories.
 function scorePodcastItems(items, feed, profiles, distinct, config, now) {
   const skip = new Set(((feed && feed.skip) || []).map(s => s.toLowerCase()));
   const local = !!(feed && feed.local);
-  const clean = stripBoilerplate(items || [], feed).map(it => Object.assign(it, { kind: 'podcast' }));
+  // `dropTitles`: a show's recurring series that are not news (an events calendar) are left out.
+  const drop = ((feed && feed.dropTitles) || []).map(p => new RegExp(p, 'i'));
+  const clean = stripBoilerplate(items || [], feed).filter(it => !drop.some(re => re.test(it.title)))
+    .map(it => Object.assign(it, { kind: 'podcast' }));
   // A show's weekly recap (`recapTitles`) previews its other episodes, so there only a company
   // named in the episode title counts.
   const recap = ((feed && feed.recapTitles) || []).map(p => new RegExp(p, 'i'));
@@ -902,6 +919,7 @@ function scorePodcastItems(items, feed, profiles, distinct, config, now) {
   const companies = scoreFeedItems(clean, profiles.filter(p => !skip.has(p.name.toLowerCase())), distinct, config, now)
     .filter(a => !isRecap(a.url) || a.why.includes('in-headline'))
     .map(a => Object.assign(a, { localPublisher: local }));
+  companies.splice(0, companies.length, ...onePerCompany(companies, config.podcastRepeatDays || 30));
   const scene = [];
   const cutoff = new Date((now || Date.now()) - config.windowDays * 86400000).toISOString();
   clean.filter(it => it.published >= cutoff).forEach(it => {
