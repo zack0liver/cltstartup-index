@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T02:36:39.216Z",
+ "generated": "2026-12-21T19:57:32.961Z",
  "employers": [
   {
    "company": "Intuit / Credit Karma",
@@ -8,7 +8,7 @@
    "sources": [
     "radancy: 48 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-21T02:36:39.216Z",
+   "last_ok": "2026-12-21T19:57:32.961Z",
    "complete": true
   },
   {
@@ -18,7 +18,7 @@
    "sources": [
     "greenhouse: 178 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-21T02:36:39.216Z",
+   "last_ok": "2026-12-21T19:57:32.961Z",
    "complete": true
   },
   {
@@ -26,20 +26,20 @@
    "status": "ok",
    "open": 6,
    "sources": [
-    "greenhouse: 25 listed, 1 request(s)",
+    "greenhouse: 23 listed, 1 request(s)",
     "smartrecruiters: 9 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-21T02:36:39.216Z",
+   "last_ok": "2026-12-21T19:57:32.961Z",
    "complete": true
   },
   {
    "company": "Lowe's",
    "status": "ok",
-   "open": 19,
+   "open": 18,
    "sources": [
-    "phenomsearch: 150 listed, 2 request(s)"
+    "phenomsearch: 148 listed, 2 request(s)"
    ],
-   "last_ok": "2026-12-21T02:36:39.216Z",
+   "last_ok": "2026-12-21T19:57:32.961Z",
    "complete": true
   },
   {
@@ -47,9 +47,9 @@
    "status": "ok",
    "open": 25,
    "sources": [
-    "mcloud: 325 listed, 4 request(s)"
+    "mcloud: 329 listed, 4 request(s)"
    ],
-   "last_ok": "2026-12-21T02:36:39.216Z",
+   "last_ok": "2026-12-21T19:57:32.961Z",
    "complete": true
   },
   {
@@ -57,9 +57,9 @@
    "status": "ok",
    "open": 25,
    "sources": [
-    "phenomsearch: 87 listed, 1 request(s)"
+    "phenomsearch: 89 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-21T02:36:39.216Z",
+   "last_ok": "2026-12-21T19:57:32.961Z",
    "complete": true
   },
   {
@@ -67,9 +67,9 @@
    "status": "ok",
    "open": 3,
    "sources": [
-    "preloadstate: 6 listed, 1 request(s)"
+    "preloadstate: 7 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-21T02:36:39.216Z",
+   "last_ok": "2026-12-21T19:57:32.961Z",
    "complete": true
   },
   {
@@ -77,9 +77,9 @@
    "status": "ok",
    "open": 4,
    "sources": [
-    "radancy: 25 listed, 1 request(s)"
+    "radancy: 26 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-21T02:36:39.216Z",
+   "last_ok": "2026-12-21T19:57:32.961Z",
    "complete": true
   },
   {
@@ -89,7 +89,7 @@
    "sources": [
     "phenomsearch: 13 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-21T02:36:39.216Z",
+   "last_ok": "2026-12-21T19:57:32.961Z",
    "complete": true
   },
   {
@@ -106,33 +106,77 @@
    "status": "ok",
    "open": 0,
    "sources": [
-    "successfactors: 4 listed, 1 request(s)"
+    "successfactors: 5 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-21T02:36:39.216Z",
+   "last_ok": "2026-12-21T19:57:32.961Z",
    "complete": true
   },
   {
    "company": "Microsoft",
    "status": "ok",
-   "open": 5,
+   "open": 4,
    "sources": [
     "eightfold: 10 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-21T02:36:39.216Z",
+   "last_ok": "2026-12-21T19:57:32.961Z",
    "complete": true
   }
  ],
  "jobs": [
   {
-   "key": "Truist:R0119161",
-   "company": "Truist",
-   "title": "Ansible Automation Platform Engineer",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Raleigh-NC/Ansible-Automation-Platform-Engineer_R0119161",
-   "location": "Charlotte, North Carolina, USA",
+   "key": "Microsoft:1970393556971484",
+   "company": "Microsoft",
+   "title": "Azure Advanced Cloud Engineer 2 - Customer Focused",
+   "url": "https://apply.careers.microsoft.com/careers/job/1970393556971484",
+   "location": "United States, North Carolina, Charlotte",
    "role": "Software Engineering",
-   "posted": "2026-12-01T00:00:00.000Z",
+   "posted": "2026-12-18T23:21:42.000Z",
    "remote": false,
-   "first_seen": "2026-12-08T02:38:00.778Z"
+   "first_seen": "2026-12-21T19:57:32.961Z"
+  },
+  {
+   "key": "Microsoft:1970393557040170",
+   "company": "Microsoft",
+   "title": "Strategic Account Technologist, Financial Services",
+   "url": "https://apply.careers.microsoft.com/careers/job/1970393557040170",
+   "location": "United States, North Carolina, Charlotte",
+   "role": "Solutions & Forward-Deployed",
+   "posted": "2026-10-14T21:17:25.000Z",
+   "remote": false,
+   "first_seen": "2026-12-21T19:57:32.961Z"
+  },
+  {
+   "key": "TIAA:FBCE3B963B8F05D3EE037346B895333C",
+   "company": "TIAA",
+   "title": "Sr Security Application Engineer",
+   "url": "https://careers.tiaa.org/sr-security-application-engineer/job/FBCE3B963B8F05D3EE037346B895333C",
+   "location": "Charlotte, NC",
+   "role": "Security",
+   "posted": "2026-12-21T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-21T19:57:32.961Z"
+  },
+  {
+   "key": "Truist:R0122882",
+   "company": "Truist",
+   "title": "Senior Security Engineer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Senior-Security-Engineer_R0122882",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Security",
+   "posted": "2026-12-21T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-21T19:57:32.961Z"
+  },
+  {
+   "key": "Truist:R0121193",
+   "company": "Truist",
+   "title": "Senior Security Engineer- Senior RACF Engineer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Wilson-NC/Senior-Security-Engineer--Senior-RACF-Engineer_R0121193-1",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Security",
+   "posted": "2026-12-21T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T03:20:54.439Z"
   },
   {
    "key": "Lowe's:JR-02677991",
@@ -142,28 +186,6 @@
    "location": "Charlotte, North Carolina, United States of America",
    "role": "Software Engineering",
    "posted": "2026-10-15T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-21T01:25:49.733Z"
-  },
-  {
-   "key": "Microsoft:1970393557079371",
-   "company": "Microsoft",
-   "title": "Customer Success Account Manager (CSAM) Manager - TMG+",
-   "url": "https://apply.careers.microsoft.com/careers/job/1970393557079371",
-   "location": "United States, North Carolina, Charlotte",
-   "role": "Customer Success",
-   "posted": "2026-12-16T19:27:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-21T01:25:49.733Z"
-  },
-  {
-   "key": "Microsoft:1970393557027529",
-   "company": "Microsoft",
-   "title": "Senior Azure Advanced Cloud Engineer",
-   "url": "https://apply.careers.microsoft.com/careers/job/1970393557027529",
-   "location": "United States, North Carolina, Charlotte",
-   "role": "Software Engineering",
-   "posted": "2026-12-18T21:36:43.000Z",
    "remote": false,
    "first_seen": "2026-12-21T01:25:49.733Z"
   },
@@ -186,17 +208,6 @@
    "location": "United States, North Carolina, Charlotte",
    "role": "Customer Success",
    "posted": "2026-11-04T16:24:30.000Z",
-   "remote": false,
-   "first_seen": "2026-12-21T01:25:49.733Z"
-  },
-  {
-   "key": "Microsoft:1970393557070176",
-   "company": "Microsoft",
-   "title": "Technical Support Engineer - UEX",
-   "url": "https://apply.careers.microsoft.com/careers/job/1970393557070176",
-   "location": "United States, North Carolina, Charlotte",
-   "role": "Customer Success",
-   "posted": "2026-12-16T20:51:09.000Z",
    "remote": false,
    "first_seen": "2026-12-21T01:25:49.733Z"
   },
@@ -344,17 +355,6 @@
    "first_seen": "2026-12-18T16:30:00.957Z"
   },
   {
-   "key": "Lowe's:JR-02614841",
-   "company": "Lowe's",
-   "title": "Software Engineer - OMS",
-   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Senior-Software-Engineer---OMS_JR-02614841",
-   "location": "Charlotte, North Carolina, United States of America",
-   "role": "Software Engineering",
-   "posted": "2026-12-17T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-17T16:56:38.619Z"
-  },
-  {
    "key": "Truist:R0122946",
    "company": "Truist",
    "title": "Software Engineer III",
@@ -395,17 +395,6 @@
    "location": "Charlotte, NC",
    "role": "Software Engineering",
    "posted": "2026-11-23T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-16T20:02:19.513Z"
-  },
-  {
-   "key": "TIAA:22AE5C5EF773C292FADD73DF2E3221E7",
-   "company": "TIAA",
-   "title": "Lead Network Security Policy & Risk Engineer",
-   "url": "https://careers.tiaa.org/lead-network-security-policy-risk-engineer/job/22AE5C5EF773C292FADD73DF2E3221E7",
-   "location": "Charlotte, NC",
-   "role": "Security",
-   "posted": "2026-12-11T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-12-16T20:02:19.513Z"
   },
@@ -949,17 +938,6 @@
    "first_seen": "2026-12-08T02:38:00.778Z"
   },
   {
-   "key": "Truist:R0122327",
-   "company": "Truist",
-   "title": "Senior Product Manager - Digital Commerce",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Senior-Product-Manager---Digital-Commerce_R0122327",
-   "location": "Charlotte, North Carolina, USA",
-   "role": "Product",
-   "posted": "2026-12-02T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-08T02:38:00.778Z"
-  },
-  {
    "key": "Truist:R0122225",
    "company": "Truist",
    "title": "Technology Governance Consultant- Information Security Management Assessment Officer",
@@ -1490,13 +1468,25 @@
  ],
  "hidden": [
   {
-   "key": "Truist:R0122320",
+   "key": "Truist:R0119161",
    "company": "Truist",
-   "title": "Senior Security Engineer - Penetration Tester",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Senior-Security-Engineer---Penetration-Tester_R0122320",
+   "title": "Ansible Automation Platform Engineer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Raleigh-NC/Ansible-Automation-Platform-Engineer_R0119161",
    "location": "Charlotte, North Carolina, USA",
-   "role": "Security",
+   "role": "Software Engineering",
    "posted": "2026-12-01T00:00:00.000Z",
+   "remote": false,
+   "hidden": "cap",
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0122327",
+   "company": "Truist",
+   "title": "Senior Product Manager - Digital Commerce",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Senior-Product-Manager---Digital-Commerce_R0122327",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Product",
+   "posted": "2026-12-02T00:00:00.000Z",
    "remote": false,
    "hidden": "cap",
    "first_seen": "2026-12-08T02:38:00.778Z"
@@ -1617,18 +1607,6 @@
    "location": "Charlotte, North Carolina, USA",
    "role": "Security",
    "posted": "2026-10-05T00:00:00.000Z",
-   "remote": false,
-   "hidden": "cap",
-   "first_seen": "2026-12-08T03:20:54.439Z"
-  },
-  {
-   "key": "Truist:R0121193",
-   "company": "Truist",
-   "title": "Senior Security Engineer- Senior RACF Engineer",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Wilson-NC/Senior-Security-Engineer--Senior-RACF-Engineer_R0121193-1",
-   "location": "Charlotte, North Carolina, USA",
-   "role": "Security",
-   "posted": "2026-10-26T00:00:00.000Z",
    "remote": false,
    "hidden": "cap",
    "first_seen": "2026-12-08T03:20:54.439Z"
@@ -1826,13 +1804,13 @@
    "first_seen": "2026-12-08T02:38:00.778Z"
   },
   {
-   "key": "Truist:R0122180",
+   "key": "Truist:R0122320",
    "company": "Truist",
-   "title": "Senior Security Engineer - Threat Modeling",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Senior-Security-Engineer---Threat-Modeling_R0122180",
+   "title": "Senior Security Engineer - Penetration Tester",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Senior-Security-Engineer---Penetration-Tester_R0122320",
    "location": "Charlotte, North Carolina, USA",
    "role": "Security",
-   "posted": "2026-11-29T00:00:00.000Z",
+   "posted": "2026-12-01T00:00:00.000Z",
    "remote": false,
    "hidden": "cap",
    "first_seen": "2026-12-08T02:38:00.778Z"

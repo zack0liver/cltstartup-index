@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-21T02:36:13.905Z",
+ "generated": "2026-12-21T19:57:08.381Z",
  "algorithm": "jobs-2",
  "companies": [
   {
    "company": "AvidXchange",
    "ecosystem": false,
    "status": "board",
-   "open": 19,
+   "open": 18,
    "ats": "greenhouse",
    "board_url": "https://job-boards.greenhouse.io/avidxchangeinc",
    "since": "2026-11-30"
@@ -1222,6 +1222,19 @@
  ],
  "jobs": [
   {
+   "key": "greenhouse:5320866007",
+   "company": "AvidXchange",
+   "title": "Senior Manager of Customer Success",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5320866007",
+   "location": "Charlotte, North Carolina, United States",
+   "charlotte": true,
+   "remote": false,
+   "team": "Customer",
+   "type": "",
+   "posted": "2026-12-21T14:16:04.000Z",
+   "first_seen": "2026-12-21T19:57:08.381Z"
+  },
+  {
    "key": "listing:https://leftmainrei.co/careers/#sales-development-representative",
    "company": "Left Main REI",
    "title": "Sales Development Representative",
@@ -1334,19 +1347,6 @@
    "posted": "2026-10-05T18:38:55.000Z",
    "equity": true,
    "first_seen": "2026-12-18T16:29:42.354Z"
-  },
-  {
-   "key": "greenhouse:5323842007",
-   "company": "AvidXchange",
-   "title": "Customer Care Representative I",
-   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5323842007",
-   "location": "Charlotte, North Carolina, United States",
-   "charlotte": true,
-   "remote": false,
-   "team": "Customer",
-   "type": "",
-   "posted": "2026-12-17T16:23:25.000Z",
-   "first_seen": "2026-12-17T16:56:11.352Z"
   },
   {
    "key": "greenhouse:5323844007",
@@ -1977,19 +1977,6 @@
    "first_seen": "2026-11-30T04:39:08.592Z"
   },
   {
-   "key": "greenhouse:5289262007",
-   "company": "AvidXchange",
-   "title": "Principal Product Manager",
-   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5289262007",
-   "location": "Charlotte, North Carolina, United States",
-   "charlotte": true,
-   "remote": false,
-   "team": "Product & Design",
-   "type": "",
-   "posted": "2026-11-16T20:53:47.000Z",
-   "first_seen": "2026-11-30T04:39:08.592Z"
-  },
-  {
    "key": "greenhouse:5249653007",
    "company": "AvidXchange",
    "title": "Principal Software Engineer",
@@ -2313,7 +2300,7 @@
   "ashby:e0906faa-c4a4-49a0-b103-76085c05df4e": "Charlotte HQ, lists pay, $100k+, $150k+, equity",
   "rippling:5ae962a0-602c-4159-b2da-3b61afcaeb3e": "Charlotte HQ, Charlotte role, raised in the last year",
   "greenhouse:5308590007": "Charlotte HQ, Charlotte role",
-  "greenhouse:5321365007": "Charlotte HQ, Charlotte role",
+  "greenhouse:5320866007": "Charlotte HQ, Charlotte role",
   "lever:ef00add3-e35b-471c-8ded-afe5ba92a8d0": "lists pay, $100k+, equity",
   "rippling:918da39b-3066-42c9-9c33-9dc43c129e8f": "Charlotte HQ, Charlotte role"
  },
@@ -2758,13 +2745,13 @@
    "Field Materials": 6
   },
   "2026-12-21": {
+   "AvidXchange": 18,
    "Left Main REI": 1,
    "Petfolk": 1,
    "Tada AI": 3,
    "Wellzesta": 1,
    "Siftwell Analytics": 2,
    "Monetary": 14,
-   "AvidXchange": 19,
    "LeanTaaS": 5,
    "Tradier": 2,
    "Pet Screening": 1,

@@ -1,11 +1,11 @@
 {
  "_help": "Near misses for the Corporate tech role filter (ENH-009): Charlotte-area titles left out that look technical. reason: no-match (no role type fits: tune ROLES in scripts/jobs/corporate.js), or leadership / it-business / vehicle (out by policy, ENH-024). open: still listed at the last successful read. Forgotten 120 days after last seen.",
- "updated": "2026-12-21T02:36:39.216Z",
+ "updated": "2026-12-21T19:57:32.961Z",
  "titles": [
   {
    "company": "Belk",
    "title": "Linux Systems Engineer (Hybrid)",
-   "url": "https://belk.wd1.myworkdayjobs.com/Careers-IT/job/Charlotte-NC---Corporate-Office/Systems-Engineer_JR-101459",
+   "url": "https://belk.wd1.myworkdayjobs.com/Careers-Corporate/job/Charlotte-NC---Corporate-Office/Systems-Engineer_JR-101459-1",
    "reason": "no-match",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-21",
@@ -73,6 +73,15 @@
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-15",
    "open": false
+  },
+  {
+   "company": "Brighthouse Financial",
+   "title": "Lead Hedging Analyst",
+   "url": "https://jobs.brighthousefinancial.com/job/Charlotte-Lead-Hedging-Analyst-%28Charlotte%2C-NC-%28Hybrid%29-or-Remote%29-NC-28277/1460444000/",
+   "reason": "no-match",
+   "first_seen": "2026-12-21",
+   "last_seen": "2026-12-21",
+   "open": true
   },
   {
    "company": "Brighthouse Financial",
@@ -1493,8 +1502,17 @@
    "url": "https://careers.tiaa.org/vp-wealth-alternatives-product-manager/job/0B1C557FF894C1B990718B8A0045E7CF",
    "reason": "leadership",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-11",
-   "open": false
+   "last_seen": "2026-12-21",
+   "open": true
+  },
+  {
+   "company": "Truist",
+   "title": "AI & Data Director - Data Privacy",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/AI---Data-Director---Data-Lifecycle-Management_R0118263",
+   "reason": "leadership",
+   "first_seen": "2026-12-21",
+   "last_seen": "2026-12-21",
+   "open": true
   },
   {
    "company": "Truist",
@@ -1787,7 +1805,7 @@
   {
    "company": "Truist",
    "title": "Tech Lead – Senior Software Engineer (Salesforce) – Consumer Servicing & Contact Center Technology",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Tech-Lead---Senior-Software-Engineer--Salesforce----Consumer-Servicing---Contact-Center-Technology_R0121910",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Tech-Lead---Senior-Software-Engineer--Salesforce----Consumer-Servicing---Contact-Center-Technology_R0121996",
    "reason": "it-business",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-21",
@@ -1961,6 +1979,15 @@
    "url": "https://www.vanguardjobs.com/job/24085352/senior-domain-data-steward-dallas-tx/",
    "reason": "no-match",
    "first_seen": "2026-12-04",
+   "last_seen": "2026-12-21",
+   "open": true
+  },
+  {
+   "company": "Vanguard",
+   "title": "Senior Manager, Participant Experience Money Movement Product Family Leader",
+   "url": "https://www.vanguardjobs.com/job/24336917/senior-manager-participant-experience-money-movement-product-family-leader-malvern-pa/",
+   "reason": "no-match",
+   "first_seen": "2026-12-21",
    "last_seen": "2026-12-21",
    "open": true
   },
