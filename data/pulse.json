@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T16:51:38.623Z",
+ "generated": "2026-12-21T01:22:01.935Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "scene": "Charlotte startup scene",
@@ -707,10 +707,9 @@
    "source": "USA Volleyball",
    "source_url": "https://usavolleyball.org",
    "published": "2026-12-06T08:00:00.000Z",
-   "score": 95,
+   "score": 60,
    "why": [
-    "name:100%",
-    "domain-search"
+    "name:100%"
    ],
    "first_seen": "2026-12-08T21:57:29.979Z"
   },
@@ -779,6 +778,26 @@
    "first_seen": "2026-12-04T19:10:50.216Z"
   },
   {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "New AvidXchange Study Shows ERP Providers Are Racing to Embed AP Payments",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOQnFMOHl6X3NBN3EyXzJyVXJaWTVDOEIyUXdNVng2OHlRc01iM0Y1MzdpSXRFczFRMlY2cDdmbFBXY1AxSkJMYjhJSktjVUQzZE9qRGp0MXBUVjQwSHRUUEVsbWlGODlWVmIxWlM2NDBXSThfelI3MURGNW40S05CU3NrUnl2eW5ZRVVKNWJoYzAweUhBVzM1ZTRtOHhqSmlQZjQxaFVMYVkzODc3UDFoamZwRTF2dHM2YUNvQmtiS3kxaXRwRXFWaHFkUTNnbHFBQks4SHUtWHBBcF9CR1c0edIB5gFBVV95cUxNSmozRGw4bkp5T01XR1NWODkwM2VrN2JfMXBINTNfMFdhc25pNl83Um1LTHNXaTBmVkE1YlB4SlNhR0NsMVRNQmJJUVVBeS1KWXZtSjRMOUs3T0xsaVFlZ0dXWkkwZUw3d2o0N2VuWG1pVTFNNm9YbUFqWHBtWVgtVExBRU42dmNyNHprUTZkY2NRR3ZQdGFReG1PeXE2cDc0TWt5SGRwaVlvRUFMdkl5ZDZiTy0xcFB6TVRiaWI2ak1FOXkzcDkyTnZXV2tBdFBIaktUS3BxMEgxYkFGdGI4NElvbFVfQQ",
+   "source": "The Manila Times",
+   "source_url": "https://www.manilatimes.net",
+   "published": "2026-12-04T08:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "keyword:payments",
+    "brand-spelling",
+    "maybe-other-name"
+   ],
+   "first_seen": "2026-12-18T16:18:11.934Z"
+  },
+  {
    "company": "FastBreak.ai",
    "companies": [
     "FastBreak.ai"
@@ -813,25 +832,6 @@
     "maybe-other-name"
    ],
    "first_seen": "2026-12-04T19:10:50.216Z"
-  },
-  {
-   "company": "AvidXchange",
-   "companies": [
-    "AvidXchange"
-   ],
-   "title": "New AvidXchange Study Shows ERP Providers Are Racing to Embed AP Payments",
-   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOQnFMOHl6X3NBN3EyXzJyVXJaWTVDOEIyUXdNVng2OHlRc01iM0Y1MzdpSXRFczFRMlY2cDdmbFBXY1AxSkJMYjhJSktjVUQzZE9qRGp0MXBUVjQwSHRUUEVsbWlGODlWVmIxWlM2NDBXSThfelI3MURGNW40S05CU3NrUnl2eW5ZRVVKNWJoYzAweUhBVzM1ZTRtOHhqSmlQZjQxaFVMYVkzODc3UDFoamZwRTF2dHM2YUNvQmtiS3kxaXRwRXFWaHFkUTNnbHFBQks4SHUtWHBBcF9CR1c0edIB5gFBVV95cUxNSmozRGw4bkp5T01XR1NWODkwM2VrN2JfMXBINTNfMFdhc25pNl83Um1LTHNXaTBmVkE1YlB4SlNhR0NsMVRNQmJJUVVBeS1KWXZtSjRMOUs3T0xsaVFlZ0dXWkkwZUw3d2o0N2VuWG1pVTFNNm9YbUFqWHBtWVgtVExBRU42dmNyNHprUTZkY2NRR3ZQdGFReG1PeXE2cDc0TWt5SGRwaVlvRUFMdkl5ZDZiTy0xcFB6TVRiaWI2ak1FOXkzcDkyTnZXV2tBdFBIaktUS3BxMEgxYkFGdGI4NElvbFVfQQ",
-   "source": "The Manila Times",
-   "source_url": "https://www.manilatimes.net",
-   "published": "2026-12-03T18:15:51.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "keyword:payments",
-    "brand-spelling",
-    "maybe-other-name"
-   ],
-   "first_seen": "2026-12-18T16:18:11.934Z"
   },
   {
    "company": "gBETA Charlotte",
@@ -1245,9 +1245,10 @@
    "source": "FF News",
    "source_url": "https://ffnews.com",
    "published": "2026-11-20T08:00:00.000Z",
-   "score": 98,
+   "score": 100,
    "why": [
     "name:57%",
+    "custom-search",
     "keyword:embedded finance+interlace+banks",
     "headline-subject"
    ],
@@ -1302,7 +1303,6 @@
    "score": 100,
    "why": [
     "name:10%",
-    "domain-search",
     "local-search",
     "keyword:co-packer+brewery+beverage",
     "headline-subject"
@@ -1340,7 +1340,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "domain-search",
     "context-search",
     "local-search",
     "brand-spelling",
@@ -2218,9 +2217,11 @@
    "source": "TicketNews",
    "source_url": "https://www.ticketnews.com",
    "published": "2026-10-21T07:00:00.000Z",
-   "score": 82,
+   "score": 100,
    "why": [
     "name:62%",
+    "context-search",
+    "local-search",
     "keyword:investment from"
    ],
    "first_seen": "2026-12-07T23:51:34.389Z",
@@ -2389,7 +2390,7 @@
    "published": "2026-10-14T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:6%",
+    "name:9%",
     "domain-search",
     "context-search",
     "local-search",
@@ -2408,9 +2409,9 @@
    "source": "Bond Buyer",
    "source_url": "https://www.bondbuyer.com",
    "published": "2026-10-14T07:00:00.000Z",
-   "score": 55,
+   "score": 56,
    "why": [
-    "name:6%",
+    "name:9%",
     "brand-spelling",
     "headline-subject"
    ],
@@ -2447,7 +2448,7 @@
    "published": "2026-10-13T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:6%",
+    "name:9%",
     "context-search",
     "keyword:public finance+treasury",
     "brand-spelling",
@@ -2504,7 +2505,7 @@
    "published": "2026-10-12T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:6%",
+    "name:9%",
     "domain-search",
     "context-search",
     "local-search",
@@ -2772,6 +2773,27 @@
     "headline-subject"
    ],
    "first_seen": "2026-12-12T03:26:25.626Z"
+  },
+  {
+   "company": "Botsi",
+   "companies": [
+    "Botsi"
+   ],
+   "title": "E277 Botsi shows the right price & paywall to every user",
+   "url": "https://www.buzzsprout.com/2116908/episodes/19884036-e277-botsi-shows-the-right-price-paywall-to-every-user",
+   "source": "Venture in the South",
+   "source_url": "https://www.buzzsprout.com/2116908",
+   "published": "2026-09-30T09:00:00.000Z",
+   "score": 100,
+   "why": [
+    "podcast",
+    "name:100%",
+    "in-headline",
+    "mentions:1",
+    "keyword:subscription"
+   ],
+   "minutes": 28,
+   "first_seen": "2026-12-21T01:22:01.935Z"
   },
   {
    "company": "The Pearl",
@@ -3408,7 +3430,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
     "keyword:subscription+paywall",
     "headline-subject"
    ],
@@ -4124,7 +4145,6 @@
    "score": 100,
    "why": [
     "name:62%",
-    "context-search",
     "local-search",
     "charlotte-in-title",
     "headline-subject"
@@ -4228,6 +4248,28 @@
    "first_seen": "2026-12-05T18:48:08.855Z"
   },
   {
+   "company": "Lucid Bots",
+   "companies": [
+    "Lucid Bots"
+   ],
+   "title": "Andrew Ashur, Co-Founder & CEO of Lucid Bots: \"Hardware Done Right Is Where the Moat Still Exists\"",
+   "url": "https://share.transistor.fm/s/45dfe39e",
+   "source": "NC Tweener Talks",
+   "source_url": "https://www.tweenertalks.com",
+   "published": "2026-08-06T06:00:00.000Z",
+   "score": 100,
+   "why": [
+    "podcast",
+    "name:100%",
+    "in-headline",
+    "mentions:5",
+    "links-to-site",
+    "keyword:drone+cleaning"
+   ],
+   "minutes": 48,
+   "first_seen": "2026-12-21T01:22:01.935Z"
+  },
+  {
    "company": "StreetFair",
    "companies": [
     "StreetFair"
@@ -4275,10 +4317,10 @@
    "source": "Community Impact Newspaper",
    "source_url": "https://communityimpact.com",
    "published": "2026-08-03T07:00:00.000Z",
-   "score": 80,
+   "score": 90,
    "why": [
     "name:62%",
-    "context-search",
+    "domain-search",
     "headline-subject"
    ],
    "first_seen": "2026-12-05T18:48:08.855Z"
@@ -5055,7 +5097,7 @@
    "published": "2026-07-02T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:6%",
+    "name:9%",
     "context-search",
     "keyword:public finance+treasury",
     "brand-spelling",
@@ -5093,7 +5135,7 @@
    "published": "2026-06-25T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:6%",
+    "name:9%",
     "context-search",
     "local-search",
     "keyword:public finance+treasury",
@@ -5301,10 +5343,11 @@
    "source": "Sportcal",
    "source_url": "https://www.sportcal.com",
    "published": "2026-06-05T07:00:00.000Z",
-   "score": 95,
+   "score": 100,
    "why": [
     "name:100%",
-    "domain-search"
+    "domain-search",
+    "context-search"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
   },
@@ -5708,6 +5751,27 @@
    "first_seen": "2026-12-13T13:12:12.390Z"
   },
   {
+   "company": "Path",
+   "companies": [
+    "Path"
+   ],
+   "title": "A Founder’s Path to a 120K Fellowship w/ Rich Gilliam | Ep. 39",
+   "url": "https://www.buzzsprout.com/2396970/episodes/19123806-a-founder-s-path-to-a-120k-fellowship-w-rich-gilliam-ep-39",
+   "source": "Ecosysteming (NC IDEA)",
+   "source_url": "https://www.buzzsprout.com/2396970",
+   "published": "2026-05-05T09:00:00.000Z",
+   "score": 59,
+   "why": [
+    "podcast",
+    "name:1%",
+    "in-headline",
+    "mentions:0",
+    "needs-proof"
+   ],
+   "minutes": 46,
+   "first_seen": "2026-12-21T01:22:01.935Z"
+  },
+  {
    "company": "Finzly",
    "companies": [
     "Finzly"
@@ -5953,6 +6017,26 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
+   "company": "Charlotte Angel Fund",
+   "companies": [
+    "Charlotte Angel Fund"
+   ],
+   "title": "E229 The Charlotte Angel Fund",
+   "url": "https://www.buzzsprout.com/2116908/episodes/19017536-e229-the-charlotte-angel-fund",
+   "source": "Venture in the South",
+   "source_url": "https://www.buzzsprout.com/2116908",
+   "published": "2026-04-15T09:00:00.000Z",
+   "score": 100,
+   "why": [
+    "podcast",
+    "name:100%",
+    "in-headline",
+    "mentions:1"
+   ],
+   "minutes": 39,
+   "first_seen": "2026-12-21T01:22:01.935Z"
+  },
+  {
    "company": "Lucid Bots",
    "companies": [
     "Lucid Bots"
@@ -6065,6 +6149,26 @@
    "first_seen": "2026-12-05T18:48:08.855Z"
   },
   {
+   "company": "Build-A-Bookie",
+   "companies": [
+    "Build-A-Bookie"
+   ],
+   "title": "Tweener Madness: The Exceptional 8 Round 4 is here! Marla Amplification VS Build-A-Bookie",
+   "url": "https://share.transistor.fm/s/2f49d5aa",
+   "source": "NC Tweener Talks",
+   "source_url": "https://www.tweenertalks.com",
+   "published": "2026-04-08T06:00:00.000Z",
+   "score": 95,
+   "why": [
+    "podcast",
+    "name:35%",
+    "in-headline",
+    "mentions:3"
+   ],
+   "minutes": 36,
+   "first_seen": "2026-12-21T01:22:01.935Z"
+  },
+  {
    "company": "RYSE",
    "companies": [
     "RYSE"
@@ -6096,7 +6200,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
     "keyword:drone",
     "headline-subject"
    ],
@@ -6283,6 +6386,8 @@
    "score": 100,
    "why": [
     "name:100%",
+    "domain-search",
+    "context-search",
     "local-search",
     "about:exterior cleaning",
     "headline-subject"
@@ -6456,6 +6561,29 @@
     "not-charlotte"
    ],
    "first_seen": "2026-11-30T03:34:00.706Z"
+  },
+  {
+   "company": "NC IDEA",
+   "companies": [
+    "NC IDEA"
+   ],
+   "title": "A New Chapter for North Carolina Startups: Scot Wingo and Robbie Allen on NC IDEA's #Ecosysteming Podcast",
+   "url": "https://share.transistor.fm/s/7e8a2c6d",
+   "source": "NC Tweener Talks",
+   "source_url": "https://www.tweenertalks.com",
+   "published": "2026-03-12T06:30:00.000Z",
+   "score": 100,
+   "why": [
+    "podcast",
+    "name:100%",
+    "in-headline",
+    "mentions:9",
+    "links-to-site",
+    "keyword:grant"
+   ],
+   "minutes": 50,
+   "first_seen": "2026-12-21T01:22:01.935Z",
+   "badge": "profile"
   },
   {
    "company": "Finzly",
@@ -6633,11 +6761,9 @@
    "source": "PEI Private Equity",
    "source_url": "https://www.privateequityinternational.com",
    "published": "2026-03-03T08:00:00.000Z",
-   "score": 100,
+   "score": 71,
    "why": [
     "name:7%",
-    "context-search",
-    "local-search",
     "keyword:fleet maintenance+accel-kkr"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
