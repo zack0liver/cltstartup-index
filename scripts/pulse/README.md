@@ -181,7 +181,10 @@ The log of what was featured and when is `data/pulse-featured.json`, written by 
 drives the rotation, "Featured this month" and the archive page, `featured.html`. It keeps every
 feature for good; the rotation only looks at the last year of it, and `featured.html` shows the last
 12 months (`SHOW_MONTHS` in the page), each month's stories highest score first (`score` in the log:
-the feature score before the age fade, the highest it reached while featured). Every number above is in `config.json` under
+the feature score before the age fade, the highest it reached while featured). The archive also
+lists the feed's starred stories (★, `badge` in `data/pulse.json`) under the month they were
+published, after that month's featured picks, labelled with why they're starred; a starred story
+that was also featured is shown once, as a feature. Every number above is in `config.json` under
 `featured`, and each run's summary lists the picks and the next stories in line.
 
 ## Tuning

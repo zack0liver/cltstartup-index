@@ -107,8 +107,8 @@
             </div>
             <h1 class="font-black text-white tracking-tighter leading-none mb-4" style="font-size: clamp(2rem, 5vw, 3.25rem);">Featured stories</h1>
             <p class="text-base font-medium max-w-lg" style="color: rgba(255,255,255,0.45);">
-                Every story that led the News page, month by month, strongest first. Picks favour local reporting,
-                profiles and milestones, and rotate so more companies get a turn.
+                The stories that led the News page and the ones we starred, month by month. Picks favour local
+                reporting, profiles and milestones, and rotate so more companies get a turn.
             </p>
         </div>
     </section>
@@ -129,7 +129,7 @@
             <div id="emptyState" class="hidden text-center py-20 rounded-3xl border-2 border-dashed" style="border-color: var(--border);">
                 <div class="text-3xl mb-3" style="color: var(--warn);">★</div>
                 <p class="font-black text-lg" style="color: var(--dark);">Nothing featured here yet</p>
-                <p class="text-sm mt-1" style="color: var(--muted);">Featured stories are picked when the feed updates each morning.</p>
+                <p class="text-sm mt-1" style="color: var(--muted);">Featured and starred stories are picked when the feed updates each morning.</p>
             </div>
             <div id="archive" class="hidden space-y-10"></div>
         </div>
@@ -165,6 +165,12 @@
         // The log of every featured story, written by scripts/pulse/fetch.js
         // (see "Featured stories" in scripts/pulse/README.md).
         const FEATURED_JSON_URL = 'data/pulse-featured.json';
+        // Starred stories (★ in the News feed, scripts/pulse/featured.js sets article.badge) come
+        // from the feed itself, filed under the month they were published.
+        const PULSE_JSON_URL = 'data/pulse.json';
+        // Directory tab, as on pulse.html: which companies are Ecosystem orgs, for the toggle.
+        const DIRECTORY_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTNHcumKyuDJq7RH4oKSp-ANUo97oODMgmy3UBFKRISv-F5bnGawPcc_bTRyRm_Nqm0Oa44WzQl3Qcg/pub?gid=0&single=true&output=csv';
+        const STAR_LABEL = { profile: 'Profile', spotlight: 'Profile', buzzing: 'Covered widely', 'big-move': 'Big move', standout: 'Standout' };
         const VIEW_LABEL = { startups: 'Startups', ecosystem: 'Ecosystem' };
         // The log keeps every feature; the page shows this many months, this one included.
         const SHOW_MONTHS = 12;
@@ -177,11 +183,17 @@
 
         async function load() {
             try {
-                const log = await fetch(FEATURED_JSON_URL + '?t=' + Date.now()).then(r => {
-                    if (!r.ok) throw new Error('featured log ' + r.status);
-                    return r.json();
-                });
-                stories = mergeSpells(log.history || []);
+                const [log, feed, csv] = await Promise.all([
+                    fetch(FEATURED_JSON_URL + '?t=' + Date.now()).then(r => {
+                        if (!r.ok) throw new Error('featured log ' + r.status);
+                        return r.json();
+                    }),
+                    fetch(PULSE_JSON_URL + '?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
+                    fetch(DIRECTORY_CSV_URL + '&t=' + Date.now()).then(r => r.text()).catch(() => '')
+                ]);
+                if (feed && feed.scene) sceneName = feed.scene;
+                const picks = mergeSpells(log.history || []);
+                stories = picks.concat(starredStories(feed, ecoMap(csv), new Set(picks.map(s => s.url))));
                 const fromUrl = new URLSearchParams(location.search).get('view');
                 if (VIEW_LABEL[fromUrl]) currentView = fromUrl;
                 PulseFilters.buildToggle('typeToggle', {
@@ -218,10 +230,48 @@
             return Array.from(byKey.values()).sort((a, b) => b.from.localeCompare(a.from));
         }
 
+        // Starred stories from the feed, one entry per view they belong to (a story naming a
+        // startup and an ecosystem org is in both), skipping any already in the feature log.
+        function starredStories(feed, isEco, featuredUrls) {
+            if (!feed) return [];
+            const min = feed.show_score || 60;
+            const eco = c => (sceneName && c === sceneName) || isEco[(c || '').trim().toLowerCase()] === true;
+            const out = [];
+            (feed.articles || []).forEach(a => {
+                if (!STAR_LABEL[a.badge] || a.score < min || !a.title || !a.url || featuredUrls.has(a.url)) return;
+                const companies = a.companies && a.companies.length ? a.companies : [a.company];
+                const views = [];
+                if (companies.some(c => !eco(c))) views.push('startups');
+                if (companies.some(eco)) views.push('ecosystem');
+                views.forEach(view => out.push(Object.assign({}, a, { companies, view, from: a.published, starred: a.badge })));
+            });
+            return out;
+        }
+
+        // lowercased directory name → true for an Ecosystem org (same as pulse.html).
+        function ecoMap(csv) {
+            const map = {};
+            const lines = String(csv || '').trim().split('\n');
+            if (lines.length < 2) return map;
+            const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+            const t = headers.indexOf('title'), c = headers.indexOf('category');
+            if (t === -1 || c === -1) return map;
+            lines.slice(1).forEach(line => {
+                const v = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
+                const name = (v[t] || '').replace(/"/g, '').trim();
+                if (name) map[name.toLowerCase()] = PulseFilters.isEcosystem((v[c] || '').replace(/"/g, '').trim());
+            });
+            return map;
+        }
+
         function render() {
             const now = new Date();
             const since = new Date(now.getFullYear(), now.getMonth() - (SHOW_MONTHS - 1), 1).toISOString();
-            const inView = stories.filter(s => currentView === 'all' || s.view === currentView);
+            // In All, a starred story in both views is shown once.
+            const seenStar = new Set();
+            const inView = stories.filter(s => currentView === 'all' || s.view === currentView)
+                .filter(s => !s.starred || currentView !== 'all' || (!seenStar.has(s.url) && seenStar.add(s.url)))
+                .sort((a, b) => b.from.localeCompare(a.from));
             const list = inView.filter(s => s.from >= since);
             const hidden = inView.length - list.length;
             document.getElementById('loadingState').classList.add('hidden');
@@ -257,10 +307,10 @@
             archive.classList.remove('hidden');
         }
 
-        // Within a month: highest feature score first (the build records it in the log),
-        // then the most recently featured. Entries without a score go last.
+        // Within a month: the stories that led the page first, by feature score (the build
+        // records it in the log), then the starred ones by feed score; ties, newest first.
         function byScore(a, b) {
-            return (b.score ?? -1) - (a.score ?? -1) || b.from.localeCompare(a.from);
+            return (!!a.starred - !!b.starred) || (b.score ?? -1) - (a.score ?? -1) || b.from.localeCompare(a.from);
         }
 
         function renderStory(s) {
@@ -271,7 +321,8 @@
                           style="background: ${color}2e; color: #fff; border: 1px solid ${color}66;">${escHtml(c)}</span>`;
             }).join(' ');
             const favicon = faviconUrl(s.source_url, s.url);
-            const when = s.current ? 'Featured since ' + shortDate(s.from) : 'Featured ' + shortDate(s.from) + (s.to ? ' – ' + shortDate(s.to) : '');
+            const when = s.starred ? '★ ' + STAR_LABEL[s.starred] + ' · ' + shortDate(s.published)
+                : s.current ? 'Featured since ' + shortDate(s.from) : 'Featured ' + shortDate(s.from) + (s.to ? ' – ' + shortDate(s.to) : '');
             const view = currentView === 'all' ? `<span class="feature-meta">·</span><span class="feature-meta">${VIEW_LABEL[s.view] || ''}</span>` : '';
             return `
             <a href="${escHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="feature-card">
