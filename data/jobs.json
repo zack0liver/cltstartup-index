@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T01:25:25.847Z",
+ "generated": "2026-12-21T02:36:13.905Z",
  "algorithm": "jobs-2",
  "companies": [
   {
@@ -2306,6 +2306,11 @@
   "ashby:babeb500-fc17-4da1-a615-1e07786d1f75"
  ],
  "hot": {
+  "ashby:0bb67374-a9f1-4748-b7f2-14ebfc846f8b": "Charlotte HQ, Charlotte role, lists pay, $100k+, equity, raised in the last year",
+  "greenhouse:4747834005": "Charlotte HQ, Charlotte role, lists pay, $100k+, equity, raised in the last year",
+  "greenhouse:4755031005": "Charlotte HQ, Charlotte role, lists pay, $100k+, $150k+, equity, raised in the last year",
+  "site:https://subsalt.ai/careers/senior-data-ml-engineer": "Charlotte HQ, lists pay, $100k+, $150k+, raised in the last year",
+  "ashby:e0906faa-c4a4-49a0-b103-76085c05df4e": "Charlotte HQ, lists pay, $100k+, $150k+, equity",
   "rippling:5ae962a0-602c-4159-b2da-3b61afcaeb3e": "Charlotte HQ, Charlotte role, raised in the last year",
   "greenhouse:5308590007": "Charlotte HQ, Charlotte role",
   "greenhouse:5321365007": "Charlotte HQ, Charlotte role",

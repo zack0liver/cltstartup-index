@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T01:25:49.733Z",
+ "generated": "2026-12-21T02:36:39.216Z",
  "employers": [
   {
    "company": "Intuit / Credit Karma",
@@ -8,7 +8,7 @@
    "sources": [
     "radancy: 48 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-21T01:25:49.733Z",
+   "last_ok": "2026-12-21T02:36:39.216Z",
    "complete": true
   },
   {
@@ -18,7 +18,7 @@
    "sources": [
     "greenhouse: 178 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-21T01:25:49.733Z",
+   "last_ok": "2026-12-21T02:36:39.216Z",
    "complete": true
   },
   {
@@ -29,7 +29,7 @@
     "greenhouse: 25 listed, 1 request(s)",
     "smartrecruiters: 9 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-21T01:25:49.733Z",
+   "last_ok": "2026-12-21T02:36:39.216Z",
    "complete": true
   },
   {
@@ -39,7 +39,7 @@
    "sources": [
     "phenomsearch: 150 listed, 2 request(s)"
    ],
-   "last_ok": "2026-12-21T01:25:49.733Z",
+   "last_ok": "2026-12-21T02:36:39.216Z",
    "complete": true
   },
   {
@@ -47,9 +47,9 @@
    "status": "ok",
    "open": 25,
    "sources": [
-    "mcloud: 327 listed, 4 request(s)"
+    "mcloud: 325 listed, 4 request(s)"
    ],
-   "last_ok": "2026-12-21T01:25:49.733Z",
+   "last_ok": "2026-12-21T02:36:39.216Z",
    "complete": true
   },
   {
@@ -59,7 +59,7 @@
    "sources": [
     "phenomsearch: 87 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-21T01:25:49.733Z",
+   "last_ok": "2026-12-21T02:36:39.216Z",
    "complete": true
   },
   {
@@ -69,7 +69,7 @@
    "sources": [
     "preloadstate: 6 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-21T01:25:49.733Z",
+   "last_ok": "2026-12-21T02:36:39.216Z",
    "complete": true
   },
   {
@@ -79,7 +79,7 @@
    "sources": [
     "radancy: 25 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-21T01:25:49.733Z",
+   "last_ok": "2026-12-21T02:36:39.216Z",
    "complete": true
   },
   {
@@ -89,7 +89,7 @@
    "sources": [
     "phenomsearch: 13 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-21T01:25:49.733Z",
+   "last_ok": "2026-12-21T02:36:39.216Z",
    "complete": true
   },
   {
@@ -108,7 +108,7 @@
    "sources": [
     "successfactors: 4 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-21T01:25:49.733Z",
+   "last_ok": "2026-12-21T02:36:39.216Z",
    "complete": true
   },
   {
@@ -118,11 +118,22 @@
    "sources": [
     "eightfold: 10 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-21T01:25:49.733Z",
+   "last_ok": "2026-12-21T02:36:39.216Z",
    "complete": true
   }
  ],
  "jobs": [
+  {
+   "key": "Truist:R0119161",
+   "company": "Truist",
+   "title": "Ansible Automation Platform Engineer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Raleigh-NC/Ansible-Automation-Platform-Engineer_R0119161",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Software Engineering",
+   "posted": "2026-12-01T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
   {
    "key": "Lowe's:JR-02677991",
    "company": "Lowe's",
@@ -949,17 +960,6 @@
    "first_seen": "2026-12-08T02:38:00.778Z"
   },
   {
-   "key": "Truist:R0122320",
-   "company": "Truist",
-   "title": "Senior Security Engineer - Penetration Tester",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Senior-Security-Engineer---Penetration-Tester_R0122320",
-   "location": "Charlotte, North Carolina, USA",
-   "role": "Security",
-   "posted": "2026-12-01T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-08T02:38:00.778Z"
-  },
-  {
    "key": "Truist:R0122225",
    "company": "Truist",
    "title": "Technology Governance Consultant- Information Security Management Assessment Officer",
@@ -1490,6 +1490,18 @@
  ],
  "hidden": [
   {
+   "key": "Truist:R0122320",
+   "company": "Truist",
+   "title": "Senior Security Engineer - Penetration Tester",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Senior-Security-Engineer---Penetration-Tester_R0122320",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Security",
+   "posted": "2026-12-01T00:00:00.000Z",
+   "remote": false,
+   "hidden": "cap",
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
    "key": "Truist:R0121392",
    "company": "Truist",
    "title": "Mainframe Software Engineer",
@@ -1764,18 +1776,6 @@
    "remote": false,
    "hidden": "cap",
    "first_seen": "2026-12-08T03:20:54.439Z"
-  },
-  {
-   "key": "Truist:R0119161",
-   "company": "Truist",
-   "title": "Ansible Automation Platform Engineer",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Raleigh-NC/Ansible-Automation-Platform-Engineer_R0119161",
-   "location": "Charlotte, North Carolina, USA",
-   "role": "Software Engineering",
-   "posted": "2026-12-01T00:00:00.000Z",
-   "remote": false,
-   "hidden": "cap",
-   "first_seen": "2026-12-08T02:38:00.778Z"
   },
   {
    "key": "Truist:R0122029",

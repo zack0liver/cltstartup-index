@@ -1,6 +1,6 @@
 {
  "_help": "Near misses for the Corporate tech role filter (ENH-009): Charlotte-area titles left out that look technical. reason: no-match (no role type fits: tune ROLES in scripts/jobs/corporate.js), or leadership / it-business / vehicle (out by policy, ENH-024). open: still listed at the last successful read. Forgotten 120 days after last seen.",
- "updated": "2026-12-21T01:25:49.733Z",
+ "updated": "2026-12-21T02:36:39.216Z",
  "titles": [
   {
    "company": "Belk",
@@ -377,8 +377,8 @@
    "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Mooresville-NC-SSC-1999/Analyst--Lowe-s-Retail-Media-Business-Operations_JR-02711136",
    "reason": "no-match",
    "first_seen": "2026-12-04",
-   "last_seen": "2026-12-20",
-   "open": false
+   "last_seen": "2026-12-21",
+   "open": true
   },
   {
    "company": "Lowe's",
@@ -919,6 +919,15 @@
    "first_seen": "2026-12-13",
    "last_seen": "2026-12-20",
    "open": false
+  },
+  {
+   "company": "Microsoft",
+   "title": "Construction Project Engineer",
+   "url": "https://apply.careers.microsoft.com/careers/job/1970393556983260",
+   "reason": "no-match",
+   "first_seen": "2026-12-21",
+   "last_seen": "2026-12-21",
+   "open": true
   },
   {
    "company": "Microsoft",
@@ -1778,7 +1787,7 @@
   {
    "company": "Truist",
    "title": "Tech Lead – Senior Software Engineer (Salesforce) – Consumer Servicing & Contact Center Technology",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Tech-Lead---Senior-Software-Engineer--Salesforce----Consumer-Servicing---Contact-Center-Technology_R0121996",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Tech-Lead---Senior-Software-Engineer--Salesforce----Consumer-Servicing---Contact-Center-Technology_R0121910",
    "reason": "it-business",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-21",
