@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Weekly directory check: Charlotte-area companies in data/funding.json that raised money in
-// the last year and look like startups but aren't in the directory Sheet, plus Sheet rows left
-// Pending for more than a month. Prints Markdown, and adds it to the GitHub Actions job summary
-// when run there. Reads no SEC data, so it needs no SEC_CONTACT.
+// the last year and look like startups but aren't in the directory, plus companies left
+// Pending for more than a month. Run by the private repo's Directory workflow, which passes the
+// full list (data/directory.csv has only approved companies). Prints Markdown, and adds it to the
+// job summary. Reads no SEC data, so it needs no SEC_CONTACT.
 //
 //   node scripts/funding/report.js [--directory file.csv]
 'use strict';
@@ -19,8 +20,7 @@ const directoryFile = argv.includes('--directory') ? argv[argv.indexOf('--direct
 
 (async () => {
   const feed = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'funding.json'), 'utf8'));
-  const csv = directoryFile ? fs.readFileSync(directoryFile, 'utf8')
-    : await (await fetch(pulseConfig.directoryCsvUrl, { signal: AbortSignal.timeout(60000) })).text();
+  const csv = fs.readFileSync(directoryFile || path.join(ROOT, pulseConfig.directoryFile), 'utf8');
   const md = lib.reportMarkdown(lib.directoryReport(feed, pulseLib.parseCSV(csv), config));
   process.stdout.write(md);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);

@@ -14,8 +14,8 @@ From the [NC Tweener List](https://www.tweenerlist.com) (558 companies statewide
 Charlotte-area). Startups only, not already live in the directory. Location and status were checked by
 web search; the companies' own websites were not opened, so **confirm each one before approving**.
 
-**In the sheet since 2026-12-22, all PENDING:** 14 new rows (135-148). Druid was already there as
-"Druid Agriculture" (row 66, pending since July), so its row was filled in instead.
+**In the private directory list since 2026-12-22, all PENDING.** Druid was already there as
+"Druid Agriculture" (pending since July), so its entry was filled in instead.
 
 ### Ready to add once the website is confirmed
 

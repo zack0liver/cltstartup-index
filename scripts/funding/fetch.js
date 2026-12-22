@@ -117,7 +117,7 @@ async function zipFor(ds) {
   // its filings outright: renamed companies, and ones that filed from another address.
   let directory = null, directoryCiks = new Set();
   if (!noDirectory) {
-    const csv = directoryFile ? fs.readFileSync(directoryFile, 'utf8') : await get(pulseConfig.directoryCsvUrl);
+    const csv = fs.readFileSync(directoryFile || path.join(ROOT, pulseConfig.directoryFile), 'utf8');
     // Ecosystem organizations (angel funds, accelerators) are listed but aren't startups raising money.
     const rows = pulseLib.parseCSV(csv).filter(r => /approved/i.test(r.status || 'approved') && !/ecosystem/i.test(r.category || ''));
     directory = new Set(rows.map(r => lib.normName(r.title)).filter(Boolean));

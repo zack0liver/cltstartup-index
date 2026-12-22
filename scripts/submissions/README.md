@@ -64,7 +64,10 @@ hour across everyone.
    `SUBMIT_URL` in `assets/submit.js`. Until then the forms open but say submissions aren't
    open yet.
 
-When the directory moves to GitHub, its "Submit a Startup" form can use the same inbox.
+The directory's "Submit a Startup" form (`index.html`) uses the same relay and inbox, with the label
+`startup`. Approve it the same way; the **Directory** workflow in the private repository
+(`cltstartup-index-private`) adds it to the company list and publishes it, a few times a day.
+`collect.js` here skips those issues.
 
 ## Development
 

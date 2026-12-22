@@ -58,7 +58,7 @@ hides them. Directory companies are never flagged.
 - **Directory matching:** names match without suffixes or spaces ("RentReady" = "Rent Ready
   Holdings, Inc."). Directory companies skip the fund/property-vehicle filter (Form D lists
   Tradier under banking). Rows whose `category` says Ecosystem (angel funds, accelerators) are
-  left out. An optional `sec_cik` column in the Sheet (one or more CIKs, comma-separated) ties a
+  left out. An optional `sec_cik` column in the directory (one or more CIKs, comma-separated) ties a
   company to its filings outright, including ones filed from an out-of-town address (Carewell,
   Petfolk); after adding CIKs, re-run with `--from 2008q1` to pick up their older filings.
 - **Flag, not filter:** `matureAtFirstFiling` marks companies already over five years old at their
@@ -76,15 +76,14 @@ hides them. Directory companies are never flagged.
 
 ## Weekly directory check
 
-`report.js` runs after the build in the Funding workflow and adds a short report to the job
-summary. Anyone can open job summaries in this public repo, so the report uses only public data
-(`data/funding.json` and the published Sheet CSV). It lists:
+`report.js` runs in the private repository's **Directory** workflow, against the full company list
+(pending ones included), and adds a short report to that private job summary. It lists:
 
 - Charlotte-area **corporations** that filed a Form D in the last `report.recentDays` days, are not
   marked as funds, local businesses or mature companies, are not in an industry matching
-  `report.skipIndustries`, and are not in the Sheet under any status (by CIK or name). These are
+  `report.skipIndustries`, and are not in the directory under any status (by CIK or name). These are
   candidates to add to the directory.
-- Sheet rows still **Pending** after `report.pendingDays` days (or with no submission date).
+- Companies still **Pending** after `report.pendingDays` days (or with no submission date).
 
 Add a CIK to `report.ignore` (with a note on why) to stop it being listed. Run it locally with
-`node scripts/funding/report.js --directory sheet.csv`.
+`node scripts/funding/report.js --directory all.csv`.

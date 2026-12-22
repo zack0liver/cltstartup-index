@@ -35,6 +35,10 @@ state (dedup by URL, prune >365 days).
 
 ## Piece 0 — Git as the company database
 
+> **Built 2026-12-22, differently:** the master list is private (`directory/companies.json` in
+> `cltstartup-index-private`). Its workflow publishes approved companies to `data/directory.csv` here.
+> Submissions use the existing issue inbox.
+
 Replaces the Google Sheet as source of truth for company data. The sheet does three jobs
 today — intake inbox, canonical DB, and publish mechanism (CSV) — with no validation, no
 history, and an unversioned CSV URL every consumer depends on. At ~700 records, the repo is

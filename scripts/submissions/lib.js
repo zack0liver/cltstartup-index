@@ -58,6 +58,11 @@ function validate(raw, today) {
   return { entry: out };
 }
 
+// Startups are added to the directory by the private repo's Directory workflow, not here.
+function isStartup(issue) {
+  return (issue.labels || []).some(l => (l.name || l) === 'startup');
+}
+
 // An approved issue → { entry } (with id and dates) or { error }.
 function fromIssue(issue, today) {
   const r = validate(entryFromBody(issue.body), today);
@@ -88,4 +93,4 @@ function merge(data, entries) {
   return out;
 }
 
-module.exports = { TYPES, CHOICES, MAX_LEN, isUrl, entryFromBody, validate, fromIssue, emptyData, merge };
+module.exports = { TYPES, CHOICES, MAX_LEN, isUrl, entryFromBody, validate, fromIssue, isStartup, emptyData, merge };

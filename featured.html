@@ -168,8 +168,8 @@
         // Starred stories (★ in the News feed, scripts/pulse/featured.js sets article.badge) come
         // from the feed itself, filed under the month they were published.
         const PULSE_JSON_URL = 'data/pulse.json';
-        // Directory tab, as on pulse.html: which companies are Ecosystem orgs, for the toggle.
-        const DIRECTORY_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTNHcumKyuDJq7RH4oKSp-ANUo97oODMgmy3UBFKRISv-F5bnGawPcc_bTRyRm_Nqm0Oa44WzQl3Qcg/pub?gid=0&single=true&output=csv';
+        // The directory, as on pulse.html: which companies are Ecosystem orgs, for the toggle.
+        const DIRECTORY_CSV_URL = 'data/directory.csv';
         const STAR_LABEL = { profile: 'Profile', spotlight: 'Profile', buzzing: 'Covered widely', 'big-move': 'Big move', standout: 'Standout' };
         const VIEW_LABEL = { startups: 'Startups', ecosystem: 'Ecosystem' };
         // The log keeps every feature; the page shows this many months, this one included.
@@ -189,7 +189,7 @@
                         return r.json();
                     }),
                     fetch(PULSE_JSON_URL + '?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
-                    fetch(DIRECTORY_CSV_URL + '&t=' + Date.now()).then(r => r.text()).catch(() => '')
+                    fetch(DIRECTORY_CSV_URL + '?t=' + Date.now()).then(r => r.text()).catch(() => '')
                 ]);
                 if (feed && feed.scene) sceneName = feed.scene;
                 const picks = mergeSpells(log.history || []);

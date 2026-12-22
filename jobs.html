@@ -354,8 +354,8 @@
             }
         };
         const NEW_DAYS = 7;
-        // The directory sheet (same CSV as the home page), only for company logos.
-        const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTNHcumKyuDJq7RH4oKSp-ANUo97oODMgmy3UBFKRISv-F5bnGawPcc_bTRyRm_Nqm0Oa44WzQl3Qcg/pub?gid=0&single=true&output=csv';
+        // The directory (same file as the home page), only for company logos.
+        const DIRECTORY_CSV_URL = 'data/directory.csv';
         let logos = {};   // lowercased company name → logo URL
 
         const CAT_PALETTE = ['#6366f1','#10b981','#f59e0b','#ec4899','#0ea5e9','#f97316','#8b5cf6','#14b8a6','#ef4444','#a855f7','#84cc16'];
@@ -418,7 +418,7 @@
         // Logos arrive after the roles; cards show a lettered tile until then, or if a logo fails.
         async function loadLogos() {
             try {
-                const text = await (await fetch(SHEET_CSV_URL)).text();
+                const text = await (await fetch(DIRECTORY_CSV_URL + '?t=' + Date.now())).text();
                 const lines = text.trim().split('\n');
                 const head = lines[0].split(',').map(h => h.trim().toLowerCase());
                 const ti = head.indexOf('title'), li = head.indexOf('logo');

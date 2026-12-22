@@ -6,7 +6,7 @@ thumbnails, Crunchbase, company sites). Those links break without warning, so
 `data/logos.json`. The directory and market map use the saved copy first and fall back
 to the Sheet's link.
 
-    node scripts/logos/fetch.js                    # read the published Sheet
+    node scripts/logos/fetch.js                    # read data/directory.csv
     node scripts/logos/fetch.js --companies f.csv  # read the directory from a file
     node scripts/logos/fetch.js --dry-run          # report only
     node --test scripts/logos/test.js

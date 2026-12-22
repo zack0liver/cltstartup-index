@@ -62,13 +62,6 @@ jobs:
           FROM: ${{ github.event.inputs.from }}
         run: node scripts/funding/fetch.js ${FROM:+--from "$FROM"}
 
-      - name: Directory check (job summary)
-        # Recent Charlotte-area startups missing from the directory, and Sheet rows left Pending.
-        # Built from public data only (the feed and the published Sheet CSV); informational.
-        if: github.event_name != 'pull_request'
-        continue-on-error: true
-        run: node scripts/funding/report.js
-
       - name: Commit the feed if it changed
         if: steps.contact.outputs.ok == 'true'
         run: |

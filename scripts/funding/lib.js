@@ -407,7 +407,7 @@ function formDXmlTables(xml, filed, accession) {
 
 // Weekly check for the directory's owner (printed in the job summary, never published):
 // Charlotte-area companies that raised money recently and look like startups but aren't in
-// the directory, and submissions left Pending too long. rows: the directory Sheet, every status.
+// the directory, and submissions left Pending too long. rows: the whole directory, every status.
 function directoryReport(feed, rows, config, today) {
   const rc = config.report || {};
   const day = 86400000, now = new Date(today || Date.now()).getTime();
@@ -443,7 +443,7 @@ function reportMarkdown(rep) {
     rep.candidates.forEach(c => out.push('| ' + [c.name, c.city, c.industry, c.lastFiled, money(c.largest),
       '[' + c.cik + '](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=' + c.cik + '&type=D)'].join(' | ') + ' |'));
   } else out.push('None.');
-  out.push('', '### Pending in the Sheet for more than ' + rep.pendingDays + ' days (' + rep.pending.length + ')', '');
+  out.push('', '### Pending for more than ' + rep.pendingDays + ' days (' + rep.pending.length + ')', '');
   if (rep.pending.length) rep.pending.forEach(p => out.push('- ' + p.title + ' (' + (p.age === null ? 'no submission date' : p.age + ' days') + ')'));
   else out.push('None.');
   return out.join('\n') + '\n';

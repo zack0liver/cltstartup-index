@@ -49,7 +49,7 @@ async function approvedIssues(opt) {
   for (let page = 1; page < 20; page++) {
     const batch = await gh('GET', '/repos/' + config.repo + '/issues?state=open&labels=' +
       encodeURIComponent(config.labels.approved) + '&per_page=100&page=' + page);
-    batch.filter(i => !i.pull_request).forEach(i => out.push(i));
+    batch.filter(i => !i.pull_request && !lib.isStartup(i)).forEach(i => out.push(i));
     if (batch.length < 100) break;
   }
   return out;

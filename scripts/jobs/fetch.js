@@ -168,7 +168,7 @@ async function main() {
   const featuredFile = opt['featured-out'] ? path.resolve(opt['featured-out']) : path.join(ROOT, 'data', 'jobs-featured.json');
   const now = Date.now();
 
-  const csv = opt.companies ? fs.readFileSync(opt.companies, 'utf8') : await (await fetch(pulseCfg.directoryCsvUrl, { signal: AbortSignal.timeout(30000) })).text();
+  const csv = fs.readFileSync(opt.companies || path.join(ROOT, pulseCfg.directoryFile), 'utf8');
   const directoryRows = pulse.parseCSV(csv);
   let profiles = pulse.buildProfiles(directoryRows, pulseCfg);
   if (!profiles.length) throw new Error('No APPROVED companies found in the directory — refusing to overwrite the feed.');

@@ -2,7 +2,7 @@
 // ============================================================
 // CLTStartups — Download every directory logo into the repo.
 //
-//   node scripts/logos/fetch.js                       read the directory Sheet
+//   node scripts/logos/fetch.js                       read data/directory.csv
 //   node scripts/logos/fetch.js --companies f.csv     read the directory from a file
 //   node scripts/logos/fetch.js --dry-run             report only, write nothing
 //
@@ -47,8 +47,7 @@ async function download(url) {
 
 async function main() {
   const opt = args();
-  const csv = opt.companies ? fs.readFileSync(opt.companies, 'utf8')
-    : await (await fetch(pulseCfg.directoryCsvUrl, { signal: AbortSignal.timeout(30000) })).text();
+  const csv = fs.readFileSync(opt.companies || path.join(ROOT, pulseCfg.directoryFile), 'utf8');
   const rows = lib.rowsToFetch(pulse.parseCSV(csv));
   if (!rows.length) throw new Error('The directory had no approved companies; not touching the logos.');
 

@@ -77,7 +77,7 @@ async function main() {
   const overrides = readJson(OVERRIDES_FILE, {});
   const now = Date.now();
 
-  const csv = opt.companies ? fs.readFileSync(opt.companies, 'utf8') : await fetchText(config.directoryCsvUrl);
+  const csv = fs.readFileSync(opt.companies || path.join(ROOT, config.directoryFile), 'utf8');
   let profiles = lib.buildProfiles(lib.parseCSV(csv), config);
   if (!profiles.length) throw new Error('No APPROVED companies found in the directory — refusing to overwrite the feed.');
   const allProfiles = profiles;

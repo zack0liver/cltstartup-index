@@ -54,3 +54,9 @@ test('report requests are never published, even if approved by mistake', () => {
   assert.equal(r.entry, undefined);
   assert.match(r.error, /unknown type "report"/);
 });
+
+test('startups are left to the private Directory workflow', () => {
+  assert.equal(lib.isStartup({ labels: [{ name: 'startup' }, { name: 'approved' }] }), true);
+  assert.equal(lib.isStartup({ labels: [{ name: 'story' }] }), false);
+  assert.equal(lib.isStartup({}), false);
+});

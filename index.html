@@ -390,8 +390,9 @@
     <script src="assets/filters.js"></script>
     <script src="assets/filterbar.js"></script>
     <script>
-        const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTNHcumKyuDJq7RH4oKSp-ANUo97oODMgmy3UBFKRISv-F5bnGawPcc_bTRyRm_Nqm0Oa44WzQl3Qcg/pub?gid=0&single=true&output=csv';
-        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxJMWzAyzORr1SqFlyKmerxhQ3LoeFnPNJmzZzk_k5yG3gResiW7V1QAZlxQ1zUyBhSCw/exec';
+        const DIRECTORY_CSV_URL = 'data/directory.csv';   // approved companies; published from the private repo's directory/companies.json
+        // The same relay as the other Submit forms (assets/submit.js, scripts/submissions/README.md).
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzzkST57vPqTD2QbVfE-e81Ta8DLpjY87nd6MCc3Y1xcdUz3BJG96Oj6GTfwBeE2IQDgg/exec';
 
         // Category color palette — deterministic from name
         const CAT_PALETTE = ['#6366f1','#10b981','#f59e0b','#ec4899','#0ea5e9','#f97316','#8b5cf6','#14b8a6','#ef4444','#a855f7','#84cc16'];
@@ -417,7 +418,7 @@
         let currentStage = 'all';     // set from the map: a stage column
 
         // ── Market map ──────────────────────────────────────────────────────────
-        // The Sheet's categories, grouped into a few sectors (first match wins; edit freely).
+        // The directory's categories, grouped into a few sectors (first match wins; edit freely).
         const SECTORS = [
             { name: 'FinTech', short: 'FinTech', test: /fintech/i, color: '#257de0' },
             { name: 'Health', short: 'Health', test: /health/i, color: '#e0457b' },
@@ -453,7 +454,7 @@
             { name: 'Hubs & universities', test: /pearl|universit|center|hub@|house|campus/i },
             { name: 'Community, events & media', test: /./ }
         ];
-        // The Sheet's ecosystem_type column decides; a row without one is placed by its name.
+        // The directory's ecosystem_type column decides; a row without one is placed by its name.
         const ecoGroupOf = r => (ECO_GROUPS.find(g => g.name.toLowerCase() === (r.ecosystem_type || '').trim().toLowerCase()) ||
                                  ECO_GROUPS.find(g => g.test.test(r.title))).name;
         // What the filter sorts by: a sector for startups, a group for ecosystem organizations.
@@ -461,7 +462,7 @@
         const groupLabel = name => (SECTORS.find(x => x.name === name) || {}).short || name;
         const isDesktop = () => window.matchMedia('(min-width: 1024px)').matches;
         const effectiveView = () => isDesktop() ? currentView : 'list';
-        // Logos saved in the repo (scripts/logos, data/logos.json) first; else the Sheet's link.
+        // Logos saved in the repo (scripts/logos, data/logos.json) first; else the directory's link.
         let localLogos = {};
         const logoUrl = r => (localLogos[r.title.toLowerCase()] || {}).file ||
             ((r.logo && r.logo.trim()) ? r.logo : (r.link ? 'https://logo.clearbit.com/' + r.link.replace(/^https?:\/\//, '').split('/')[0] : ''));
@@ -607,7 +608,7 @@
                 // Open roles per company from the Careers feed, for the "Hiring" badge. Optional:
                 // the directory renders the same without it.
                 const [response, jobs, logos] = await Promise.all([
-                    fetch(`${SHEET_CSV_URL}&t=${Date.now()}`),
+                    fetch(`${DIRECTORY_CSV_URL}?t=${Date.now()}`),
                     fetch('data/jobs.json?t=' + Date.now()).then(r => r.ok ? r.json() : {}).catch(() => ({})),
                     fetch('data/logos.json?t=' + Date.now()).then(r => r.ok ? r.json() : {}).catch(() => ({}))
                 ]);
@@ -1017,10 +1018,11 @@
                 const hqHub = formData.get('hqhub');
                 const neighborhood = (formData.get('neighborhood') || '').trim();
                 const data = {
+                    type: 'startup',
                     title: formData.get('title'),
                     category: formData.get('category'),
                     description: formData.get('description'),
-                    link: formData.get('link'),
+                    link: (l => /^https?:\/\//i.test(l) ? l : 'https://' + l)((formData.get('link') || '').trim()),
                     location: hqHub + ' in ' + (neighborhood || 'CLT'),
                     linkedin: formData.get('linkedin'),
                     timestamp: new Date().toLocaleString()
@@ -1031,7 +1033,7 @@
                         await fetch(APPS_SCRIPT_URL, {
                             method: 'POST',
                             mode: 'no-cors',
-                            headers: { 'Content-Type': 'application/json' },
+                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                             body: JSON.stringify(data)
                         });
                         content.innerHTML = `

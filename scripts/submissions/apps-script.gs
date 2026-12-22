@@ -1,7 +1,8 @@
 // ============================================================
 // CLTStartups — community submissions relay (Google Apps Script).
 //
-// Receives the Submit forms on Pulse, Careers and Funding (assets/submit.js)
+// Receives the Submit forms on Pulse, Careers and Funding (assets/submit.js) and
+// the directory's "Submit a Startup" form (index.html),
 // and files each entry as an issue in the PRIVATE inbox repository, then
 // emails you a link. Nothing reaches the site until you add the "approved"
 // label to the issue; scripts/submissions/collect.js then publishes it.
@@ -37,6 +38,8 @@ var TYPES = {
   story:   { label: 'story',   name: 'Story',         fields: ['url', 'title', 'company', 'date'], required: ['url', 'title', 'date'] },
   job:     { label: 'job',     name: 'Job',           fields: ['company', 'title', 'url', 'workplace', 'jobtype'], required: ['company', 'title', 'url'] },
   funding: { label: 'funding', name: 'Funding round', fields: ['company', 'round', 'amount', 'date', 'url', 'investors'], required: ['company', 'round', 'date', 'url'] },
+  // From index.html. Published by the private repo's Directory workflow, not by collect.js.
+  startup: { label: 'startup', name: 'Startup',       fields: ['title', 'link', 'category', 'description', 'location', 'linkedin'], required: ['title', 'link', 'category', 'description'] },
   // Private: a request for the hiring report (reports.html). Answered by email, never published.
   // reports.html sends the job title as `role` and plan "Quarterly"; `note` answers "which insights are you most excited about?".
   report:  { label: 'report',  name: 'Report request', fields: ['name', 'email', 'company', 'role', 'plan', 'note'], required: ['name', 'email', 'company', 'plan'], private: true }
@@ -58,6 +61,7 @@ function doPost(e) {
       if (!entry[spec.required[j]]) return reply_({ ok: false, error: spec.required[j] });
     }
     if (spec.fields.indexOf('url') !== -1 && !/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(entry.url)) return reply_({ ok: false, error: 'url' });
+    if (entry.link && !/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(entry.link)) return reply_({ ok: false, error: 'link' });
     if (entry.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(entry.email)) return reply_({ ok: false, error: 'email' });
     if (data.type === 'report' && PLANS.indexOf(entry.plan) === -1) return reply_({ ok: false, error: 'plan' });
     if (entry.date && !/^\d{4}-\d{2}-\d{2}$/.test(entry.date)) return reply_({ ok: false, error: 'date' });

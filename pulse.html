@@ -339,9 +339,9 @@
         // false ⇒ the Startups tab shows the under-construction notice instead of the feed.
         const STARTUPS_FEED_LIVE = true;
         const DEFAULT_TYPE = STARTUPS_FEED_LIVE ? 'startups' : 'ecosystem';
-        // Directory tab (gid=0) — same sheet index.html reads. Used only to learn
+        // The directory — same file index.html reads. Used only to learn
         // which companies are Ecosystem support orgs vs startups for the toggle.
-        const DIRECTORY_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTNHcumKyuDJq7RH4oKSp-ANUo97oODMgmy3UBFKRISv-F5bnGawPcc_bTRyRm_Nqm0Oa44WzQl3Qcg/pub?gid=0&single=true&output=csv';
+        const DIRECTORY_CSV_URL = 'data/directory.csv';
 
         // ── Color palette — matches index.html ──────────────────────────────────
         const CAT_PALETTE = ['#6366f1','#10b981','#f59e0b','#ec4899','#0ea5e9','#f97316','#8b5cf6','#14b8a6','#ef4444','#a855f7','#84cc16'];
@@ -376,7 +376,7 @@
                         if (!r.ok) throw new Error('feed ' + r.status);
                         return r.json();
                     }),
-                    fetch(DIRECTORY_CSV_URL + '&t=' + Date.now()).then(r => r.text()).catch(() => '')
+                    fetch(DIRECTORY_CSV_URL + '?t=' + Date.now()).then(r => r.text()).catch(() => '')
                 ]);
 
                 companyIsEco = buildCompanyTypeMap(dirResult);
