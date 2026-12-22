@@ -11,8 +11,11 @@ environment, so **confirm each website before approving**.
 ## Checked 2026-12-22: NC Tweener List
 
 From the [NC Tweener List](https://www.tweenerlist.com) (558 companies statewide, about 160 tagged as
-Charlotte-area). Startups only, not already in the directory. Location and status were checked by
+Charlotte-area). Startups only, not already live in the directory. Location and status were checked by
 web search; the companies' own websites were not opened, so **confirm each one before approving**.
+
+**In the sheet since 2026-12-22, all PENDING:** 14 new rows (135-148). Druid was already there as
+"Druid Agriculture" (row 66, pending since July), so its row was filled in instead.
 
 ### Ready to add once the website is confirmed
 
@@ -23,10 +26,10 @@ web search; the companies' own websites were not opened, so **confirm each one b
 | NetFoundry | netfoundry.io | [Pulse 2.0](https://pulse2.com/netfoundry-cisco/) and CB Insights: HQ Charlotte | Zero trust networking. Series A expanded to over $15M (late 2025) |
 | vQuip | vquip.com | [CB Insights](https://www.cbinsights.com/company/vquip): 800 Westmere Ave | Insurance for rental operators. Founded 2020 |
 | Pattern Data | patterndata.ai | [Simplify](https://simplify.jobs/c/Pattern-Data) and others: 229 S Brevard St | Mass-tort case review software. Founded 2020. Greenhouse board: `job-boards.greenhouse.io/patterndata` |
-| Modives | modives.com | [CB Insights](https://www.cbinsights.com/company/modives): Charlotte | Auto insurance verification (CheckMy Driver). Founded 2023 |
+| Modives | modives.com | [CB Insights](https://www.cbinsights.com/company/modives): Charlotte | Auto insurance verification (CheckMy Driver). Founded 2023, $3M seed (Jul 2023) |
 | Druid | druid.ag | [GrepBeat](https://grepbeat.com/2025/06/26/charlottes-druid-revolutionizes-precision-agriculture-with-its-serra-farmcam), Jun 2025 ("Charlotte's Druid") | Farm camera system. Founded 2020 |
 | Axtra3D | axtra3d.com | [3DPrint.com](https://3dprint.com/304628/axtra3d-opens-new-global-hq-in-charlottes-tech-corridor/): global HQ in Charlotte | 3D printers. $9.75M Series A (2024) |
-| SupportPay | supportpay.com | [LinkedIn](https://linkedin.com/company/Supportpay): HQ Charlotte (moved from Sacramento) | Co-parenting payments and expense tracking |
+| SupportPay | supportpay.com | [LinkedIn](https://linkedin.com/company/Supportpay): HQ Charlotte (moved from Sacramento) | Co-parenting payments and expense tracking. CB Insights still lists Sacramento |
 | Just Her Rideshare | justherrideshare.com | [GrepBeat](https://grepbeat.com/2025/08/28/charlottes-just-her-rideshare-provides-safe-rides-and-community-for-women), Aug 2025 | Rideshare for women. [Wefunder](https://wefunder.com/justherrideshare) raise, May 2026 |
 | Dexit | dexitplan.com | [GrepBeat](https://grepbeat.com/2025/10/02/charlottes-dexit-is-revolutionizing-digital-estate-planning-with-dexitplan/), Oct 2025 | Digital asset estate planning. NC IDEA grant |
 | Inbox Monster | inboxmonster.com | [CB Insights](https://www.cbinsights.com/company/inbox-monster) and G2: HQ Charlotte | Email deliverability tools. Founded 2020 |
