@@ -8,6 +8,32 @@ Checked against the 79 companies in `data/jobs.json`. Locations come from web se
 press releases and news. The source pages themselves could not be opened from the build
 environment, so **confirm each website before approving**.
 
+## Checked 2026-12-22: NC Tweener List
+
+From the [NC Tweener List](https://www.tweenerlist.com) (558 companies statewide, about 160 tagged as
+Charlotte-area). Startups only, not already in the directory. Location and status were checked by
+web search; the companies' own websites were not opened, so **confirm each one before approving**.
+
+### Ready to add once the website is confirmed
+
+| Company | Website | Charlotte evidence | Notes |
+|---|---|---|---|
+| Precedent | precedent.com | [CB Insights](https://www.cbinsights.com/company/precedent): Charlotte; W Morehead St address in company listings | AI claims platform linking law firms and insurers. Founded 2022, $9M seed (Jun 2023) |
+| Edray | edray.com | [PitchBook](https://pitchbook.com/profiles/company/233672-86): 1300 S Mint St; Charlotte jobs posted in 2026 | Port and container logistics platform. Founded 2017 |
+| NetFoundry | netfoundry.io | [Pulse 2.0](https://pulse2.com/netfoundry-cisco/) and CB Insights: HQ Charlotte | Zero trust networking. Series A expanded to over $15M (late 2025) |
+| vQuip | vquip.com | [CB Insights](https://www.cbinsights.com/company/vquip): 800 Westmere Ave | Insurance for rental operators. Founded 2020 |
+| Pattern Data | patterndata.ai | [Simplify](https://simplify.jobs/c/Pattern-Data) and others: 229 S Brevard St | Mass-tort case review software. Founded 2020. Greenhouse board: `job-boards.greenhouse.io/patterndata` |
+| Modives | modives.com | [CB Insights](https://www.cbinsights.com/company/modives): Charlotte | Auto insurance verification (CheckMy Driver). Founded 2023 |
+| Druid | druid.ag | [GrepBeat](https://grepbeat.com/2025/06/26/charlottes-druid-revolutionizes-precision-agriculture-with-its-serra-farmcam), Jun 2025 ("Charlotte's Druid") | Farm camera system. Founded 2020 |
+| Axtra3D | axtra3d.com | [3DPrint.com](https://3dprint.com/304628/axtra3d-opens-new-global-hq-in-charlottes-tech-corridor/): global HQ in Charlotte | 3D printers. $9.75M Series A (2024) |
+| SupportPay | supportpay.com | [LinkedIn](https://linkedin.com/company/Supportpay): HQ Charlotte (moved from Sacramento) | Co-parenting payments and expense tracking |
+| Just Her Rideshare | justherrideshare.com | [GrepBeat](https://grepbeat.com/2025/08/28/charlottes-just-her-rideshare-provides-safe-rides-and-community-for-women), Aug 2025 | Rideshare for women. [Wefunder](https://wefunder.com/justherrideshare) raise, May 2026 |
+| Dexit | dexitplan.com | [GrepBeat](https://grepbeat.com/2025/10/02/charlottes-dexit-is-revolutionizing-digital-estate-planning-with-dexitplan/), Oct 2025 | Digital asset estate planning. NC IDEA grant |
+| Inbox Monster | inboxmonster.com | [CB Insights](https://www.cbinsights.com/company/inbox-monster) and G2: HQ Charlotte | Email deliverability tools. Founded 2020 |
+| Li Industries | li-ind.com | [Business NC](https://businessnc.com/pinevilles-li-industries-has-raised-36-million/): Pineville | Battery recycling. $42M Series B (2024) |
+| Volta Insite | voltainsite.com | [CB Insights](https://www.cbinsights.com/company/volta-insite): Cornelius; press releases datelined Charlotte | Predictive maintenance for electrical assets. $7M seed (Feb 2024) |
+| OTTER Reading | otterreading.com | [PitchBook](https://pitchbook.com/profiles/company/873454-24): Concord | Phonics tools for schools. Founded 2023, NC IDEA |
+
 ## Checked 2026-12-04
 
 **Added to the sheet 2026-12-04:** SetSale, Sevii and Genesis 1 Technologies (existing rows, approved); Amissa, 24HRPR and Petfolk (new rows, approved; Petfolk shows only Charlotte-area roles, see ENH-030). Capwave's row stays PENDING.
