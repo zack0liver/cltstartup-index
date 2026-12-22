@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-21T19:57:08.381Z",
+ "generated": "2026-12-22T17:41:02.140Z",
  "algorithm": "jobs-2",
  "companies": [
   {
    "company": "AvidXchange",
    "ecosystem": false,
    "status": "board",
-   "open": 18,
+   "open": 16,
    "ats": "greenhouse",
    "board_url": "https://job-boards.greenhouse.io/avidxchangeinc",
    "since": "2026-11-30"
@@ -60,21 +60,21 @@
    "since": "2026-11-30"
   },
   {
+   "company": "Craftwork",
+   "ecosystem": false,
+   "status": "board",
+   "open": 4,
+   "ats": "yc",
+   "board_url": "https://www.ycombinator.com/companies/craftwork/jobs",
+   "since": "2026-11-30"
+  },
+  {
    "company": "Aiwyn",
    "ecosystem": false,
    "status": "board",
    "open": 3,
    "ats": "ashby",
    "board_url": "https://jobs.ashbyhq.com/aiwyn",
-   "since": "2026-11-30"
-  },
-  {
-   "company": "Craftwork",
-   "ecosystem": false,
-   "status": "board",
-   "open": 3,
-   "ats": "yc",
-   "board_url": "https://www.ycombinator.com/companies/craftwork/jobs",
    "since": "2026-11-30"
   },
   {
@@ -1222,6 +1222,33 @@
  ],
  "jobs": [
   {
+   "key": "greenhouse:5333234007",
+   "company": "AvidXchange",
+   "title": "Senior Director of Customer Success & Account Management",
+   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5333234007",
+   "location": "Remote · Virtual",
+   "charlotte": false,
+   "remote": true,
+   "team": "Customer",
+   "type": "",
+   "posted": "2026-12-22T13:55:49.000Z",
+   "first_seen": "2026-12-22T17:41:02.140Z"
+  },
+  {
+   "key": "yc:132476",
+   "company": "Craftwork",
+   "title": "Weekend Sales & Customer Support Representative (Bilingual English/Spanish)",
+   "url": "https://www.ycombinator.com/companies/craftwork/jobs/4oerguT-weekend-sales-customer-support-representative-bilingual-english-spanish",
+   "location": "MX / CO / Remote (MX; CO)",
+   "charlotte": false,
+   "remote": true,
+   "team": "Sales",
+   "type": "Contract",
+   "posted": "",
+   "detailed": "2026-12-22",
+   "first_seen": "2026-12-22T17:41:02.140Z"
+  },
+  {
    "key": "greenhouse:5320866007",
    "company": "AvidXchange",
    "title": "Senior Manager of Customer Success",
@@ -1349,19 +1376,6 @@
    "first_seen": "2026-12-18T16:29:42.354Z"
   },
   {
-   "key": "greenhouse:5323844007",
-   "company": "AvidXchange",
-   "title": "Customer Community Manager I",
-   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5323844007",
-   "location": "Remote · Virtual",
-   "charlotte": false,
-   "remote": true,
-   "team": "Customer",
-   "type": "",
-   "posted": "2026-12-16T20:23:06.000Z",
-   "first_seen": "2026-12-17T16:56:11.352Z"
-  },
-  {
    "key": "lever:ef00add3-e35b-471c-8ded-afe5ba92a8d0",
    "company": "LeanTaaS",
    "title": "Senior Billing Accountant",
@@ -1476,19 +1490,6 @@
    "first_seen": "2026-12-13T06:09:05.001Z"
   },
   {
-   "key": "greenhouse:5267184007",
-   "company": "AvidXchange",
-   "title": "Business Risk and Controls Analyst II",
-   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5267184007",
-   "location": "Charlotte, North Carolina, United States",
-   "charlotte": true,
-   "remote": false,
-   "team": "Customer",
-   "type": "",
-   "posted": "2026-12-08T17:00:45.000Z",
-   "first_seen": "2026-12-08T22:04:38.845Z"
-  },
-  {
    "key": "greenhouse:5317631007",
    "company": "AvidXchange",
    "title": "PA Account Manager I",
@@ -1588,19 +1589,6 @@
    "type": "",
    "posted": "2026-12-04T21:03:13.000Z",
    "first_seen": "2026-12-04T23:53:05.613Z"
-  },
-  {
-   "key": "greenhouse:5311544007",
-   "company": "AvidXchange",
-   "title": "Revenue Enablement Manager II, Supplier",
-   "url": "https://job-boards.greenhouse.io/avidxchangeinc/jobs/5311544007",
-   "location": "Charlotte, North Carolina, United States",
-   "charlotte": true,
-   "remote": false,
-   "team": "Sales",
-   "type": "",
-   "posted": "2026-12-04T13:55:02.000Z",
-   "first_seen": "2026-12-04T19:26:57.716Z"
   },
   {
    "key": "yc:127445",
@@ -2299,10 +2287,10 @@
   "site:https://subsalt.ai/careers/senior-data-ml-engineer": "Charlotte HQ, lists pay, $100k+, $150k+, raised in the last year",
   "ashby:e0906faa-c4a4-49a0-b103-76085c05df4e": "Charlotte HQ, lists pay, $100k+, $150k+, equity",
   "rippling:5ae962a0-602c-4159-b2da-3b61afcaeb3e": "Charlotte HQ, Charlotte role, raised in the last year",
-  "greenhouse:5308590007": "Charlotte HQ, Charlotte role",
+  "yc:132476": "Charlotte HQ, raised in the last year",
   "greenhouse:5320866007": "Charlotte HQ, Charlotte role",
-  "lever:ef00add3-e35b-471c-8ded-afe5ba92a8d0": "lists pay, $100k+, equity",
-  "rippling:918da39b-3066-42c9-9c33-9dc43c129e8f": "Charlotte HQ, Charlotte role"
+  "greenhouse:5324510007": "Charlotte HQ, Charlotte role",
+  "lever:ef00add3-e35b-471c-8ded-afe5ba92a8d0": "lists pay, $100k+, equity"
  },
  "hidden": [
   {
@@ -2758,6 +2746,29 @@
    "Lucid Bots": 1,
    "Subsalt": 1,
    "Craftwork": 3,
+   "PairPEO": 1,
+   "Botsplash": 5,
+   "CLT Startup House": 1,
+   "FastBreak.ai": 1,
+   "Laundry2U/Laundrolabs": 1,
+   "Skiptown": 1,
+   "Aiwyn": 3,
+   "Field Materials": 6
+  },
+  "2026-12-22": {
+   "AvidXchange": 16,
+   "Craftwork": 4,
+   "Left Main REI": 1,
+   "Petfolk": 1,
+   "Tada AI": 3,
+   "Wellzesta": 1,
+   "Siftwell Analytics": 2,
+   "Monetary": 14,
+   "LeanTaaS": 5,
+   "Tradier": 2,
+   "Pet Screening": 1,
+   "Lucid Bots": 1,
+   "Subsalt": 1,
    "PairPEO": 1,
    "Botsplash": 5,
    "CLT Startup House": 1,
