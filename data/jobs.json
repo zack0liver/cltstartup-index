@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T17:41:02.140Z",
+ "generated": "2026-12-23T17:34:56.897Z",
  "algorithm": "jobs-2",
  "companies": [
   {
@@ -2288,9 +2288,7 @@
   "ashby:e0906faa-c4a4-49a0-b103-76085c05df4e": "Charlotte HQ, lists pay, $100k+, $150k+, equity",
   "rippling:5ae962a0-602c-4159-b2da-3b61afcaeb3e": "Charlotte HQ, Charlotte role, raised in the last year",
   "yc:132476": "Charlotte HQ, raised in the last year",
-  "greenhouse:5320866007": "Charlotte HQ, Charlotte role",
-  "greenhouse:5324510007": "Charlotte HQ, Charlotte role",
-  "lever:ef00add3-e35b-471c-8ded-afe5ba92a8d0": "lists pay, $100k+, equity"
+  "greenhouse:5320866007": "Charlotte HQ, Charlotte role"
  },
  "hidden": [
   {
@@ -2756,6 +2754,29 @@
    "Field Materials": 6
   },
   "2026-12-22": {
+   "AvidXchange": 16,
+   "Craftwork": 4,
+   "Left Main REI": 1,
+   "Petfolk": 1,
+   "Tada AI": 3,
+   "Wellzesta": 1,
+   "Siftwell Analytics": 2,
+   "Monetary": 14,
+   "LeanTaaS": 5,
+   "Tradier": 2,
+   "Pet Screening": 1,
+   "Lucid Bots": 1,
+   "Subsalt": 1,
+   "PairPEO": 1,
+   "Botsplash": 5,
+   "CLT Startup House": 1,
+   "FastBreak.ai": 1,
+   "Laundry2U/Laundrolabs": 1,
+   "Skiptown": 1,
+   "Aiwyn": 3,
+   "Field Materials": 6
+  },
+  "2026-12-23": {
    "AvidXchange": 16,
    "Craftwork": 4,
    "Left Main REI": 1,

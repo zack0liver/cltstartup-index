@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T17:41:28.303Z",
+ "generated": "2026-12-23T17:35:20.775Z",
  "employers": [
   {
    "company": "Intuit / Credit Karma",
@@ -8,17 +8,17 @@
    "sources": [
     "radancy: 48 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-22T17:41:28.303Z",
+   "last_ok": "2026-12-23T17:35:20.775Z",
    "complete": true
   },
   {
    "company": "Scout Motors",
    "status": "ok",
-   "open": 22,
+   "open": 21,
    "sources": [
-    "greenhouse: 174 listed, 1 request(s)"
+    "greenhouse: 173 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-22T17:41:28.303Z",
+   "last_ok": "2026-12-23T17:35:20.775Z",
    "complete": true
   },
   {
@@ -29,7 +29,7 @@
     "greenhouse: 21 listed, 1 request(s)",
     "smartrecruiters: 9 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-22T17:41:28.303Z",
+   "last_ok": "2026-12-23T17:35:20.775Z",
    "complete": true
   },
   {
@@ -37,9 +37,9 @@
    "status": "ok",
    "open": 18,
    "sources": [
-    "phenomsearch: 143 listed, 2 request(s)"
+    "phenomsearch: 145 listed, 2 request(s)"
    ],
-   "last_ok": "2026-12-22T17:41:28.303Z",
+   "last_ok": "2026-12-23T17:35:20.775Z",
    "complete": true
   },
   {
@@ -47,9 +47,9 @@
    "status": "ok",
    "open": 25,
    "sources": [
-    "mcloud: 342 listed, 4 request(s)"
+    "mcloud: 343 listed, 4 request(s)"
    ],
-   "last_ok": "2026-12-22T17:41:28.303Z",
+   "last_ok": "2026-12-23T17:35:20.775Z",
    "complete": true
   },
   {
@@ -59,7 +59,7 @@
    "sources": [
     "phenomsearch: 89 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-22T17:41:28.303Z",
+   "last_ok": "2026-12-23T17:35:20.775Z",
    "complete": true
   },
   {
@@ -69,7 +69,7 @@
    "sources": [
     "preloadstate: 6 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-22T17:41:28.303Z",
+   "last_ok": "2026-12-23T17:35:20.775Z",
    "complete": true
   },
   {
@@ -77,9 +77,9 @@
    "status": "ok",
    "open": 4,
    "sources": [
-    "radancy: 27 listed, 1 request(s)"
+    "radancy: 26 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-22T17:41:28.303Z",
+   "last_ok": "2026-12-23T17:35:20.775Z",
    "complete": true
   },
   {
@@ -89,7 +89,7 @@
    "sources": [
     "phenomsearch: 13 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-22T17:41:28.303Z",
+   "last_ok": "2026-12-23T17:35:20.775Z",
    "complete": true
   },
   {
@@ -106,23 +106,77 @@
    "status": "ok",
    "open": 1,
    "sources": [
-    "successfactors: 6 listed, 1 request(s)"
+    "successfactors: 7 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-22T17:41:28.303Z",
+   "last_ok": "2026-12-23T17:35:20.775Z",
    "complete": true
   },
   {
    "company": "Microsoft",
-   "status": "ok",
+   "status": "error",
    "open": 5,
    "sources": [
-    "eightfold: 10 listed, 1 request(s)"
+    "eightfold: rate-limited (HTTP 429) after 1 request(s)"
    ],
-   "last_ok": "2026-12-22T17:41:28.303Z",
-   "complete": true
+   "last_ok": "2026-12-22T17:41:28.303Z"
   }
  ],
  "jobs": [
+  {
+   "key": "TIAA:786060416B88D013EB1FE7AB44DCBE64",
+   "company": "TIAA",
+   "title": "Senior Lead Info Security Engineer",
+   "url": "https://careers.tiaa.org/senior-lead-info-security-engineer/job/786060416B88D013EB1FE7AB44DCBE64",
+   "location": "Charlotte, NC",
+   "role": "Security",
+   "posted": "2026-12-23T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-23T17:35:20.775Z"
+  },
+  {
+   "key": "Truist:R0121829",
+   "company": "Truist",
+   "title": "Associate Security Engineer - Threat Modeling Analysis",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Associate-Security-Engineer---Threat-Modeling-Analysis_R0121829",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Security",
+   "posted": "2026-12-22T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-23T17:35:20.775Z"
+  },
+  {
+   "key": "Truist:R0123120",
+   "company": "Truist",
+   "title": "Senior Software Engineer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA---303-Peachtree-Center-Avenue/Senior-Software-Engineer_R0123120",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Software Engineering",
+   "posted": "2026-12-23T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-23T17:35:20.775Z"
+  },
+  {
+   "key": "Vanguard:23742989",
+   "company": "Vanguard",
+   "title": "College to Corporate IT Internship - Risk & Security - Analyst (NC)",
+   "url": "https://www.vanguardjobs.com/job/23742989/college-to-corporate-it-internship-risk-security-analyst-nc-charlotte-nc/",
+   "location": "Charlotte, NC",
+   "role": "Security",
+   "posted": "2026-09-11T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:23726830",
+   "company": "Vanguard",
+   "title": "Technology Leadership Program - Application Development (NC)",
+   "url": "https://www.vanguardjobs.com/job/23726830/technology-leadership-program-application-development-nc-charlotte-nc/",
+   "location": "Charlotte, NC",
+   "role": "Software Engineering",
+   "posted": "2026-09-10T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
   {
    "key": "Brighthouse Financial:1457946600",
    "company": "Brighthouse Financial",
@@ -188,17 +242,6 @@
    "posted": "2026-12-21T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-12-22T17:41:28.303Z"
-  },
-  {
-   "key": "TIAA:FBCE3B963B8F05D3EE037346B895333C",
-   "company": "TIAA",
-   "title": "Sr Security Application Engineer",
-   "url": "https://careers.tiaa.org/sr-security-application-engineer/job/FBCE3B963B8F05D3EE037346B895333C",
-   "location": "Charlotte, NC",
-   "role": "Security",
-   "posted": "2026-12-21T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-21T19:57:32.961Z"
   },
   {
    "key": "Truist:R0122882",
@@ -284,7 +327,7 @@
    "url": "https://www.vanguardjobs.com/job/24333137/ai-engineer-charlotte-nc/",
    "location": "Charlotte, NC",
    "role": "Data & AI",
-   "posted": "2026-12-18T00:00:00.000Z",
+   "posted": "2026-12-22T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-12-19T15:36:59.561Z"
   },
@@ -641,17 +684,6 @@
    "first_seen": "2026-12-15T08:00:24.013Z"
   },
   {
-   "key": "Truist:R0121637",
-   "company": "Truist",
-   "title": "Deposit Product Owner - Deposit Pricing and Rewards Engine",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Deposit-Product-Owner---Deposit-Pricing-and-Rewards-Engine_R0121637",
-   "location": "Charlotte, North Carolina, USA",
-   "role": "Product",
-   "posted": "2026-12-14T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-15T08:00:24.013Z"
-  },
-  {
    "key": "Truist:R0122843",
    "company": "Truist",
    "title": "Senior Associate Software Engineer- AML & Financial Crimes",
@@ -735,17 +767,6 @@
    "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/Software-Engineer--On-site-_R0122462",
    "location": "Charlotte, North Carolina, USA",
    "role": "Software Engineering",
-   "posted": "2026-12-10T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-11T03:51:59.961Z"
-  },
-  {
-   "key": "Vanguard:24306299",
-   "company": "Vanguard",
-   "title": "Data Product Manager, Participant Financial Success",
-   "url": "https://www.vanguardjobs.com/job/24306299/data-product-manager-participant-financial-success-charlotte-nc/",
-   "location": "Charlotte, NC",
-   "role": "Product",
    "posted": "2026-12-10T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-12-11T03:51:59.961Z"
@@ -938,17 +959,6 @@
    "first_seen": "2026-12-08T02:38:00.778Z"
   },
   {
-   "key": "Truist:R0120575",
-   "company": "Truist",
-   "title": "Senior Infrastructure Engineer",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Senior-Infrastructure-Engineer_R0120575",
-   "location": "Charlotte, North Carolina, USA",
-   "role": "Software Engineering",
-   "posted": "2026-12-03T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-08T02:38:00.778Z"
-  },
-  {
    "key": "Truist:R0122225",
    "company": "Truist",
    "title": "Technology Governance Consultant- Information Security Management Assessment Officer",
@@ -1121,17 +1131,6 @@
    "location": "Charlotte, NC",
    "role": "Security",
    "posted": "2026-10-02T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-11-30T13:56:07.457Z"
-  },
-  {
-   "key": "Vanguard:24083254",
-   "company": "Vanguard",
-   "title": "Data Scientist, Senior Specialist",
-   "url": "https://www.vanguardjobs.com/job/24083254/data-scientist-senior-specialist-dallas-tx/",
-   "location": "Charlotte, NC",
-   "role": "Data & AI",
-   "posted": "2026-10-28T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-11-30T13:56:07.457Z"
   },
@@ -1442,20 +1441,21 @@
    "posted": "2026-09-16T15:34:34-04:00",
    "remote": false,
    "first_seen": "2026-11-30T05:57:07.595Z"
-  },
-  {
-   "key": "Scout Motors:5212214007",
-   "company": "Scout Motors",
-   "title": "Systems Specialist, AI Data",
-   "url": "https://job-boards.greenhouse.io/scoutmotors/jobs/5212214007",
-   "location": "Charlotte, North Carolina, United States",
-   "role": "Data & AI",
-   "posted": "2026-08-17T12:43:38-04:00",
-   "remote": false,
-   "first_seen": "2026-11-30T05:57:07.595Z"
   }
  ],
  "hidden": [
+  {
+   "key": "Truist:R0120575",
+   "company": "Truist",
+   "title": "Senior Infrastructure Engineer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Senior-Infrastructure-Engineer_R0120575",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Software Engineering",
+   "posted": "2026-12-03T00:00:00.000Z",
+   "remote": false,
+   "hidden": "cap",
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
   {
    "key": "Truist:R0121392",
    "company": "Truist",
@@ -1721,18 +1721,6 @@
    "first_seen": "2026-12-08T03:20:54.439Z"
   },
   {
-   "key": "Truist:R0119161",
-   "company": "Truist",
-   "title": "Ansible Automation Platform Engineer",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Raleigh-NC/Ansible-Automation-Platform-Engineer_R0119161",
-   "location": "Charlotte, North Carolina, USA",
-   "role": "Software Engineering",
-   "posted": "2026-12-01T00:00:00.000Z",
-   "remote": false,
-   "hidden": "cap",
-   "first_seen": "2026-12-08T02:38:00.778Z"
-  },
-  {
    "key": "Truist:R0122029",
    "company": "Truist",
    "title": "Data Engineer",
@@ -1839,30 +1827,6 @@
    "remote": false,
    "hidden": "aged",
    "first_seen": "2026-12-08T02:16:34.392Z"
-  },
-  {
-   "key": "Vanguard:23742989",
-   "company": "Vanguard",
-   "title": "College to Corporate IT Internship - Risk & Security - Analyst (NC)",
-   "url": "https://www.vanguardjobs.com/job/23742989/college-to-corporate-it-internship-risk-security-analyst-nc-charlotte-nc/",
-   "location": "Charlotte, NC",
-   "role": "Security",
-   "posted": "2026-09-11T00:00:00.000Z",
-   "remote": false,
-   "hidden": "cap",
-   "first_seen": "2026-11-30T13:56:07.457Z"
-  },
-  {
-   "key": "Vanguard:23726830",
-   "company": "Vanguard",
-   "title": "Technology Leadership Program - Application Development (NC)",
-   "url": "https://www.vanguardjobs.com/job/23726830/technology-leadership-program-application-development-nc-charlotte-nc/",
-   "location": "Charlotte, NC",
-   "role": "Software Engineering",
-   "posted": "2026-09-10T00:00:00.000Z",
-   "remote": false,
-   "hidden": "cap",
-   "first_seen": "2026-11-30T13:56:07.457Z"
   },
   {
    "key": "LendingTree:743999661906098",
