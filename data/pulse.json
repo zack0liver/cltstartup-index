@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T17:35:08.442Z",
+ "generated": "2026-12-23T17:23:59.134Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "scene": "Charlotte startup scene",
@@ -176,18 +176,19 @@
     "AvidXchange"
    ],
    "title": "AvidXchange Announces New Integration with Cox Automotive’s Dealertrack, Benefiting Dealer Customers",
-   "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQNDJtaEQtS0twZ3hFUFZwZDgtSndab015cF9BV3NiMW9xU0pRdmNKcnE0Y01ib1B2Q0lvc3R1TnQzbGdGcGhzZW12UHdPSW14dHIxTWtrZWttNURubmhnc3FfUC1MVHVmZFdSRUVyeUJhQXF6S19ZRV9Fc0FIRHNQRXRVRkFwdnhoNmFpQXpaUTNYX3R5c1ozSlZwSkNqRENPRVdDQTd1cjJ5bDVPZ0p1MGdJS1pvTmliQnZFU09FbVhSMHBhZUF1VGFDWjVGaGdLdlkxSFZSdjlqRTVCaDdFandDWGdrRTVsUG9PdG14S2xENGRTaWlmWklYaXJnWlNm",
-   "source": "GlobeNewswire",
-   "source_url": "https://www.globenewswire.com",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPOE9lZER4ektaNU5iNGVSanQ2RFdJX1ctRmFyVkd3UXNBSjlnbUkzbjNWZ3BpZ3BvR2I4SHpETTgxcWFsak9XVjBzTUVzcHpxZmExaTRhbmRGSHRvOWxhZF9hVDg3SHNGMG1OMHlLMGNCUTJJRjF1NDd1YjZDRHVvd2xmdW5PYjhudXZzcTNzMWRHRGo5N05RdzVpdU15TmN5azJHMFI4blRPdXI3NkE",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com",
    "published": "2026-12-17T15:30:00.000Z",
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
+    "domain-search",
+    "local-search",
     "brand-spelling",
     "headline-subject"
    ],
-   "first_seen": "2026-12-21T19:50:22.158Z"
+   "first_seen": "2026-12-23T17:23:59.134Z"
   },
   {
    "company": "Tradier",
@@ -774,6 +775,26 @@
    "first_seen": "2026-12-06T18:45:06.584Z"
   },
   {
+   "company": "NC IDEA",
+   "companies": [
+    "NC IDEA"
+   ],
+   "title": "NC IDEA grant cycle opens Jan. 25 for North Carolina startups",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOMndpR2QwMzRMRU5oSWRybGg4MmZaV1R4ZWo2SXJkWjlLWXlXQW5pc01VUUI2YUIzVlhUOXduNmdkT3dZSFRHWkdKWjdHQjFXcEozQnlnNWs0OFVCbG5Ed0JWUVBRY2VsVnh6a21NS0pBZFJqb0FDdVlnNE5iN2ZmUE9GTk9PRVc0TC1MMWgtOUFQandCQzQwSnZ5S2dtUkpyRjFta0NtaUhhUS1IejBRa2xiZEx0NmpnZzZyeWdYTXRvRklqMG5Ia0xZQXEzYS1rV2pDWVJSWUtvNllqejZWck45Q0c1aTVq",
+   "source": "the-dispatch.com",
+   "source_url": "https://www.the-dispatch.com",
+   "published": "2026-12-04T23:51:07.000Z",
+   "score": 59,
+   "why": [
+    "name:100%",
+    "context-search",
+    "keyword:grant",
+    "headline-subject",
+    "not-charlotte"
+   ],
+   "first_seen": "2026-12-04T19:10:50.216Z"
+  },
+  {
    "company": "GrepBeat",
    "companies": [
     "GrepBeat"
@@ -790,26 +811,6 @@
     "own-site",
     "local-publisher",
     "brand-spelling"
-   ],
-   "first_seen": "2026-12-04T19:10:50.216Z"
-  },
-  {
-   "company": "NC IDEA",
-   "companies": [
-    "NC IDEA"
-   ],
-   "title": "NC IDEA grant cycle opens Jan. 25 for North Carolina startups",
-   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOMndpR2QwMzRMRU5oSWRybGg4MmZaV1R4ZWo2SXJkWjlLWXlXQW5pc01VUUI2YUIzVlhUOXduNmdkT3dZSFRHWkdKWjdHQjFXcEozQnlnNWs0OFVCbG5Ed0JWUVBRY2VsVnh6a21NS0pBZFJqb0FDdVlnNE5iN2ZmUE9GTk9PRVc0TC1MMWgtOUFQandCQzQwSnZ5S2dtUkpyRjFta0NtaUhhUS1IejBRa2xiZEx0NmpnZzZyeWdYTXRvRklqMG5Ia0xZQXEzYS1rV2pDWVJSWUtvNllqejZWck45Q0c1aTVq",
-   "source": "the-dispatch.com",
-   "source_url": "https://www.the-dispatch.com",
-   "published": "2026-12-04T09:45:00.000Z",
-   "score": 59,
-   "why": [
-    "name:100%",
-    "context-search",
-    "keyword:grant",
-    "headline-subject",
-    "not-charlotte"
    ],
    "first_seen": "2026-12-04T19:10:50.216Z"
   },
@@ -941,6 +942,8 @@
    "why": [
     "name:100%",
     "domain-search",
+    "context-search",
+    "local-search",
     "keyword:franchise",
     "headline-subject"
    ],
@@ -1110,11 +1113,9 @@
    "source": "Pulse 2.0",
    "source_url": "https://pulse2.com",
    "published": "2026-11-25T17:28:01.000Z",
-   "score": 100,
+   "score": 68,
    "why": [
     "name:100%",
-    "context-search",
-    "local-search",
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -1285,7 +1286,7 @@
    "published": "2026-11-20T08:00:00.000Z",
    "score": 86,
    "why": [
-    "name:2%",
+    "name:3%",
     "context-search",
     "keyword:parking"
    ],
@@ -1353,19 +1354,20 @@
     "ekos"
    ],
    "title": "Ekos Launches Co-Packer Portal, Giving Contract Brewers and Beverage Producers a Live Client View of Every Run",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPR2MyUlkwY2oySHNJTkUySEVOdnd6Nmt0ckpQUDB0SExIdXlVbHBaNVozNi1DVzF5dmhEZ1FnTFotcFg4NU1iclNBNzRMSjRvczJCaTFmUW03d3Q0UkF5TlcyVXRfY0ZNdFRoM1pKRmo4R0NHNllYTDBqNlJRQVZFNmt3ZnFkUDFHaEhKcHZoMlgwTl9MVTlsUEVyYzFSbS16ZzZHSlNKNVQtNEl3QUNLZFppMU14aW9GVzF2ZHdhdko1R3JzU082OVkxUVk5YTBZbmwtVjN4S0NkWnlpZkE",
-   "source": "BevNET.com",
-   "source_url": "https://www.bevnet.com",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNcWdjVzZjX1RJeW16Wk9tWDc5ckJkR0ttMVJMSVEyVEs2UHl1SUVSMmZDbzRrM2RtQWJYZUVLa1J3VUladjdaTUNqV21RS2VJQk9acDdtUUVtUmU1SWdwZ1BwWmE4RlE4ZUFUb0YzS3ZHTVRveEx4RXJSdDdiZVlhaUdGRjl5NFdoaEp0MV9LeHVtZXQ0WGdkNllGMWZZYVBwSXhpTzVQekVKY0wwZXg0cDZVTktMcGF2akdwTjhNdkVscERvOTNvQzdRenFKRFJ0WjNHXzBtTklqWHVXOG9STkhB",
+   "source": "Brewbound",
+   "source_url": "https://www.brewbound.com",
    "published": "2026-11-19T08:00:00.000Z",
    "score": 100,
    "why": [
     "name:10%",
     "domain-search",
+    "context-search",
     "local-search",
     "keyword:co-packer+brewery+beverage",
     "headline-subject"
    ],
-   "first_seen": "2026-12-21T19:50:22.158Z"
+   "first_seen": "2026-12-23T17:23:59.134Z"
   },
   {
    "company": "AvidXchange",
@@ -1732,7 +1734,7 @@
    "published": "2026-11-12T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:2%",
+    "name:3%",
     "domain-search",
     "context-search",
     "local-search",
@@ -1827,7 +1829,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
     "keyword:iqueue",
     "brand-spelling",
     "headline-subject"
@@ -2445,7 +2446,7 @@
    "published": "2026-10-14T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:8%",
+    "name:7%",
     "domain-search",
     "context-search",
     "local-search",
@@ -2503,7 +2504,7 @@
    "published": "2026-10-13T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:8%",
+    "name:7%",
     "context-search",
     "keyword:public finance+treasury",
     "brand-spelling",
@@ -2560,7 +2561,7 @@
    "published": "2026-10-12T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:8%",
+    "name:7%",
     "domain-search",
     "context-search",
     "local-search",
@@ -2656,7 +2657,7 @@
    "published": "2026-10-08T07:00:00.000Z",
    "score": 87,
    "why": [
-    "name:2%",
+    "name:3%",
     "context-search",
     "charlotte-in-title",
     "headline-subject"
@@ -2677,6 +2678,7 @@
    "why": [
     "name:100%",
     "context-search",
+    "local-search",
     "keyword:dog+franchise+care",
     "headline-subject"
    ],
@@ -2976,7 +2978,7 @@
    "published": "2026-09-28T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:2%",
+    "name:3%",
     "domain-search",
     "context-search",
     "keyword:parking+curb",
@@ -3396,6 +3398,28 @@
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
   {
+   "company": "24HRPR",
+   "companies": [
+    "24HRPR"
+   ],
+   "title": "Charlotte’s 24HRPR Helps Startups Generate Press and Boost AEO Visibility",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPaFVwZ1VUd2MxalRwUWhBdnFIUlVfWlozOFlGb2NlZkd0SnhxVlVXQVJ5V3NDb25meHBPU2NVUHFCc1N2Y2JFUWF6ZmlwTEFIU21EMC1ISThYRDZpcm5Pc19PWFRCOVpWaWo3cHNUdmNFRUt2U242NUZPYjZBZk9ERkFId19RWk1tbmE0TWI5QkhSMjZPZDNzZjA5bGt6ZjQwMm4xUjNldkY",
+   "source": "GrepBeat",
+   "source_url": "https://grepbeat.com",
+   "published": "2026-09-15T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:48%",
+    "domain-search",
+    "context-search",
+    "about:press+visibility",
+    "charlotte-in-title",
+    "local-publisher",
+    "brand-spelling"
+   ],
+   "first_seen": "2026-12-23T17:23:59.134Z"
+  },
+  {
    "company": "Subsalt",
    "companies": [
     "Subsalt"
@@ -3663,6 +3687,7 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "keyword:bankos",
     "headline-subject"
    ],
@@ -3921,7 +3946,7 @@
    "published": "2026-08-31T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:2%",
+    "name:3%",
     "context-search",
     "keyword:parking",
     "maybe-other-name",
@@ -3957,9 +3982,11 @@
    "source": "Bisnow",
    "source_url": "https://www.bisnow.com",
    "published": "2026-08-31T07:00:00.000Z",
-   "score": 96,
+   "score": 100,
    "why": [
     "name:100%",
+    "context-search",
+    "local-search",
     "charlotte-in-title",
     "headline-subject"
    ],
@@ -4375,7 +4402,7 @@
    ],
    "title": "Petfolk opens 5th Greater Houston location in Missouri City",
    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZWtDNzRDN3YzcGRaWDJXMHZSakFjWmNFM3ZiMUp1b2RmR0FfcGJ0eG1qTVg2NnUyUG9IQlREQVNlN05OWEpSbjJoV2c2TVYzOVR1SjFxQzhiZ0hUbDF1X2xiblNZb0s0OTloYmhVcHRwUVBFSjNDZ2hUVmp3aE5haG1FRnl4NVdHY0RDbTRnclVVV2RGWGVRMkpkSDJOT1B2VGZyQV9pbWhWc3NHWnpaN0ZraUtkdjBKeUNKcGVyMA",
-   "source": "Community Impact Newspaper",
+   "source": "Community Impact",
    "source_url": "https://communityimpact.com",
    "published": "2026-08-03T07:00:00.000Z",
    "score": 100,
@@ -4533,10 +4560,9 @@
    "source": "Pulse 2.0",
    "source_url": "https://pulse2.com",
    "published": "2026-07-28T07:00:00.000Z",
-   "score": 100,
+   "score": 80,
    "why": [
     "name:100%",
-    "context-search",
     "about:penetration testing",
     "headline-subject"
    ],
@@ -4554,7 +4580,7 @@
    "published": "2026-07-27T07:00:00.000Z",
    "score": 89,
    "why": [
-    "name:2%",
+    "name:3%",
     "context-search",
     "charlotte-in-title",
     "local-publisher"
@@ -4721,9 +4747,11 @@
    "source": "GrepBeat",
    "source_url": "https://grepbeat.com",
    "published": "2026-07-21T07:00:00.000Z",
-   "score": 80,
+   "score": 100,
    "why": [
     "name:13%",
+    "domain-search",
+    "context-search",
     "about:menopause care",
     "charlotte-in-title",
     "local-publisher"
@@ -4779,7 +4807,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
     "keyword:ecosystem+research"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z",
@@ -5178,7 +5205,7 @@
    "published": "2026-07-02T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:8%",
+    "name:7%",
     "context-search",
     "keyword:public finance+treasury",
     "brand-spelling",
@@ -5216,7 +5243,7 @@
    "published": "2026-06-25T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:8%",
+    "name:7%",
     "context-search",
     "local-search",
     "keyword:public finance+treasury",
@@ -5424,11 +5451,9 @@
    "source": "Sportcal",
    "source_url": "https://www.sportcal.com",
    "published": "2026-06-05T07:00:00.000Z",
-   "score": 100,
+   "score": 60,
    "why": [
-    "name:100%",
-    "domain-search",
-    "context-search"
+    "name:100%"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
   },
@@ -5624,7 +5649,7 @@
    "published": "2026-05-21T07:00:00.000Z",
    "score": 82,
    "why": [
-    "name:2%",
+    "name:3%",
     "local-search",
     "charlotte-in-title",
     "headline-subject"
@@ -6001,12 +6026,9 @@
    "source": "WCNC",
    "source_url": "https://www.wcnc.com",
    "published": "2026-04-27T07:00:00.000Z",
-   "score": 100,
+   "score": 85,
    "why": [
     "name:63%",
-    "custom-search",
-    "context-search",
-    "local-search",
     "about:repair+drivers",
     "local-publisher",
     "headline-subject"
@@ -6565,10 +6587,9 @@
    "source": "Australasian Lawyer",
    "source_url": "https://www.thelawyermag.com",
    "published": "2026-03-20T07:00:00.000Z",
-   "score": 88,
+   "score": 63,
    "why": [
     "name:7%",
-    "context-search",
     "keyword:accel-kkr"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -7297,12 +7318,9 @@
    "source": "Business Wire",
    "source_url": "https://www.businesswire.com",
    "published": "2026-01-05T08:00:00.000Z",
-   "score": 100,
+   "score": 88,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
     "about:partner+ecosystem",
     "headline-subject"
    ],
@@ -7363,44 +7381,6 @@
     "name:100%",
     "brand-spelling",
     "headline-subject"
-   ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
-  },
-  {
-   "company": "The Pearl",
-   "companies": [
-    "The Pearl"
-   ],
-   "title": "First residential tower proposed for The Pearl district",
-   "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPR0JTTHBQWDhhaHdVODIybnlIVHlDQWctcUM0NnF5MHJ5OXgtaER3T3E3T3gwSVR5YUV5ZkFZMWs1alYxWnM5RUllSXJRU0tQblh3emllamt1Q1FnRUdSYnpxWEtqamVOcXpvV2pSaEhpRzNsZGw0OEFjT1c4ZFdtRmtva2VpX0ZIOTh3YkNLYV9FNlkzeC1LbzhqRk5qYzlvWERzbDNHanFNMjZTMG14alViLUZqZU9iNnpWaEt2YUllb0tIUTU2NWNGT0xjeG9FR2lTN1BfRk5jdDMxSWJqbjZsc0ZGazlSc29EcEtuR2YzTzBJLUVFaFp4dlBkNk9yRXQ2b1FB",
-   "source": "WCNC",
-   "source_url": "https://www.wcnc.com",
-   "published": "2025-12-23T08:00:00.000Z",
-   "score": 96,
-   "why": [
-    "name:10%",
-    "context-search",
-    "local-search",
-    "about:district",
-    "local-publisher"
-   ],
-   "first_seen": "2026-11-30T03:13:14.373Z"
-  },
-  {
-   "company": "The Pearl",
-   "companies": [
-    "The Pearl"
-   ],
-   "title": "Four years after promises, a plan for apartments at The Pearl",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNa1BKUEVLTm4zc0l1TXF2cWZZeUlvckIzTko2a1gtc3lPUVVWajYxWjZJZDNVRHJuY0pNdzUtSHo4dmI4MXdlSG15bHVyNjloUlY5SjZzUjR5M2pfSDBIOVA3ZkpnNTRNM1FOcjlRMUczcHFQZGI1TkhCWW9KZU9sd1BjcWJtOW1OSHZpTEZscnBac0Ixa3RoM3ZwZ0ZveVJ5R3NqcmhFQjhGTkZESFd2Tnpn",
-   "source": "North Carolina Health News",
-   "source_url": "https://www.northcarolinahealthnews.org",
-   "published": "2025-12-23T08:00:00.000Z",
-   "score": 74,
-   "why": [
-    "name:10%",
-    "context-search",
-    "local-search"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
   }
