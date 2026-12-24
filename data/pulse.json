@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T17:23:59.134Z",
+ "generated": "2026-12-24T17:18:20.574Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "scene": "Charlotte startup scene",
@@ -217,9 +217,9 @@
    "source": "Legal 500",
    "source_url": "https://www.legal500.com",
    "published": "2026-12-17T01:25:35.000Z",
-   "score": 88,
+   "score": 87,
    "why": [
-    "name:58%",
+    "name:54%",
     "keyword:invests+equity"
    ],
    "first_seen": "2026-12-17T16:39:08.556Z"
@@ -827,9 +827,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
     "keyword:payments",
     "brand-spelling",
     "maybe-other-name"
@@ -1286,7 +1283,7 @@
    "published": "2026-11-20T08:00:00.000Z",
    "score": 86,
    "why": [
-    "name:3%",
+    "name:2%",
     "context-search",
     "keyword:parking"
    ],
@@ -1695,9 +1692,9 @@
    "source": "shorttermrentalz.com",
    "source_url": "https://shorttermrentalz.com",
    "published": "2026-11-13T08:00:00.000Z",
-   "score": 68,
+   "score": 65,
    "why": [
-    "name:43%",
+    "name:34%",
     "brand-spelling",
     "headline-subject"
    ],
@@ -1734,7 +1731,7 @@
    "published": "2026-11-12T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:3%",
+    "name:2%",
     "domain-search",
     "context-search",
     "local-search",
@@ -2237,9 +2234,9 @@
    "source": "South Florida Reporter",
    "source_url": "https://southfloridareporter.com",
    "published": "2026-10-24T07:00:00.000Z",
-   "score": 67,
+   "score": 65,
    "why": [
-    "name:63%",
+    "name:57%",
     "about:rental",
     "headline-subject"
    ],
@@ -2275,7 +2272,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:58%",
+    "name:54%",
     "context-search",
     "local-search",
     "keyword:investment from"
@@ -2316,7 +2313,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:58%",
+    "name:54%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -2335,7 +2332,7 @@
    "published": "2026-10-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:58%",
+    "name:54%",
     "context-search",
     "local-search",
     "keyword:series b"
@@ -2446,7 +2443,7 @@
    "published": "2026-10-14T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:7%",
+    "name:9%",
     "domain-search",
     "context-search",
     "local-search",
@@ -2467,7 +2464,7 @@
    "published": "2026-10-14T07:00:00.000Z",
    "score": 56,
    "why": [
-    "name:8%",
+    "name:9%",
     "brand-spelling",
     "headline-subject"
    ],
@@ -2504,7 +2501,7 @@
    "published": "2026-10-13T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:7%",
+    "name:9%",
     "context-search",
     "keyword:public finance+treasury",
     "brand-spelling",
@@ -2561,7 +2558,7 @@
    "published": "2026-10-12T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:7%",
+    "name:9%",
     "domain-search",
     "context-search",
     "local-search",
@@ -2657,7 +2654,7 @@
    "published": "2026-10-08T07:00:00.000Z",
    "score": 87,
    "why": [
-    "name:3%",
+    "name:2%",
     "context-search",
     "charlotte-in-title",
     "headline-subject"
@@ -2696,7 +2693,7 @@
    "published": "2026-10-06T07:00:00.000Z",
    "score": 88,
    "why": [
-    "name:7%",
+    "name:8%",
     "context-search",
     "keyword:fleet"
    ],
@@ -2770,7 +2767,7 @@
    "published": "2026-10-06T07:00:00.000Z",
    "score": 71,
    "why": [
-    "name:7%",
+    "name:8%",
     "keyword:maintenance",
     "headline-subject"
    ],
@@ -2978,7 +2975,7 @@
    "published": "2026-09-28T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:3%",
+    "name:2%",
     "domain-search",
     "context-search",
     "keyword:parking+curb",
@@ -2992,19 +2989,16 @@
     "Siftwell Analytics"
    ],
    "title": "Sober Sidekick and Siftwell Analytics Collaborate to Help Health Plans Target Avoidable Substance Use Disorder Spending",
-   "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPQVVjbllyWDEzUWhVbU9rdVNoVWVlVXo0anBGVXBTR2tvRTROeHlTOTI3Mld1VVMzeDhOLWtmVHl1em9uNTJ2SkQwLTNSNllTeVU4eWlXTndyMUpmRmtzQ2NxYW1SZXVZcEFCUTB0SS1qWmhGSXFOTEl2V1dsckg1WVluQ2NNQjBGdGFucEhtTU9oUUlrM0xjOUFDNGJyR05rSjBPbG5XbW5JUENHdm9NRVdibURQdWxuQUZMQXdyemtDXzVXNk1ucUg4Q0hsRU5tMGRwNVZqM1RHdUd0SkRPbkFRRmhBaVVXbjdGTFZSM2pIMktsbGVpemJLdjd6ekI2ZHc",
-   "source": "Milwaukee Journal Sentinel",
-   "source_url": "https://www.jsonline.com",
+   "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOS1RIcWw1Z1dIU3ozZ0J3SEpqeDE3VmNDbXQzRmpNNU5YaXpMUVR1WWE3blVmc3U0QXphbExmR1ZKaWgzakZtS0pIXzhORzRZSnBqMUZuNldfLUdEUVhwZFNMY1lZT1VSN21MemhQY1kzVHN2ZDNWQ2NzbFR2OHV0R0Vsb3NkR3B5V0JCRUN6cC1ZbFF3UmVneC1UYV9BQkwzY1gwcHQ5eXNBRkpqTFp4enB6UllZMjhrMGU5RkdIaDFTbWYzVnhod0FYRG16Qlp0RzBxQ1p3RGdQZXVZTnpxdHVKVy1qTjF0R29DaVJKWmZPZFVRUHo5SkFaN3c4ckV0VXc",
+   "source": "The Columbus Dispatch",
+   "source_url": "https://www.dispatch.com",
    "published": "2026-09-28T07:00:00.000Z",
-   "score": 100,
+   "score": 95,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
     "keyword:health plans"
    ],
-   "first_seen": "2026-12-22T17:35:08.442Z"
+   "first_seen": "2026-12-24T17:18:20.574Z"
   },
   {
    "company": "GrepBeat",
@@ -3185,9 +3179,9 @@
    "source": "The National Law Review",
    "source_url": "https://natlawreview.com",
    "published": "2026-09-22T14:31:12.000Z",
-   "score": 100,
+   "score": 98,
    "why": [
-    "name:63%",
+    "name:57%",
     "keyword:short-term rental+rental investors+short term",
     "headline-subject"
    ],
@@ -3334,7 +3328,7 @@
    "published": "2026-09-15T07:00:00.000Z",
    "score": 93,
    "why": [
-    "name:7%",
+    "name:8%",
     "context-search",
     "local-search",
     "keyword:fleet",
@@ -3412,6 +3406,7 @@
     "name:48%",
     "domain-search",
     "context-search",
+    "local-search",
     "about:press+visibility",
     "charlotte-in-title",
     "local-publisher",
@@ -3665,9 +3660,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
     "keyword:scheduling+leagues",
     "headline-subject"
    ],
@@ -3946,7 +3938,7 @@
    "published": "2026-08-31T07:00:00.000Z",
    "score": 59,
    "why": [
-    "name:3%",
+    "name:2%",
     "context-search",
     "keyword:parking",
     "maybe-other-name",
@@ -4580,7 +4572,7 @@
    "published": "2026-07-27T07:00:00.000Z",
    "score": 89,
    "why": [
-    "name:3%",
+    "name:2%",
     "context-search",
     "charlotte-in-title",
     "local-publisher"
@@ -4631,7 +4623,7 @@
    ],
    "title": "Petfolk continues Greater Houston area expansion with Fulshear location",
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOaml5X3JCMFk5emJ0TEJWenM0dUU3c2czYmg3WXdTc1lSRE5McXNiUXgzWjlYZHd0WXBNXzFuSEVGZ2dfQzVsWDYxaG5rckNwdnRZWHhnN0lwVGdUZjl0cDNXQjU1WDhyaTRlZnRkaUxDb1FWR2pnQngwbk1ULVpRczE4LVFzWi0yMWIwd2JXV1Bqd3pfVEtzV1drQkZTRGNHYi13azA4akNTUE40d0pBLTF2dDlSMGM2QUNPZGVBU3c",
-   "source": "Community Impact Newspaper",
+   "source": "Community Impact",
    "source_url": "https://communityimpact.com",
    "published": "2026-07-24T07:00:00.000Z",
    "score": 100,
@@ -5205,7 +5197,7 @@
    "published": "2026-07-02T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:7%",
+    "name:9%",
     "context-search",
     "keyword:public finance+treasury",
     "brand-spelling",
@@ -5243,7 +5235,7 @@
    "published": "2026-06-25T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:7%",
+    "name:9%",
     "context-search",
     "local-search",
     "keyword:public finance+treasury",
@@ -5478,6 +5470,24 @@
    "first_seen": "2026-12-02T08:02:46.301Z"
   },
   {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
+   "title": "Payments and Fintech Leader Wade Fairey Joins AvidXchange as Chief Operating Officer",
+   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPbG95aUlicS1BQS1iS01DWDVWLXJBN2tUWExzMkdyQkNoVjhRWktmZUhxaGJlQ0VtQ0h5cUtwa0x6dlhWcEFHY3hOa1V5Nmd0TFEtSEpSUTdmMi1FUVBFblgwN2JiUFNXcU56ZXRWM0hUdldXaFpfejRZYzNNYXZXb01KVXEyaHk5QkJuTkZ6cWpIV2JpeGZDdEM3RzM2bU1ueV9La0ZwdS1Kb2V0ZWdMUVkweElySFppREVLRUJFSnpOclE1cXVUcVJuelFPcnJhbVNXd0dXU1RpenExQ0VQU2g1NmFTRVJpYW9FVjRjTW8yZw",
+   "source": "GlobeNewswire",
+   "source_url": "https://www.globenewswire.com",
+   "published": "2026-06-04T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "keyword:payments+fintech",
+    "brand-spelling"
+   ],
+   "first_seen": "2026-12-24T17:18:20.574Z"
+  },
+  {
    "company": "Craftwork",
    "companies": [
     "Craftwork"
@@ -5499,27 +5509,6 @@
    ],
    "first_seen": "2026-11-30T03:13:14.373Z",
    "badge": "profile"
-  },
-  {
-   "company": "AvidXchange",
-   "companies": [
-    "AvidXchange"
-   ],
-   "title": "Payments and Fintech Leader Wade Fairey Joins AvidXchange as Chief Operating Officer",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOeFlkS2JiSlA2djJIUEtHb2I4Y2JBVE9CZGstVVdPaGNmdGZlTW05V3Izc1BCdzdWX1hiTFRkUXZJdXpZUkR3RmdSaXh5U015MlkzVmdrQzQxcEVBOVFlbUtEZnQ3Uk5hLURabWxqbFdCZnBObWw5VkVUSVQ1SHgtcFo3Ri1RQXpwUU13ZGwxcFRyRkVSQkhUdHJvWnd2TXNBaDV3UFhncw",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com",
-   "published": "2026-06-04T07:00:00.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "domain-search",
-    "context-search",
-    "local-search",
-    "keyword:payments+fintech",
-    "brand-spelling"
-   ],
-   "first_seen": "2026-12-15T07:43:25.044Z"
   },
   {
    "company": "AvidXchange",
@@ -5649,7 +5638,7 @@
    "published": "2026-05-21T07:00:00.000Z",
    "score": 82,
    "why": [
-    "name:3%",
+    "name:2%",
     "local-search",
     "charlotte-in-title",
     "headline-subject"
@@ -5801,7 +5790,7 @@
    "published": "2026-05-11T03:10:35.000Z",
    "score": 63,
    "why": [
-    "name:7%",
+    "name:8%",
     "keyword:fleet"
    ],
    "first_seen": "2026-11-30T03:48:50.180Z"
@@ -5857,6 +5846,7 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "keyword:critical infrastructure",
     "headline-subject"
    ],
@@ -6589,7 +6579,7 @@
    "published": "2026-03-20T07:00:00.000Z",
    "score": 63,
    "why": [
-    "name:7%",
+    "name:8%",
     "keyword:accel-kkr"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -6606,7 +6596,7 @@
    "published": "2026-03-18T07:00:00.000Z",
    "score": 63,
    "why": [
-    "name:7%",
+    "name:8%",
     "keyword:accel-kkr"
    ],
    "first_seen": "2026-11-30T05:06:23.869Z"
@@ -6868,7 +6858,7 @@
    "published": "2026-03-03T08:00:00.000Z",
    "score": 71,
    "why": [
-    "name:7%",
+    "name:8%",
     "keyword:fleet maintenance+accel-kkr"
    ],
    "first_seen": "2026-11-30T03:45:46.262Z"
@@ -6885,7 +6875,7 @@
    "published": "2026-03-03T08:00:00.000Z",
    "score": 100,
    "why": [
-    "name:7%",
+    "name:8%",
     "domain-search",
     "context-search",
     "keyword:accel-kkr",
@@ -6962,9 +6952,11 @@
    "source": "Finovate",
    "source_url": "https://finovate.com",
    "published": "2026-02-19T08:00:00.000Z",
-   "score": 60,
+   "score": 100,
    "why": [
-    "name:100%"
+    "name:100%",
+    "context-search",
+    "local-search"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
@@ -7057,6 +7049,8 @@
    "score": 100,
    "why": [
     "name:100%",
+    "domain-search",
+    "context-search",
     "own-site",
     "local-publisher",
     "brand-spelling",
