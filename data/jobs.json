@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T17:34:56.897Z",
+ "generated": "2026-12-24T17:26:56.170Z",
  "algorithm": "jobs-2",
  "companies": [
   {
@@ -2777,6 +2777,29 @@
    "Field Materials": 6
   },
   "2026-12-23": {
+   "AvidXchange": 16,
+   "Craftwork": 4,
+   "Left Main REI": 1,
+   "Petfolk": 1,
+   "Tada AI": 3,
+   "Wellzesta": 1,
+   "Siftwell Analytics": 2,
+   "Monetary": 14,
+   "LeanTaaS": 5,
+   "Tradier": 2,
+   "Pet Screening": 1,
+   "Lucid Bots": 1,
+   "Subsalt": 1,
+   "PairPEO": 1,
+   "Botsplash": 5,
+   "CLT Startup House": 1,
+   "FastBreak.ai": 1,
+   "Laundry2U/Laundrolabs": 1,
+   "Skiptown": 1,
+   "Aiwyn": 3,
+   "Field Materials": 6
+  },
+  "2026-12-24": {
    "AvidXchange": 16,
    "Craftwork": 4,
    "Left Main REI": 1,

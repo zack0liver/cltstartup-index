@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-23T17:35:20.775Z",
+ "generated": "2026-12-24T17:27:20.776Z",
  "employers": [
   {
    "company": "Intuit / Credit Karma",
    "status": "ok",
-   "open": 14,
+   "open": 15,
    "sources": [
-    "radancy: 48 listed, 1 request(s)"
+    "radancy: 49 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-23T17:35:20.775Z",
+   "last_ok": "2026-12-24T17:27:20.776Z",
    "complete": true
   },
   {
@@ -16,9 +16,9 @@
    "status": "ok",
    "open": 21,
    "sources": [
-    "greenhouse: 173 listed, 1 request(s)"
+    "greenhouse: 172 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-23T17:35:20.775Z",
+   "last_ok": "2026-12-24T17:27:20.776Z",
    "complete": true
   },
   {
@@ -29,17 +29,17 @@
     "greenhouse: 21 listed, 1 request(s)",
     "smartrecruiters: 9 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-23T17:35:20.775Z",
+   "last_ok": "2026-12-24T17:27:20.776Z",
    "complete": true
   },
   {
    "company": "Lowe's",
    "status": "ok",
-   "open": 18,
+   "open": 15,
    "sources": [
-    "phenomsearch: 145 listed, 2 request(s)"
+    "phenomsearch: 144 listed, 2 request(s)"
    ],
-   "last_ok": "2026-12-23T17:35:20.775Z",
+   "last_ok": "2026-12-24T17:27:20.776Z",
    "complete": true
   },
   {
@@ -47,9 +47,9 @@
    "status": "ok",
    "open": 25,
    "sources": [
-    "mcloud: 343 listed, 4 request(s)"
+    "mcloud: 342 listed, 4 request(s)"
    ],
-   "last_ok": "2026-12-23T17:35:20.775Z",
+   "last_ok": "2026-12-24T17:27:20.776Z",
    "complete": true
   },
   {
@@ -57,9 +57,9 @@
    "status": "ok",
    "open": 25,
    "sources": [
-    "phenomsearch: 89 listed, 1 request(s)"
+    "phenomsearch: 87 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-23T17:35:20.775Z",
+   "last_ok": "2026-12-24T17:27:20.776Z",
    "complete": true
   },
   {
@@ -69,17 +69,17 @@
    "sources": [
     "preloadstate: 6 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-23T17:35:20.775Z",
+   "last_ok": "2026-12-24T17:27:20.776Z",
    "complete": true
   },
   {
    "company": "Citi",
    "status": "ok",
-   "open": 4,
+   "open": 3,
    "sources": [
-    "radancy: 26 listed, 1 request(s)"
+    "radancy: 25 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-23T17:35:20.775Z",
+   "last_ok": "2026-12-24T17:27:20.776Z",
    "complete": true
   },
   {
@@ -87,17 +87,18 @@
    "status": "ok",
    "open": 1,
    "sources": [
-    "phenomsearch: 13 listed, 1 request(s)"
+    "phenomsearch: 11 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-23T17:35:20.775Z",
+   "last_ok": "2026-12-24T17:27:20.776Z",
    "complete": true
   },
   {
    "company": "Novant Health",
-   "status": "error",
+   "status": "stale",
    "open": 0,
    "sources": [
-    "jibe: fetch failed"
+    "jibe: fetch failed",
+    "not read since 2026-12-16T20:02:19.513Z: last roles dropped"
    ],
    "last_ok": "2026-12-16T20:02:19.513Z"
   },
@@ -108,7 +109,7 @@
    "sources": [
     "successfactors: 7 listed, 1 request(s)"
    ],
-   "last_ok": "2026-12-23T17:35:20.775Z",
+   "last_ok": "2026-12-24T17:27:20.776Z",
    "complete": true
   },
   {
@@ -122,6 +123,39 @@
   }
  ],
  "jobs": [
+  {
+   "key": "Intuit / Credit Karma:/job/atlanta/workforce-solutions-presales-sales-engineer/27595/104974025408",
+   "company": "Intuit / Credit Karma",
+   "title": "Workforce Solutions - Presales Sales Engineer",
+   "url": "https://jobs.intuit.com/job/atlanta/workforce-solutions-presales-sales-engineer/27595/104974025408",
+   "location": "Multiple Locations",
+   "role": "Solutions & Forward-Deployed",
+   "posted": "",
+   "remote": false,
+   "first_seen": "2026-12-24T17:27:20.776Z"
+  },
+  {
+   "key": "Vanguard:23788096",
+   "company": "Vanguard",
+   "title": "Cloud Engineer",
+   "url": "https://www.vanguardjobs.com/job/23788096/cloud-engineer-charlotte-nc/",
+   "location": "Charlotte, NC",
+   "role": "Software Engineering",
+   "posted": "2026-12-23T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-24T17:27:20.776Z"
+  },
+  {
+   "key": "Vanguard:23852171",
+   "company": "Vanguard",
+   "title": "Technical Product Manager, Specialist",
+   "url": "https://www.vanguardjobs.com/job/23852171/technical-product-manager-specialist-malvern-pa/",
+   "location": "Charlotte, NC",
+   "role": "Product",
+   "posted": "2026-09-09T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-12-08T03:20:54.439Z"
+  },
   {
    "key": "TIAA:786060416B88D013EB1FE7AB44DCBE64",
    "company": "TIAA",
@@ -154,28 +188,6 @@
    "posted": "2026-12-23T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-12-23T17:35:20.775Z"
-  },
-  {
-   "key": "Vanguard:23742989",
-   "company": "Vanguard",
-   "title": "College to Corporate IT Internship - Risk & Security - Analyst (NC)",
-   "url": "https://www.vanguardjobs.com/job/23742989/college-to-corporate-it-internship-risk-security-analyst-nc-charlotte-nc/",
-   "location": "Charlotte, NC",
-   "role": "Security",
-   "posted": "2026-09-11T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-11-30T13:56:07.457Z"
-  },
-  {
-   "key": "Vanguard:23726830",
-   "company": "Vanguard",
-   "title": "Technology Leadership Program - Application Development (NC)",
-   "url": "https://www.vanguardjobs.com/job/23726830/technology-leadership-program-application-development-nc-charlotte-nc/",
-   "location": "Charlotte, NC",
-   "role": "Software Engineering",
-   "posted": "2026-09-10T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-11-30T13:56:07.457Z"
   },
   {
    "key": "Brighthouse Financial:1457946600",
@@ -706,17 +718,6 @@
    "first_seen": "2026-12-15T08:00:24.013Z"
   },
   {
-   "key": "Citi:/job/charlotte/data-science-lead-omni-channel-customer-service/287/104434844672",
-   "company": "Citi",
-   "title": "Data Science Lead, Omni Channel Customer Service",
-   "url": "https://jobs.citi.com/job/charlotte/data-science-lead-omni-channel-customer-service/287/104434844672",
-   "location": "Multiple Locations",
-   "role": "Data & AI",
-   "posted": "",
-   "remote": false,
-   "first_seen": "2026-12-11T03:51:59.961Z"
-  },
-  {
    "key": "Scout Motors:5233920007",
    "company": "Scout Motors",
    "title": "Senior Software Engineer, Front End (Customer Experience)",
@@ -783,17 +784,6 @@
    "first_seen": "2026-12-10T01:07:23.939Z"
   },
   {
-   "key": "Lowe's:JR-02708770",
-   "company": "Lowe's",
-   "title": "Senior Product Manager - WMS",
-   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Sr-Product-Manager---WMS_JR-02708770",
-   "location": "Charlotte, North Carolina, United States of America",
-   "role": "Product",
-   "posted": "2026-12-08T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-10T01:07:23.939Z"
-  },
-  {
    "key": "Truist:R0122650",
    "company": "Truist",
    "title": "Senior Cloud Platform Engineer (On-site)",
@@ -803,17 +793,6 @@
    "posted": "2026-12-09T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-12-10T01:07:23.939Z"
-  },
-  {
-   "key": "Lowe's:JR-02701289",
-   "company": "Lowe's",
-   "title": "Lead Product Manager",
-   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Lead-Product-Manager_JR-02701289-1",
-   "location": "Charlotte, North Carolina, United States of America",
-   "role": "Product",
-   "posted": "2026-12-08T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-12-08T22:04:57.438Z"
   },
   {
    "key": "Lowe's:JR-02681837",
@@ -873,11 +852,11 @@
   {
    "key": "Belk:JR-103156",
    "company": "Belk",
-   "title": "Software Engineer",
-   "url": "https://belk.wd1.myworkdayjobs.com/Careers-IT/job/Charlotte-NC---Corporate-Office/Software-Engineer_JR-103156",
+   "title": "Software Engineer (Oracle Xstore)",
+   "url": "https://belk.wd1.myworkdayjobs.com/Careers-Corporate/job/Charlotte-NC---Corporate-Office/Software-Engineer--Oracle-Xstore-_JR-103156",
    "location": "Charlotte, North Carolina, United States of America",
    "role": "Software Engineering",
-   "posted": "2026-07-09T00:00:00.000Z",
+   "posted": "2026-07-31T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-12-08T02:38:00.778Z"
   },
@@ -900,17 +879,6 @@
    "location": "Multiple Locations",
    "role": "Product",
    "posted": "",
-   "remote": false,
-   "first_seen": "2026-12-08T02:38:00.778Z"
-  },
-  {
-   "key": "Lowe's:JR-02697342",
-   "company": "Lowe's",
-   "title": "Senior Full-Stack Software Engineer - Merchandising Ops Technology",
-   "url": "https://lowes.wd5.myworkdayjobs.com/LWS_External_CS/job/Lowes-Charlotte-Technology-Hub-3505/Senior-Full-Stack-Software-Engineer---Merchandising-Ops-Technology_JR-02697342-1",
-   "location": "Charlotte, North Carolina, United States of America",
-   "role": "Software Engineering",
-   "posted": "2026-12-07T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-12-08T02:38:00.778Z"
   },
@@ -1113,6 +1081,17 @@
    "first_seen": "2026-11-30T13:56:07.457Z"
   },
   {
+   "key": "Vanguard:23742989",
+   "company": "Vanguard",
+   "title": "College to Corporate IT Internship - Risk & Security - Analyst (NC)",
+   "url": "https://www.vanguardjobs.com/job/23742989/college-to-corporate-it-internship-risk-security-analyst-nc-charlotte-nc/",
+   "location": "Charlotte, NC",
+   "role": "Security",
+   "posted": "2026-09-11T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
    "key": "Vanguard:23948133",
    "company": "Vanguard",
    "title": "College to Corporate IT Internship-Application Development (NC)",
@@ -1157,28 +1136,6 @@
    "first_seen": "2026-11-30T13:56:07.457Z"
   },
   {
-   "key": "Vanguard:23900055",
-   "company": "Vanguard",
-   "title": "OCI Identity Security Engineer",
-   "url": "https://www.vanguardjobs.com/job/23900055/oci-identity-security-engineer-malvern-pa/",
-   "location": "Charlotte, NC",
-   "role": "Security",
-   "posted": "2026-11-17T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-11-30T13:56:07.457Z"
-  },
-  {
-   "key": "Vanguard:24125538",
-   "company": "Vanguard",
-   "title": "Offensive Security Engineer, Specialist",
-   "url": "https://www.vanguardjobs.com/job/24125538/offensive-security-engineer-specialist-malvern-pa/",
-   "location": "Charlotte, NC",
-   "role": "Security",
-   "posted": "2026-11-09T00:00:00.000Z",
-   "remote": false,
-   "first_seen": "2026-11-30T13:56:07.457Z"
-  },
-  {
    "key": "Vanguard:24078261",
    "company": "Vanguard",
    "title": "Sr Security Platform Engineer, AI and Automation",
@@ -1197,6 +1154,17 @@
    "location": "Charlotte, NC",
    "role": "Software Engineering",
    "posted": "2026-09-23T00:00:00.000Z",
+   "remote": false,
+   "first_seen": "2026-11-30T13:56:07.457Z"
+  },
+  {
+   "key": "Vanguard:23726830",
+   "company": "Vanguard",
+   "title": "Technology Leadership Program - Application Development (NC)",
+   "url": "https://www.vanguardjobs.com/job/23726830/technology-leadership-program-application-development-nc-charlotte-nc/",
+   "location": "Charlotte, NC",
+   "role": "Software Engineering",
+   "posted": "2026-09-10T00:00:00.000Z",
    "remote": false,
    "first_seen": "2026-11-30T13:56:07.457Z"
   },
@@ -1445,18 +1413,6 @@
  ],
  "hidden": [
   {
-   "key": "Truist:R0120575",
-   "company": "Truist",
-   "title": "Senior Infrastructure Engineer",
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Senior-Infrastructure-Engineer_R0120575",
-   "location": "Charlotte, North Carolina, USA",
-   "role": "Software Engineering",
-   "posted": "2026-12-03T00:00:00.000Z",
-   "remote": false,
-   "hidden": "cap",
-   "first_seen": "2026-12-08T02:38:00.778Z"
-  },
-  {
    "key": "Truist:R0121392",
    "company": "Truist",
    "title": "Mainframe Software Engineer",
@@ -1661,18 +1617,6 @@
    "first_seen": "2026-12-08T03:20:54.439Z"
   },
   {
-   "key": "Vanguard:23852171",
-   "company": "Vanguard",
-   "title": "Technical Product Manager, Specialist",
-   "url": "https://www.vanguardjobs.com/job/23852171/technical-product-manager-specialist-malvern-pa/",
-   "location": "Charlotte, NC",
-   "role": "Product",
-   "posted": "2026-09-09T00:00:00.000Z",
-   "remote": false,
-   "hidden": "cap",
-   "first_seen": "2026-12-08T03:20:54.439Z"
-  },
-  {
    "key": "Vanguard:23742987",
    "company": "Vanguard",
    "title": "Technology Leadership Program - Risk & Security (Analyst) (NC)",
@@ -1752,6 +1696,18 @@
    "location": "Charlotte, North Carolina, USA",
    "role": "Software Engineering",
    "posted": "2026-11-20T00:00:00.000Z",
+   "remote": false,
+   "hidden": "cap",
+   "first_seen": "2026-12-08T02:38:00.778Z"
+  },
+  {
+   "key": "Truist:R0120575",
+   "company": "Truist",
+   "title": "Senior Infrastructure Engineer",
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Senior-Infrastructure-Engineer_R0120575",
+   "location": "Charlotte, North Carolina, USA",
+   "role": "Software Engineering",
+   "posted": "2026-12-03T00:00:00.000Z",
    "remote": false,
    "hidden": "cap",
    "first_seen": "2026-12-08T02:38:00.778Z"
