@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T17:26:56.170Z",
+ "generated": "2026-12-25T17:23:55.774Z",
  "algorithm": "jobs-2",
  "companies": [
   {
@@ -51,21 +51,21 @@
    "since": "2026-11-30"
   },
   {
-   "company": "LeanTaaS",
-   "ecosystem": false,
-   "status": "board",
-   "open": 5,
-   "ats": "lever",
-   "board_url": "https://jobs.lever.co/leantaas",
-   "since": "2026-11-30"
-  },
-  {
    "company": "Craftwork",
    "ecosystem": false,
    "status": "board",
    "open": 4,
    "ats": "yc",
    "board_url": "https://www.ycombinator.com/companies/craftwork/jobs",
+   "since": "2026-11-30"
+  },
+  {
+   "company": "LeanTaaS",
+   "ecosystem": false,
+   "status": "board",
+   "open": 4,
+   "ats": "lever",
+   "board_url": "https://jobs.lever.co/leantaas",
    "since": "2026-11-30"
   },
   {
@@ -1661,27 +1661,6 @@
    "first_seen": "2026-12-04T19:26:57.716Z"
   },
   {
-   "key": "lever:33320ca0-9742-41fc-a86e-78f7f2785534",
-   "company": "LeanTaaS",
-   "title": "Product Implementation Manager, iQueue for Inpatient Flow",
-   "url": "https://jobs.lever.co/leantaas/33320ca0-9742-41fc-a86e-78f7f2785534",
-   "location": "Remote",
-   "charlotte": false,
-   "remote": true,
-   "team": "Customer",
-   "type": "Full-time",
-   "posted": "2026-12-02T16:55:06.450Z",
-   "pay": {
-    "min": 90000,
-    "max": 125000,
-    "period": "year",
-    "annual_min": 90000,
-    "annual_max": 125000
-   },
-   "equity": true,
-   "first_seen": "2026-12-03T12:53:06.571Z"
-  },
-  {
    "key": "lever:23dbb1ef-8fad-4ace-8522-0eb412bd313c",
    "company": "LeanTaaS",
    "title": "Senior Clinical Workflow Implementation Manager, iQueue for Inpatient Flow",
@@ -2809,6 +2788,29 @@
    "Siftwell Analytics": 2,
    "Monetary": 14,
    "LeanTaaS": 5,
+   "Tradier": 2,
+   "Pet Screening": 1,
+   "Lucid Bots": 1,
+   "Subsalt": 1,
+   "PairPEO": 1,
+   "Botsplash": 5,
+   "CLT Startup House": 1,
+   "FastBreak.ai": 1,
+   "Laundry2U/Laundrolabs": 1,
+   "Skiptown": 1,
+   "Aiwyn": 3,
+   "Field Materials": 6
+  },
+  "2026-12-25": {
+   "AvidXchange": 16,
+   "Craftwork": 4,
+   "Left Main REI": 1,
+   "Petfolk": 1,
+   "Tada AI": 3,
+   "Wellzesta": 1,
+   "Siftwell Analytics": 2,
+   "Monetary": 14,
+   "LeanTaaS": 4,
    "Tradier": 2,
    "Pet Screening": 1,
    "Lucid Bots": 1,
