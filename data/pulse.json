@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T17:18:20.574Z",
+ "generated": "2026-12-25T17:15:33.676Z",
  "algorithm": "evidence-1",
  "show_score": 60,
  "scene": "Charlotte startup scene",
@@ -200,9 +200,10 @@
    "source": "Cboe Global Markets",
    "source_url": "https://www.cboe.com",
    "published": "2026-12-17T10:59:20.000Z",
-   "score": 68,
+   "score": 93,
    "why": [
     "name:100%",
+    "context-search",
     "headline-subject"
    ],
    "first_seen": "2026-12-18T16:18:11.934Z"
@@ -234,9 +235,9 @@
    "source": "explainx.ai",
    "source_url": "https://explainx.ai",
    "published": "2026-12-16T00:00:00.000Z",
-   "score": 93,
+   "score": 90,
    "why": [
-    "name:44%",
+    "name:34%",
     "context-search",
     "about:autonomous+defense",
     "headline-subject"
@@ -598,9 +599,9 @@
    "source": "Creative Review",
    "source_url": "https://www.creativereview.co.uk",
    "published": "2026-12-08T20:00:27.000Z",
-   "score": 55,
+   "score": 58,
    "why": [
-    "name:62%",
+    "name:70%",
     "headline-subject"
    ],
    "first_seen": "2026-12-16T04:46:44.235Z"
@@ -795,26 +796,6 @@
    "first_seen": "2026-12-04T19:10:50.216Z"
   },
   {
-   "company": "GrepBeat",
-   "companies": [
-    "GrepBeat"
-   ],
-   "title": "Friday Fix: Introducing the GrepBeat Awards, “The Download” with Emil Runge, and More!",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPVjVmNzVGMW5hdmUzSVE2N3dFM1ptTVdsRlU5Uk5GSDBOLWpweU9EdkdmZnRiWmVTZ2RqY0JBV19xUUFEeGt1RUtFSzVxRGNzcUtoNEFWcnVjRW5oNkc2Z29QVDB6MHdUdU9Yb1k5TjZMdUhlMDVxNUp3OUltS3NISGRZNHlyNFU0U3pzclkyV0dpelVORDhoQVZ2d01KNldlY1dlRHdRUzJURWtwRFB0b1YwUQ",
-   "source": "GrepBeat",
-   "source_url": "https://grepbeat.com",
-   "published": "2026-12-04T21:46:57.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "domain-search",
-    "own-site",
-    "local-publisher",
-    "brand-spelling"
-   ],
-   "first_seen": "2026-12-04T19:10:50.216Z"
-  },
-  {
    "company": "AvidXchange",
    "companies": [
     "AvidXchange"
@@ -832,6 +813,26 @@
     "maybe-other-name"
    ],
    "first_seen": "2026-12-18T16:18:11.934Z"
+  },
+  {
+   "company": "GrepBeat",
+   "companies": [
+    "GrepBeat"
+   ],
+   "title": "Friday Fix: Introducing the GrepBeat Awards, “The Download” with Emil Runge, and More!",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPVjVmNzVGMW5hdmUzSVE2N3dFM1ptTVdsRlU5Uk5GSDBOLWpweU9EdkdmZnRiWmVTZ2RqY0JBV19xUUFEeGt1RUtFSzVxRGNzcUtoNEFWcnVjRW5oNkc2Z29QVDB6MHdUdU9Yb1k5TjZMdUhlMDVxNUp3OUltS3NISGRZNHlyNFU0U3pzclkyV0dpelVORDhoQVZ2d01KNldlY1dlRHdRUzJURWtwRFB0b1YwUQ",
+   "source": "GrepBeat",
+   "source_url": "https://grepbeat.com",
+   "published": "2026-12-04T08:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "own-site",
+    "local-publisher",
+    "brand-spelling"
+   ],
+   "first_seen": "2026-12-04T19:10:50.216Z"
   },
   {
    "company": "FastBreak.ai",
@@ -863,6 +864,7 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "keyword:accounts payable+payments",
     "brand-spelling",
     "maybe-other-name"
@@ -1351,20 +1353,19 @@
     "ekos"
    ],
    "title": "Ekos Launches Co-Packer Portal, Giving Contract Brewers and Beverage Producers a Live Client View of Every Run",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNcWdjVzZjX1RJeW16Wk9tWDc5ckJkR0ttMVJMSVEyVEs2UHl1SUVSMmZDbzRrM2RtQWJYZUVLa1J3VUladjdaTUNqV21RS2VJQk9acDdtUUVtUmU1SWdwZ1BwWmE4RlE4ZUFUb0YzS3ZHTVRveEx4RXJSdDdiZVlhaUdGRjl5NFdoaEp0MV9LeHVtZXQ0WGdkNllGMWZZYVBwSXhpTzVQekVKY0wwZXg0cDZVTktMcGF2akdwTjhNdkVscERvOTNvQzdRenFKRFJ0WjNHXzBtTklqWHVXOG9STkhB",
-   "source": "Brewbound",
-   "source_url": "https://www.brewbound.com",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPR2MyUlkwY2oySHNJTkUySEVOdnd6Nmt0ckpQUDB0SExIdXlVbHBaNVozNi1DVzF5dmhEZ1FnTFotcFg4NU1iclNBNzRMSjRvczJCaTFmUW03d3Q0UkF5TlcyVXRfY0ZNdFRoM1pKRmo4R0NHNllYTDBqNlJRQVZFNmt3ZnFkUDFHaEhKcHZoMlgwTl9MVTlsUEVyYzFSbS16ZzZHSlNKNVQtNEl3QUNLZFppMU14aW9GVzF2ZHdhdko1R3JzU082OVkxUVk5YTBZbmwtVjN4S0NkWnlpZkE",
+   "source": "BevNET.com",
+   "source_url": "https://www.bevnet.com",
    "published": "2026-11-19T08:00:00.000Z",
    "score": 100,
    "why": [
     "name:10%",
     "domain-search",
-    "context-search",
     "local-search",
     "keyword:co-packer+brewery+beverage",
     "headline-subject"
    ],
-   "first_seen": "2026-12-23T17:23:59.134Z"
+   "first_seen": "2026-12-25T17:15:33.676Z"
   },
   {
    "company": "AvidXchange",
@@ -1448,10 +1449,9 @@
    "source": "Proactive financial news",
    "source_url": "https://www.proactiveinvestors.com",
    "published": "2026-11-18T08:00:00.000Z",
-   "score": 100,
+   "score": 80,
    "why": [
     "name:100%",
-    "context-search",
     "brand-spelling"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -1692,9 +1692,9 @@
    "source": "shorttermrentalz.com",
    "source_url": "https://shorttermrentalz.com",
    "published": "2026-11-13T08:00:00.000Z",
-   "score": 65,
+   "score": 68,
    "why": [
-    "name:34%",
+    "name:43%",
     "brand-spelling",
     "headline-subject"
    ],
@@ -1712,7 +1712,7 @@
    "published": "2026-11-12T12:04:00.000Z",
    "score": 100,
    "why": [
-    "name:49%",
+    "name:43%",
     "keyword:pet policy+service animal+verification",
     "brand-spelling",
     "headline-subject"
@@ -1842,9 +1842,9 @@
    "source": "Richmond BizSense",
    "source_url": "https://richmondbizsense.com",
    "published": "2026-11-04T08:00:00.000Z",
-   "score": 90,
+   "score": 95,
    "why": [
-    "name:57%",
+    "name:70%",
     "context-search",
     "local-search"
    ],
@@ -2125,9 +2125,9 @@
    "source": "Whatnow",
    "source_url": "https://whatnow.com",
    "published": "2026-10-28T07:00:00.000Z",
-   "score": 78,
+   "score": 83,
    "why": [
-    "name:57%",
+    "name:70%",
     "context-search",
     "headline-subject"
    ],
@@ -2143,9 +2143,10 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-10-28T07:00:00.000Z",
-   "score": 64,
+   "score": 89,
    "why": [
     "name:10%",
+    "context-search",
     "keyword:ircad"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -2168,6 +2169,24 @@
     "headline-subject"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
+  },
+  {
+   "company": "Tradier",
+   "companies": [
+    "Tradier"
+   ],
+   "title": "Tradier Brokerage discloses exposure at software provider Etna · Oct 27, 2026",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1PaXZocHBqYXhua1FhYnpPZjMzcmxLNllodkRuQ3ZWMWdoREZzYVBlZ3BqcHE3bnBSSWdoaFJPd3NYZHM1V05aSUcxcnhVTS0zYkJaTm56bUlLT2NHRFdwdm9lNzUxWUp2cDVhZFJiTFM",
+   "source": "Hacked.com",
+   "source_url": "https://hacked.com",
+   "published": "2026-10-27T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "keyword:brokerage",
+    "headline-subject"
+   ],
+   "first_seen": "2026-12-25T17:15:33.676Z"
   },
   {
    "company": "Petfolk",
@@ -2234,9 +2253,9 @@
    "source": "South Florida Reporter",
    "source_url": "https://southfloridareporter.com",
    "published": "2026-10-24T07:00:00.000Z",
-   "score": 65,
+   "score": 67,
    "why": [
-    "name:57%",
+    "name:63%",
     "about:rental",
     "headline-subject"
    ],
@@ -2443,7 +2462,7 @@
    "published": "2026-10-14T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:9%",
+    "name:7%",
     "domain-search",
     "context-search",
     "local-search",
@@ -2490,6 +2509,25 @@
    "first_seen": "2026-12-15T07:43:25.044Z"
   },
   {
+   "company": "The Pearl",
+   "companies": [
+    "The Pearl"
+   ],
+   "title": "Chef Brian Malarkey opens new restaurant in the Pearl District",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZklac29LSnpNVks5Y3dqVmpQS2dQYUhwdEhLMlh6Y18wZkFCa2FoTHRXbGc1b2Q0UzNpVTdIOHctTExVQVlsNkZRc01TT2owNXNwbjRiMzVtT2ZpTHNRb2VmblpuNHFNNkFSMUFxcmc4VGZLQlhHT2J0U29jZnM4ZnVwNm82WHlrX3FUNm51RHdkbUdsaWVBS2VB",
+   "source": "KPTV",
+   "source_url": "https://www.kptv.com",
+   "published": "2026-10-13T07:00:00.000Z",
+   "score": 59,
+   "why": [
+    "name:10%",
+    "context-search",
+    "about:district",
+    "needs-proof"
+   ],
+   "first_seen": "2026-12-25T17:15:33.676Z"
+  },
+  {
    "company": "Monetary",
    "companies": [
     "Monetary"
@@ -2501,7 +2539,7 @@
    "published": "2026-10-13T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:9%",
+    "name:7%",
     "context-search",
     "keyword:public finance+treasury",
     "brand-spelling",
@@ -2558,7 +2596,7 @@
    "published": "2026-10-12T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:9%",
+    "name:7%",
     "domain-search",
     "context-search",
     "local-search",
@@ -2748,7 +2786,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
     "local-search",
     "keyword:bankos",
     "headline-subject"
@@ -3179,9 +3216,9 @@
    "source": "The National Law Review",
    "source_url": "https://natlawreview.com",
    "published": "2026-09-22T14:31:12.000Z",
-   "score": 98,
+   "score": 100,
    "why": [
-    "name:57%",
+    "name:63%",
     "keyword:short-term rental+rental investors+short term",
     "headline-subject"
    ],
@@ -3254,9 +3291,11 @@
    "source": "Dealroom",
    "source_url": "https://app.dealroom.co",
    "published": "2026-09-18T21:09:34.000Z",
-   "score": 95,
+   "score": 100,
    "why": [
     "name:100%",
+    "context-search",
+    "local-search",
     "keyword:accounting"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
@@ -3274,6 +3313,7 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "keyword:subscription",
     "local-publisher",
     "headline-subject"
@@ -3753,6 +3793,8 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
+    "local-search",
     "keyword:bankos",
     "headline-subject"
    ],
@@ -3918,9 +3960,9 @@
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com",
    "published": "2026-09-01T07:00:00.000Z",
-   "score": 93,
+   "score": 90,
    "why": [
-    "name:44%",
+    "name:34%",
     "keyword:autonomous defense+remediation+detections",
     "headline-subject"
    ],
@@ -3956,9 +3998,10 @@
    "source": "The Business Journals",
    "source_url": "https://www.bizjournals.com",
    "published": "2026-08-31T07:00:00.000Z",
-   "score": 96,
+   "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "charlotte-in-title",
     "headline-subject"
    ],
@@ -4144,7 +4187,7 @@
    "published": "2026-08-19T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:57%",
+    "name:70%",
     "context-search",
     "local-search",
     "charlotte-in-title",
@@ -4203,7 +4246,7 @@
    "published": "2026-08-12T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:48%",
+    "name:35%",
     "context-search",
     "keyword:construction",
     "headline-subject"
@@ -4222,7 +4265,7 @@
    "published": "2026-08-11T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:57%",
+    "name:70%",
     "context-search",
     "local-search",
     "charlotte-in-title",
@@ -4399,7 +4442,7 @@
    "published": "2026-08-03T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:57%",
+    "name:70%",
     "domain-search",
     "context-search",
     "headline-subject"
@@ -4495,7 +4538,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "context-search",
     "keyword:ot security+simulated",
     "headline-subject"
    ],
@@ -4628,7 +4670,7 @@
    "published": "2026-07-24T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:57%",
+    "name:70%",
     "domain-search",
     "context-search",
     "headline-subject"
@@ -4741,7 +4783,7 @@
    "published": "2026-07-21T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:13%",
+    "name:14%",
     "domain-search",
     "context-search",
     "about:menopause care",
@@ -5143,6 +5185,8 @@
    "score": 100,
    "why": [
     "name:63%",
+    "custom-search",
+    "context-search",
     "keyword:auto repair",
     "charlotte-in-title",
     "local-publisher"
@@ -5235,7 +5279,7 @@
    "published": "2026-06-25T07:00:00.000Z",
    "score": 100,
    "why": [
-    "name:9%",
+    "name:7%",
     "context-search",
     "local-search",
     "keyword:public finance+treasury",
@@ -5470,24 +5514,6 @@
    "first_seen": "2026-12-02T08:02:46.301Z"
   },
   {
-   "company": "AvidXchange",
-   "companies": [
-    "AvidXchange"
-   ],
-   "title": "Payments and Fintech Leader Wade Fairey Joins AvidXchange as Chief Operating Officer",
-   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPbG95aUlicS1BQS1iS01DWDVWLXJBN2tUWExzMkdyQkNoVjhRWktmZUhxaGJlQ0VtQ0h5cUtwa0x6dlhWcEFHY3hOa1V5Nmd0TFEtSEpSUTdmMi1FUVBFblgwN2JiUFNXcU56ZXRWM0hUdldXaFpfejRZYzNNYXZXb01KVXEyaHk5QkJuTkZ6cWpIV2JpeGZDdEM3RzM2bU1ueV9La0ZwdS1Kb2V0ZWdMUVkweElySFppREVLRUJFSnpOclE1cXVUcVJuelFPcnJhbVNXd0dXU1RpenExQ0VQU2g1NmFTRVJpYW9FVjRjTW8yZw",
-   "source": "GlobeNewswire",
-   "source_url": "https://www.globenewswire.com",
-   "published": "2026-06-04T07:00:00.000Z",
-   "score": 100,
-   "why": [
-    "name:100%",
-    "keyword:payments+fintech",
-    "brand-spelling"
-   ],
-   "first_seen": "2026-12-24T17:18:20.574Z"
-  },
-  {
    "company": "Craftwork",
    "companies": [
     "Craftwork"
@@ -5515,6 +5541,27 @@
    "companies": [
     "AvidXchange"
    ],
+   "title": "Payments and Fintech Leader Wade Fairey Joins AvidXchange as Chief Operating Officer",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOeFlkS2JiSlA2djJIUEtHb2I4Y2JBVE9CZGstVVdPaGNmdGZlTW05V3Izc1BCdzdWX1hiTFRkUXZJdXpZUkR3RmdSaXh5U015MlkzVmdrQzQxcEVBOVFlbUtEZnQ3Uk5hLURabWxqbFdCZnBObWw5VkVUSVQ1SHgtcFo3Ri1RQXpwUU13ZGwxcFRyRkVSQkhUdHJvWnd2TXNBaDV3UFhncw",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com",
+   "published": "2026-06-04T07:00:00.000Z",
+   "score": 100,
+   "why": [
+    "name:100%",
+    "domain-search",
+    "context-search",
+    "local-search",
+    "keyword:payments+fintech",
+    "brand-spelling"
+   ],
+   "first_seen": "2026-12-25T17:15:33.676Z"
+  },
+  {
+   "company": "AvidXchange",
+   "companies": [
+    "AvidXchange"
+   ],
    "title": "AvidXchange Names Payments Executive Wade Fairey Chief Operating Officer",
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxObmM0UlFwem12VjNWc05la2VHQ000ODc0alZBMEZnLVM5RFBOazV4VTlWSjdqanNkanpXSVhlSl9FTTl5MFpNYTZJczlXVGxnWVZXRUlFc2I0bjZKX0ZhdnZGVExlUHI4R2FpLXNaZmNVU2Nnd21QQXlqamtUYV9tWDJSMV9UaHJOTXlUQVR2Z2cyMVVkQkdDdlJOQ1Zjd3BtTzctUG9EanphSHNOOG5KQQ",
    "source": "citybiz",
@@ -5523,6 +5570,8 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
+    "local-search",
     "keyword:payments",
     "brand-spelling",
     "headline-subject"
@@ -5618,7 +5667,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "domain-search",
     "own-site",
     "local-publisher",
     "brand-spelling",
@@ -5821,7 +5869,7 @@
    ],
    "title": "Macpac, Rebel hold firm despite choppy consumer market",
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNS3NlSV9yWGE2SGcwVXNNY0txMkdtZlVxNW51aDhaSTVGQTgtUW1kTVh5akpqT2hna1JVOWVCYTRrSDRLX3NsdnNnMlcyMTFBR1BWaU1fOXZiMDJxNENRNXNOLUpuaDBkTDZFSWo1Nmk2RjdBNy1yWG1NRy0tZjZkX2Jyd2tnampRSktGVE1hZE8",
-   "source": "Ragtrader.com.au",
+   "source": "ragtrader.com.au",
    "source_url": "https://www.ragtrader.com.au",
    "published": "2026-05-07T07:00:00.000Z",
    "score": 59,
@@ -6352,9 +6400,11 @@
    "source": "citybiz",
    "source_url": "https://www.citybiz.co",
    "published": "2026-03-31T07:00:00.000Z",
-   "score": 60,
+   "score": 100,
    "why": [
-    "name:100%"
+    "name:100%",
+    "context-search",
+    "local-search"
    ],
    "first_seen": "2026-11-30T03:13:14.373Z"
   },
@@ -6461,6 +6511,7 @@
    "score": 100,
    "why": [
     "name:100%",
+    "context-search",
     "keyword:hvac",
     "charlotte-in-title",
     "brand-spelling",
@@ -6632,6 +6683,8 @@
    "score": 100,
    "why": [
     "name:100%",
+    "domain-search",
+    "context-search",
     "keyword:york ie",
     "brand-spelling",
     "headline-subject"
@@ -7049,8 +7102,6 @@
    "score": 100,
    "why": [
     "name:100%",
-    "domain-search",
-    "context-search",
     "own-site",
     "local-publisher",
     "brand-spelling",
@@ -7292,12 +7343,14 @@
    ],
    "title": "Petfolk opens 3rd Greater Houston location in Sugar Land",
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRXhWZ05BSURyZndMVllGWVdEaGo3OWh3YUg5Y25KMVo2bUtSSS1YaFdrR0ZscnpxYjN2aklpamwyaXhyRXFKZTllc2RJR1ZhTDhsZHo0amRySEkwNTRKUzg4c2RvbENPQUpKUE5YY2NFak9pa2JOVHJJUFdDU0dIck0xWlBrdE1uUVJtckNRODREZ1dKMlZCMlZFSkY3SFpmNVk4Nzg0S1BVLVZ3TlVHYWxGWGNtTy10RjNB",
-   "source": "Community Impact Newspaper",
+   "source": "Community Impact",
    "source_url": "https://communityimpact.com",
    "published": "2026-01-06T08:00:00.000Z",
-   "score": 55,
+   "score": 100,
    "why": [
-    "name:62%",
+    "name:70%",
+    "domain-search",
+    "context-search",
     "headline-subject"
    ],
    "first_seen": "2026-12-05T18:48:08.855Z"
